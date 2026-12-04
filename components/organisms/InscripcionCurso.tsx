@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useContactForm } from "@/lib/hooks/useContactForm";
 import { sanitizeContactFormData } from "@/lib/utils/sanitizeFormData";
 import { SITE_CONFIG } from "@/lib/constants";
-import { fechaGrupo, type Grupo } from "@/lib/cursos";
+import { fechaConNivel, type Grupo } from "@/lib/cursos";
 import type { ContactFormData } from "@/types/contact";
 
 /**
@@ -72,7 +72,7 @@ export default function InscripcionCurso({ slug, nombre, grupos }: Props) {
   const [listo, setListo] = useState(false);
 
   const g = conFecha ? grupos[grupo] : null;
-  const fecha = g ? fechaGrupo(g) : "";
+  const fecha = g ? fechaConNivel(g) : "";
   const cerrado = personas === "6+";
   const poner = (k: keyof typeof datos) => (e: React.ChangeEvent<HTMLInputElement>) => setDatos({ ...datos, [k]: e.target.value });
 
@@ -155,7 +155,7 @@ export default function InscripcionCurso({ slug, nombre, grupos }: Props) {
             {grupos.map((x, i) => (
               <label key={x.inicio} className={`flex cursor-pointer items-center gap-2 rounded-sm px-3 py-2 text-sm ring-1 ${i === grupo ? "bg-secondary/15 ring-secondary" : "bg-gray-50 ring-black/5"}`}>
                 <input type="radio" name="grupo" checked={i === grupo} onChange={() => setGrupo(i)} className="accent-[#fc9f01]" />
-                <span className="font-semibold text-primary">{fechaGrupo(x)}</span>
+                <span className="font-semibold text-primary">{fechaConNivel(x)}</span>
               </label>
             ))}
           </div>
