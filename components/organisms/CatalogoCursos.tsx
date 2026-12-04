@@ -56,6 +56,8 @@ export default function CatalogoCursos({ cursos: delCms }: { cursos: Course[] })
   const cursos = delCms.length ? delCms : respaldo();
   const porSlug = new Map(cursos.map((c) => [c.slug, c]));
   const grupos = proximosGrupos().filter((g) => porSlug.has(g.curso));
+  // El calendario lleva además las generaciones del diplomado.
+  const delCalendario = proximosGrupos().filter((g) => porSlug.has(g.curso) || g.curso === dip.slug);
   // Dentro de cada bloque, en el orden de las técnicas
   const orden = TECNICAS.map((t) => t.clave);
 
@@ -178,7 +180,7 @@ export default function CatalogoCursos({ cursos: delCms }: { cursos: Course[] })
       {/* El calendario, al inicio (Emiliano, 2026-12-04): los grupos con fecha,
           cuántos van inscritos y cuántos lugares quedan, y los pasos para
           inscribirse. Sustituye a "Próximos grupos", que iba más abajo. */}
-      <CalendarioCursos grupos={grupos} cursos={cursos.map((c) => ({ slug: c.slug, nombre: c.name }))} />
+      <CalendarioCursos grupos={delCalendario} cursos={[...cursos.map((c) => ({ slug: c.slug, nombre: c.name })), { slug: dip.slug, nombre: dip.nombre }]} />
 
       {/* Los datos, en una franja */}
       <section className="w-full bg-primary text-white">

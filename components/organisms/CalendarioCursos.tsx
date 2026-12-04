@@ -60,14 +60,14 @@ export default function CalendarioCursos({ grupos, cursos }: Props) {
                     const tecnica = TECNICAS.find((t) => t.clave === extraDe(g.curso)?.tecnica)?.nombre;
                     const lleno = lugaresDe(g)?.lleno ?? false;
                     return (
-                      <li key={`${g.curso}-${g.inicio}`} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 rounded-sm bg-white/[0.06] p-4 ring-1 ring-white/10 lg:grid-cols-[auto_minmax(0,1.4fr)_minmax(0,1fr)_auto] lg:gap-x-6 lg:p-5">
+                      <li key={`${g.curso}-${g.inicio}-${g.nivel ?? ""}`} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 rounded-sm bg-white/[0.06] p-4 ring-1 ring-white/10 lg:grid-cols-[auto_minmax(0,1.4fr)_minmax(0,1fr)_auto] lg:gap-x-6 lg:p-5">
                         <span className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-sm bg-secondary text-primary">
                           <span className="text-2xl font-extrabold leading-none">{dia}</span>
                           <span className="text-xs font-bold uppercase">{mes}</span>
                         </span>
                         <div className="min-w-0">
                           {tecnica && <p className="text-[11px] font-bold uppercase tracking-widest text-white/50">{tecnica}</p>}
-                          <p className="font-extrabold leading-snug">{nombre.get(g.curso)}</p>
+                          <p className="font-extrabold leading-snug">{[nombre.get(g.curso), g.nivel].filter(Boolean).join(" · ")}</p>
                           <p className="mt-1 text-sm text-white/70">{[fechaGrupo(g), g.horario, g.modalidad, g.sede, g.duracion].filter(Boolean).join(" · ")}</p>
                         </div>
                         <div className="col-span-2 lg:col-span-1">

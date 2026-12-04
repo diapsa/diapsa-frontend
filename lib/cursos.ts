@@ -19,6 +19,8 @@ export type Grupo = {
   duracion?: string;
   cupo?: string;
   precio?: string;
+  /** "Categoría I", cuando el curso tiene grupos de más de un nivel. */
+  nivel?: string;
   /** Lugares del grupo y cuántos van confirmados; se capturan a mano. */
   cupoMax?: number;
   inscritos?: number;
@@ -149,6 +151,11 @@ export function lugaresDe(g: Grupo): { cupo: number; inscritos: number; libres: 
 export function mesGrupo(g: Grupo): string {
   const [a, m] = g.inicio.split("-").map(Number);
   return `${MESES[m - 1][0].toUpperCase()}${MESES[m - 1].slice(1)} de ${a}`;
+}
+
+/** La fecha con su nivel: "12 al 15 de abril de 2027 (Categoría I)". */
+export function fechaConNivel(g: Grupo): string {
+  return g.nivel ? `${fechaGrupo(g)} (${g.nivel})` : fechaGrupo(g);
 }
 
 /** Día y mes cortos para la tarjeta de fecha. */

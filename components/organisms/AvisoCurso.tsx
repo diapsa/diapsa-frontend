@@ -17,12 +17,14 @@ import { fechaGrupo, proximosGrupos } from "@/lib/cursos";
 
 const SLUG = "termografia-infrarroja-curso-de-certificacion";
 const TITULO = "Termografía Infrarroja, Categoría I";
-const CLAVE = `aviso-curso-${SLUG}-2026-12`;
 const RETRASO = 6000;
 
 export default function AvisoCurso() {
     const [abierto, setAbierto] = useState(false);
     const grupo = proximosGrupos(SLUG)[0];
+    // La clave lleva la fecha del grupo: quien cerró el aviso de un grupo
+    // anterior vuelve a ver el del siguiente.
+    const CLAVE = `aviso-curso-${SLUG}-${grupo?.inicio ?? ""}`;
 
     useEffect(() => {
         if (!grupo || Date.now() >= new Date(`${grupo.inicio}T00:00:00`).getTime()) return;
@@ -33,7 +35,7 @@ export default function AvisoCurso() {
         }
         const id = window.setTimeout(() => setAbierto(true), RETRASO);
         return () => window.clearTimeout(id);
-    }, [grupo]);
+    }, [grupo, CLAVE]);
 
     const cerrar = () => {
         setAbierto(false);

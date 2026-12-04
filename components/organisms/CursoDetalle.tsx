@@ -313,8 +313,9 @@ export default function CursoDetalle({ curso, relacionados }: Props) {
                 {grupos.length > 0 ? (
                   <ul className="mt-3 space-y-3">
                     {grupos.map((g) => (
-                      <li key={g.inicio} className="rounded-sm bg-gray-50 px-3 py-2.5 ring-1 ring-black/5">
+                      <li key={`${g.inicio}-${g.nivel ?? ""}`} className="rounded-sm bg-gray-50 px-3 py-2.5 ring-1 ring-black/5">
                         <p className="font-extrabold text-primary">{fechaGrupo(g)}</p>
+                        {g.nivel && <p className="text-xs font-bold uppercase tracking-widest text-secondary">{g.nivel}</p>}
                         <p className="mt-0.5 text-sm text-tertiary">{[g.horario, g.modalidad, g.sede, g.duracion].filter(Boolean).join(" · ")}</p>
                         {(g.cupo || g.precio) && <p className="mt-1 text-xs font-bold text-primary">{[g.cupo, g.precio].filter(Boolean).join(" · ")}</p>}
                         <LugaresGrupo grupo={g} />
