@@ -19,6 +19,11 @@ export type Grupo = {
   duracion?: string;
   cupo?: string;
   precio?: string;
+  /** "Categoría I", cuando el curso tiene grupos de más de un nivel. */
+  nivel?: string;
+  /** Lugares del grupo y cuántos van confirmados; se capturan a mano. */
+  cupoMax?: number;
+  inscritos?: number;
 };
 
 type Extra = {
@@ -122,6 +127,35 @@ export function seoDe(slug: string): { titulo?: string; descripcion?: string } |
   const descripcion =
     seo.descripcion && grupo ? `${seo.descripcion} Próximo grupo: ${fechaGrupo(grupo)}.` : seo.descripcion;
   return { titulo: seo.titulo, descripcion };
+}
+
+/**
+ * Lugares del grupo para el calendario: cupo, inscritos confirmados y los
+ * que quedan. Null si el grupo no tiene cupo capturado. Los inscritos nunca
+ * pasan del cupo, para que la barra no se desborde.
+ */
+export function lugaresDe(g: Grupo): { cupo: number; inscritos: number; libres: number; lleno: boolean; texto: string } | null {
+  if (!g.cupoMax || g.cupoMax <= 0) return null;
+  const inscritos = Math.min(Math.max(g.inscritos ?? 0, 0), g.cupoMax);
+  const libres = g.cupoMax - inscritos;
+  const texto =
+    libres === 0
+      ? `Grupo lleno: ${g.cupoMax} de ${g.cupoMax} lugares`
+      : inscritos === 0
+        ? `${g.cupoMax} lugares disponibles`
+        : `${inscritos} ${inscritos === 1 ? "inscrito" : "inscritos"} · ${libres === 1 ? "queda 1 lugar" : `quedan ${libres} lugares`} de ${g.cupoMax}`;
+  return { cupo: g.cupoMax, inscritos, libres, lleno: libres === 0, texto };
+}
+
+/** "Enero de 2027", para agrupar el calendario por mes. */
+export function mesGrupo(g: Grupo): string {
+  const [a, m] = g.inicio.split("-").map(Number);
+  return `${MESES[m - 1][0].toUpperCase()}${MESES[m - 1].slice(1)} de ${a}`;
+}
+
+/** La fecha con su nivel: "12 al 15 de abril de 2027 (Categoría I)". */
+export function fechaConNivel(g: Grupo): string {
+  return g.nivel ? `${fechaGrupo(g)} (${g.nivel})` : fechaGrupo(g);
 }
 
 /** Día y mes cortos para la tarjeta de fecha. */

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Antetitulo from "../atoms/Antetitulo";
 import type { Course } from "@/types/course";
+import CalendarioCursos from "@/components/organisms/CalendarioCursos";
 import { FORMATOS, TECNICAS, diaMes, extraDe, fechaGrupo, galeriaDe, imagenDe, muestraFotos, proximosGrupos, type FormatoCurso } from "@/lib/cursos";
 import CatalogoFiltros, { type TarjetaCurso } from "./CatalogoFiltros";
 import BienvenidaCursos, { type Anuncio } from "./BienvenidaCursos";
@@ -55,6 +56,8 @@ export default function CatalogoCursos({ cursos: delCms }: { cursos: Course[] })
   const cursos = delCms.length ? delCms : respaldo();
   const porSlug = new Map(cursos.map((c) => [c.slug, c]));
   const grupos = proximosGrupos().filter((g) => porSlug.has(g.curso));
+  // El calendario lleva además las generaciones del diplomado.
+  const delCalendario = proximosGrupos().filter((g) => porSlug.has(g.curso) || g.curso === dip.slug);
   // Dentro de cada bloque, en el orden de las técnicas
   const orden = TECNICAS.map((t) => t.clave);
 
@@ -174,6 +177,11 @@ export default function CatalogoCursos({ cursos: delCms }: { cursos: Course[] })
       </section>
 
 
+      {/* El calendario, al inicio (Emiliano, 2026-12-04): los grupos con fecha,
+          cuántos van inscritos y cuántos lugares quedan, y los pasos para
+          inscribirse. Sustituye a "Próximos grupos", que iba más abajo. */}
+      <CalendarioCursos grupos={delCalendario} cursos={[...cursos.map((c) => ({ slug: c.slug, nombre: c.name })), { slug: dip.slug, nombre: dip.nombre }]} />
+
       {/* Los datos, en una franja */}
       <section className="w-full bg-primary text-white">
         <ul className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-white/10 px-6 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
@@ -243,36 +251,6 @@ export default function CatalogoCursos({ cursos: delCms }: { cursos: Course[] })
 
       {/* El programa insignia, antes que todo el catálogo, con la identidad de su brochure */}
       <InicioDiplomado />
-
-      {/* Grupos con fecha */}
-      {grupos.length > 0 && (
-        <section className="w-full bg-[#00202f] py-12 text-white lg:py-16">
-          <div className="mx-auto max-w-7xl px-6">
-            <p className="text-[11px] font-bold uppercase tracking-widest text-secondary">Inscripciones abiertas</p>
-            <h2 className="mt-2 text-3xl font-extrabold leading-tight lg:text-4xl">Próximos grupos</h2>
-            <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {grupos.map((g) => {
-                const c = porSlug.get(g.curso)!;
-                const { dia, mes } = diaMes(g);
-                return (
-                  <li key={`${g.curso}-${g.inicio}`}>
-                    <Link href={`/cursos/${g.curso}#grupos`} className="flex h-full gap-4 rounded-sm bg-white/[0.06] p-5 ring-1 ring-white/10 transition-colors hover:bg-white/[0.1]">
-                      <span className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-sm bg-secondary text-primary">
-                        <span className="text-2xl font-extrabold leading-none">{dia}</span>
-                        <span className="text-xs font-bold uppercase">{mes}</span>
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block font-extrabold leading-snug">{c.name}</span>
-                        <span className="mt-1 block text-sm text-white/70">{[fechaGrupo(g), g.modalidad, g.sede].filter(Boolean).join(" · ")}</span>
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </section>
-      )}
 
       {/* El catálogo con filtros, al estilo NeoPetrol: técnica y tipo a la
           izquierda, tarjetas a la derecha */}
