@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Antetitulo from "../atoms/Antetitulo";
 import type { Course, CourseDetail } from "@/types/course";
+import LugaresGrupo from "@/components/molecules/LugaresGrupo";
 import { FORMATOS, TECNICAS, extraDe, fechaGrupo, galeriaDe, imagenDe, proximosGrupos } from "@/lib/cursos";
 import GaleriaCampo from "./GaleriaCampo";
 import GuiasRelacionadas from "./GuiasRelacionadas";
@@ -316,6 +317,7 @@ export default function CursoDetalle({ curso, relacionados }: Props) {
                         <p className="font-extrabold text-primary">{fechaGrupo(g)}</p>
                         <p className="mt-0.5 text-sm text-tertiary">{[g.horario, g.modalidad, g.sede, g.duracion].filter(Boolean).join(" · ")}</p>
                         {(g.cupo || g.precio) && <p className="mt-1 text-xs font-bold text-primary">{[g.cupo, g.precio].filter(Boolean).join(" · ")}</p>}
+                        <LugaresGrupo grupo={g} />
                       </li>
                     ))}
                   </ul>
