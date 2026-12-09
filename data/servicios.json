@@ -98,6 +98,12 @@
         "href": "/servicios/monitoreo-continuo/diagnostico-remoto",
         "descripcion": "Expertos 24/7 para los sensores y cámaras que ya tienes",
         "icono": "reloj"
+      },
+      {
+        "label": "Robot para Bandas Transportadoras",
+        "href": "/servicios/monitoreo-continuo/robot-inspeccion-bandas",
+        "descripcion": "Inspección automática de rodillos, poleas y banda",
+        "icono": "robot"
       }
     ]
   },

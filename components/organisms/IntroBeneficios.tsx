@@ -4,6 +4,7 @@ import VideoBucle from "../atoms/VideoBucle";
 import CarruselFotos from "../molecules/CarruselFotos";
 import ReporteLinea from "./ReporteLinea";
 import AlarmaACorreccion from "./AlarmaACorreccion";
+import RobotEnBanda from "./RobotEnBanda";
 import type { ServiceIntroBeneficios } from "@/types/servicio";
 
 /**
@@ -107,6 +108,8 @@ export default function IntroBeneficios({ intro }: { intro: ServiceIntroBenefici
             animada del servicio si trae una */}
         {intro.ilustracion === "alarma-a-correccion" ? (
           <AlarmaACorreccion />
+        ) : intro.ilustracion === "robot-banda" ? (
+          <RobotEnBanda />
         ) : (
           <CarruselFotos
             fotos={intro.fotos}

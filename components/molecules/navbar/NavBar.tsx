@@ -35,6 +35,7 @@ const fotosContinuo: Record<string, string> = {
     "/servicios/monitoreo-continuo/sensores-acusticos": "/images/servicios/sensores-acusticos/campo-00.webp",
     "/servicios/monitoreo-continuo/dga-en-linea": "/images/servicios/analisis-de-aceite/dga-transformador.webp",
     "/servicios/monitoreo-continuo/diagnostico-remoto": "/images/gallery/campo/vibracion-aplicando-recomendaciones.webp",
+    "/servicios/monitoreo-continuo/robot-inspeccion-bandas": "/images/servicios/robot-bandas/robot-banda.webp",
 };
 const columnasServicios: ColumnaMenu[] = [
     {

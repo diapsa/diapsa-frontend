@@ -84,6 +84,11 @@
         "titulo": "Diagnóstico remoto 24/7",
         "texto": "Para los sensores y cámaras que ya tienes, de cualquier marca.",
         "enlace": "/servicios/monitoreo-continuo/diagnostico-remoto"
+      },
+      {
+        "titulo": "Robot para bandas",
+        "texto": "Rodillos, poleas y banda, sin exponer a nadie.",
+        "enlace": "/servicios/monitoreo-continuo/robot-inspeccion-bandas"
       }
     ],
     "fotos": [

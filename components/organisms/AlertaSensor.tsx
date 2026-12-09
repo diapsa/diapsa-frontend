@@ -1,10 +1,12 @@
+import Image from "next/image";
 import { nivel } from "@/lib/semaforo";
 import type { AlertaSensor as Alerta } from "@/types/servicio";
 
 /**
  * AlertaSensor
  * La alerta tal como llega al teléfono: equipo, estado, qué es, qué hacer y
- * quién la revisó, con la tendencia que la disparó.
+ * quién la revisó, con la tendencia que la disparó o, si la alerta la trae,
+ * la imagen que la disparó (la térmica del robot de bandas).
  *
  * Por qué sustituye a la hoja del reporte en sensores. La hoja real traía la
  * tabla de amplificación por punto y canal, que es correcta y es trabajo de
@@ -19,8 +21,9 @@ type Props = { alerta: Alerta };
 
 export default function AlertaSensor({ alerta: a }: Props) {
   const color = nivel(a.estado.clave);
-  const tope = Math.max(...a.tendencia);
-  const iAlerta = a.tendencia.length - 1;
+  const tendencia = a.tendencia ?? [];
+  const tope = Math.max(...tendencia);
+  const iAlerta = tendencia.length - 1;
 
   return (
     <div className="relative mx-auto w-full max-w-sm">
@@ -47,16 +50,23 @@ export default function AlertaSensor({ alerta: a }: Props) {
               </div>
               <p className="mt-2 text-lg font-extrabold leading-snug text-primary">{a.equipo}</p>
 
-              {/* Tendencia que disparó la alerta */}
-              <div className="mt-3 flex h-14 items-end gap-[3px]" aria-hidden="true">
-                {a.tendencia.map((v, i) => (
-                  <span
-                    key={i}
-                    className={`flex-1 rounded-t-sm ${i === iAlerta ? "bg-red-500" : i >= iAlerta - 2 ? "bg-amber-400" : "bg-primary/25"}`}
-                    style={{ height: `${(v / tope) * 100}%` }}
-                  />
-                ))}
-              </div>
+              {/* Lo que disparó la alerta: la imagen o la tendencia */}
+              {a.imagen ? (
+                <figure className="mt-3">
+                  <Image src={a.imagen.src} alt={a.imagen.alt} width={960} height={540} sizes="320px" className="block h-auto w-full rounded-xl ring-1 ring-black/10" />
+                  {a.imagen.leyenda && <figcaption className="mt-1.5 text-[10px] font-semibold leading-snug text-tertiary">{a.imagen.leyenda}</figcaption>}
+                </figure>
+              ) : (
+                <div className="mt-3 flex h-14 items-end gap-[3px]" aria-hidden="true">
+                  {tendencia.map((v, i) => (
+                    <span
+                      key={i}
+                      className={`flex-1 rounded-t-sm ${i === iAlerta ? "bg-red-500" : i >= iAlerta - 2 ? "bg-amber-400" : "bg-primary/25"}`}
+                      style={{ height: `${(v / tope) * 100}%` }}
+                    />
+                  ))}
+                </div>
+              )}
 
               <p className="mt-4 text-[11px] font-bold uppercase tracking-wider text-secondary">Qué es</p>
               <p className="mt-1 text-justify text-sm leading-relaxed text-primary">{a.que}</p>

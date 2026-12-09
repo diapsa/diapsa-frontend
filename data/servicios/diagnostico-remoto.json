@@ -403,6 +403,10 @@
       "answer": "Sí. Las alertas de temperatura de tus cámaras fijas las revisa un termógrafo de DIAPSA, que descarta el calor del proceso o del día y te dice qué punto es, qué tan grave y qué hacer. Funciona igual que con los sensores de vibración: sobre el sistema que ya tienes y hasta la corrección."
     },
     {
+      "question": "¿Y un robot de inspección en una banda transportadora?",
+      "answer": "También. Si tu banda tiene un robot sobre riel, o quieres uno, sus hallazgos pasan por la misma revisión de un especialista antes de llegar a tu equipo de mantenimiento."
+    },
+    {
       "question": "¿Qué significa expertos 24/7?",
       "answer": "Que las alarmas de tus sensores las revisa un especialista en vibraciones a cualquier hora, todos los días, no solo en horario de oficina. Si la alarma es crítica, se avisa de inmediato a la persona que tu planta designe."
     },

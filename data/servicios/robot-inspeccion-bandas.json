@@ -1,0 +1,257 @@
+{
+  "id": "robot-inspeccion-bandas",
+  "slug": "robot-inspeccion-bandas",
+  "type": "servicio",
+  "breadcrumbs": [
+    {
+      "label": "Inicio",
+      "link": "/"
+    },
+    {
+      "label": "Servicios",
+      "link": "/servicios"
+    },
+    {
+      "label": "Monitoreo Continuo",
+      "link": "/servicios/monitoreo-continuo"
+    },
+    {
+      "label": "Robot para Bandas Transportadoras",
+      "link": "/servicios/monitoreo-continuo/robot-inspeccion-bandas"
+    }
+  ],
+  "header": {
+    "title": "Robot de Inspección para Bandas Transportadoras",
+    "subtitle": "Un robot recorre tu banda por un riel, encuentra el rodillo caliente o la banda desalineada, y un experto te dice qué hacer",
+    "backgroundImage": "/images/fondo-hero.webp"
+  },
+  "seoTitle": "Robot de inspección para bandas transportadoras",
+  "seoDescription": "Robot sobre riel que inspecciona bandas transportadoras con cámara visible, térmica y sonido. Detecta rodillos calientes y banda desalineada, con alertas revisadas por expertos.",
+  "content": {
+    "title": "La banda se inspecciona sola. Tu gente deja de caminar junto a ella",
+    "subtitle": "Una banda transportadora tiene cientos de rodillos, y basta uno trabado para dañar la banda o iniciar un incendio. Revisarlos a pie es lento, expone al personal y casi nunca se hace completo. El robot recorre toda la banda por su riel, las veces que haga falta, y lo que encuentra lo revisa un especialista de DIAPSA.",
+    "image": "/images/servicios/robot-bandas/robot-banda.webp",
+    "items": [
+      {
+        "id": "para-quien",
+        "title": "Para quién es",
+        "content": "Minas, cementeras, plantas de agregados, acereras, puertos y centrales con bandas largas, en túnel, en altura o con mucho polvo, donde la inspección a pie es lenta o riesgosa."
+      },
+      {
+        "id": "que-incluye",
+        "title": "Qué incluye",
+        "content": "Levantamiento de la banda, riel y robot instalados, puesta en marcha de las rondas, alertas revisadas por expertos 24/7, seguimiento hasta la corrección y reporte mensual."
+      },
+      {
+        "id": "como-se-contrata",
+        "title": "Cómo se contrata",
+        "content": "Por proyecto. Cada banda es distinta, así que la propuesta sale de un levantamiento en sitio; no hay precio de lista."
+      }
+    ]
+  },
+  "relatedProducts": {
+    "title": "",
+    "subtitle": "",
+    "items": []
+  },
+  "certificacion": "Cámara visible, térmica y sonido · Sin personal junto a la banda · Alertas revisadas por expertos 24/7",
+  "introBeneficios": {
+    "beneficiosTitulo": "Qué ganas",
+    "beneficios": [
+      {
+        "icono": "paro",
+        "titulo": "Sin exponer a tu gente",
+        "texto": "El robot hace la ronda; nadie camina junto a la banda en operación.",
+        "paso": 0
+      },
+      {
+        "icono": "fuego",
+        "titulo": "Rodillos calientes a tiempo",
+        "texto": "Antes de que se traben, dañen la banda o inicien un incendio.",
+        "paso": 1
+      },
+      {
+        "icono": "documento",
+        "titulo": "Alertas revisadas",
+        "texto": "Con la imagen, la causa y qué hacer, no un video para revisar.",
+        "paso": 2
+      },
+      {
+        "icono": "engrane",
+        "titulo": "Hasta la corrección",
+        "texto": "La ronda siguiente comprueba que quedó bien.",
+        "paso": 3
+      }
+    ],
+    "modalidades": [
+      {
+        "titulo": "Toda la longitud de la banda",
+        "texto": "El robot la recorre completa, las veces que haga falta."
+      },
+      {
+        "titulo": "Solo poleas y transferencias",
+        "texto": "Si basta con puntos fijos, van cámaras térmicas.",
+        "enlace": "/servicios/monitoreo-continuo/camaras-termicas"
+      }
+    ],
+    "fotos": [],
+    "ilustracion": "robot-banda",
+    "idap": {
+      "titulo": "El seguimiento vive en IDAP",
+      "texto": "Cada hallazgo atendido queda en IDAP con la imagen, el diagnóstico, la acción acordada y la evidencia de la corrección, junto con las demás técnicas de tu planta.",
+      "puntos": [
+        "Hallazgos con diagnóstico y acción",
+        "Seguimiento hasta el cierre",
+        "Historial de cada tramo de la banda"
+      ],
+      "video": "/videos/idap/idap-aviso",
+      "descripcionVideo": "Un aviso en IDAP: tendencia, diagnóstico y acción recomendada",
+      "enlace": "/servicios/idap"
+    }
+  },
+  "diagramas": [
+    "flujo-servicio"
+  ],
+  "flujoEncabezado": {
+    "titulo": "Del levantamiento a la banda vigilada, en cinco pasos",
+    "texto": "El robot detecta. Lo que evita el paro es lo que pasa después de cada alerta."
+  },
+  "flujo": [
+    {
+      "titulo": "Levantamiento de la banda",
+      "texto": "La recorremos contigo: longitud, transferencias, rodillos, poleas y ambiente, para definir por dónde va el riel y qué debe vigilar el robot.",
+      "ilustracion": "banda"
+    },
+    {
+      "titulo": "Instalación y rondas",
+      "texto": "Se monta el riel junto a la banda, se pone en marcha el robot y se le enseña cómo se ve y cómo suena cada tramo cuando trabaja bien.",
+      "ilustracion": "robot"
+    },
+    {
+      "titulo": "Alerta revisada",
+      "texto": "Un especialista revisa cada hallazgo, a cualquier hora, y te avisa qué es, qué tan grave y qué hacer. Lo crítico, por llamada.",
+      "ilustracion": "aviso"
+    },
+    {
+      "titulo": "Seguimiento",
+      "texto": "Se acuerda la acción con mantenimiento y se le da seguimiento hasta que se hace.",
+      "ilustracion": "seguimiento"
+    },
+    {
+      "titulo": "Verificación y cierre",
+      "texto": "En la ronda siguiente, el robot muestra que el punto quedó corregido, y el caso se cierra con el antes y el después.",
+      "ilustracion": "cierre"
+    }
+  ],
+  "entregable": {
+    "etiqueta": "Qué recibes",
+    "titulo": "Una alerta que ya dice qué hacer",
+    "descripcion": "No un video para revisar. Cada hallazgo del robot llega revisado por un especialista, con la causa y las acciones, sea de día o de madrugada. Así se ve.",
+    "contenido": [
+      "Alerta revisada, a cualquier hora",
+      "Imagen térmica y visible del punto",
+      "Evaluación después de la corrección",
+      "Reporte mensual del estado de la banda"
+    ],
+    "alerta": {
+      "hora": "23:15",
+      "origen": "DIAPSA · Robot de inspección",
+      "equipo": "Banda de alimentación · rodillo de carga, estación 47",
+      "estado": {
+        "clave": "alarma",
+        "etiqueta": "Alarma"
+      },
+      "imagen": {
+        "src": "/images/servicios/robot-bandas/termica-rodillo-simulada.webp",
+        "alt": "Imagen térmica simulada de una estación de rodillos: el rodamiento del rodillo central marca 64 °C y el del otro extremo 31 °C.",
+        "leyenda": "Imagen térmica simulada · el mismo rodillo, 33 °C más caliente en un extremo"
+      },
+      "que": "Un extremo del rodillo central está 33 °C más caliente que el otro y el robot registró ruido de rodamiento. Si se traba, puede dañar la banda.",
+      "acciones": [
+        "Cambiar el rodillo en la siguiente ventana de mantenimiento.",
+        "Mientras tanto, el robot lo revisa en cada ronda.",
+        "Al cambiarlo, revisar los dos rodillos vecinos."
+      ],
+      "firma": "Revisada por un termógrafo de DIAPSA",
+      "nota": "Ejemplo ilustrativo de una alerta del servicio. No corresponde a la medición de un cliente."
+    }
+  },
+  "cobertura": {
+    "etiqueta": "Dónde aplica",
+    "titulo": "¿Sirve para tu banda?",
+    "equiposTitulo": "Qué vigila",
+    "equipos": [
+      "Rodillos de carga",
+      "Rodillos de retorno",
+      "Rodillos de impacto",
+      "Poleas y sus chumaceras",
+      "Banda y empalmes",
+      "Puntos de transferencia",
+      "Guardas y estructura",
+      "Ambiente de la galería o el túnel"
+    ],
+    "fallasTitulo": "Qué encuentra",
+    "fallas": [
+      "Rodillo caliente",
+      "Rodillo trabado",
+      "Ruido de rodamiento",
+      "Banda desalineada",
+      "Daño en la banda",
+      "Derrame de material",
+      "Calentamiento por fricción",
+      "Condiciones del ambiente fuera de lo normal"
+    ]
+  },
+  "mostrarClientes": false,
+  "servicioRelacionado": {
+    "href": "/servicios/monitoreo-continuo/sensores-vibracion",
+    "etiqueta": "Se complementa con",
+    "titulo": "Sensores de vibración en el accionamiento",
+    "texto": "El robot cuida los rodillos y la banda. El motor, el reductor y la polea motriz se vigilan mejor con sensores de vibración, que avisan del daño semanas antes de que se note en la temperatura.",
+    "enlace": "Ver sensores de vibración"
+  },
+  "faq": [
+    {
+      "question": "¿Qué es un robot de inspección para bandas?",
+      "answer": "Un equipo que se mueve por un riel montado a lo largo de la banda y lleva cámara visible, cámara térmica, micrófono y sensores de ambiente. Recorre la banda por su cuenta, compara cada punto con su comportamiento normal y avisa cuando algo cambia."
+    },
+    {
+      "question": "¿Qué fallas encuentra?",
+      "answer": "Rodillos calientes o trabados, ruido de rodamientos, banda desalineada, daño en la banda y derrames de material. Qué se vigila en cada tramo y con qué límites se define en la puesta en marcha, con tu gente de mantenimiento."
+    },
+    {
+      "question": "¿Sustituye a los inspectores?",
+      "answer": "Les quita el recorrido de rutina junto a la banda en operación, que es la parte lenta y riesgosa. Las decisiones y las correcciones siguen siendo de tu personal de mantenimiento, ya con el diagnóstico en la mano."
+    },
+    {
+      "question": "¿Quién revisa las alertas?",
+      "answer": "Un especialista de DIAPSA, a cualquier hora. Descarta lo que no es falla y te manda el aviso con la imagen, la causa y la acción. Es el mismo servicio de Diagnóstico Remoto 24/7 que atiende sensores de vibración y cámaras térmicas fijas."
+    },
+    {
+      "question": "¿Hay que parar la banda para instalarlo?",
+      "answer": "El riel se monta junto a la banda. Qué parte se puede hacer en operación y cuál pide un paro se define en el levantamiento, según el espacio y las guardas de cada tramo."
+    },
+    {
+      "question": "¿Sirve con polvo o en áreas clasificadas?",
+      "answer": "Está pensado para ambientes industriales difíciles. Si tu banda corre en un área clasificada, antes de proponerlo revisamos la certificación del equipo para esa zona."
+    },
+    {
+      "question": "¿Y si solo me preocupan las poleas y las transferencias?",
+      "answer": "Entonces puede bastar con cámaras térmicas fijas en esos puntos, que cuestan menos. El robot se justifica cuando hay que cubrir toda la longitud de la banda."
+    },
+    {
+      "question": "¿Qué necesito para cotizar?",
+      "answer": "La longitud de la banda, si corre en túnel, galería o a cielo abierto, qué material mueve y qué fallas la han parado. Con eso programamos el levantamiento."
+    }
+  ],
+  "cta": {
+    "title": "¿Cuántos metros de banda tienes?",
+    "text": "Cuéntanos la longitud, el material que mueve y por dónde corre, y te proponemos cómo vigilarla.",
+    "whatsappMessage": "Hola, quiero información del robot de inspección para bandas transportadoras.",
+    "datos": [
+      "Sin personal junto a la banda",
+      "Alertas revisadas por expertos",
+      "Por proyecto"
+    ]
+  }
+}

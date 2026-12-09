@@ -256,3 +256,36 @@ body {
   .paso-trazo, .paso-flota, .paso-late, .paso-crece { animation: none; }
   .paso-onda { animation: none; opacity: .6; }
 }
+
+/* El robot de inspección sobre su riel (RobotEnBanda) y su paso ilustrado. */
+@keyframes rob-ida { from { transform: translateX(60px); } to { transform: translateX(250px); } }
+@keyframes rob-vuelta { from { transform: translateX(250px); } to { transform: translateX(60px); } }
+@keyframes rob-baja { from { transform: translateY(-30px); } to { transform: translateY(0); } }
+@keyframes rob-sube { from { transform: translateY(0); } to { transform: translateY(-30px); } }
+@keyframes rob-estira { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
+@keyframes rob-encoge { from { transform: scaleY(1); } to { transform: scaleY(.35); } }
+@keyframes rob-banda { to { stroke-dashoffset: -28; } }
+@keyframes rob-material { to { transform: translateX(70px); } }
+@keyframes paso-ronda { 0%, 100% { transform: translateX(-34px); } 50% { transform: translateX(34px); } }
+.rob-ida { animation: rob-ida 2.8s ease-in-out both; }
+.rob-en-punto { transform: translateX(250px); }
+.rob-vuelta { animation: rob-vuelta 2.6s ease-in-out 1.6s both; }
+.rob-cabeza-arriba { transform: translateY(-30px); }
+.rob-cabeza-baja { animation: rob-baja 1s ease-out .2s both; }
+.rob-cabeza-sube { animation: rob-sube .9s ease-in .5s both; }
+.rob-brazo { transform-box: fill-box; transform-origin: top; }
+.rob-brazo-corto { transform: scaleY(.35); }
+.rob-brazo-estira { animation: rob-estira 1s ease-out .2s both; }
+.rob-brazo-encoge { animation: rob-encoge .9s ease-in .5s both; }
+.rob-banda { animation: rob-banda 1.1s linear infinite; }
+.rob-material { animation: rob-material 2.75s linear infinite; }
+.paso-ronda { animation: paso-ronda 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .rob-ida { animation: none; transform: translateX(250px); }
+  .rob-vuelta { animation: none; transform: translateX(60px); }
+  .rob-cabeza-baja { animation: none; }
+  .rob-cabeza-sube { animation: none; transform: translateY(-30px); }
+  .rob-brazo-estira { animation: none; }
+  .rob-brazo-encoge { animation: none; transform: scaleY(.35); }
+  .rob-banda, .rob-material, .paso-ronda { animation: none; }
+}

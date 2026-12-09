@@ -263,7 +263,7 @@ export interface FlujoPaso {
   texto: string;
   /** Dibujo propio del paso (IlustracionPaso). Si los pasos lo traen, el
       flujo se pinta en tarjetas ilustradas en lugar de la línea de íconos. */
-  ilustracion?: "revision" | "aviso" | "sitio" | "seguimiento" | "cierre";
+  ilustracion?: "revision" | "aviso" | "sitio" | "seguimiento" | "cierre" | "banda" | "robot";
 }
 
 export interface ServiceComparador {
@@ -485,7 +485,10 @@ export interface AlertaSensor {
   equipo: string;
   estado: { clave: "bueno" | "observacion" | "precaucion" | "alarma"; etiqueta: string };
   /** Valores relativos de la tendencia; el último es el que dispara la alerta. */
-  tendencia: number[];
+  tendencia?: number[];
+  /** En lugar de la tendencia, la imagen que disparó la alerta (por ejemplo,
+      la térmica que tomó el robot), con su leyenda. */
+  imagen?: { src: string; alt: string; leyenda?: string };
   que: string;
   acciones: string[];
   firma: string;
@@ -705,7 +708,7 @@ export interface ServiceIntroBeneficios {
   modalidades?: { titulo: string; texto: string; enlace?: string }[];
   fotos: { src: string; alt: string }[];
   /** En lugar del carrusel de fotos, una ilustración animada propia del servicio. */
-  ilustracion?: "alarma-a-correccion";
+  ilustracion?: "alarma-a-correccion" | "robot-banda";
   idap: { titulo: string; texto: string; puntos: string[]; video: string; descripcionVideo: string; enlace: string };
   /** En lugar de la banda de IDAP, la muestra del informe de una línea por kilómetro (drones). */
   reporteLinea?: { etiqueta: string; titulo: string; texto: string; puntos: string[] };

@@ -3,7 +3,8 @@ import type { FlujoPaso } from "@/types/servicio";
 /**
  * IlustracionPaso
  * El dibujo de cada paso del diagnóstico remoto, sobre el mismo ejemplo de
- * toda la página: el motor de un ventilador con un rodamiento dañado.
+ * toda la página: el motor de un ventilador con un rodamiento dañado. Los
+ * dos últimos (banda y robot) son del robot de inspección para bandas.
  * Se dibujan a mano en SVG, como los demás diagramas del sitio, y se mueven
  * con CSS (globals.css, clases paso-*); con prefers-reduced-motion quedan
  * quietos.
@@ -191,12 +192,87 @@ function Cierre() {
   );
 }
 
+/** La banda de punta a punta: lo que se levanta antes de proponer el riel. */
+function Banda() {
+  return (
+    <>
+      {/* La longitud que se mide */}
+      <line x1="30" x2="170" y1="24" y2="24" stroke={NARANJA} strokeWidth="2" />
+      {[30, 170].map((x) => (
+        <line key={x} x1={x} x2={x} y1="17" y2="31" stroke={NARANJA} strokeWidth="2" strokeLinecap="round" />
+      ))}
+      {[65, 100, 135].map((x) => (
+        <line key={x} x1={x} x2={x} y1="20" y2="28" stroke={NARANJA} strokeOpacity="0.7" strokeWidth="1.5" />
+      ))}
+      {/* Apoyos */}
+      <line x1="58" y1="92" x2="52" y2="122" stroke={BLANCO} strokeOpacity="0.3" strokeWidth="3" strokeLinecap="round" />
+      <line x1="142" y1="92" x2="148" y2="122" stroke={BLANCO} strokeOpacity="0.3" strokeWidth="3" strokeLinecap="round" />
+      {/* El material */}
+      <path d="M52,56 q10,-13 22,-8 q10,-9 21,0 q9,-7 19,0 q10,-6 20,8 z" fill={NARANJA} fillOpacity="0.55" />
+      {/* La banda y su retorno */}
+      <line x1="30" x2="170" y1="58" y2="58" stroke={BLANCO} strokeWidth="4" />
+      <line x1="30" x2="170" y1="92" y2="92" stroke={BLANCO} strokeOpacity="0.5" strokeWidth="3" />
+      {/* Rodillos */}
+      {[65, 100, 135].map((x) => (
+        <circle key={x} cx={x} cy="66" r="5.5" fill="#002238" stroke={BLANCO} strokeWidth="2" />
+      ))}
+      <circle cx="100" cy="97" r="3.5" fill="#002238" stroke={BLANCO} strokeOpacity="0.6" strokeWidth="1.5" />
+      {/* Las poleas, que son puntos a vigilar */}
+      {[30, 170].map((x, i) => (
+        <g key={x}>
+          <circle className="paso-onda" style={{ animationDelay: `${i * 0.9}s` }} cx={x} cy="75" r="22" fill="none" stroke={NARANJA} strokeWidth="2" />
+          <circle cx={x} cy="75" r="17" fill="#002238" stroke={BLANCO} strokeWidth="3" />
+          <circle cx={x} cy="75" r="3.5" fill={NARANJA} />
+        </g>
+      ))}
+    </>
+  );
+}
+
+/** El robot en su riel, de ronda sobre los rodillos. */
+function Robot() {
+  return (
+    <>
+      {/* El riel */}
+      {[20, 100, 180].map((x) => (
+        <line key={x} x1={x} x2={x} y1="0" y2="18" stroke={BLANCO} strokeOpacity="0.18" strokeWidth="2" />
+      ))}
+      <rect x="0" y="18" width="200" height="4" rx="2" fill={BLANCO} fillOpacity="0.35" />
+      {/* La banda */}
+      <line x1="0" x2="200" y1="122" y2="122" stroke={BLANCO} strokeOpacity="0.35" strokeWidth="3" />
+      {[30, 170].map((x) => (
+        <circle key={x} cx={x} cy="109" r="7" fill="#002238" stroke={BLANCO} strokeWidth="2" />
+      ))}
+      <g className="paso-late">
+        <circle cx="100" cy="109" r="7" fill={ROJO} stroke={BLANCO} strokeWidth="2" />
+      </g>
+      <line x1="0" x2="200" y1="100" y2="100" stroke={BLANCO} strokeWidth="4" />
+      {/* El robot, que va y viene */}
+      <g className="paso-ronda">
+        <g transform="translate(100 0)">
+          <polygon points="-7,68 7,68 17,98 -17,98" fill={NARANJA} fillOpacity="0.25" />
+          <rect x="-2.5" y="28" width="5" height="26" fill={BLANCO} fillOpacity="0.75" />
+          <rect x="-18" y="10" width="36" height="18" rx="5" fill="#0d3f5c" stroke={BLANCO} strokeWidth="2" />
+          <circle cx="-10" cy="17" r="3" fill={BLANCO} fillOpacity="0.9" />
+          <circle cx="10" cy="17" r="3" fill={BLANCO} fillOpacity="0.9" />
+          <circle cx="0" cy="23" r="2" fill={VERDE} />
+          <rect x="-12" y="52" width="24" height="16" rx="4.5" fill={BLANCO} />
+          <circle cx="-4.5" cy="60" r="4" fill="#002238" />
+          <circle cx="6" cy="60" r="2.8" fill={NARANJA} />
+        </g>
+      </g>
+    </>
+  );
+}
+
 const DIBUJOS: Record<Clave, () => React.ReactNode> = {
   revision: Revision,
   aviso: Aviso,
   sitio: Sitio,
   seguimiento: Seguimiento,
   cierre: Cierre,
+  banda: Banda,
+  robot: Robot,
 };
 
 export default function IlustracionPaso({ clave, className = "" }: { clave: Clave; className?: string }) {

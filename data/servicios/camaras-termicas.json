@@ -258,6 +258,10 @@
       "answer": "No hay que cambiarlas. Con el Diagnóstico Remoto 24/7 nuestros termógrafos revisan las alertas de las cámaras que ya tienes, sobre tu propio sistema, y les dan seguimiento hasta la corrección."
     },
     {
+      "question": "¿Sirven para una banda transportadora?",
+      "answer": "Para puntos fijos, como poleas y transferencias, sí. Para cubrir toda la longitud de la banda conviene un robot de inspección sobre riel, que la recorre con cámara térmica, cámara visible y micrófono."
+    },
+    {
       "question": "¿La cámara ve dentro de un tablero cerrado?",
       "answer": "No. La radiación infrarroja no atraviesa lámina ni vidrio común, así que la cámara necesita vista directa al punto. En tableros se resuelve con la ubicación de la cámara o con ventanas de inspección infrarroja; lo definimos en el diseño."
     },
