@@ -224,3 +224,35 @@ body {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* Diagnóstico remoto: la ilustración de una alarma de principio a fin
+   (AlarmaACorreccion). La tendencia se dibuja sola y lo demás entra después. */
+@keyframes aac-trazo { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes aac-aparece { from { opacity: 0; } to { opacity: 1; } }
+@keyframes aac-gira { to { transform: rotate(360deg); } }
+.aac-trazo { stroke-dasharray: 1; stroke-dashoffset: 1; animation: aac-trazo 1.8s ease-out forwards; }
+.aac-aparece { animation: aac-aparece .45s ease-out both; }
+.aac-tras-trazo { opacity: 0; animation: aac-aparece .4s ease-out 1.6s forwards; }
+.aac-gira { animation: aac-gira 7s linear infinite; }
+.aac-barra { animation-name: crecerX; animation-timing-function: linear; animation-fill-mode: both; }
+@media (prefers-reduced-motion: reduce) {
+  .aac-trazo { animation: none; stroke-dashoffset: 0; }
+  .aac-aparece, .aac-gira, .aac-barra { animation: none; }
+  .aac-tras-trazo { animation: none; opacity: 1; }
+}
+
+/* Los cinco pasos ilustrados del diagnóstico remoto (IlustracionPaso). */
+@keyframes paso-trazo { 0% { stroke-dashoffset: 1; } 45%, 100% { stroke-dashoffset: 0; } }
+@keyframes paso-flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes paso-onda { 0% { opacity: 0; transform: scale(.7); } 40% { opacity: 1; } 100% { opacity: 0; transform: scale(1.25); } }
+@keyframes paso-late { 0%, 100% { transform: scale(.9); } 50% { transform: scale(1.08); } }
+@keyframes paso-crece { 0% { transform: scaleY(0); } 18%, 100% { transform: scaleY(1); } }
+.paso-trazo { stroke-dasharray: 1; animation: paso-trazo 4.5s ease-in-out infinite; }
+.paso-flota { animation: paso-flota 3.2s ease-in-out infinite; }
+.paso-onda { transform-box: fill-box; transform-origin: center; animation: paso-onda 1.8s ease-out infinite; }
+.paso-late { transform-box: fill-box; transform-origin: center; animation: paso-late 1.6s ease-in-out infinite; }
+.paso-crece { transform-box: fill-box; transform-origin: bottom; animation: paso-crece 5s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .paso-trazo, .paso-flota, .paso-late, .paso-crece { animation: none; }
+  .paso-onda { animation: none; opacity: .6; }
+}

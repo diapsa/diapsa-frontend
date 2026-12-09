@@ -176,6 +176,13 @@ const POR_SERVICIO: Record<string, OfertaGuia> = {
     whatsapp: "Hola, leí una guía de gases del transformador. Quiero una propuesta de DGA en línea para mis transformadores.",
     interes: "DGA en Línea",
   },
+  "/servicios/monitoreo-continuo/diagnostico-remoto": {
+    etiqueta: "Expertos 24/7",
+    titulo: "¿Ya tienes sensores y nadie revisa las alarmas?",
+    texto: "Te proponemos cómo atender cada alarma de los sensores que ya tienes, hasta la corrección, sin comprar equipo.",
+    whatsapp: "Hola, leí una guía de sensores. Ya tengo sensores instalados y quiero información del diagnóstico remoto 24/7.",
+    interes: "Diagnóstico Remoto 24/7",
+  },
   "/servicios/seguridad-de-ductos": {
     etiqueta: "Vigilancia 24 horas",
     titulo: "¿Sabrías hoy si alguien tocó tu ducto?",

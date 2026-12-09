@@ -3,6 +3,7 @@ import Link from "next/link";
 import VideoBucle from "../atoms/VideoBucle";
 import CarruselFotos from "../molecules/CarruselFotos";
 import ReporteLinea from "./ReporteLinea";
+import AlarmaACorreccion from "./AlarmaACorreccion";
 import type { ServiceIntroBeneficios } from "@/types/servicio";
 
 /**
@@ -27,6 +28,22 @@ const ICONOS: Record<string, React.ReactNode> = {
   calendario: <path strokeLinecap="round" strokeLinejoin="round" d="M4 6.5h16v13H4zM8 4v5M16 4v5M4 10.5h16M9 15l2 2 4-4" />,
 };
 
+// La tarjeta que corresponde al paso que va contando la ilustración animada
+// (AlarmaACorreccion escribe data-fase en el contenedor). Las clases van
+// completas, una por paso, para que Tailwind las encuentre.
+const ENCENDIDA = [
+  "group-data-[fase=0]/aac:-translate-y-1 group-data-[fase=0]/aac:shadow-xl group-data-[fase=0]/aac:ring-2 group-data-[fase=0]/aac:ring-secondary",
+  "group-data-[fase=1]/aac:-translate-y-1 group-data-[fase=1]/aac:shadow-xl group-data-[fase=1]/aac:ring-2 group-data-[fase=1]/aac:ring-secondary",
+  "group-data-[fase=2]/aac:-translate-y-1 group-data-[fase=2]/aac:shadow-xl group-data-[fase=2]/aac:ring-2 group-data-[fase=2]/aac:ring-secondary",
+  "group-data-[fase=3]/aac:-translate-y-1 group-data-[fase=3]/aac:shadow-xl group-data-[fase=3]/aac:ring-2 group-data-[fase=3]/aac:ring-secondary",
+];
+const ICONO_ENCENDIDO = [
+  "group-data-[fase=0]/aac:bg-secondary",
+  "group-data-[fase=1]/aac:bg-secondary",
+  "group-data-[fase=2]/aac:bg-secondary",
+  "group-data-[fase=3]/aac:bg-secondary",
+];
+
 function Check() {
   return (
     <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-[11px] font-black text-white" aria-hidden="true">
@@ -39,13 +56,16 @@ export default function IntroBeneficios({ intro }: { intro: ServiceIntroBenefici
   return (
     <div className="space-y-12 lg:space-y-16">
       {/* Lo que ganas, junto a la foto de campo */}
-      <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-10">
+      <div data-aac={intro.ilustracion ? "" : undefined} className="group/aac grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-10">
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-secondary">{intro.beneficiosTitulo ?? "Qué ganas"}</p>
           <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {intro.beneficios.map((b) => (
-              <li key={b.titulo} className="rounded-xl bg-white p-5 ring-1 ring-primary/10 transition-shadow hover:shadow-lg">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/[0.07] text-primary">
+              <li
+                key={b.titulo}
+                className={`rounded-xl bg-white p-5 ring-1 ring-primary/10 transition-all duration-500 hover:shadow-lg motion-reduce:transform-none ${b.paso !== undefined ? ENCENDIDA[b.paso] : ""}`}
+              >
+                <span className={`flex h-11 w-11 items-center justify-center rounded-full bg-primary/[0.07] text-primary transition-colors duration-500 ${b.paso !== undefined ? ICONO_ENCENDIDO[b.paso] : ""}`}>
                   <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden="true">
                     {ICONOS[b.icono] ?? ICONOS.paro}
                   </svg>
@@ -83,13 +103,18 @@ export default function IntroBeneficios({ intro }: { intro: ServiceIntroBenefici
             </div>
           )}
         </div>
-        {/* Fotos de campo que se van cambiando solas */}
-        <CarruselFotos
-          fotos={intro.fotos}
-          intervalo={3500}
-          etiqueta="Fotografías de analistas de DIAPSA midiendo con ultrasonido en campo"
-          className="aspect-[4/3] rounded-2xl shadow-[0_30px_70px_-35px_rgba(13,26,56,0.45)] lg:aspect-auto"
-        />
+        {/* Fotos de campo que se van cambiando solas, o la ilustración
+            animada del servicio si trae una */}
+        {intro.ilustracion === "alarma-a-correccion" ? (
+          <AlarmaACorreccion />
+        ) : (
+          <CarruselFotos
+            fotos={intro.fotos}
+            intervalo={3500}
+            etiqueta="Fotografías de analistas de DIAPSA midiendo con ultrasonido en campo"
+            className="aspect-[4/3] rounded-2xl shadow-[0_30px_70px_-35px_rgba(13,26,56,0.45)] lg:aspect-auto"
+          />
+        )}
       </div>
 
       {/* Drones: en lugar de IDAP, cómo se ve el informe de una línea por kilómetro */}

@@ -112,7 +112,7 @@ export default function TendenciaIntervencion({ tendencia, paso }: Props) {
 
             <p className="mt-4 flex items-baseline gap-2 text-justify text-sm leading-relaxed text-primary">
               <span className="h-3 w-0.5 shrink-0 translate-y-0.5 bg-secondary" aria-hidden="true" />
-              <span className="font-bold text-secondary">{t.intervencion.dia}: </span>
+              <span className="font-bold text-secondary">{t.intervencion.etiqueta ?? t.intervencion.dia}: </span>
               {t.intervencion.texto}
             </p>
             <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-tertiary">
