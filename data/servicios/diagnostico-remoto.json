@@ -152,6 +152,28 @@
       "ilustracion": "cierre"
     }
   ],
+  "videos": [
+    {
+      "lugar": "tras-flujo",
+      "etiqueta": "A cualquier hora",
+      "titulo": "Una noche de guardia",
+      "fondo": "gris",
+      "bloques": [
+        {
+          "titulo": "Cada alarma, revisada antes de llegarte",
+          "texto": "Las alarmas no esperan al turno de día. El especialista abre cada una, la compara contra la operación y decide qué se hace. Lo que no es falla se queda con nosotros; lo urgente te llega por llamada.",
+          "video": "/videos/diagnostico-remoto/rem-guardia",
+          "descripcion": "Ejemplo ilustrativo de una noche de guardia: cinco alarmas de sensores de vibración y de una cámara térmica fija entre las 22:00 y las 04:05; dos descartadas, una visita al sensor, un aviso en la mañana y una llamada inmediata por un rodamiento dañado",
+          "pasos": [
+            "Se descartan los cambios de operación",
+            "Se detecta el sensor que dejó de medir",
+            "Lo que puede esperar, llega en la mañana",
+            "Lo urgente, por llamada en el momento"
+          ]
+        }
+      ]
+    }
+  ],
   "tendenciaIntervencion": {
     "etiqueta": "Ejemplo",
     "titulo": "Se cambió el rodamiento, y el mismo sensor dijo cuánto sirvió",

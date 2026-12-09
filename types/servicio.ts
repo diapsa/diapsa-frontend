@@ -689,7 +689,8 @@ export interface BloqueVideo {
 }
 
 export interface GrupoVideos {
-  lugar: "flujo" | "cobertura";
+  /** "tras-flujo": va debajo del flujo ilustrado, sin sustituirlo. */
+  lugar: "flujo" | "tras-flujo" | "cobertura";
   etiqueta: string;
   titulo: string;
   texto?: string;

@@ -266,6 +266,9 @@ export default function PaginaServicio({ service, href }: { service: Servicio; h
                     sinAhorro
                 />
             )}
+            {service.videos?.filter((g) => g.lugar === "tras-flujo").map((g) => (
+                <VideosServicio key={g.titulo} grupo={g} paso={paso()} />
+            ))}
 
             {/* En qué se traduce: la misma falla con y sin el servicio. */}
             {service.valor && <ValorParo valor={service.valor} paso={paso()} />}
