@@ -22,11 +22,11 @@
   ],
   "header": {
     "title": "Diagnóstico Remoto 24/7",
-    "subtitle": "¿Ya tienes sensores? Expertos 24/7 revisan cada alarma y te acompañan hasta la corrección",
+    "subtitle": "¿Ya tienes sensores o cámaras térmicas fijas? Expertos 24/7 revisan cada alarma y te acompañan hasta la corrección",
     "backgroundImage": "/images/fondo-hero.webp"
   },
   "seoTitle": "Diagnóstico remoto 24/7 para tus sensores de vibración",
-  "seoDescription": "Expertos en vibraciones revisan las 24 horas las alarmas de los sensores que ya tienes, te dicen qué hacer y dan seguimiento hasta la corrección.",
+  "seoDescription": "Expertos revisan las 24 horas las alarmas de tus sensores de vibración y cámaras térmicas fijas, te dicen qué hacer y dan seguimiento hasta la corrección.",
   "content": {
     "title": "El sensor avisa. Nosotros hacemos que cada alarma termine en una corrección",
     "subtitle": "Comprar sensores no evita las fallas: las evita quien actúa sobre cada aviso. Alguien tiene que decidir si la alarma es real, qué la causa, si el equipo se interviene hoy o llega al paro programado, y comprobar que la reparación funcionó. Si tu planta ya tiene los sensores pero no a ese especialista, lo ponemos nosotros, las 24 horas.",
@@ -35,7 +35,7 @@
       {
         "id": "para-quien",
         "title": "Para quién es",
-        "content": "Plantas que ya compraron sensores de vibración en línea, de la marca que sea, y no tienen quién interprete las alarmas ni quién les dé seguimiento."
+        "content": "Plantas que ya compraron sensores de vibración en línea o cámaras térmicas fijas, de la marca que sea, y no tienen quién interprete las alarmas ni quién les dé seguimiento."
       },
       {
         "id": "que-incluye",
@@ -45,7 +45,7 @@
       {
         "id": "que-no-cambia",
         "title": "Qué no cambia",
-        "content": "Tus sensores, tu plataforma y tus datos siguen siendo tuyos. No hay que comprar equipo ni cambiar de marca."
+        "content": "Tus sensores, tus cámaras, tu plataforma y tus datos siguen siendo tuyos. No hay que comprar equipo ni cambiar de marca."
       }
     ]
   },
@@ -54,7 +54,7 @@
     "subtitle": "",
     "items": []
   },
-  "certificacion": "Expertos 24/7 · Analistas certificados ISO 18436-2 · Con los sensores que ya tienes",
+  "certificacion": "Expertos 24/7 · Analistas certificados ISO 18436-2 · Con los sensores y cámaras que ya tienes",
   "introBeneficios": {
     "beneficiosTitulo": "Qué ganas",
     "beneficios": [
@@ -85,13 +85,22 @@
     ],
     "modalidades": [
       {
-        "titulo": "Ya tienes sensores",
+        "titulo": "Ya tienes sensores de vibración",
         "texto": "Trabajamos sobre tu plataforma, con el acceso que nos das."
       },
       {
-        "titulo": "Todavía no los tienes",
+        "titulo": "Ya tienes cámaras térmicas fijas",
+        "texto": "Un termógrafo revisa cada alerta de temperatura y te dice qué hacer."
+      },
+      {
+        "titulo": "Todavía no tienes sensores",
         "texto": "Te proponemos cuáles, dónde y cuántos.",
         "enlace": "/servicios/monitoreo-continuo/sensores-vibracion"
+      },
+      {
+        "titulo": "Todavía no tienes cámaras",
+        "texto": "Te decimos qué puntos justifican una cámara fija.",
+        "enlace": "/servicios/monitoreo-continuo/camaras-termicas"
       }
     ],
     "fotos": [],
@@ -294,7 +303,7 @@
   },
   "cobertura": {
     "etiqueta": "Dónde aplica",
-    "titulo": "¿Sirve para tus sensores?",
+    "titulo": "¿Sirve para lo que ya tienes instalado?",
     "equiposTitulo": "Equipos",
     "equipos": [
       "Motores eléctricos",
@@ -309,7 +318,9 @@
       "Transportadores",
       "Mezcladoras",
       "Molinos",
-      "Tuberías de proceso"
+      "Tuberías de proceso",
+      "Tableros y centros de control de motores",
+      "Subestaciones y transformadores"
     ],
     "fallasTitulo": "Modos de falla",
     "fallas": [
@@ -325,7 +336,9 @@
       "Desgaste de engranes",
       "Desgaste de bandas",
       "Excentricidad",
-      "Soltura de base"
+      "Soltura de base",
+      "Conexión floja o caliente",
+      "Sobrecarga y desbalance de fases"
     ],
     "fotos": [
       {
@@ -386,6 +399,10 @@
       "answer": "Con la que ya tengas instalada. Trabajamos sobre la plataforma de tu sensor, con el acceso que nos das, así que no hay que cambiar de equipo ni de proveedor. En la primera llamada revisamos tu sistema y te decimos qué podemos ver en él."
     },
     {
+      "question": "¿También atienden cámaras térmicas fijas?",
+      "answer": "Sí. Las alertas de temperatura de tus cámaras fijas las revisa un termógrafo de DIAPSA, que descarta el calor del proceso o del día y te dice qué punto es, qué tan grave y qué hacer. Funciona igual que con los sensores de vibración: sobre el sistema que ya tienes y hasta la corrección."
+    },
+    {
       "question": "¿Qué significa expertos 24/7?",
       "answer": "Que las alarmas de tus sensores las revisa un especialista en vibraciones a cualquier hora, todos los días, no solo en horario de oficina. Si la alarma es crítica, se avisa de inmediato a la persona que tu planta designe."
     },
@@ -412,7 +429,7 @@
   ],
   "cta": {
     "title": "¿Qué sensores tienes instalados?",
-    "text": "Cuéntanos la marca, cuántos puntos y en qué equipos están, y te proponemos cómo atenderlos.",
+    "text": "Cuéntanos qué sensores o cámaras tienes, cuántos puntos y en qué equipos están, y te proponemos cómo atenderlos.",
     "whatsappMessage": "Hola, ya tengo sensores de vibración instalados y quiero información del diagnóstico remoto 24/7.",
     "datos": [
       "Expertos 24/7",

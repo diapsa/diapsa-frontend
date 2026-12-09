@@ -70,6 +70,9 @@ import dronesLineas from "@/data/blog/drones-lineas-transmision.json";
 import dronesEolicos from "@/data/blog/drones-parques-eolicos.json";
 import dronesTorres from "@/data/blog/drones-torres-enfriamiento.json";
 import dronesTechos from "@/data/blog/drones-techos-industriales.json";
+import sensoresQuienAnaliza from "@/data/blog/sensores-quien-analiza.json";
+import iaMonitoreoVibraciones from "@/data/blog/ia-monitoreo-vibraciones.json";
+import quePedirDiagnosticoRemoto from "@/data/blog/que-pedir-diagnostico-remoto.json";
 
 /**
  * Artículos del blog que viven en el sitio y no en el CMS (2026-09-29).
@@ -158,7 +161,7 @@ function aBlog(a: ArticuloLocal, i: number): Blog {
   };
 }
 
-export const BLOGS_LOCALES: Blog[] = ([efectoCorona, fugasAire, lubricacion, futuroUltrasonido, termografiaTableros, tablaNeta, termografiaMotores, tablaIso, desbalanceDesalineacion, vibracionesMotoresBombas, tablaTolerancias, balanceoGrado, alineacionMotorBomba, matrizCriticidad, programaPredictivo, costoParo, mtbfMttr, kpiPredictivo, certificacionIso, codigoIso4406, dgaDuval, aceitePruebas, nom022Tierras, valorResistencia, caidaPotencial, nom029Arco, energiaIncidente, fronterasEtiqueta, curvaPF, tecnicasComplementan, fallaRodamientos, codigoDeRed, factorPotencia, armonicosThd, enLineaRutas, sensoresInalambricos, falsasAlarmas, cavitacionBombas, holguraMecanica, frecuenciasRodamientos, camaraFijaMano, incendiosCamaras, centrosDeDatos, camarasCalidad, descargasParciales, ruidoTransformador, monitoreoTransformadores, acetilenoTransformador, hidrogenoTransformador, cromatografiaTransformador, monitoreoDuctos, deteccionFugasDuctos, derechoDeVia, ppciemImportancia, emisionesFugitivas, metanoAmbiente, ppciemCumplimiento, vibracionesTurbinas, mantenimientoSubestaciones, cicloCombinado, dronesSolares, dronesLineas, dronesEolicos, dronesTorres, dronesTechos, termografiaIndustrial, tiposMantenimiento, mantenimientoPredictivo, alineacionPoleas, tensionBandas, frecuenciaBandas] as ArticuloLocal[]).map(aBlog);
+export const BLOGS_LOCALES: Blog[] = ([efectoCorona, fugasAire, lubricacion, futuroUltrasonido, termografiaTableros, tablaNeta, termografiaMotores, tablaIso, desbalanceDesalineacion, vibracionesMotoresBombas, tablaTolerancias, balanceoGrado, alineacionMotorBomba, matrizCriticidad, programaPredictivo, costoParo, mtbfMttr, kpiPredictivo, certificacionIso, codigoIso4406, dgaDuval, aceitePruebas, nom022Tierras, valorResistencia, caidaPotencial, nom029Arco, energiaIncidente, fronterasEtiqueta, curvaPF, tecnicasComplementan, fallaRodamientos, codigoDeRed, factorPotencia, armonicosThd, enLineaRutas, sensoresInalambricos, falsasAlarmas, cavitacionBombas, holguraMecanica, frecuenciasRodamientos, camaraFijaMano, incendiosCamaras, centrosDeDatos, camarasCalidad, descargasParciales, ruidoTransformador, monitoreoTransformadores, acetilenoTransformador, hidrogenoTransformador, cromatografiaTransformador, monitoreoDuctos, deteccionFugasDuctos, derechoDeVia, ppciemImportancia, emisionesFugitivas, metanoAmbiente, ppciemCumplimiento, vibracionesTurbinas, mantenimientoSubestaciones, cicloCombinado, dronesSolares, dronesLineas, dronesEolicos, dronesTorres, dronesTechos, termografiaIndustrial, tiposMantenimiento, mantenimientoPredictivo, alineacionPoleas, tensionBandas, frecuenciaBandas, sensoresQuienAnaliza, iaMonitoreoVibraciones, quePedirDiagnosticoRemoto] as ArticuloLocal[]).map(aBlog);
 
 export function getBlogLocal(slug: string): Blog | null {
   return BLOGS_LOCALES.find((b) => b.slug === slug) ?? null;

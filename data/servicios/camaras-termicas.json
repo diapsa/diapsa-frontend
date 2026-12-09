@@ -251,7 +251,11 @@
     },
     {
       "question": "¿Quién recibe las alertas?",
-      "answer": "Tú decides. Un termógrafo de DIAPSA puede revisar cada alerta y avisarte con el diagnóstico y la acción, o las alertas pueden llegar directo a tu sistema o a tu equipo. También se pueden tener las dos."
+      "answer": "Tú decides. Un termógrafo de DIAPSA puede revisar cada alerta y avisarte con el diagnóstico y la acción, o las alertas pueden llegar directo a tu sistema o a tu equipo. También se pueden tener las dos. Con el Diagnóstico Remoto 24/7 la revisión es a cualquier hora, también de noche y en fin de semana."
+    },
+    {
+      "question": "¿Y si ya tengo cámaras fijas instaladas?",
+      "answer": "No hay que cambiarlas. Con el Diagnóstico Remoto 24/7 nuestros termógrafos revisan las alertas de las cámaras que ya tienes, sobre tu propio sistema, y les dan seguimiento hasta la corrección."
     },
     {
       "question": "¿La cámara ve dentro de un tablero cerrado?",
@@ -299,6 +303,11 @@
       {
         "titulo": "Control de calidad en proceso",
         "texto": "Cada pieza medida en la línea, con la señal directa a tu PLC."
+      },
+      {
+        "titulo": "¿Ya tienes cámaras fijas?",
+        "texto": "Expertos 24/7 atienden sus alertas, de la marca que sea.",
+        "enlace": "/servicios/monitoreo-continuo/diagnostico-remoto"
       }
     ],
     "fotos": [
