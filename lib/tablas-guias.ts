@@ -71,6 +71,51 @@ const TABLAS: Record<string, TablaGuia> = {
     ],
     pie: "Lo que califica la falla es la diferencia de temperatura contra un componente igual en condiciones iguales, no la temperatura absoluta.",
   },
+  "compre-sensores-de-vibracion-quien-analiza-los-datos": {
+    despuesDe: "Tres formas de resolver quién analiza",
+    saltar: 1,
+    titulo: "Las tres opciones, comparadas",
+    columnas: ["Opción", "Qué necesitas", "Cuándo conviene", "El riesgo"],
+    filas: [
+      ["Analista propio", "Una persona certificada, con tiempo dedicado y quien la cubra de noche y en vacaciones", "Muchos puntos y equipos muy críticos, con un programa que ya camina", "Que se vaya, o que el análisis sea una tarea más entre otras diez"],
+      ["Solo la plataforma y su inteligencia artificial", "Nada más que la licencia", "Equipos poco críticos, donde basta saber que algo cambió", "Avisos sin diagnóstico que nadie atiende"],
+      ["Servicio de diagnóstico remoto", "Dar acceso a la plataforma y nombrar un responsable en planta", "Sensores ya instalados sin analista, o un analista que no alcanza", "Elegir un servicio que solo reenvíe alarmas, sin decir qué hacer"],
+    ],
+    pie: "Se pueden combinar: muchas plantas forman a su analista mientras un servicio cubre las alarmas y las horas fuera de turno.",
+  },
+  "inteligencia-artificial-en-monitoreo-de-vibraciones-que-hace-y-que-no": {
+    despuesDe: "La inteligencia artificial y el analista, lado a lado",
+    saltar: 1,
+    titulo: "Quién hace cada parte del trabajo",
+    columnas: ["Tarea", "La inteligencia artificial", "El analista"],
+    filas: [
+      ["Vigilar todos los puntos, todo el día", "Sí, es su mayor ventaja", "No a esa escala"],
+      ["Notar que un equipo cambió", "Sí, incluso debajo del límite de la norma", "Sí, pero solo en lo que alcanza a revisar"],
+      ["Separar una falla de un cambio de operación", "A veces; necesita que alguien le diga qué pasó en planta", "Sí, pregunta y revisa el contexto"],
+      ["Decir qué pieza es y qué tan grave", "En las fallas comunes y con buenos datos", "Sí, también en las raras y las combinadas"],
+      ["Decidir si se para hoy o se llega al paro programado", "No", "Sí, junto con mantenimiento y producción"],
+      ["Medir en sitio con otra técnica", "No", "Sí"],
+      ["Comprobar que la reparación funcionó", "Muestra la tendencia", "La interpreta y cierra el caso"],
+    ],
+    pie: "La inteligencia artificial reduce miles de lecturas a unos cuantos equipos; el analista convierte esos equipos en acciones.",
+  },
+  "que-pedirle-a-un-servicio-de-diagnostico-remoto-de-vibraciones": {
+    despuesDe: "Ocho cosas que conviene pedir",
+    saltar: 1,
+    titulo: "Qué pedir, por qué y cuál es la señal de alerta",
+    columnas: ["Qué pedir", "Por qué importa", "Señal de alerta"],
+    filas: [
+      ["Quién revisa las alarmas", "El diagnóstico vale lo que vale quien lo firma. Pide la categoría ISO 18436-2", "Te dicen que lo analiza el sistema, sin un nombre detrás"],
+      ["Horario real de revisión", "Las fallas no respetan el turno", "Solo horario de oficina, o un 24/7 que nadie sabe explicar"],
+      ["Aviso con diagnóstico y acción", "A mantenimiento no le sirve saber que un valor subió", "Te reenvían la alarma de la plataforma tal cual"],
+      ["Cómo avisan lo crítico", "Un correo de madrugada no lo lee nadie", "No hay llamada ni persona designada"],
+      ["Que trabajen con tus sensores", "Evita comprar equipo otra vez", "Piden cambiar todo a su marca para empezar"],
+      ["Seguimiento hasta la corrección", "La alarma no termina cuando se avisa", "El caso se cierra al mandar el reporte"],
+      ["Comprobación después de reparar", "Es la prueba de que el gasto sirvió", "Nadie vuelve a ver los datos tras la reparación"],
+      ["Visitas a planta", "Hay hallazgos que piden ir a la máquina", "Todo es remoto, siempre"],
+    ],
+    pie: "Pide que estos puntos queden en la propuesta, no solo en la presentación.",
+  },
 };
 
 export const tablaDeGuia = (slug: string): TablaGuia | null => TABLAS[slug] ?? null;

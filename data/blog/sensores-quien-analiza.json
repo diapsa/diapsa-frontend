@@ -1,0 +1,144 @@
+{
+  "slug": "compre-sensores-de-vibracion-quien-analiza-los-datos",
+  "titulo": "Compré sensores de vibración, ¿y ahora quién analiza los datos?",
+  "extracto": "El sensor mide las 24 horas, pero alguien tiene que convertir cada alarma en una decisión. Lo que queda pendiente después de instalar, las tres formas de resolver quién analiza y cómo saber si tu programa se quedó sin dueño.",
+  "portada": "/images/servicios/sensores-vibracion/sensor-motor.webp",
+  "fecha": "2026-12-09T15:00:00.000000Z",
+  "seo": {
+    "titulo": "Compré sensores de vibración: ¿quién los analiza?",
+    "descripcion": "Qué queda pendiente después de instalar sensores de vibración, las tres formas de resolver quién analiza las alarmas y cómo saber si tu programa está sin dueño."
+  },
+  "bloques": [
+    [
+      "p",
+      "Pasa en muchas plantas: se compran los sensores, se instalan, la pantalla se llena de colores y las alarmas empiezan a llegar por correo. Seis meses después nadie las abre. No es que los sensores fallen. Es que el sensor mide, y medir no es lo mismo que decidir. Alguien tiene que leer cada alarma, decir qué es y hacer que termine en una corrección."
+    ],
+    [
+      "p",
+      "Esta guía es para quien ya tiene los sensores puestos, o está por comprarlos, y quiere que la inversión se note en paros evitados y no solo en gráficas."
+    ],
+    [
+      "h2",
+      "Lo que el sensor sí resuelve"
+    ],
+    [
+      "lista",
+      [
+        "Mide todo el día, no una vez al mes, así que alcanza a ver la falla que nace entre dos rutas.",
+        "Guarda la tendencia de cada punto, que es lo que permite decir si algo cambió.",
+        "Avisa cuando un valor sale de lo normal, sin que nadie tenga que ir a la máquina.",
+        "Llega a equipos de difícil acceso o peligrosos de medir a mano."
+      ]
+    ],
+    [
+      "p",
+      "Hasta ahí llega el equipo. Cuándo conviene un sensor y cuándo una ruta está en la guía de [monitoreo en línea o rutas](/blog/monitoreo-en-linea-o-rutas-cuando-conviene-cada-uno)."
+    ],
+    [
+      "h2",
+      "Lo que queda pendiente después de instalar"
+    ],
+    [
+      "p",
+      "Entre la alarma y la corrección hay trabajo que no hace ningún sensor:"
+    ],
+    [
+      "lista",
+      [
+        "Revisar cada alarma y separar la falla real del cambio de operación, como otra velocidad, otra carga u otro producto.",
+        "Decir qué pieza es, qué tan avanzado va el daño y cuánto tiempo queda.",
+        "Decidir qué se hace y cuándo: seguir operando, relubricar, programar el cambio o parar hoy.",
+        "Avisar a la persona correcta, a la hora que sea, si es crítico.",
+        "Dar seguimiento hasta que la acción se ejecute.",
+        "Comprobar con los mismos datos que la reparación funcionó.",
+        "Ajustar los límites de alarma de cada equipo para que no avisen de más ni de menos.",
+        "Cuidar el sistema: sensores desprendidos, baterías agotadas y estaciones base sin señal."
+      ]
+    ],
+    [
+      "h2",
+      "Tres formas de resolver quién analiza"
+    ],
+    [
+      "p",
+      "No hay una sola respuesta. Depende de cuántos puntos tienes, de qué tan críticos son los equipos y de si ya cuentas con un analista."
+    ],
+    [
+      "p",
+      "La más común al principio es la segunda, y es la que más programas deja sin dueño. Lo que hace bien y lo que no hace la inteligencia artificial está en la guía de [la IA en el monitoreo de vibraciones](/blog/inteligencia-artificial-en-monitoreo-de-vibraciones-que-hace-y-que-no)."
+    ],
+    [
+      "h2",
+      "Cómo saber si tu programa se quedó sin dueño"
+    ],
+    [
+      "lista",
+      [
+        "Hay alarmas con semanas sin abrir, o nadie sabe a qué correo llegan.",
+        "La mitad de los equipos lleva meses en amarillo o en rojo y la planta sigue igual.",
+        "Se subieron los límites para que el sistema dejara de avisar.",
+        "Ya hubo una falla que el sensor había marcado y nadie la atendió.",
+        "Hay sensores sin comunicación y no se sabe desde cuándo.",
+        "Nadie puede decir cuántas alarmas del último mes terminaron en una corrección."
+      ]
+    ],
+    [
+      "p",
+      "Con dos de estas señales, el problema ya no es técnico: falta quién se haga cargo. Si además la mayoría de las alarmas son falsas, revisa la guía de [falsas alarmas con sensores IoT](/blog/falsas-alarmas-en-monitoreo-con-sensores-iot-como-evitarlas)."
+    ],
+    [
+      "h2",
+      "Qué hacer esta semana"
+    ],
+    [
+      "numerada",
+      [
+        "Averigua a quién le llegan hoy las alarmas y quién las revisa de noche y en fin de semana.",
+        "Abre las diez alarmas más recientes y cierra cada una con una respuesta: falla real, cambio de operación o sensor con problema.",
+        "Revisa cuántos sensores están sin comunicación o con batería baja.",
+        "Nombra a una persona responsable del programa, con tiempo asignado para atenderlo.",
+        "Decide quién va a analizar: tu propio analista, o un servicio que revise las alarmas por ti."
+      ]
+    ],
+    [
+      "h2",
+      "Preguntas frecuentes"
+    ],
+    [
+      "h3",
+      "¿Tengo que cambiar de sensores para que alguien más los analice?"
+    ],
+    [
+      "p",
+      "No. El diagnóstico se puede hacer sobre la plataforma que ya tienes, con un acceso para el analista. Cambiar de equipo solo se justifica si el sensor no mide lo que el equipo necesita."
+    ],
+    [
+      "h3",
+      "¿Puede aprender a analizarlos mi propio técnico?"
+    ],
+    [
+      "p",
+      "Sí, con formación y práctica. La referencia es la [certificación ISO 18436-2](/blog/certificacion-iso-18436-2-categorias-de-analista-de-vibraciones), que define cuatro categorías de analista. Toma tiempo, así que conviene que alguien cubra el análisis mientras tu gente se forma."
+    ],
+    [
+      "h3",
+      "¿Cuántas alarmas al mes son normales?"
+    ],
+    [
+      "p",
+      "No hay un número. La medida útil es otra: qué parte de las alarmas termina en una acción. Si casi ninguna lo hace, los límites están mal puestos o nadie las está revisando."
+    ],
+    [
+      "h3",
+      "¿Qué pasa con las alarmas de madrugada?"
+    ],
+    [
+      "p",
+      "Es la pregunta que más programas dejan sin contestar. Un rodamiento no espera al lunes, así que alguien tiene que revisar y avisar también fuera del horario de oficina."
+    ],
+    [
+      "nota",
+      "Si ya tienes sensores y nadie revisa las alarmas, nuestro [Diagnóstico Remoto 24/7](/servicios/monitoreo-continuo/diagnostico-remoto) pone a los especialistas: revisamos cada alarma de los sensores que ya tienes, te decimos qué es y qué hacer, y damos seguimiento hasta la corrección."
+    ]
+  ]
+}

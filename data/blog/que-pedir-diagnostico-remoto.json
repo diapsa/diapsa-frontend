@@ -1,0 +1,134 @@
+{
+  "slug": "que-pedirle-a-un-servicio-de-diagnostico-remoto-de-vibraciones",
+  "titulo": "Qué pedirle a un servicio de diagnóstico remoto de vibraciones",
+  "extracto": "No todos los servicios de diagnóstico remoto entregan lo mismo. Ocho cosas que conviene pedir, la señal de alerta de cada una, las preguntas para la primera llamada y lo que le toca poner a la planta.",
+  "portada": "/images/gallery/campo/vibracion-analizador-motor.webp",
+  "fecha": "2026-12-09T15:20:00.000000Z",
+  "seo": {
+    "titulo": "Diagnóstico remoto de vibraciones: qué pedir",
+    "descripcion": "Ocho cosas que pedirle a un servicio de diagnóstico remoto de vibraciones, la señal de alerta de cada una y las preguntas para la primera llamada."
+  },
+  "bloques": [
+    [
+      "p",
+      "Un servicio de diagnóstico remoto pone a un especialista a revisar las alarmas de tus sensores de vibración, sin que tengas que contratar un analista de planta. Bien hecho, convierte cada alarma en una acción. Mal hecho, es otro correo que nadie lee. La diferencia casi nunca está en el sensor ni en la plataforma, sino en lo que el servicio se compromete a entregar."
+    ],
+    [
+      "p",
+      "Antes de firmar, esto es lo que conviene pedir por escrito."
+    ],
+    [
+      "h2",
+      "Ocho cosas que conviene pedir"
+    ],
+    [
+      "p",
+      "Cada una con la razón y con la señal de que algo no anda bien."
+    ],
+    [
+      "h2",
+      "Qué debe traer un buen aviso"
+    ],
+    [
+      "lista",
+      [
+        "El equipo y el punto exacto, con el nombre que usa tu planta.",
+        "Qué es: la pieza y el tipo de falla, no solo que un valor subió.",
+        "Qué tan grave es y cuánto tiempo razonable queda.",
+        "Qué hacer, en orden: lo de hoy, lo del próximo paro y lo que hay que vigilar.",
+        "Quién lo revisó."
+      ]
+    ],
+    [
+      "p",
+      "Si para entender el aviso hay que abrir un espectro, el trabajo se quedó a medias. Un ejemplo de cómo se ve está en la página de nuestro [diagnóstico remoto](/servicios/monitoreo-continuo/diagnostico-remoto)."
+    ],
+    [
+      "h2",
+      "Preguntas para la primera llamada"
+    ],
+    [
+      "numerada",
+      [
+        "¿Quién va a revisar mis alarmas y qué certificación tiene?",
+        "¿Qué pasa con una alarma a las tres de la mañana de un domingo?",
+        "¿Pueden trabajar con los sensores y la plataforma que ya tengo?",
+        "¿Me pueden enseñar cómo se ve un aviso?",
+        "¿Quién le da seguimiento a la recomendación hasta que se ejecute?",
+        "¿Cómo comprueban que la reparación funcionó?",
+        "¿Cuándo vienen a planta y qué técnicas traen?",
+        "¿Qué incluye la cuota mensual y qué se cotiza aparte?"
+      ]
+    ],
+    [
+      "h2",
+      "Lo que le toca poner a la planta"
+    ],
+    [
+      "p",
+      "El servicio no funciona solo. Para que rinda, la planta pone:"
+    ],
+    [
+      "lista",
+      [
+        "El acceso a la plataforma de los sensores.",
+        "Una persona responsable, que reciba los avisos y pueda mover la orden de trabajo.",
+        "La lista de equipos con su criticidad, para saber qué se atiende primero.",
+        "El aviso de reparaciones, cambios de operación y paros, que es lo que el analista no puede ver desde lejos.",
+        "La ejecución de las recomendaciones. Un diagnóstico que no se ejecuta no evita ningún paro."
+      ]
+    ],
+    [
+      "p",
+      "Si todavía no tienes clasificados tus equipos, la guía de la [matriz de criticidad](/blog/analisis-de-criticidad-de-equipos-como-hacer-una-matriz) explica cómo hacerlo."
+    ],
+    [
+      "h2",
+      "Cómo se cobra normalmente"
+    ],
+    [
+      "p",
+      "Lo habitual es una cuota mensual por punto de medición, sin compra de equipo. Lo que cambia de un proveedor a otro es lo que esa cuota incluye: la revisión fuera de horario, las visitas a planta, los reportes y el cuidado de los sensores. Pide que eso venga desglosado, porque dos cuotas iguales pueden cubrir cosas muy distintas."
+    ],
+    [
+      "h2",
+      "Preguntas frecuentes"
+    ],
+    [
+      "h3",
+      "¿Remoto quiere decir que nunca van a la planta?"
+    ],
+    [
+      "p",
+      "No debería. Hay hallazgos que se resuelven con los datos del sensor y otros que piden ir a la máquina y medir con otra técnica, como ultrasonido, termografía o un analizador de vibraciones. Un buen servicio tiene las dos cosas."
+    ],
+    [
+      "h3",
+      "¿Puedo contratar solo el diagnóstico, sin comprar sensores?"
+    ],
+    [
+      "p",
+      "Sí, si el proveedor puede trabajar sobre la plataforma que ya tienes. Pregúntalo desde la primera llamada, porque algunos servicios solo atienden su propia marca."
+    ],
+    [
+      "h3",
+      "¿De quién son los datos?"
+    ],
+    [
+      "p",
+      "Deben seguir siendo tuyos, junto con los sensores y la plataforma. Conviene que el contrato lo diga, y también qué pasa con el historial si cambias de proveedor."
+    ],
+    [
+      "h3",
+      "¿En cuánto tiempo se ve el resultado?"
+    ],
+    [
+      "p",
+      "Los primeros hallazgos suelen salir al revisar las alarmas que ya estaban abiertas. Lo que toma más tiempo es ajustar los límites de cada equipo para que los avisos bajen y cada uno traiga una acción."
+    ],
+    [
+      "nota",
+      "Nuestro [Diagnóstico Remoto 24/7](/servicios/monitoreo-continuo/diagnostico-remoto) trabaja sobre los sensores que ya tienes: especialistas certificados ISO 18436-2 revisan cada alarma, te dicen qué es y qué hacer, van a planta cuando hace falta y comprueban que la corrección funcionó."
+    ]
+  ]
+}
