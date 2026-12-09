@@ -1373,5 +1373,44 @@
       "titulo": "Termografía con Drones",
       "resumen": "Inspección termográfica aérea de parques solares y eólicos, líneas, subestaciones, torres de enfriamiento y techos."
     }
+  },
+  {
+    "articulo": {
+      "slug": "compre-sensores-de-vibracion-quien-analiza-los-datos",
+      "titulo": "Compré sensores, ¿quién los analiza?",
+      "resumen": "Lo que queda pendiente después de instalar.",
+      "portada": "/images/servicios/sensores-vibracion/sensor-motor.webp"
+    },
+    "servicio": {
+      "href": "/servicios/monitoreo-continuo/diagnostico-remoto",
+      "titulo": "Diagnóstico Remoto 24/7",
+      "resumen": "Expertos 24/7 que revisan las alarmas de los sensores que ya tienes, hasta la corrección."
+    }
+  },
+  {
+    "articulo": {
+      "slug": "inteligencia-artificial-en-monitoreo-de-vibraciones-que-hace-y-que-no",
+      "titulo": "Qué hace y qué no hace la IA",
+      "resumen": "Hasta dónde llega la plataforma y dónde entra el analista.",
+      "portada": "/images/servicios/sensores-vibracion/sensor-rodamiento.webp"
+    },
+    "servicio": {
+      "href": "/servicios/monitoreo-continuo/diagnostico-remoto",
+      "titulo": "Diagnóstico Remoto 24/7",
+      "resumen": "Expertos 24/7 que revisan las alarmas de los sensores que ya tienes, hasta la corrección."
+    }
+  },
+  {
+    "articulo": {
+      "slug": "que-pedirle-a-un-servicio-de-diagnostico-remoto-de-vibraciones",
+      "titulo": "Qué pedirle a un diagnóstico remoto",
+      "resumen": "Ocho puntos y la señal de alerta de cada uno.",
+      "portada": "/images/gallery/campo/vibracion-analizador-motor.webp"
+    },
+    "servicio": {
+      "href": "/servicios/monitoreo-continuo/diagnostico-remoto",
+      "titulo": "Diagnóstico Remoto 24/7",
+      "resumen": "Expertos 24/7 que revisan las alarmas de los sensores que ya tienes, hasta la corrección."
+    }
   }
 ]

@@ -49,7 +49,7 @@
     ["h3", "¿Cuánto historial hace falta para ajustar un umbral?"],
     ["p", "Unas semanas de operación normal dan una primera línea base; unos meses, una mucho mejor."],
     ["h3", "¿Y si mis sensores son de otra marca?"],
-    ["p", "El rescate se puede hacer sobre la base instalada. Lo importante es el proceso, no la marca."],
+    ["p", "El rescate se puede hacer sobre la base instalada. Lo importante es el proceso, no la marca. Si lo que falta es quién revise las alarmas, eso hace nuestro [Diagnóstico Remoto 24/7](/servicios/monitoreo-continuo/diagnostico-remoto)."],
 
     ["nota", "Rescatamos programas de sensores que no están dando resultados, o los implementamos bien desde el inicio. Conoce el [monitoreo continuo](/servicios/monitoreo-continuo). Para entender cuándo conviene un sensor y cuándo una ruta, revisa la guía de [monitoreo en línea o rutas](/blog/monitoreo-en-linea-o-rutas-cuando-conviene-cada-uno)."]
   ]

@@ -1,0 +1,125 @@
+{
+  "slug": "inteligencia-artificial-en-monitoreo-de-vibraciones-que-hace-y-que-no",
+  "titulo": "Qué hace y qué no hace la inteligencia artificial en el monitoreo de vibraciones",
+  "extracto": "La inteligencia artificial de las plataformas de sensores detecta bien y avisa a tiempo. Lo que no hace es decidir qué hacer con la máquina. Qué esperar de cada una, lado a lado con el analista, y cómo se combinan.",
+  "portada": "/images/servicios/sensores-vibracion/sensor-rodamiento.webp",
+  "fecha": "2026-12-09T15:10:00.000000Z",
+  "seo": {
+    "titulo": "IA en monitoreo de vibraciones: qué hace y qué no",
+    "descripcion": "Qué detecta bien la inteligencia artificial de los sensores de vibración, dónde se queda corta y por qué sigue haciendo falta un analista que decida qué hacer."
+  },
+  "bloques": [
+    [
+      "p",
+      "Casi todas las plataformas de sensores de vibración traen hoy inteligencia artificial, y la promesa suele ser la misma: el sistema aprende cómo trabaja tu máquina y te avisa antes de que falle. Es cierto, y vale la pena aprovecharlo. Lo que conviene tener claro es hasta dónde llega, porque de ahí depende a quién le toca el resto del trabajo."
+    ],
+    [
+      "h2",
+      "Qué hace bien la inteligencia artificial"
+    ],
+    [
+      "lista",
+      [
+        "Vigila todos los puntos todo el tiempo. Ninguna persona puede revisar cientos de tendencias cada diez minutos.",
+        "Aprende el comportamiento normal de cada equipo y avisa cuando cambia, aunque el valor siga debajo del límite de la norma.",
+        "Ordena los avisos por prioridad, para empezar por lo que más cambió.",
+        "Reconoce los patrones más comunes, como desbalance, desalineación o daño de rodamiento, cuando los datos son buenos.",
+        "No se cansa ni se acostumbra a las alarmas."
+      ]
+    ],
+    [
+      "p",
+      "Como primer filtro es muy buena: reduce miles de lecturas a unos cuantos equipos que merecen atención."
+    ],
+    [
+      "h2",
+      "Dónde se queda corta"
+    ],
+    [
+      "lista",
+      [
+        "No sabe lo que pasó en la planta. Un cambio de producto, de velocidad o de carga se ve igual que un empeoramiento.",
+        "Depende del dato. Un sensor mal montado o en el punto equivocado le enseña mal, y aprende mal.",
+        "Batalla con equipos de baja velocidad, de velocidad variable o que trabajan por ciclos.",
+        "Las fallas poco comunes o combinadas no se parecen a lo que ya vio.",
+        "Dice que algo cambió, pero no decide si la línea se para hoy o llega al paro programado.",
+        "No va a la máquina, no mide con otra técnica y no pregunta al operador qué notó.",
+        "No comprueba que la reparación se hizo bien ni cierra el caso."
+      ]
+    ],
+    [
+      "h2",
+      "La inteligencia artificial y el analista, lado a lado"
+    ],
+    [
+      "p",
+      "No compiten: hacen partes distintas del mismo trabajo."
+    ],
+    [
+      "h2",
+      "Por qué dejarle todo a la plataforma sale caro"
+    ],
+    [
+      "p",
+      "Cuando nadie revisa lo que el sistema marca, pasan dos cosas. Primero llegan avisos que no eran falla, la gente deja de confiar y termina por ignorarlos todos. Después llega el aviso que sí era, y se pierde entre los demás. El sensor cumplió y el paro ocurrió de todos modos."
+    ],
+    [
+      "p",
+      "Las causas de esos avisos de más y cómo corregirlos están en la guía de [falsas alarmas con sensores IoT](/blog/falsas-alarmas-en-monitoreo-con-sensores-iot-como-evitarlas)."
+    ],
+    [
+      "h2",
+      "Cómo se combinan bien"
+    ],
+    [
+      "numerada",
+      [
+        "La inteligencia artificial vigila todo y marca lo que cambió.",
+        "Un analista revisa lo marcado, descarta los cambios de operación y define causa, severidad y prioridad.",
+        "El aviso que llega a la planta ya dice qué es y qué hacer, no solo que un valor subió.",
+        "Lo que el analista descarta sirve para ajustar los límites, y el sistema avisa cada vez mejor.",
+        "Después de la reparación, los mismos datos muestran si funcionó."
+      ]
+    ],
+    [
+      "h2",
+      "Preguntas frecuentes"
+    ],
+    [
+      "h3",
+      "¿La inteligencia artificial va a sustituir al analista de vibraciones?"
+    ],
+    [
+      "p",
+      "Le quita el trabajo de buscar entre miles de lecturas, y eso es una ventaja. Decidir qué hacer con una máquina, con lo que cuesta pararla y lo que cuesta no pararla, sigue siendo trabajo de una persona con criterio y responsabilidad."
+    ],
+    [
+      "h3",
+      "¿Qué preparación debe tener quien revisa los avisos?"
+    ],
+    [
+      "p",
+      "La referencia es la [certificación ISO 18436-2](/blog/certificacion-iso-18436-2-categorias-de-analista-de-vibraciones). Para diagnosticar y recomendar acciones se busca Categoría II o superior, con Categoría III para los casos complejos."
+    ],
+    [
+      "h3",
+      "¿Cuánto historial necesita el sistema para aprender?"
+    ],
+    [
+      "p",
+      "Unas semanas de operación normal dan una primera referencia y unos meses la mejoran. Si en ese tiempo el equipo ya venía dañado, el sistema aprende como normal algo que no lo es, y por eso conviene que alguien revise la línea base."
+    ],
+    [
+      "h3",
+      "¿Sirve igual con cualquier sensor?"
+    ],
+    [
+      "p",
+      "Depende de lo que el sensor mida. Con solo un valor global, el sistema puede decir que algo subió, pero no qué es. Con espectro y forma de onda, el analista tiene con qué diagnosticar. Qué revisar al comprar está en la guía de [sensores inalámbricos de vibración](/blog/sensores-inalambricos-de-vibracion-como-elegirlos-e-instalarlos)."
+    ],
+    [
+      "nota",
+      "En nuestro [Diagnóstico Remoto 24/7](/servicios/monitoreo-continuo/diagnostico-remoto) usamos la inteligencia artificial de tu plataforma como primer filtro y ponemos al especialista que revisa cada alarma, te dice qué hacer y comprueba que la corrección funcionó."
+    ]
+  ]
+}
