@@ -261,6 +261,9 @@ export interface ServiceTabla {
 export interface FlujoPaso {
   titulo: string;
   texto: string;
+  /** Dibujo propio del paso (IlustracionPaso). Si los pasos lo traen, el
+      flujo se pinta en tarjetas ilustradas en lugar de la línea de íconos. */
+  ilustracion?: "revision" | "aviso" | "sitio" | "seguimiento" | "cierre";
 }
 
 export interface ServiceComparador {
@@ -504,7 +507,8 @@ export interface ServiceTendenciaIntervencion {
   banda: number;
   /** Un valor por día; `null` el día de la intervención, sin dato. */
   serie: { dia: string; valor: number | null }[];
-  intervencion: { dia: string; texto: string };
+  /** `etiqueta` es lo que se lee antes del texto; si falta, se usa `dia`. */
+  intervencion: { dia: string; texto: string; etiqueta?: string };
   /** Medianas antes y después del punto graficado. */
   antes: number;
   despues: number;
@@ -697,9 +701,11 @@ export interface GrupoVideos {
 
 export interface ServiceIntroBeneficios {
   beneficiosTitulo?: string;
-  beneficios: { icono: "paro" | "gota" | "aire" | "rayo" | "fuego" | "documento" | "engrane" | "calendario"; titulo: string; texto: string }[];
+  beneficios: { icono: "paro" | "gota" | "aire" | "rayo" | "fuego" | "documento" | "engrane" | "calendario"; titulo: string; texto: string; /** Paso de la ilustración animada (0 a 3) en el que esta tarjeta se ilumina. */ paso?: 0 | 1 | 2 | 3 }[];
   modalidades?: { titulo: string; texto: string; enlace?: string }[];
   fotos: { src: string; alt: string }[];
+  /** En lugar del carrusel de fotos, una ilustración animada propia del servicio. */
+  ilustracion?: "alarma-a-correccion";
   idap: { titulo: string; texto: string; puntos: string[]; video: string; descripcionVideo: string; enlace: string };
   /** En lugar de la banda de IDAP, la muestra del informe de una línea por kilómetro (drones). */
   reporteLinea?: { etiqueta: string; titulo: string; texto: string; puntos: string[] };

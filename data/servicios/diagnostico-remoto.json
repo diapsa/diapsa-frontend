@@ -1,0 +1,423 @@
+{
+  "id": "diagnostico-remoto",
+  "slug": "diagnostico-remoto",
+  "type": "servicio",
+  "breadcrumbs": [
+    {
+      "label": "Inicio",
+      "link": "/"
+    },
+    {
+      "label": "Servicios",
+      "link": "/servicios"
+    },
+    {
+      "label": "Monitoreo Continuo",
+      "link": "/servicios/monitoreo-continuo"
+    },
+    {
+      "label": "Diagnóstico Remoto 24/7",
+      "link": "/servicios/monitoreo-continuo/diagnostico-remoto"
+    }
+  ],
+  "header": {
+    "title": "Diagnóstico Remoto 24/7",
+    "subtitle": "¿Ya tienes sensores? Expertos 24/7 revisan cada alarma y te acompañan hasta la corrección",
+    "backgroundImage": "/images/fondo-hero.webp"
+  },
+  "seoTitle": "Diagnóstico remoto 24/7 para tus sensores de vibración",
+  "seoDescription": "Expertos en vibraciones revisan las 24 horas las alarmas de los sensores que ya tienes, te dicen qué hacer y dan seguimiento hasta la corrección.",
+  "content": {
+    "title": "El sensor avisa. Nosotros hacemos que cada alarma termine en una corrección",
+    "subtitle": "Comprar sensores no evita las fallas: las evita quien actúa sobre cada aviso. Alguien tiene que decidir si la alarma es real, qué la causa, si el equipo se interviene hoy o llega al paro programado, y comprobar que la reparación funcionó. Si tu planta ya tiene los sensores pero no a ese especialista, lo ponemos nosotros, las 24 horas.",
+    "image": "/images/gallery/campo/vibracion-aplicando-recomendaciones.webp",
+    "items": [
+      {
+        "id": "para-quien",
+        "title": "Para quién es",
+        "content": "Plantas que ya compraron sensores de vibración en línea, de la marca que sea, y no tienen quién interprete las alarmas ni quién les dé seguimiento."
+      },
+      {
+        "id": "que-incluye",
+        "title": "Qué incluye",
+        "content": "Vigilancia de las alarmas las 24 horas, diagnóstico de cada falla por un especialista, diagnóstico en sitio cuando hace falta, seguimiento hasta la corrección, cuidado de los sensores y reporte mensual."
+      },
+      {
+        "id": "que-no-cambia",
+        "title": "Qué no cambia",
+        "content": "Tus sensores, tu plataforma y tus datos siguen siendo tuyos. No hay que comprar equipo ni cambiar de marca."
+      }
+    ]
+  },
+  "relatedProducts": {
+    "title": "",
+    "subtitle": "",
+    "items": []
+  },
+  "certificacion": "Expertos 24/7 · Analistas certificados ISO 18436-2 · Con los sensores que ya tienes",
+  "introBeneficios": {
+    "beneficiosTitulo": "Qué ganas",
+    "beneficios": [
+      {
+        "icono": "paro",
+        "titulo": "Con lo que ya tienes",
+        "texto": "Sin comprar equipo ni cambiar de marca.",
+        "paso": 0
+      },
+      {
+        "icono": "calendario",
+        "titulo": "Expertos 24/7",
+        "texto": "Cada alarma la revisa un especialista, a la hora que sea.",
+        "paso": 1
+      },
+      {
+        "icono": "documento",
+        "titulo": "Qué es y qué hacer",
+        "texto": "Diagnóstico, severidad y acción, no una gráfica.",
+        "paso": 2
+      },
+      {
+        "icono": "engrane",
+        "titulo": "Hasta la corrección",
+        "texto": "Seguimiento hasta que el equipo queda bien.",
+        "paso": 3
+      }
+    ],
+    "modalidades": [
+      {
+        "titulo": "Ya tienes sensores",
+        "texto": "Trabajamos sobre tu plataforma, con el acceso que nos das."
+      },
+      {
+        "titulo": "Todavía no los tienes",
+        "texto": "Te proponemos cuáles, dónde y cuántos.",
+        "enlace": "/servicios/monitoreo-continuo/sensores-vibracion"
+      }
+    ],
+    "fotos": [],
+    "ilustracion": "alarma-a-correccion",
+    "idap": {
+      "titulo": "El seguimiento vive en IDAP",
+      "texto": "Cada alarma atendida queda en IDAP con su diagnóstico, la acción acordada y la evidencia del antes y el después. Tu historial no depende de la plataforma del sensor.",
+      "puntos": [
+        "Alarmas con diagnóstico y acción",
+        "Seguimiento hasta el cierre",
+        "Historial de cada equipo"
+      ],
+      "video": "/videos/idap/idap-aviso",
+      "descripcionVideo": "Un aviso en IDAP: tendencia, diagnóstico y acción recomendada",
+      "enlace": "/servicios/idap"
+    }
+  },
+  "diagramas": [
+    "flujo-servicio"
+  ],
+  "flujoEncabezado": {
+    "titulo": "De la alarma a la corrección, en cinco pasos",
+    "texto": "La inteligencia artificial de tu plataforma detecta y avisa. Esto es lo que pasa después, para que el aviso no se quede en la pantalla."
+  },
+  "flujo": [
+    {
+      "titulo": "Revisión de la alarma",
+      "texto": "Un especialista certificado ISO 18436-2 revisa cada alarma, a cualquier hora, descarta los cambios de operación y define causa, severidad y prioridad.",
+      "ilustracion": "revision"
+    },
+    {
+      "titulo": "Aviso con diagnóstico",
+      "texto": "Te llega qué es, qué tan grave y qué hacer. Lo crítico se avisa de inmediato por llamada y mensaje.",
+      "ilustracion": "aviso"
+    },
+    {
+      "titulo": "Diagnóstico en sitio",
+      "texto": "Cuando la vibración no basta para definir la causa, vamos a la máquina y fortalecemos el diagnóstico con ultrasonido o termografía.",
+      "ilustracion": "sitio"
+    },
+    {
+      "titulo": "Seguimiento",
+      "texto": "Se acuerda la acción con mantenimiento y se asesora su ejecución, hasta que se hace.",
+      "ilustracion": "seguimiento"
+    },
+    {
+      "titulo": "Verificación y cierre",
+      "texto": "Con los datos del sensor se comprueba que el equipo quedó corregido, y el caso se cierra con la evidencia del antes y el después.",
+      "ilustracion": "cierre"
+    }
+  ],
+  "tendenciaIntervencion": {
+    "etiqueta": "Ejemplo",
+    "titulo": "Se cambió el rodamiento, y el mismo sensor dijo cuánto sirvió",
+    "texto": "El motor de un ventilador de extracción entró en alarma. El cambio del rodamiento se programó para el siguiente paro y, al arrancar, el sensor mostró el resultado.",
+    "punto": "El motor, día por día",
+    "medida": "Vibración promedio, mm/s",
+    "eje": "Días",
+    "base": 2.6,
+    "banda": 0.2,
+    "serie": [
+      {
+        "dia": "01",
+        "valor": 2.5
+      },
+      {
+        "dia": "02",
+        "valor": 2.7
+      },
+      {
+        "dia": "03",
+        "valor": 2.6
+      },
+      {
+        "dia": "04",
+        "valor": 2.8
+      },
+      {
+        "dia": "05",
+        "valor": 3.3
+      },
+      {
+        "dia": "06",
+        "valor": 3.9
+      },
+      {
+        "dia": "07",
+        "valor": 4.6
+      },
+      {
+        "dia": "08",
+        "valor": 5.2
+      },
+      {
+        "dia": "09",
+        "valor": 5.8
+      },
+      {
+        "dia": "10",
+        "valor": 6.1
+      },
+      {
+        "dia": "11",
+        "valor": 6.3
+      },
+      {
+        "dia": "12",
+        "valor": 6.4
+      },
+      {
+        "dia": "13",
+        "valor": null
+      },
+      {
+        "dia": "14",
+        "valor": 2.4
+      },
+      {
+        "dia": "15",
+        "valor": 2.5
+      },
+      {
+        "dia": "16",
+        "valor": 2.4
+      },
+      {
+        "dia": "17",
+        "valor": 2.5
+      }
+    ],
+    "intervencion": {
+      "dia": "13",
+      "etiqueta": "Día 13",
+      "texto": "Cambio del rodamiento del lado acople, en paro programado."
+    },
+    "antes": 6.4,
+    "despues": 2.5,
+    "canales": [],
+    "resultados": [
+      {
+        "cifra": "−61 %",
+        "texto": "bajó la vibración del motor después del cambio.",
+        "tono": "bien"
+      },
+      {
+        "cifra": "8 días",
+        "texto": "de aviso entre la primera alerta y el paro programado."
+      },
+      {
+        "cifra": "0 paros",
+        "texto": "de emergencia: el cambio entró en un paro que ya estaba en el calendario.",
+        "tono": "bien"
+      }
+    ],
+    "lectura": "",
+    "nota": "Ejemplo ilustrativo de cómo se ve una intervención en los datos del sensor. No corresponde a la medición de un cliente."
+  },
+  "entregable": {
+    "etiqueta": "Qué recibes",
+    "titulo": "Una alerta que ya dice qué hacer",
+    "descripcion": "No una gráfica para interpretar. Cada alarma llega revisada por un especialista, con la causa y las acciones, sea de día o de madrugada. Así se ve.",
+    "contenido": [
+      "Alerta revisada, a cualquier hora",
+      "Reporte de diagnóstico por falla",
+      "Evaluación después de la reparación",
+      "Reporte mensual de salud de los equipos"
+    ],
+    "alerta": {
+      "hora": "02:40",
+      "origen": "DIAPSA · Diagnóstico remoto",
+      "equipo": "Ventilador de extracción · motor, lado acople",
+      "estado": {
+        "clave": "alarma",
+        "etiqueta": "Alarma"
+      },
+      "tendencia": [
+        30,
+        32,
+        29,
+        33,
+        31,
+        34,
+        33,
+        36,
+        35,
+        38,
+        44,
+        52,
+        61
+      ],
+      "que": "La vibración del rodamiento subió a más del doble en ocho días. El patrón es de daño en la pista exterior, no de desbalance.",
+      "acciones": [
+        "Relubricar hoy y vigilar cómo responde la vibración.",
+        "Programar el cambio del rodamiento en el próximo paro.",
+        "Al montar el nuevo, verificar la alineación del motor."
+      ],
+      "firma": "Revisada por un especialista en vibraciones Categoría III",
+      "nota": "Ejemplo ilustrativo de una alerta del servicio. No corresponde a la medición de un cliente."
+    }
+  },
+  "cobertura": {
+    "etiqueta": "Dónde aplica",
+    "titulo": "¿Sirve para tus sensores?",
+    "equiposTitulo": "Equipos",
+    "equipos": [
+      "Motores eléctricos",
+      "Bombas centrífugas",
+      "Bombas de desplazamiento positivo",
+      "Homogeneizadores",
+      "Compresores",
+      "Ventiladores",
+      "Sopladores",
+      "Reductores y cajas de engranes",
+      "Torres de enfriamiento",
+      "Transportadores",
+      "Mezcladoras",
+      "Molinos",
+      "Tuberías de proceso"
+    ],
+    "fallasTitulo": "Modos de falla",
+    "fallas": [
+      "Desgaste de rodamientos",
+      "Falla de lubricación",
+      "Desbalance",
+      "Desalineación",
+      "Holgura mecánica",
+      "Holgura estructural",
+      "Resonancia",
+      "Pulsación",
+      "Cavitación",
+      "Desgaste de engranes",
+      "Desgaste de bandas",
+      "Excentricidad",
+      "Soltura de base"
+    ],
+    "fotos": [
+      {
+        "nombre": "Motores eléctricos",
+        "ilustracion": "motor"
+      },
+      {
+        "nombre": "Bombas centrífugas",
+        "ilustracion": "bomba"
+      },
+      {
+        "nombre": "Compresores",
+        "ilustracion": "compresor"
+      },
+      {
+        "nombre": "Ventiladores",
+        "ilustracion": "ventilador"
+      },
+      {
+        "nombre": "Torres de enfriamiento",
+        "ilustracion": "torre-enfriamiento"
+      }
+    ]
+  },
+  "galeria": [
+    {
+      "src": "/images/gallery/campo/vibracion-aplicando-recomendaciones.webp",
+      "alt": "Personal de la planta aplicando las recomendaciones del diagnóstico."
+    },
+    {
+      "src": "/images/servicios/sensores-vibracion/sensor-montado.webp",
+      "alt": "Sensor inalámbrico montado sobre una estructura."
+    },
+    {
+      "src": "/images/gallery/campo/vibracion-analista-motor.webp",
+      "alt": "Diagnóstico en sitio sobre un motor eléctrico."
+    },
+    {
+      "src": "/images/servicios/sensores-vibracion/instalacion-tuberia.webp",
+      "alt": "Técnica de DIAPSA revisando sensores en la línea de proceso."
+    }
+  ],
+  "mostrarClientes": true,
+  "servicioRelacionado": {
+    "href": "/servicios/monitoreo-continuo/sensores-vibracion",
+    "etiqueta": "¿Todavía no tienes sensores?",
+    "titulo": "Sensores de Vibración en línea",
+    "texto": "Si apenas vas a sensorizar, te proponemos qué equipos lo justifican, cuántos sensores hacen falta y dónde van, con el mismo diagnóstico detrás.",
+    "enlace": "Ver sensores de vibración"
+  },
+  "faq": [
+    {
+      "question": "¿No basta con la inteligencia artificial de la plataforma?",
+      "answer": "La inteligencia artificial detecta bien y avisa a tiempo, y por eso la usamos como primer filtro. Lo que no hace es decidir si la línea se para hoy o llega al paro programado, ir a la máquina, medir con otra técnica ni comprobar que la reparación funcionó. Eso lo hace un especialista, y es lo que convierte un aviso en una falla evitada."
+    },
+    {
+      "question": "¿Con qué marcas de sensores trabajan?",
+      "answer": "Con la que ya tengas instalada. Trabajamos sobre la plataforma de tu sensor, con el acceso que nos das, así que no hay que cambiar de equipo ni de proveedor. En la primera llamada revisamos tu sistema y te decimos qué podemos ver en él."
+    },
+    {
+      "question": "¿Qué significa expertos 24/7?",
+      "answer": "Que las alarmas de tus sensores las revisa un especialista en vibraciones a cualquier hora, todos los días, no solo en horario de oficina. Si la alarma es crítica, se avisa de inmediato a la persona que tu planta designe."
+    },
+    {
+      "question": "¿Tengo que comprar algo?",
+      "answer": "No. El servicio es una cuota mensual por punto monitoreado y no incluye equipo. Tus sensores, tu plataforma y tus datos siguen siendo tuyos."
+    },
+    {
+      "question": "¿Quién hace las correcciones?",
+      "answer": "Tu personal de mantenimiento o el proveedor que tú elijas. Nosotros acordamos la acción, asesoramos su ejecución y comprobamos con los datos que funcionó. Si quieres que DIAPSA haga la corrección, por ejemplo una alineación o un balanceo, se cotiza aparte."
+    },
+    {
+      "question": "¿También cuidan los sensores?",
+      "answer": "Sí. Un sensor desprendido, una batería agotada o una estación base sin señal dejan a un equipo sin vigilancia y nadie lo nota. Revisamos la salud del sistema y lo atendemos en planta."
+    },
+    {
+      "question": "¿Y si todavía no tengo sensores?",
+      "answer": "Te proponemos qué equipos conviene vigilar en línea, cuántos sensores hacen falta y dónde van, y el diagnóstico queda incluido desde el arranque."
+    },
+    {
+      "question": "¿Qué necesito para cotizar?",
+      "answer": "Saber qué sensores tienes, cuántos puntos y en qué equipos están. Con eso te mandamos la propuesta de cuota mensual."
+    }
+  ],
+  "cta": {
+    "title": "¿Qué sensores tienes instalados?",
+    "text": "Cuéntanos la marca, cuántos puntos y en qué equipos están, y te proponemos cómo atenderlos.",
+    "whatsappMessage": "Hola, ya tengo sensores de vibración instalados y quiero información del diagnóstico remoto 24/7.",
+    "datos": [
+      "Expertos 24/7",
+      "Sin comprar equipo",
+      "Seguimiento hasta la corrección"
+    ]
+  }
+}
