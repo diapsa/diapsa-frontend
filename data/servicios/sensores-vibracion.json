@@ -462,6 +462,11 @@
       {
         "titulo": "Acceso difícil o peligroso",
         "texto": "Donde una ruta cuesta o arriesga."
+      },
+      {
+        "titulo": "¿Ya tienes sensores?",
+        "texto": "Expertos 24/7 atienden sus alarmas, de la marca que sea.",
+        "enlace": "/servicios/monitoreo-continuo/diagnostico-remoto"
       }
     ],
     "fotos": [

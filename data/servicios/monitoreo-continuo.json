@@ -79,6 +79,11 @@
         "titulo": "DGA en línea",
         "texto": "Gases del aceite de transformadores críticos.",
         "enlace": "/servicios/monitoreo-continuo/dga-en-linea"
+      },
+      {
+        "titulo": "Diagnóstico remoto 24/7",
+        "texto": "Para los sensores que ya tienes instalados, de cualquier marca.",
+        "enlace": "/servicios/monitoreo-continuo/diagnostico-remoto"
       }
     ],
     "fotos": [

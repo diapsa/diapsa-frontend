@@ -1,6 +1,7 @@
 import Antetitulo from "../atoms/Antetitulo";
 import Aparece from "../atoms/Aparece";
 import GraficoAhorro from "../atoms/GraficoAhorro";
+import IlustracionPaso from "../atoms/IlustracionPaso";
 import type { FlujoPaso } from "@/types/servicio";
 
 /**
@@ -232,7 +233,39 @@ const PASOS = [
   },
 ];
 
+/**
+ * Los pasos en tarjetas, cada una con su dibujo (diagnóstico remoto,
+ * 2026-12-09: Emiliano pidió ilustrar el apartado). Cinco en un renglón en
+ * escritorio, dos por renglón en tableta y una debajo de otra en teléfono.
+ */
+function FlujoIlustrado({ pasos }: { pasos: FlujoPaso[] }) {
+  return (
+    <ol className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4">
+      {pasos.map((paso, indice) => (
+        <li key={paso.titulo} className="sm:last:col-span-2 lg:last:col-span-1">
+          <Aparece retraso={indice * 120} className="h-full">
+            <article className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-primary/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:flex-col">
+              <div className="relative aspect-[200/130] w-full bg-primary">
+                <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-secondary/15 blur-2xl" aria-hidden="true" />
+                {paso.ilustracion && <IlustracionPaso clave={paso.ilustracion} className="relative" />}
+                <span className="absolute -bottom-4 left-4 flex h-9 w-9 items-center justify-center rounded-full bg-secondary text-sm font-black text-primary ring-4 ring-white">
+                  {indice + 1}
+                </span>
+              </div>
+              <div className="flex-1 p-5 pt-7">
+                <h3 className="text-lg font-extrabold leading-snug text-primary">{paso.titulo}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-tertiary">{paso.texto}</p>
+              </div>
+            </article>
+          </Aparece>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 function FlujoServicio({ textos }: { textos?: FlujoPaso[] }) {
+  if (textos?.some((t) => t.ilustracion)) return <FlujoIlustrado pasos={textos} />;
   // Cada servicio puede redactar sus pasos; el ícono se conserva por posición.
   // Línea de tiempo (2026-09-28): círculo con ícono y número unidos por una
   // línea; horizontal en escritorio y vertical en teléfono.

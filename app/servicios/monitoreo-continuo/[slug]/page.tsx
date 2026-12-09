@@ -37,6 +37,7 @@ const serviceSlugs = [
     "sensores-vibracion",
     "sensores-acusticos",
     "dga-en-linea",
+    "diagnostico-remoto",
 ];
 
 // Solo las páginas de la lista: seguridad de ductos tiene su JSON en
