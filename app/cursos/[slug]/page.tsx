@@ -2,12 +2,14 @@ import { notFound } from "next/navigation";
 import PageHeader from "@/components/organisms/PageHeader";
 import CursoDetalle from "@/components/organisms/CursoDetalle";
 import ContactForm from "@/components/organisms/ContactForm";
+import DescargaRecurso from "@/components/organisms/DescargaRecurso";
 import type { Metadata } from "next";
 import CourseJsonLd from "@/components/molecules/CourseJsonLd";
 import { getCourseBySlug, getCourses } from "@/lib/api/courses";
 import { extraDe, seoDe } from "@/lib/cursos";
 import { SITE_CONFIG } from "@/lib/constants";
 import { esNoEncontrado } from "@/lib/api/config";
+import { leadMagnetsDe } from "@/lib/lead-magnets";
 
 
 interface CoursePageProps {
@@ -129,6 +131,11 @@ export default async function CoursePage({
             />
 
             <CursoDetalle curso={course} relacionados={relacionados} />
+
+            {/* Descargas propias de este curso, además del temario (data/lead-magnets.json) */}
+            {leadMagnetsDe(`/cursos/${course.slug}`).map((r) => (
+                <DescargaRecurso key={r.slug} recurso={r} interes={course.name} />
+            ))}
 
             {/* Inscripción: el formulario ya llega con este curso marcado */}
             <section id="contacto" className="w-full">

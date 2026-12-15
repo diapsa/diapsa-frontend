@@ -10,9 +10,11 @@ import InicioBlog from "@/components/organisms/InicioBlog";
 import ContactForm from "@/components/organisms/ContactForm";
 import AvisoCurso from "@/components/organisms/AvisoCurso";
 import InicioContacto from "@/components/organisms/InicioContacto";
+import DescargaRecurso from "@/components/organisms/DescargaRecurso";
 import galeriaMonitoreo from "@/data/monitoreo-condicion-galeria.json";
 import { getBlogs, getFeaturedSuccessCases } from "@/lib/api/posts";
 import { getProducts } from "@/lib/api/products";
+import { leadMagnetsDe } from "@/lib/lead-magnets";
 
 // Se regenera cada hora: productos, casos y blog vienen del CMS.
 export const revalidate = 3600;
@@ -125,6 +127,12 @@ export default async function Home() {
 
       {/* Servicios, cursos y equipos */}
       <InicioBloques productos={productos} />
+
+      {/* El calendario de cursos, por correo, justo después del bloque de
+          cursos (data/lead-magnets.json; se apaga ahí mismo). */}
+      {leadMagnetsDe("/").map((r) => (
+        <DescargaRecurso key={r.slug} recurso={r} tono="oscuro" />
+      ))}
 
       {/* Las industrias, con enlace a la página de cada una */}
       <InicioIndustrias />

@@ -18,7 +18,12 @@ interface UseContactFormResult {
   errors: ValidationErrors;
   rateLimitExceeded: boolean;
   retryAfter: number | null;
-  submitForm: (data: ContactFormData) => Promise<boolean>;
+  /**
+   * `respaldo` (opcional) es el mismo envío sin las llaves nuevas de
+   * custom_fields. Solo se manda si el CMS rechaza custom_fields, para que una
+   * llave que el CMS todavía no reconoce no cueste el contacto.
+   */
+  submitForm: (data: ContactFormData, respaldo?: ContactFormData) => Promise<boolean>;
   resetForm: () => void;
   validateField: (field: string, value: string) => string | null;
 }
@@ -48,7 +53,7 @@ export function useContactForm(): UseContactFormResult {
     }
   }, [retryAfter]);
 
-  const submitForm = useCallback(async (data: ContactFormData): Promise<boolean> => {
+  const submitForm = useCallback(async (data: ContactFormData, respaldo?: ContactFormData): Promise<boolean> => {
     setLoading(true);
     setSuccess(false);
     setErrors({});
@@ -62,7 +67,15 @@ export function useContactForm(): UseContactFormResult {
         ...utmParams,
       };
 
-      const result = await submitContact(formDataWithUTM);
+      let result = await submitContact(formDataWithUTM);
+
+      // El CMS solo acepta las llaves de custom_fields que conoce. Si rechaza
+      // alguna y hay respaldo, se manda el respaldo una sola vez.
+      const rechazoCampos =
+        !result.success && !!result.errors && Object.keys(result.errors).some((k) => k.startsWith('custom_fields'));
+      if (rechazoCampos && respaldo) {
+        result = await submitContact({ ...respaldo, ...utmParams });
+      }
 
       if (result.success) {
         setSuccess(true);

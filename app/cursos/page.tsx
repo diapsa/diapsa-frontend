@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import PageHeader from "@/components/organisms/PageHeader";
 import CatalogoCursos from "@/components/organisms/CatalogoCursos";
 import ContactForm from "@/components/organisms/ContactForm";
+import DescargaRecurso from "@/components/organisms/DescargaRecurso";
 import { getCourses } from "@/lib/api/courses";
+import { leadMagnetsDe } from "@/lib/lead-magnets";
 
 export const metadata: Metadata = {
   // Tablero 2026-10-01: 148 impresiones y 1.4 % de clics con "Cursos y Capacitación".
@@ -37,6 +39,11 @@ export default async function CursosPage() {
       />
 
       <CatalogoCursos cursos={courses} />
+
+      {/* El calendario del año, por correo (data/lead-magnets.json) */}
+      {leadMagnetsDe("/cursos").map((r) => (
+        <DescargaRecurso key={r.slug} recurso={r} />
+      ))}
 
       {/* ¿Capacitar a tu equipo? El formulario ya llega con el asunto de cursos */}
       <section id="contacto" className="w-full">

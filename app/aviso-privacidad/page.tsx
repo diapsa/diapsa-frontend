@@ -18,7 +18,7 @@ import { SITE_CONFIG } from "@/lib/constants";
  * sitio publica en contacto.
  */
 
-const ACTUALIZACION = "3 de noviembre de 2026";
+const ACTUALIZACION = "15 de diciembre de 2026";
 const DOMICILIO = "C. Alfalfa 128, colonia Las Praderas, C.P. 25295, Saltillo, Coahuila, México";
 
 export const metadata: Metadata = {
@@ -59,6 +59,10 @@ const SECCIONES: Seccion[] = [
     parrafos: [
       "Usamos tus datos para estas finalidades, que son necesarias para la relación que nos pides: atender tu solicitud de información, cotización, servicio, curso o clínica técnica; contactarte por el medio que elegiste para darle seguimiento; enviarte el documento que pediste descargar, como un temario o un folleto; inscribirte y darte acceso a cursos y clínicas, y emitir tus constancias; preparar, ejecutar y facturar los servicios que contrates; y cumplir obligaciones legales.",
       "Además, si no te opones, los usamos para estas finalidades secundarias: enviarte información sobre servicios, cursos, guías técnicas y eventos de Grupo DIAPSA; invitarte a webinars y clínicas; y elaborar estadísticas internas para mejorar el sitio y nuestros servicios.",
+      <>
+        Si lo autorizas en el formulario, podemos llamarte por teléfono, incluso con un asistente de voz automatizado,
+        para dar seguimiento a tu solicitud. Puedes retirar ese permiso cuando quieras escribiéndonos a <Correo />.
+      </>,
     ],
   },
   {
