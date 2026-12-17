@@ -4,6 +4,8 @@ import CarruselBloque from "@/components/organisms/CarruselBloque";
 import DoloresMonitoreo from "@/components/organisms/DoloresMonitoreo";
 import GaleriaCampo from "@/components/organisms/GaleriaCampo";
 import LoQueRecibes from "@/components/organisms/LoQueRecibes";
+import DescargaRecurso from "@/components/organisms/DescargaRecurso";
+import { leadMagnetsDe } from "@/lib/lead-magnets";
 import galeria from "@/data/monitoreo-condicion-galeria.json";
 import { APARTADOS_CONDICION } from "@/lib/bloques-inicio";
 
@@ -251,6 +253,11 @@ export default function PaginaMonitoreo() {
 
       {/* 6. Lo que recibes */}
       <LoQueRecibes />
+
+      {/* Un reporte de ejemplo, por correo (data/lead-magnets.json) */}
+      {leadMagnetsDe("/servicios/monitoreo-condicion").map((r) => (
+        <DescargaRecurso key={r.slug} recurso={r} interes="Monitoreo de condición" />
+      ))}
 
       {/* 7. Para quién es */}
       <section className="w-full bg-gray-50 py-14 lg:py-20">

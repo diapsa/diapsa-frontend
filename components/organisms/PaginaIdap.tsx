@@ -5,6 +5,8 @@ import VideoBucle from "@/components/atoms/VideoBucle";
 import EscenaInspeccion from "@/components/organisms/EscenaInspeccion";
 import EscenaIdapHero from "@/components/organisms/EscenaIdapHero";
 import IdapFormulario from "@/components/organisms/IdapFormulario";
+import DescargaRecurso from "@/components/organisms/DescargaRecurso";
+import { leadMagnet } from "@/lib/lead-magnets";
 import { FONDO_IDAP, ORO_IDAP, PIE_IDAP } from "@/lib/idap-estilo";
 
 /**
@@ -215,6 +217,10 @@ function VideoIdap({ nombre, descripcion }: { nombre: string; descripcion: strin
 
 export default function PaginaIdap() {
   const oro = { background: ORO_IDAP };
+  // El informe de ejemplo por correo (data/lead-magnets.json). Encendido, el
+  // botón "Ver informe de ejemplo" del inicio baja a este bloque; apagado,
+  // baja al formulario del final, como antes.
+  const informe = leadMagnet("informe-idap-ejemplo");
   return (
     <main style={{ background: PIE_IDAP }} className="text-white">
       {/* 1. Hero con la escena 3D */}
@@ -424,6 +430,9 @@ export default function PaginaIdap() {
         </div>
       </section>
 
+      {/* El informe de ejemplo, por correo */}
+      {informe && <DescargaRecurso id="informe-idap" recurso={informe} interes="IDAP" tono="idap" />}
+
       {/* 4. Preguntas */}
       <section className="w-full bg-white py-16 lg:py-24">
         <div className="mx-auto max-w-4xl px-6">
@@ -450,7 +459,7 @@ export default function PaginaIdap() {
       <section id="contacto-idap" className="relative w-full scroll-mt-24 py-16 lg:py-24" style={{ background: FONDO_IDAP }}>
         {/* Anclas de los botones del inicio: cada una deja elegida su opción en el formulario */}
         <span id="demo-idap" className="absolute top-0 scroll-mt-24" aria-hidden="true" />
-        <span id="informe-idap" className="absolute top-0 scroll-mt-24" aria-hidden="true" />
+        {!informe && <span id="informe-idap" className="absolute top-0 scroll-mt-24" aria-hidden="true" />}
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
           <div>
             <Image src="/images/idap/idap-bco.png" alt="IDAP" width={180} height={54} className="h-auto w-40" />

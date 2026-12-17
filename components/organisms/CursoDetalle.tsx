@@ -8,6 +8,7 @@ import GaleriaCampo from "./GaleriaCampo";
 import GuiasRelacionadas from "./GuiasRelacionadas";
 import ClientesLogos from "./ClientesLogos";
 import DescargarTemario from "./DescargarTemario";
+import DescargaRecurso from "./DescargaRecurso";
 import InscripcionCurso from "./InscripcionCurso";
 import BarraCurso from "./BarraCurso";
 import IconoMenu from "../atoms/IconoMenu";
@@ -15,6 +16,7 @@ import JsonLd, { createFaqSchema } from "../atoms/JsonLd";
 import { faqsDe } from "@/lib/cursos-faq";
 import VideoBucle from "../atoms/VideoBucle";
 import { getArticulosPorServicio } from "@/lib/recursos";
+import { temarioDe } from "@/lib/lead-magnets";
 
 /**
  * Por técnica, el video de Remotion de la página de servicio que muestra la
@@ -110,6 +112,8 @@ export default function CursoDetalle({ curso, relacionados }: Props) {
   const formato = x ? FORMATOS[x.formato] : null;
   const tecnica = x ? TECNICAS.find((t) => t.clave === x.tecnica) : null;
   const grupos = proximosGrupos(curso.slug);
+  // El temario por correo (data/lead-magnets.json). Apagado, queda el botón que abre la hoja del temario.
+  const temarioPorCorreo = temarioDe(curso.slug, curso.name);
   const norma = curso.reference_norm ? `ISO ${curso.reference_norm.replace(/^ISO\s*/i, "")}` : "";
   const duracion = x?.duracion || (curso.duration ? `${curso.duration} horas` : "");
   const modalidad = x?.modalidad || curso.modality || "";
@@ -328,7 +332,11 @@ export default function CursoDetalle({ curso, relacionados }: Props) {
                 {/* Inscripción corta, sin salir de la ficha (Emiliano, 2026-11-08) */}
                 <InscripcionCurso slug={curso.slug} nombre={curso.name} grupos={grupos} />
                 <div className="mt-3">
-                  <DescargarTemario slug={curso.slug} nombre={curso.name} />
+                  {temarioPorCorreo ? (
+                    <DescargaRecurso recurso={temarioPorCorreo} interes={curso.name} variante="boton" etiqueta="Descargar el temario" />
+                  ) : (
+                    <DescargarTemario slug={curso.slug} nombre={curso.name} />
+                  )}
                 </div>
               </div>
             </div>

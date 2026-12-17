@@ -1,0 +1,143 @@
+{
+  "_nota": "Catálogo de descargas que se piden con un formulario y que el CMS manda por correo (lead magnets). El sitio no guarda ni abre el archivo: solo manda el slug en custom_fields.lead_magnet y el CMS sabe qué PDF le toca. 'activo' de arriba apaga todo el bloque; 'activo' de cada recurso apaga solo ese. Apagado, el sitio se queda como estaba antes: la ficha de curso abre la hoja del temario y el diplomado descarga su brochure directo; lo demás no se muestra. 'linea' decide el asunto con que entra al CMS y si se ofrece la casilla de llamada (solo cursos). 'paginas' son las rutas donde aparece; un asterisco vale por el slug del curso, y en ese caso el slug y el título se arman con el curso de la ficha ('{nombre}'). 'apagados' (opcional, solo en el temario) lista slugs de cursos que no lo ofrecen.",
+  "activo": true,
+  "recursos": [
+    {
+      "slug": "temario-*",
+      "titulo": "Temario de {nombre}",
+      "descripcion": "Los temas del curso, la duración y lo que vas a poder hacer al terminar.",
+      "linea": "cursos",
+      "paginas": ["/cursos/*"],
+      "activo": true,
+      "apagados": []
+    },
+    {
+      "slug": "calendario-cursos-2027",
+      "titulo": "Calendario de cursos 2027",
+      "descripcion": "Las fechas de todos los cursos de 2027, para planear la capacitación de tu equipo.",
+      "linea": "cursos",
+      "paginas": ["/", "/cursos"],
+      "activo": true
+    },
+    {
+      "slug": "brochure-diplomado-2027",
+      "titulo": "Brochure del Diplomado 2027",
+      "descripcion": "Temario por sesión, especialistas, requisitos y formas de inscripción.",
+      "linea": "cursos",
+      "paginas": ["/cursos/diplomado-confiabilidad-operativa"],
+      "activo": true
+    },
+    {
+      "slug": "brochure-curso-fotovoltaicos-2027",
+      "titulo": "Brochure del curso de plantas fotovoltaicas 2027",
+      "descripcion": "El programa completo del curso de inspección termográfica en plantas fotovoltaicas.",
+      "linea": "cursos",
+      "paginas": ["/cursos/inspeccion-termografica-en-plantas-fotovoltaicas"],
+      "activo": true
+    },
+    {
+      "slug": "informe-idap-ejemplo",
+      "titulo": "Informe de ejemplo de IDAP",
+      "descripcion": "Un informe de ejemplo hecho en IDAP, para que veas cómo se entregan los hallazgos.",
+      "linea": "servicios",
+      "paginas": ["/servicios/idap"],
+      "activo": true
+    },
+    {
+      "slug": "reporte-ejecutivo-ejemplo",
+      "titulo": "Reporte ejecutivo de ejemplo",
+      "descripcion": "Un ejemplo del reporte que entregamos después de cada ruta de monitoreo.",
+      "linea": "servicios",
+      "paginas": ["/servicios/monitoreo-condicion"],
+      "activo": true
+    },
+    {
+      "slug": "brochure-alimentos-y-bebidas",
+      "titulo": "Brochure para alimentos y bebidas",
+      "descripcion": "Lo que hacemos en plantas de alimentos y bebidas, en una hoja.",
+      "linea": "servicios",
+      "paginas": ["/industrias/alimentos-y-bebidas"],
+      "activo": false
+    },
+    {
+      "slug": "brochure-automotriz",
+      "titulo": "Brochure para la industria automotriz",
+      "descripcion": "Lo que hacemos en plantas automotrices, en una hoja.",
+      "linea": "servicios",
+      "paginas": ["/industrias/automotriz"],
+      "activo": false
+    },
+    {
+      "slug": "brochure-cemento-y-materiales",
+      "titulo": "Brochure para cemento y materiales",
+      "descripcion": "Lo que hacemos en plantas de cemento y materiales, en una hoja.",
+      "linea": "servicios",
+      "paginas": ["/industrias/cemento-y-materiales"],
+      "activo": false
+    },
+    {
+      "slug": "brochure-centros-de-datos",
+      "titulo": "Brochure para centros de datos",
+      "descripcion": "Lo que hacemos en centros de datos, en una hoja.",
+      "linea": "servicios",
+      "paginas": ["/industrias/centros-de-datos"],
+      "activo": false
+    },
+    {
+      "slug": "brochure-energias-renovables",
+      "titulo": "Brochure para energías renovables",
+      "descripcion": "Lo que hacemos en parques solares y eólicos, en una hoja.",
+      "linea": "servicios",
+      "paginas": ["/industrias/energias-renovables"],
+      "activo": false
+    },
+    {
+      "slug": "brochure-generacion-de-energia",
+      "titulo": "Brochure para generación de energía",
+      "descripcion": "Lo que hacemos en centrales de generación, en una hoja.",
+      "linea": "servicios",
+      "paginas": ["/industrias/generacion-de-energia"],
+      "activo": false
+    },
+    {
+      "slug": "brochure-manufactura",
+      "titulo": "Brochure para manufactura",
+      "descripcion": "Lo que hacemos en plantas de manufactura, en una hoja.",
+      "linea": "servicios",
+      "paginas": ["/industrias/manufactura"],
+      "activo": false
+    },
+    {
+      "slug": "brochure-mineria",
+      "titulo": "Brochure para minería",
+      "descripcion": "Lo que hacemos en operaciones mineras, en una hoja.",
+      "linea": "servicios",
+      "paginas": ["/industrias/mineria"],
+      "activo": false
+    },
+    {
+      "slug": "brochure-petroleo-y-gas",
+      "titulo": "Brochure para petróleo y gas",
+      "descripcion": "Lo que hacemos en instalaciones de petróleo y gas, en una hoja.",
+      "linea": "servicios",
+      "paginas": ["/industrias/petroleo-y-gas"],
+      "activo": false
+    },
+    {
+      "slug": "brochure-petroquimica",
+      "titulo": "Brochure para petroquímica",
+      "descripcion": "Lo que hacemos en plantas petroquímicas, en una hoja.",
+      "linea": "servicios",
+      "paginas": ["/industrias/petroquimica"],
+      "activo": false
+    },
+    {
+      "slug": "brochure-tratamiento-de-agua",
+      "titulo": "Brochure para tratamiento de agua",
+      "descripcion": "Lo que hacemos en plantas de tratamiento de agua, en una hoja.",
+      "linea": "servicios",
+      "paginas": ["/industrias/tratamiento-de-agua"],
+      "activo": false
+    }
+  ]
+}

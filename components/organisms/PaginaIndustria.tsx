@@ -3,6 +3,8 @@ import Link from "next/link";
 import JsonLd, { createBreadcrumbSchema, createFaqSchema } from "@/components/atoms/JsonLd";
 import GuiasRelacionadas from "@/components/organisms/GuiasRelacionadas";
 import ContactForm from "@/components/organisms/ContactForm";
+import DescargaRecurso from "@/components/organisms/DescargaRecurso";
+import { leadMagnetsDe } from "@/lib/lead-magnets";
 import IconoMenu from "@/components/atoms/IconoMenu";
 import EscenaGemelo from "@/components/organisms/EscenaGemelo";
 import clientes from "@/data/clients.json";
@@ -324,6 +326,11 @@ export default function PaginaIndustria({ industria }: { industria: Industria })
       )}
 
       <GuiasRelacionadas articulos={articulos} />
+
+      {/* El brochure del giro, por correo (data/lead-magnets.json; nacen apagados) */}
+      {leadMagnetsDe(href).map((r) => (
+        <DescargaRecurso key={r.slug} recurso={r} interes={industria.nombre} tono="oscuro" />
+      ))}
 
       {/* Cierre */}
       <section className="w-full border-t border-gray-200 bg-white py-16 lg:py-20">
