@@ -165,6 +165,15 @@
         "Planear y hacer inspecciones termográficas en plantas fotovoltaicas",
         "Calcular FOV, MFOV y radiación con el software del curso",
         "Entregar informes conforme a IEC TS 62446-3"
+      ],
+      "modalidad": "En línea y en vivo",
+      "temario": [
+        "Proceso de inspección: Inspección manual o con dron y las ventajas de cada una. Los dos tipos de inspección de la IEC TS 62446-3, simplificada y detallada.",
+        "Equipos: Los equipos a utilizar, las necesidades mínimas de la cámara en inspecciones manuales y con dron, y su calibración.",
+        "Condiciones de inspección: Lo que hace válida una inspección: irradiancia, viento, hora solar y planta en producción.",
+        "Defectos o anomalías: Los patrones térmicos de puntos calientes, celdas en corto, diodos de bypass, strings y módulos degradados. Cálculo de la temperatura extrapolada.",
+        "Normativa e informe: La norma IEC TS 62446-3, el contenido que debe llevar el informe y la clasificación de cada anomalía por severidad.",
+        "Software de cálculo y casos reales: Cálculo de FOV y MFOV, extrapolación de la temperatura por viento, carga y radiación, y ejemplos de inspecciones reales, incluidas con dron."
       ]
     },
     "curso-tecnico-especializado-ultrasonido-pasivo": {

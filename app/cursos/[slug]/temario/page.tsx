@@ -5,15 +5,18 @@ import Image from "next/image";
 import BotonImprimir from "@/components/atoms/BotonImprimir";
 import { getCourseBySlug } from "@/lib/api/courses";
 import { esNoEncontrado } from "@/lib/api/config";
-import { FORMATOS, TECNICAS, extraDe } from "@/lib/cursos";
+import { FORMATOS, TECNICAS, extraDe, fechaGrupo, proximosGrupos } from "@/lib/cursos";
 import { SITE_CONFIG } from "@/lib/constants";
 
 /**
  * Hoja del temario de un curso, para imprimir o guardar como PDF
- * (Emiliano, 2026-10-04). Se abre desde el botón "Descargar el temario" de
- * la ficha, después de dejar el correo. Es una página limpia, sin menú ni
- * pie, con los datos del curso, el temario, lo que se aprende, los
+ * (Emiliano, 2026-10-04). Se abre desde la ficha del curso. Trae los datos
+ * del curso, las próximas fechas, el temario, lo que se aprende, los
  * requisitos y el contacto. No se indexa.
+ *
+ * Rehecha el 2026-12-18: el menú fijo tapaba el encabezado y el logo blanco
+ * no se veía sobre la hoja blanca. Ahora es una hoja con encabezado oscuro,
+ * separada del menú, y al imprimir sale sola, sin menú ni pie.
  */
 
 interface Props {
@@ -35,6 +38,23 @@ function lista(v: unknown): string[] {
   return [];
 }
 
+/**
+ * Separa un tema en título y detalle. Acepta "Título: detalle" (como se
+ * escribe en data/cursos-extra.json) y "Título (detalle)." (como viene del
+ * CMS). Si no trae ninguno de los dos, todo es título.
+ */
+function tema(texto: string): { titulo: string; detalle?: string } {
+  const limpio = texto.trim();
+  const dosPuntos = limpio.match(/^([^:.]{3,70}):\s+(.+)$/);
+  if (dosPuntos) return { titulo: dosPuntos[1], detalle: dosPuntos[2] };
+  const parentesis = limpio.replace(/\.$/, "").match(/^([^(]{3,70}?)\s*\((.+)\)$/);
+  if (parentesis) {
+    const d = parentesis[2];
+    return { titulo: parentesis[1], detalle: `${d.charAt(0).toUpperCase()}${d.slice(1)}.` };
+  }
+  return { titulo: limpio.replace(/\.$/, "") };
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   try {
@@ -47,6 +67,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: "Temario", robots: { index: false, follow: false } };
   }
 }
+
+const TITULO = "text-xs font-bold uppercase tracking-[0.18em] text-secondary-dark";
 
 export default async function TemarioPage({ params }: Props) {
   const { slug } = await params;
@@ -62,9 +84,11 @@ export default async function TemarioPage({ params }: Props) {
   const x = extraDe(curso.slug);
   const formato = x ? FORMATOS[x.formato] : null;
   const tecnica = x ? TECNICAS.find((t) => t.clave === x.tecnica) : null;
-  const temario = x?.temario?.length ? x.temario : lista(curso.syllabus);
+  const temario = (x?.temario?.length ? x.temario : lista(curso.syllabus)).map(tema);
   const aprenderas = x?.aprenderas?.length ? x.aprenderas : lista(curso.specific_objectives);
+  const podras = x?.podras ?? [];
   const requisitos = lista(curso.requirements);
+  const grupos = proximosGrupos(curso.slug).slice(0, 4);
   const norma = curso.reference_norm ? `ISO ${curso.reference_norm.replace(/^ISO\s*/i, "")}` : "";
   const datos = [
     ["Formato", formato?.nombre ?? curso.category?.name ?? ""],
@@ -74,105 +98,149 @@ export default async function TemarioPage({ params }: Props) {
     ["Modalidad", x?.modalidad || curso.modality || ""],
     ["Duración", x?.duracion || (curso.duration ? `${curso.duration} horas` : "")],
   ].filter((d) => d[1]);
+  const whatsapp = `https://wa.me/${SITE_CONFIG.contact.whatsapp}?text=${encodeURIComponent(`Hola, me interesa el curso ${curso.name}.`)}`;
 
   return (
-    <main className="temario mx-auto max-w-3xl bg-white px-8 py-10 text-primary print:max-w-none print:px-0 print:py-0">
+    <main className="temario bg-slate-100 px-4 pt-36 pb-16 text-primary sm:pt-40 print:bg-white print:p-0">
       {/* Al imprimir, solo la hoja: el menú, el pie y el botón de WhatsApp del layout se ocultan */}
-      <style>{`@media print { body * { visibility: hidden; } main.temario, main.temario * { visibility: visible; } main.temario { position: absolute; left: 0; top: 0; width: 100%; } }`}</style>
-      <div className="mb-6 flex items-center justify-between gap-4 print:hidden">
-        <Link href={`/cursos/${curso.slug}`} className="text-sm font-bold text-tertiary hover:text-primary">
-          ← Volver a la ficha del curso
+      <style>{`@page { size: A4; margin: 10mm 0; } @page :first { margin-top: 0; } @media print { body * { visibility: hidden; } .hoja-temario, .hoja-temario * { visibility: visible; } .hoja-temario { position: absolute; left: 0; top: 0; width: 100%; -webkit-print-color-adjust: exact; print-color-adjust: exact; } .hoja-temario .no-partir { break-inside: avoid; } }`}</style>
+
+      <div className="mx-auto mb-5 flex max-w-4xl flex-wrap items-center justify-between gap-3 print:hidden">
+        <Link href={`/cursos/${curso.slug}`} className="text-sm font-bold text-primary underline-offset-4 hover:underline">
+          Volver a la ficha del curso
         </Link>
         <BotonImprimir />
       </div>
 
-      <header className="border-b-4 border-secondary pb-5">
-        <div className="flex items-center justify-between gap-6">
-          <Image src="/images/logo-diapsa.webp" alt="Grupo DIAPSA" width={160} height={48} className="h-10 w-auto" />
-          <p className="text-right text-xs text-tertiary">
-            {SITE_CONFIG.contact.email}
-            <br />
-            {SITE_CONFIG.contact.phone}
-          </p>
-        </div>
-        <p className="mt-6 text-xs font-bold uppercase tracking-widest text-tertiary">Temario</p>
-        <h1 className="mt-1 text-3xl font-extrabold leading-tight">{curso.name}</h1>
-        {curso.objective && <p className="mt-3 text-justify text-base leading-relaxed text-tertiary">{curso.objective}</p>}
-      </header>
-
-      <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
-        {datos.map(([k, v]) => (
-          <div key={k}>
-            <dt className="text-[11px] font-bold uppercase tracking-widest text-tertiary">{k}</dt>
-            <dd className="font-bold">{v}</dd>
+      <article className="hoja-temario mx-auto max-w-4xl overflow-hidden rounded-sm bg-white shadow-xl print:max-w-none print:rounded-none print:shadow-none">
+        <header className="relative overflow-hidden bg-primary px-7 pt-7 pb-9 text-white sm:px-12 sm:pt-9 sm:pb-11">
+          <div aria-hidden className="pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full border-[28px] border-white/5" />
+          <div aria-hidden className="pointer-events-none absolute -right-4 -bottom-32 h-64 w-64 rounded-full border-[22px] border-secondary/15" />
+          <div className="relative flex items-center justify-between gap-6">
+            <Image src="/images/logo-diapsa.webp" alt="Grupo DIAPSA" width={160} height={48} className="h-10 w-auto sm:h-11" />
+            <p className="shrink-0 rounded-full border border-white/25 px-4 py-1.5 text-[11px] font-bold tracking-[0.2em] uppercase">
+              Temario{formato && <span className="hidden sm:inline"> · {formato.nombre}</span>}
+            </p>
           </div>
-        ))}
-      </dl>
+          <h1 className="relative mt-9 max-w-2xl text-3xl leading-tight font-extrabold sm:text-4xl">{curso.name}</h1>
+          <div aria-hidden className="relative mt-5 h-1 w-16 bg-secondary" />
+          {curso.objective && <p className="relative mt-5 max-w-2xl text-base leading-relaxed text-white/85">{curso.objective}</p>}
+        </header>
 
-      {curso.description && (
-        <section className="mt-8">
-          <h2 className="text-lg font-extrabold">De qué se trata</h2>
-          <p className="mt-2 text-justify text-sm leading-relaxed text-tertiary">{curso.description}</p>
-        </section>
-      )}
-
-      {temario.length > 0 && (
-        <section className="mt-8">
-          <h2 className="text-lg font-extrabold">Contenido</h2>
-          <ol className="mt-3 space-y-2">
-            {temario.map((t, i) => (
-              <li key={`${i}-${t}`} className="flex gap-3 text-sm leading-relaxed">
-                <span className="w-6 shrink-0 font-mono font-bold text-secondary">{String(i + 1).padStart(2, "0")}</span>
-                <span>{t}</span>
-              </li>
+        {datos.length > 0 && (
+          <dl className="grid grid-cols-2 bg-slate-50 sm:grid-cols-3">
+            {datos.map(([k, v]) => (
+              <div key={k} className="border-r border-b border-slate-200 px-7 py-4 sm:px-8">
+                <dt className="text-[11px] font-bold tracking-widest text-tertiary uppercase">{k}</dt>
+                <dd className="mt-0.5 font-bold">{v}</dd>
+              </div>
             ))}
-          </ol>
-        </section>
-      )}
+          </dl>
+        )}
 
-      {aprenderas.length > 0 && (
-        <section className="mt-8">
-          <h2 className="text-lg font-extrabold">Qué vas a aprender</h2>
-          <ul className="mt-3 space-y-1.5">
-            {aprenderas.map((a) => (
-              <li key={a} className="flex gap-2 text-sm leading-relaxed">
-                <span className="text-secondary">✓</span>
-                <span>{a}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {curso.methodology && (
-        <section className="mt-8">
-          <h2 className="text-lg font-extrabold">Cómo se imparte</h2>
-          <p className="mt-2 text-justify text-sm leading-relaxed text-tertiary">{curso.methodology}</p>
-        </section>
-      )}
-
-      {(requisitos.length > 0 || curso.certification) && (
-        <section className="mt-8">
-          <h2 className="text-lg font-extrabold">Requisitos y certificación</h2>
-          {requisitos.length > 0 && (
-            <ul className="mt-2 space-y-1.5">
-              {requisitos.map((r) => (
-                <li key={r} className="flex gap-2 text-sm leading-relaxed">
-                  <span className="text-secondary">✓</span>
-                  <span>{r}</span>
-                </li>
-              ))}
-            </ul>
+        <div className="space-y-10 px-7 py-9 sm:px-12 sm:py-11">
+          {grupos.length > 0 && (
+            <section className="no-partir">
+              <h2 className={TITULO}>{grupos.length > 1 ? "Próximas fechas" : "Próxima fecha"}</h2>
+              <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+                {grupos.map((g) => (
+                  <li key={`${g.inicio}-${g.nivel ?? ""}`} className="rounded-sm border-l-4 border-secondary bg-primary px-5 py-4 text-white">
+                    {g.nivel && <p className="text-[11px] font-bold tracking-widest text-secondary uppercase">{g.nivel}</p>}
+                    <p className="text-lg leading-snug font-extrabold">{fechaGrupo(g)}</p>
+                    <p className="mt-0.5 text-sm text-white/80">{[g.horario, g.modalidad, g.sede].filter(Boolean).join(" · ")}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
           )}
-          {curso.certification && <p className="mt-2 text-justify text-sm leading-relaxed text-tertiary">{curso.certification}</p>}
-        </section>
-      )}
 
-      <footer className="mt-10 border-t border-gray-200 pt-4 text-xs leading-relaxed text-tertiary">
-        Grupo DIAPSA · {SITE_CONFIG.contact.email} · {SITE_CONFIG.contact.phone} · {SITE_CONFIG.baseUrl}/cursos/{curso.slug}
-        <br />
-        Fechas, costo e inscripción: escríbenos o pide el curso para tu equipo en tu planta.
-      </footer>
+          {curso.description && (
+            <section className="no-partir">
+              <h2 className={TITULO}>De qué se trata</h2>
+              <p className="mt-3 text-justify leading-relaxed text-slate-700">{curso.description}</p>
+            </section>
+          )}
+
+          {temario.length > 0 && (
+            <section>
+              <h2 className={TITULO}>Contenido</h2>
+              <ol className="mt-3 grid gap-3 sm:grid-cols-2">
+                {temario.map((t, i) => (
+                  <li key={`${i}-${t.titulo}`} className="no-partir flex gap-4 rounded-sm border border-slate-200 bg-slate-50 px-5 py-4">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-extrabold text-secondary">{i + 1}</span>
+                    <div>
+                      <h3 className="leading-snug font-bold">{t.titulo}</h3>
+                      {t.detalle && <p className="mt-1 text-sm leading-relaxed text-slate-600">{t.detalle}</p>}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
+
+          {(aprenderas.length > 0 || podras.length > 0) && (
+            <div className="grid gap-8 sm:grid-cols-2">
+              {[
+                { titulo: "Qué vas a aprender", items: aprenderas },
+                { titulo: "Al terminar podrás", items: podras },
+              ]
+                .filter((b) => b.items.length > 0)
+                .map((b) => (
+                  <section key={b.titulo} className="no-partir">
+                    <h2 className={TITULO}>{b.titulo}</h2>
+                    <ul className="mt-3 space-y-2.5">
+                      {b.items.map((a) => (
+                        <li key={a} className="flex gap-3 text-sm leading-relaxed text-slate-700">
+                          <span aria-hidden className="mt-[0.45rem] h-2 w-2 shrink-0 rounded-full bg-secondary" />
+                          <span>{a}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+            </div>
+          )}
+
+          {curso.methodology && (
+            <section className="no-partir">
+              <h2 className={TITULO}>Cómo se imparte</h2>
+              <p className="mt-3 text-justify leading-relaxed text-slate-700">{curso.methodology}</p>
+            </section>
+          )}
+
+          {(requisitos.length > 0 || curso.certification) && (
+            <section className="no-partir rounded-sm border border-slate-200 px-5 py-5">
+              <h2 className={TITULO}>Requisitos y certificación</h2>
+              {requisitos.length > 0 && (
+                <ul className="mt-3 space-y-2">
+                  {requisitos.map((r) => (
+                    <li key={r} className="flex gap-3 text-sm leading-relaxed text-slate-700">
+                      <span aria-hidden className="mt-[0.45rem] h-2 w-2 shrink-0 rounded-full bg-secondary" />
+                      <span>{r}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {curso.certification && <p className="mt-3 text-sm leading-relaxed text-slate-700">{curso.certification}</p>}
+            </section>
+          )}
+        </div>
+
+        <footer className="no-partir bg-primary px-7 py-7 text-white sm:px-12">
+          <div className="flex flex-wrap items-end justify-between gap-5">
+            <div>
+              <p className="text-xl font-extrabold">Aparta tu lugar o pídelo para tu equipo</p>
+              <p className="mt-1 text-sm text-white/80">Fechas, costo e inscripción, o el curso en tu planta.</p>
+            </div>
+            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="rounded-xs bg-secondary px-5 py-2.5 font-bold text-primary transition-colors hover:bg-white print:hidden">
+              Escribir por WhatsApp
+            </a>
+          </div>
+          <p className="mt-5 border-t border-white/15 pt-4 text-sm leading-relaxed text-white/85">
+            <span className="font-bold text-white">{SITE_CONFIG.contact.phone}</span> · {SITE_CONFIG.contact.email} · {SITE_CONFIG.baseUrl.replace(/^https?:\/\//, "")}/cursos/{curso.slug}
+          </p>
+        </footer>
+      </article>
     </main>
   );
 }
