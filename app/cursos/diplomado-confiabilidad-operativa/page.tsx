@@ -3,6 +3,7 @@ import Link from "next/link";
 import dip from "@/data/diplomado.json";
 import Antetitulo from "@/components/atoms/Antetitulo";
 import DescargaBrochure from "@/components/organisms/DescargaBrochure";
+import DescargaRecurso from "@/components/organisms/DescargaRecurso";
 import ContactForm from "@/components/organisms/ContactForm";
 import CarruselFotos from "@/components/molecules/CarruselFotos";
 import ClientesLogos from "@/components/organisms/ClientesLogos";
@@ -15,6 +16,7 @@ import { muestraFotos } from "@/lib/cursos";
 import { AZUL_CLARO_DIPLOMADO, FONDO_DIPLOMADO, PIE_DIPLOMADO } from "@/lib/diplomado-estilo";
 import { DATOS_DIPLOMADO, ESPECIALIDADES_CLAUSTRO, NUM_ESPECIALISTAS, NUM_PAISES, PAISES_DIPLOMADO, RESUMEN_DIPLOMADO } from "@/lib/diplomado";
 import { FAQ_DIPLOMADO } from "@/lib/diplomado-faq";
+import { leadMagnet } from "@/lib/lead-magnets";
 
 /*
  * Toda la página con la identidad del brochure (Emiliano, 2026-09-28): el
@@ -54,6 +56,8 @@ const RETICULA = {
 };
 
 export default function DiplomadoPage() {
+  // El brochure por correo (data/lead-magnets.json). Apagado, queda la descarga directa.
+  const brochure = leadMagnet("brochure-diplomado-2027");
   return (
     <main>
       <JsonLd data={createCourseSchema({ name: dip.nombre, description: RESUMEN_DIPLOMADO, url: URL, courseModes: ["Online"], duration: 60 })} />
@@ -86,9 +90,13 @@ export default function DiplomadoPage() {
           <div className="rounded-sm bg-white/10 p-6 ring-1 ring-white/20 backdrop-blur-sm lg:p-8">
             <p className="text-[11px] font-bold uppercase tracking-widest" style={{ color: AZUL_CLARO_DIPLOMADO }}>Brochure</p>
             <p className="mt-2 text-2xl font-extrabold leading-snug">Descarga el programa completo</p>
-            <p className="mt-2 text-justify text-sm leading-relaxed text-white/70">Temario por sesión, especialistas, requisitos y formas de inscripción. Déjanos tus datos y lo descargas en ese momento.</p>
+            <p className="mt-2 text-justify text-sm leading-relaxed text-white/70">Temario por sesión, especialistas, requisitos y formas de inscripción. {brochure ? "Déjanos tus datos y te lo mandamos a tu correo." : "Déjanos tus datos y lo descargas en ese momento."}</p>
             <div className="mt-5">
-              <DescargaBrochure curso={dip.nombre} archivo={dip.brochure} oscuro diplomado />
+              {brochure ? (
+                <DescargaRecurso recurso={brochure} interes={dip.nombre} variante="formulario" tono="diplomado" />
+              ) : (
+                <DescargaBrochure curso={dip.nombre} archivo={dip.brochure} oscuro diplomado />
+              )}
             </div>
           </div>
         </div>
