@@ -21,6 +21,8 @@ const FOTOS: Record<string, string> = {
   "vibraciones-mecanicas": "/images/gallery/campo/vibracion-analista-motor.webp",
   "alineacion-balanceo": "/images/servicios/alineacion-balanceo/campo-analista-tablet.webp",
   "termografia-infrarroja": "/images/servicios/termografia-infrarroja/termograma-subestacion.jpg",
+  // Faltaba, y la tarjeta salía en blanco en la portada (2026-12-18).
+  "termografia-con-drones": "/images/servicios/termografia-con-drones/dron-parque-solar.webp",
   "calidad-de-energia": "/images/servicios/estudios-electricos/campo-analista-tablero.webp",
   "diagnostico-de-maquinaria": "/images/servicios/medicion-bomba-planta.webp",
   "analisis-de-ultrasonido": "/images/servicios/analisis-de-ultrasonido/acustica-en-planta.webp",
