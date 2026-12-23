@@ -1,11 +1,13 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useContactForm } from "@/lib/hooks/useContactForm";
 import { sanitizeContactFormData } from "@/lib/utils/sanitizeFormData";
 import { SITE_CONFIG } from "@/lib/constants";
-import { fechaConNivel, type Grupo } from "@/lib/cursos";
+import { fechaConNivel, fechaGrupo, type Grupo } from "@/lib/cursos";
+import LugaresGrupo from "@/components/molecules/LugaresGrupo";
+import BarraCurso from "./BarraCurso";
 import type { ContactFormData } from "@/types/contact";
 
 /**
@@ -21,6 +23,11 @@ import type { ContactFormData } from "@/types/contact";
  * no tiene fecha, el mismo formulario anota en la lista de espera o pide
  * cotización para un grupo cerrado en planta. En el CRM entra con la
  * etiqueta "[Inscripción]", "[Lista de espera]" o "[Grupo cerrado]".
+ *
+ * 2026-12-23: las tarjetas de "Próximos grupos" parecían botones y no hacían
+ * nada, y la fecha se volvía a elegir en otra lista abajo (Clarity: clics sin
+ * respuesta en esta ficha). Ahora las tarjetas son la lista para elegir, y la
+ * barra de celular muestra la fecha elegida.
  */
 
 type Props = { slug: string; nombre: string; grupos: Grupo[] };
@@ -33,6 +40,23 @@ const PERSONAS = [
 
 const campo =
   "w-full rounded-sm border border-gray-200 bg-gray-100 px-3 py-2.5 text-sm text-gray-900 outline-none transition-all placeholder:text-gray-500 focus:border-transparent focus:bg-white focus:ring-2 focus:ring-secondary";
+
+const claveGrupo = (g: Grupo) => `${g.inicio}-${g.nivel ?? ""}`;
+
+/** Lo que dice la tarjeta de un grupo, se pueda elegir o no. */
+function DatosGrupo({ g }: { g: Grupo }) {
+  const detalle = [g.horario, g.modalidad, g.sede, g.duracion].filter(Boolean).join(" · ");
+  const extra = [g.cupo, g.precio].filter(Boolean).join(" · ");
+  return (
+    <span className="block min-w-0 flex-1">
+      <span className="block font-extrabold text-primary">{fechaGrupo(g)}</span>
+      {g.nivel && <span className="block text-xs font-bold uppercase tracking-widest text-primary">{g.nivel}</span>}
+      {detalle && <span className="mt-0.5 block text-sm text-tertiary">{detalle}</span>}
+      {extra && <span className="mt-1 block text-xs font-bold text-primary">{extra}</span>}
+      <LugaresGrupo grupo={g} />
+    </span>
+  );
+}
 
 /** Archivo .ics con el grupo, para guardar la fecha en el calendario. */
 function archivoCalendario(nombre: string, slug: string, g: Grupo): string {
@@ -70,6 +94,15 @@ export default function InscripcionCurso({ slug, nombre, grupos }: Props) {
   const [acepta, setAcepta] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [listo, setListo] = useState(false);
+  const panel = useRef<HTMLDivElement>(null);
+
+  // Al enviar desaparece el formulario con sus fechas, que en celular mide más
+  // que la pantalla: sin esto la confirmación podía quedar fuera de la vista.
+  useEffect(() => {
+    if (!listo) return;
+    panel.current?.focus({ preventScroll: true });
+    panel.current?.scrollIntoView({ block: "center" });
+  }, [listo]);
 
   const g = conFecha ? grupos[grupo] : null;
   const fecha = g ? fechaConNivel(g) : "";
@@ -119,9 +152,15 @@ export default function InscripcionCurso({ slug, nombre, grupos }: Props) {
   if (listo) {
     const primerNombre = datos.name.trim().split(/\s+/)[0];
     return (
-      <div className="mt-5 rounded-sm bg-primary p-4 text-white" role="status">
+      <div ref={panel} tabIndex={-1} className="rounded-sm bg-primary p-4 text-white outline-none" role="status">
         <p className="text-[11px] font-bold uppercase tracking-widest text-secondary">{cerrado ? "Cotización en camino" : conFecha ? "Lugar apartado" : "Anotado"}</p>
         <p className="mt-1 text-lg font-extrabold leading-snug">Listo, {primerNombre}.</p>
+        {g && !cerrado && (
+          <p className="mt-2 border-l-4 border-secondary pl-3 text-sm font-bold leading-snug">
+            {fecha}
+            {g.horario && <span className="block font-normal text-white/85">{g.horario}</span>}
+          </p>
+        )}
         <p className="mt-2 text-justify text-sm leading-relaxed text-white/85">
           {cerrado
             ? "Hoy mismo te contactamos para armar la propuesta del grupo: fechas, sede y costo por persona."
@@ -147,19 +186,37 @@ export default function InscripcionCurso({ slug, nombre, grupos }: Props) {
   }
 
   return (
-    <form onSubmit={enviar} noValidate className="mt-4">
+    <form onSubmit={enviar} noValidate>
       {grupos.length > 1 && (
-        <fieldset className="mb-3">
-          <legend className="text-xs font-bold text-primary">¿A qué grupo?</legend>
-          <div className="mt-1.5 flex flex-col gap-1.5">
+        <fieldset className="mb-4">
+          <legend className="text-[11px] font-bold uppercase tracking-widest text-secondary">Próximos grupos</legend>
+          <p className="mt-1 text-sm text-tertiary">Toca la fecha que te acomoda.</p>
+          <div className="mt-3 space-y-3">
             {grupos.map((x, i) => (
-              <label key={x.inicio} className={`flex cursor-pointer items-center gap-2 rounded-sm px-3 py-2 text-sm ring-1 ${i === grupo ? "bg-secondary/15 ring-secondary" : "bg-gray-50 ring-black/5"}`}>
-                <input type="radio" name="grupo" checked={i === grupo} onChange={() => setGrupo(i)} className="accent-[#fc9f01]" />
-                <span className="font-semibold text-primary">{fechaConNivel(x)}</span>
+              <label
+                key={claveGrupo(x)}
+                className={`flex cursor-pointer items-start gap-3 rounded-sm px-3 py-2.5 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary ${i === grupo ? "bg-secondary/15 ring-2 ring-secondary" : "bg-gray-50 ring-1 ring-black/10 hover:bg-secondary/5 hover:ring-secondary"}`}
+              >
+                <input type="radio" name="grupo" value={claveGrupo(x)} checked={i === grupo} onChange={() => setGrupo(i)} className="mt-1 h-4 w-4 shrink-0 accent-[#fc9f01] outline-none" />
+                <DatosGrupo g={x} />
               </label>
             ))}
           </div>
         </fieldset>
+      )}
+      {grupos.length === 1 && (
+        <div className="mb-4">
+          <p className="text-[11px] font-bold uppercase tracking-widest text-secondary">Próximo grupo</p>
+          <div className="mt-3 border-l-4 border-secondary pl-3">
+            <DatosGrupo g={grupos[0]} />
+          </div>
+        </div>
+      )}
+      {!conFecha && (
+        <div className="mb-4">
+          <p className="text-[11px] font-bold uppercase tracking-widest text-secondary">Próximos grupos</p>
+          <p className="mt-2 text-justify text-sm leading-relaxed text-tertiary">Aún no hay fecha publicada para el siguiente grupo. Déjanos tus datos y te avisamos cuando abra, o lo armamos para tu equipo en tu planta.</p>
+        </div>
       )}
       <label className="block text-xs font-bold text-primary">
         ¿Para cuántas personas?
@@ -197,6 +254,7 @@ export default function InscripcionCurso({ slug, nombre, grupos }: Props) {
       <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex w-full items-center justify-center rounded-xs border-2 border-primary px-5 py-2.5 font-bold text-primary transition-colors hover:bg-primary hover:text-white">
         Mejor pregunto por WhatsApp
       </a>
+      <BarraCurso texto={conFecha ? "Apartar mi lugar" : "Avisarme cuando haya fecha"} detalle={g ? fechaGrupo(g) : nombre} />
     </form>
   );
 }

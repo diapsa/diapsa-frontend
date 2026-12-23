@@ -2,15 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import Antetitulo from "../atoms/Antetitulo";
 import type { Course, CourseDetail } from "@/types/course";
-import LugaresGrupo from "@/components/molecules/LugaresGrupo";
-import { FORMATOS, TECNICAS, extraDe, fechaGrupo, galeriaDe, imagenDe, proximosGrupos } from "@/lib/cursos";
+import { FORMATOS, TECNICAS, extraDe, galeriaDe, imagenDe, proximosGrupos } from "@/lib/cursos";
 import GaleriaCampo from "./GaleriaCampo";
 import GuiasRelacionadas from "./GuiasRelacionadas";
 import ClientesLogos from "./ClientesLogos";
 import DescargarTemario from "./DescargarTemario";
 import DescargaRecurso from "./DescargaRecurso";
 import InscripcionCurso from "./InscripcionCurso";
-import BarraCurso from "./BarraCurso";
 import IconoMenu from "../atoms/IconoMenu";
 import JsonLd, { createFaqSchema } from "../atoms/JsonLd";
 import { faqsDe } from "@/lib/cursos-faq";
@@ -313,23 +311,7 @@ export default function CursoDetalle({ curso, relacionados }: Props) {
                 </div>
               )}
               <div className="p-5">
-                <p className="text-[11px] font-bold uppercase tracking-widest text-secondary">Próximos grupos</p>
-                {grupos.length > 0 ? (
-                  <ul className="mt-3 space-y-3">
-                    {grupos.map((g) => (
-                      <li key={`${g.inicio}-${g.nivel ?? ""}`} className="rounded-sm bg-gray-50 px-3 py-2.5 ring-1 ring-black/5">
-                        <p className="font-extrabold text-primary">{fechaGrupo(g)}</p>
-                        {g.nivel && <p className="text-xs font-bold uppercase tracking-widest text-secondary">{g.nivel}</p>}
-                        <p className="mt-0.5 text-sm text-tertiary">{[g.horario, g.modalidad, g.sede, g.duracion].filter(Boolean).join(" · ")}</p>
-                        {(g.cupo || g.precio) && <p className="mt-1 text-xs font-bold text-primary">{[g.cupo, g.precio].filter(Boolean).join(" · ")}</p>}
-                        <LugaresGrupo grupo={g} />
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="mt-2 text-justify text-sm leading-relaxed text-tertiary">Aún no hay fecha publicada para el siguiente grupo. Déjanos tus datos y te avisamos cuando abra, o lo armamos para tu equipo en tu planta.</p>
-                )}
-                {/* Inscripción corta, sin salir de la ficha (Emiliano, 2026-11-08) */}
+                {/* Fechas e inscripción corta, sin salir de la ficha (Emiliano, 2026-11-08); las fechas se eligen ahí mismo desde el 2026-12-23 */}
                 <InscripcionCurso slug={curso.slug} nombre={curso.name} grupos={grupos} />
                 <div className="mt-3">
                   {temarioPorCorreo ? (
@@ -341,7 +323,6 @@ export default function CursoDetalle({ curso, relacionados }: Props) {
               </div>
             </div>
           </aside>
-          <BarraCurso texto={grupos.length > 0 ? "Apartar mi lugar" : "Avisarme cuando haya fecha"} detalle={grupos.length > 0 ? fechaGrupo(grupos[0]) : curso.name} />
         </div>
       </section>
 

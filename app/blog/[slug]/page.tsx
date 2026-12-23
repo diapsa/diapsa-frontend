@@ -13,6 +13,9 @@ import TablaGuia from "@/components/organisms/TablaGuia";
 import { tablaDeGuia } from "@/lib/tablas-guias";
 import OfertaGuia from "@/components/organisms/OfertaGuia";
 import { ofertaDeGuia } from "@/lib/ofertas-guias";
+import AvisoCursoGuia from "@/components/organisms/AvisoCursoGuia";
+import { cursoDeGuia } from "@/lib/cursos-guias";
+import { sinMarca } from "@/lib/utils/sinMarca";
 import PageHeader from "@/components/organisms/PageHeader";
 import { esNoEncontrado, getStorageUrl } from "@/lib/api/config";
 import { getBlogBySlug, getBlogs } from "@/lib/api/posts";
@@ -47,7 +50,8 @@ export async function generateMetadata({
         const blog = await getBlogBySlug(slug);
 
         return {
-            title: blog.seo?.title || blog.title,
+            // La marca la agrega el layout; si el título del CMS ya la trae, se quita.
+            title: sinMarca(blog.seo?.title || blog.title),
             description: blog.seo?.description || blog.excerpt,
             alternates: { canonical: `${SITE_CONFIG.baseUrl}/blog/${slug}` },
             openGraph: {
@@ -133,8 +137,15 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
     // después la tabla, pegada a su encabezado, esté en la mitad que esté.
     const [antes, despues] = oferta ? partirAntesDelH2(preparedContent.content, 2) : [preparedContent.content, null];
     const conTabla = (parte: typeof antes) => (tabla && parte ? partirDespuesDelH2(parte, tabla.despuesDe, tabla.saltar) : [parte, null]);
-    const [antes1, antes2] = conTabla(antes);
-    const [despues1, despues2] = conTabla(despues);
+    // El próximo curso del tema va dos secciones después de la oferta, para no
+    // juntar dos anuncios; sin oferta, después de la tercera sección; si la
+    // guía es corta, al final (2026-12-23).
+    const curso = cursoDeGuia(slug);
+    const [inicio, resto] = curso && !despues ? partirAntesDelH2(antes, 4) : [antes, null];
+    const [medio, final] = curso && despues ? partirAntesDelH2(despues, 3) : [despues, resto];
+    const [antes1, antes2] = conTabla(inicio);
+    const [despues1, despues2] = conTabla(medio);
+    const [final1, final2] = conTabla(final);
     // Servicio de DIAPSA que ejecuta la técnica que explica el artículo.
     const servicioRelacionado = getServicioPorArticulo(slug);
     // Bloques técnicos dibujados en código (curva P-F, modos de falla,
@@ -187,6 +198,10 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                         {despues1 && <TiptapRenderer preparado={despues1} />}
                         {tabla && despues2 && <TablaGuia tabla={tabla} />}
                         {despues2 && <TiptapRenderer preparado={despues2} />}
+                        {curso && <AvisoCursoGuia curso={curso} />}
+                        {final1 && <TiptapRenderer preparado={final1} />}
+                        {tabla && final2 && <TablaGuia tabla={tabla} />}
+                        {final2 && <TiptapRenderer preparado={final2} />}
                     </section>
 
                     {guia && <ComplementosGuia guia={guia} />}
