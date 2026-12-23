@@ -46,9 +46,29 @@ export default function EscenaDolor({ modo, inicio = 0, poster }: Props) {
     setChica(mq.matches);
   }, [poster]);
 
+  // Con póster (la portada), la escena espera a que la persona se mueva en
+  // la página: hasta entonces se ve el póster. PageSpeed (2026-12-09) daba
+  // 3570 ms de bloqueo en escritorio y casi todo era esta escena, que se
+  // montaba sola a los 2.5 s y dibujaba cada cuadro en el procesador. Si el
+  // navegador dibuja WebGL por software (sin tarjeta de video), la escena no
+  // se monta y se queda el póster: ahí cada cuadro congela la página.
+  const conPoster = !!poster;
+  const [lista, setLista] = useState(!conPoster);
+  useEffect(() => {
+    if (!conPoster || chica !== false) return;
+    const eventos = ["pointermove", "pointerdown", "keydown", "wheel", "touchstart", "scroll"] as const;
+    const quitar = () => eventos.forEach((e) => window.removeEventListener(e, activar));
+    function activar() {
+      quitar();
+      if (!webglPorSoftware()) setLista(true);
+    }
+    eventos.forEach((e) => window.addEventListener(e, activar, { passive: true }));
+    return quitar;
+  }, [conPoster, chica]);
+
   useEffect(() => {
     const root = cuadro.current;
-    if (!root || chica !== false) return;
+    if (!root || chica !== false || !lista) return;
     let cancelado = false;
     let iniciada = false;
 
@@ -102,7 +122,7 @@ export default function EscenaDolor({ modo, inicio = 0, poster }: Props) {
       escena.current?.();
       escena.current = null;
     };
-  }, [chica]);
+  }, [chica, lista]);
 
   // Cambio de pestaña: la escena ya montada cambia de historia; si todavía
   // no carga, arrancará con el modo que tenga en ese momento.
@@ -113,13 +133,13 @@ export default function EscenaDolor({ modo, inicio = 0, poster }: Props) {
 
   if (poster && chica !== false) {
     return (
-      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] shadow-2xl ring-1 ring-white/10">
-        <Image src={poster.src} alt={poster.alt} fill sizes="100vw" priority className="object-cover" />
+      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[14px] shadow-2xl ring-1 ring-white/10">
+        <Image src={poster.src} alt={poster.alt} fill sizes={TAMANOS_POSTER} priority className="object-cover" />
       </div>
     );
   }
 
-  return (
+  const lienzo = (
     <div
       ref={cuadro}
       className="w-full"
@@ -132,4 +152,40 @@ export default function EscenaDolor({ modo, inicio = 0, poster }: Props) {
       aria-label={ETIQUETAS[modo]}
     />
   );
+  if (!poster) return lienzo;
+
+  // Escritorio con póster: el póster tapa el lienzo hasta que la escena se
+  // monta y entonces se desvanece. Mismo src y sizes que arriba, así el
+  // navegador reutiliza la imagen que ya bajó.
+  return (
+    <div className="relative w-full">
+      {lienzo}
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 overflow-hidden rounded-[14px] shadow-2xl ring-1 ring-white/10 transition-opacity duration-700 ${
+          montada ? "pointer-events-none opacity-0" : "opacity-100"
+        }`}
+      >
+        <Image src={poster.src} alt="" fill sizes={TAMANOS_POSTER} priority className="object-cover" />
+      </div>
+    </div>
+  );
+}
+
+const TAMANOS_POSTER = "(min-width: 1024px) 50vw, 100vw";
+
+/** true si WebGL no tiene tarjeta de video detrás (o no hay WebGL). */
+function webglPorSoftware(): boolean {
+  try {
+    const c = document.createElement("canvas");
+    // Con esta opción el navegador niega el contexto si dibujaría por software.
+    const gl = c.getContext("webgl", { failIfMajorPerformanceCaveat: true });
+    if (!gl) return true;
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    const nombre = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(nombre);
+  } catch {
+    return true;
+  }
 }

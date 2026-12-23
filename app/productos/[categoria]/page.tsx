@@ -5,7 +5,7 @@
 
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
-import { CATEGORIA_TERMOGRAFIA } from '@/lib/productos-locales';
+import { esCategoriaLocal } from '@/lib/productos-locales';
 import { getBrands, getCategoryBySlug, getSeries } from '@/lib/api/categories';
 import { esNoEncontrado, getStorageUrl } from '@/lib/api/config';
 import { getProducts } from '@/lib/api/products';
@@ -108,8 +108,8 @@ async function getCategoryPageData(categoria: string) {
 export default async function CategoryPage({ params }: CategoryPageProps) {
     const { categoria } = await params;
 
-    // Las cámaras termográficas no están en el CMS: se ven en el catálogo general, filtradas
-    if (categoria === CATEGORIA_TERMOGRAFIA.slug) {
+    // Las cámaras termográficas de mano y las fijas no están en el CMS: se ven en el catálogo general, filtradas
+    if (esCategoriaLocal(categoria)) {
         redirect(`/productos?categoria=${categoria}`);
     }
 

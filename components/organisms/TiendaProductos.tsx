@@ -34,7 +34,7 @@ const FONDO_MARCA: Record<string, string> = {
 };
 const FONDO_DIAPSA = "linear-gradient(120deg, #001526 0%, #002e46 50%, #0a4a78 100%)";
 const LINEA_MARCA: Record<string, string> = {
-  hikmicro: "Cámaras termográficas de mano para inspección eléctrica, mecánica y de proceso.",
+  hikmicro: "Cámaras termográficas fijas y de mano para inspección eléctrica, mecánica y de proceso.",
   hertzinno: "Cámaras acústicas de mano y fijas para fugas de gas y aire y descargas eléctricas.",
   "kcf-technologies": "Sensores de vibración inalámbricos y estaciones base para monitoreo en línea.",
 };
@@ -46,7 +46,7 @@ const RESOLUCIONES = [
 ];
 const TEMPERATURAS = [
   { id: "normal", nombre: "Hasta 650 °C", prueba: (t: number) => t <= 650 },
-  { id: "alta", nombre: "Alta temperatura, 2000 °C o más", prueba: (t: number) => t >= 2000 },
+  { id: "alta", nombre: "Alta temperatura, más de 650 °C", prueba: (t: number) => t > 650 },
 ];
 
 // La URL solo se lee en el navegador; en el servidor el catálogo sale completo.
@@ -147,7 +147,7 @@ export default function TiendaProductos({ productos, marcas }: Props) {
   }, [productos]);
 
   const series = useMemo(() => {
-    const nombres = [...new Set(productos.map((p) => p.serie).filter((s): s is string => !!s))];
+    const nombres = [...new Set(productos.filter((p) => p.category?.slug !== "camaras-acusticas").map((p) => p.serie).filter((s): s is string => !!s))];
     return nombres.map((s) => [s, cuenta(productos.filter((p) => p.serie === s))] as const);
   }, [productos]);
 

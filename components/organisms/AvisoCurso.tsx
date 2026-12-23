@@ -17,10 +17,12 @@ import { fechaGrupo, proximosGrupos } from "@/lib/cursos";
 
 const SLUG = "termografia-infrarroja-curso-de-certificacion";
 const TITULO = "Termografía Infrarroja, Categoría I";
-const RETRASO = 6000;
+// Alto aproximado de la ficha: sale cuando ya cabe completa debajo del hero.
+const ALTO_FICHA = 320;
 
 export default function AvisoCurso() {
     const [abierto, setAbierto] = useState(false);
+    const [cerrado, setCerrado] = useState(false);
     const grupo = proximosGrupos(SLUG)[0];
     // La clave lleva la fecha del grupo: quien cerró el aviso de un grupo
     // anterior vuelve a ver el del siguiente.
@@ -33,12 +35,29 @@ export default function AvisoCurso() {
         } catch {
             // sin acceso al almacenamiento: se muestra igual
         }
-        const id = window.setTimeout(() => setAbierto(true), RETRASO);
-        return () => window.clearTimeout(id);
+        // 2026-12-21: antes salía a los 6 segundos, encima del hero, y tapaba
+        // su primera pestaña. Ahora sale cuando el visitante ya bajó lo
+        // suficiente para que la ficha no toque el hero, y se guarda si regresa.
+        const revisar = () => {
+            const hero = document.getElementById("hero");
+            setAbierto(
+                hero
+                    ? hero.getBoundingClientRect().bottom < window.innerHeight - ALTO_FICHA
+                    : window.scrollY > window.innerHeight * 0.6,
+            );
+        };
+        const id = window.requestAnimationFrame(revisar);
+        window.addEventListener("scroll", revisar, { passive: true });
+        window.addEventListener("resize", revisar);
+        return () => {
+            window.cancelAnimationFrame(id);
+            window.removeEventListener("scroll", revisar);
+            window.removeEventListener("resize", revisar);
+        };
     }, [grupo, CLAVE]);
 
     const cerrar = () => {
-        setAbierto(false);
+        setCerrado(true);
         try {
             window.localStorage.setItem(CLAVE, "1");
         } catch {
@@ -46,7 +65,7 @@ export default function AvisoCurso() {
         }
     };
 
-    if (!abierto || !grupo) return null;
+    if (cerrado || !abierto || !grupo) return null;
 
     const fecha = fechaGrupo(grupo);
     const whatsapp = `https://wa.me/${SITE_CONFIG.contact.whatsapp}?text=${encodeURIComponent(

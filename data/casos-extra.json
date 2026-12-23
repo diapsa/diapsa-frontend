@@ -1,0 +1,151 @@
+{
+  "_nota": "Material de apoyo para ilustrar las fichas de los casos de éxito (2026-12-22, Emiliano: 'le falta a los ejemplos de casos de éxito estar más ilustrados'). El texto y las cifras principales de cada caso siguen saliendo del CMS; aquí va solo lo que el CMS no tiene: qué foto acompaña a cada etapa y, en el caso de generación de energía, las cifras por año y por área. Esas cifras vienen del texto original del caso (data/casos-exito.json, campo content) y de su gráfica original; los valores por año se leyeron de esa gráfica y cuadran con los porcentajes que el texto da para 2018 y 2022. La gráfica original no se usa porque trae el nombre de la planta. Las fotos son de trabajo de campo de DIAPSA ya publicadas en el sitio: ilustran la técnica, no la planta del caso.",
+  "casos": {
+    "vision-predictiva-y-ahorros-millonarios-en-industria-alimenticia": {
+      "fotosEtapas": [
+        {
+          "src": "/images/disciplinas/termografia.jpg",
+          "alt": "Cámara termográfica mostrando el termograma de un equipo en planta"
+        },
+        {
+          "src": "/images/diapsa-start/medicion-tableros.webp",
+          "alt": "Analistas revisando tableros eléctricos en una nave"
+        }
+      ]
+    },
+    "generadora-de-ciclo-combinado-y-el-impacto-del-monitoreo-predictivo-en-la-generacion-de-energia": {
+      "fotosEtapas": [
+        {
+          "src": "/images/servicios/medicion-bomba-planta.webp",
+          "alt": "Analista midiendo vibraciones en el motor de una bomba"
+        },
+        {
+          "src": "/images/disciplinas/vibraciones-img.jpg",
+          "alt": "Analista de DIAPSA revisando un ventilador en planta"
+        }
+      ],
+      "evolucion": {
+        "titulo": "Estado de los equipos monitoreados, año por año",
+        "nota": "En 2018, 20.1 % de las condiciones evaluadas estaba en alarma y 44.6 % dentro de parámetros normales. Para 2022 la alarma bajó a 1.5 % y lo normal subió a 75.9 %.",
+        "anios": [
+          {
+            "anio": 2018,
+            "alarma": 155,
+            "precaucion": 273,
+            "bueno": 344
+          },
+          {
+            "anio": 2019,
+            "alarma": 106,
+            "precaucion": 547,
+            "bueno": 337
+          },
+          {
+            "anio": 2020,
+            "alarma": 76,
+            "precaucion": 502,
+            "bueno": 367
+          },
+          {
+            "anio": 2021,
+            "alarma": 38,
+            "precaucion": 458,
+            "bueno": 584
+          },
+          {
+            "anio": 2022,
+            "alarma": 14,
+            "precaucion": 208,
+            "bueno": 700
+          },
+          {
+            "anio": 2023,
+            "alarma": 2,
+            "precaucion": 210,
+            "bueno": 880
+          },
+          {
+            "anio": 2024,
+            "alarma": 2,
+            "precaucion": 67,
+            "bueno": 310
+          }
+        ]
+      },
+      "antesDespues": [
+        {
+          "nombre": "Condiciones críticas (alarma)",
+          "antes": 155,
+          "despues": 2,
+          "desde": "2018",
+          "hasta": "2024"
+        },
+        {
+          "nombre": "Condiciones de precaución",
+          "antes": 273,
+          "despues": 67,
+          "desde": "2018",
+          "hasta": "2024"
+        }
+      ],
+      "areas": [
+        {
+          "nombre": "Unidad 1",
+          "dato": "Riesgo operativo",
+          "antes": "16 %",
+          "despues": "0 %"
+        },
+        {
+          "nombre": "Unidad 2",
+          "dato": "Riesgo operativo",
+          "antes": "20 %",
+          "despues": "2 %"
+        },
+        {
+          "nombre": "Aerocondensadores",
+          "dato": "Componentes en condición normal",
+          "despues": "91 %",
+          "detalle": "Sin condiciones críticas"
+        },
+        {
+          "nombre": "Sistema contra incendio",
+          "dato": "Componentes en operación segura en 2024",
+          "despues": "100 %"
+        }
+      ],
+      "valuacion": {
+        "texto": "El ahorro se estimó con un valor promedio por cada condición que no llegó a falla:",
+        "valores": [
+          {
+            "valor": "35,000 USD",
+            "texto": "por evento crítico evitado"
+          },
+          {
+            "valor": "3,500 USD",
+            "texto": "por condición de precaución atendida a tiempo"
+          }
+        ]
+      }
+    },
+    "diapsa-start-en-planta-de-tratamiento-de-agua-residual": {
+      "fotosEtapas": [
+        {
+          "src": "/images/diapsa-start/aula-capacitacion.webp",
+          "alt": "Capacitación en aula al personal de mantenimiento"
+        },
+        {
+          "src": "/images/diapsa-start/campo-registro.webp",
+          "alt": "Analistas levantando datos de un equipo en campo"
+        },
+        {
+          "src": "/images/diapsa-start/medicion-campo.webp",
+          "alt": "Analista midiendo en una línea de proceso"
+        },
+        {
+          "src": "/images/informe/pagina-1.png",
+          "alt": "Página de un informe integral de condición de DIAPSA"
+        }
+      ]
+    }
+  }
+}
