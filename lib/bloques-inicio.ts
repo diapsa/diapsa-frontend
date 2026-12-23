@@ -102,6 +102,14 @@ const ICONOS_CURSOS: Record<string, string> = {
   "Confiabilidad y gestión": "certificado",
 };
 
+/** Cursos de la portada con foto fija, en vez de la que les toca de la galería. */
+const FOTOS_CURSOS: Record<string, { src: string; alt: string }> = {
+  "talleres-de-aprendizaje-practico-de-termografia": {
+    src: "/images/diagnostico-situacional/termografia-tablero.webp",
+    alt: "Especialista revisando un tablero eléctrico con cámara termográfica",
+  },
+};
+
 /** Los dos frentes de monitoreo de condición, para su propia página. */
 export const APARTADOS_CONDICION: ApartadoBloque[] = [
   {
@@ -147,7 +155,7 @@ export const APARTADOS_CURSOS: ApartadoBloque[] = (menuCursos as { titulo: strin
           : c.label,
         texto: c.descripcion,
         href: c.href,
-        imagen: foto,
+        imagen: FOTOS_CURSOS[slugDe(c.href)] ?? foto,
       };
     }),
   }),
