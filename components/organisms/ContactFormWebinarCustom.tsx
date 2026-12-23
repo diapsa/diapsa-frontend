@@ -218,7 +218,6 @@ export default function ContactFormWebinarCustom({
       className={`space-y-6 ${className}`}
       noValidate
     >
-      {generalErrors.length > 0 && <FormErrors errors={generalErrors} />}
 
       {/* Webinar info */}
       {webinarTitle && (
@@ -362,6 +361,9 @@ export default function ContactFormWebinarCustom({
       />
 
       {/* Submit button */}
+      {/* El aviso va junto al botón: arriba quedaba fuera de la pantalla */}
+      {generalErrors.length > 0 && <FormErrors errors={generalErrors} />}
+
       <button
         type="submit"
         disabled={loading}

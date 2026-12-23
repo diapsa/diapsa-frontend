@@ -12,6 +12,10 @@ import type {
   ValidationErrors,
 } from '@/types/contact';
 
+/** Los únicos errores del CMS que los formularios enseñan junto a su campo. */
+const CAMPOS_CON_AVISO = ['name', 'email', 'phone'];
+const NO_SE_ENVIO = 'No pudimos enviar tu solicitud. Inténtalo de nuevo o escríbenos por WhatsApp.';
+
 interface UseContactFormResult {
   loading: boolean;
   success: boolean;
@@ -44,6 +48,7 @@ export function useContactForm(): UseContactFormResult {
             return prev - 1;
           } else {
             setRateLimitExceeded(false);
+            setErrors({});
             return null;
           }
         });
@@ -84,14 +89,12 @@ export function useContactForm(): UseContactFormResult {
 
       // Handle validation errors
       if (result.errors) {
-        // Si hay errores en custom_fields, mostrar mensaje genérico por seguridad
-        if (result.errors.custom_fields) {
-          setErrors({
-            general: ['Hubo un problema con algunos campos del formulario. Por favor, verifica tu información e intenta de nuevo.'],
-          });
-        } else {
-          setErrors(result.errors);
-        }
+        // Lo que no tiene un campo a la vista (custom_fields.*, form_type, utm...)
+        // se avisa con un mensaje general. Antes solo se guardaba y la persona
+        // creía que su solicitud había salido (2026-12-22).
+        const sinCampo = Object.keys(result.errors).some((k) => !CAMPOS_CON_AVISO.includes(k));
+        const visibles = Object.fromEntries(Object.entries(result.errors).filter(([k]) => CAMPOS_CON_AVISO.includes(k)));
+        setErrors(sinCampo || Object.keys(visibles).length === 0 ? { ...visibles, general: [NO_SE_ENVIO] } : visibles);
         return false;
       }
 
@@ -99,14 +102,17 @@ export function useContactForm(): UseContactFormResult {
       if (result.rateLimited) {
         setRateLimitExceeded(true);
         setRetryAfter(result.retryAfter || 60);
+        // Los formularios cortos no leen rateLimitExceeded: sin esto no avisaban nada
+        setErrors({ general: ['Recibimos muchas solicitudes seguidas. Espera un minuto e inténtalo de nuevo.'] });
         return false;
       }
 
+      setErrors({ general: [NO_SE_ENVIO] });
       return false;
     } catch (error) {
       console.error('Error submitting contact form:', error);
       setErrors({
-        general: ['Error al enviar el formulario. Por favor, intenta de nuevo.'],
+        general: [NO_SE_ENVIO],
       });
       return false;
     } finally {
@@ -128,7 +134,8 @@ export function useContactForm(): UseContactFormResult {
         if (!value.trim()) {
           return 'El nombre es obligatorio';
         }
-        if (!/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s.-]+$/.test(value)) {
+        // Igual que el CMS: cualquier letra, también la ü de Argüello o Güemes
+        if (!/^[\p{L}\s.-]+$/u.test(value)) {
           return 'El nombre solo puede contener letras, espacios, guiones y puntos';
         }
         if (value.length > 255) {
