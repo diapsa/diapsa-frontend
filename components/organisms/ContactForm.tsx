@@ -6,7 +6,8 @@
 "use client";
 
 import { useState, useRef, useEffect, FormEvent } from "react";
-import { CAMPO_POR_MOTIVO, MENSAJE_POR_MOTIVO, MOTIVOS, OPCIONES_POR_MOTIVO, interesDeRuta, type Motivo } from "@/lib/contacto-opciones";
+import { paraElCms, topeDeMensaje } from "@/lib/contacto-cms";
+import { MENSAJE_POR_MOTIVO, MOTIVOS, OPCIONES_POR_MOTIVO, interesDeRuta, type Motivo } from "@/lib/contacto-opciones";
 import { SITE_CONFIG } from "@/lib/constants";
 import Button from "@/components/atoms/Button";
 import { useContactForm } from "@/lib/hooks/useContactForm";
@@ -26,6 +27,10 @@ const PAIS_POR_DEFECTO = "México";
 const AREAS = ["Compras", "HSE / Seguridad y medio ambiente", "Compliance / Cumplimiento regulatorio", "Operación o mantenimiento", "Otra"];
 const PPCIEM = ["Sí, ya tenemos PPCIEM", "Lo estamos armando", "No tenemos", "No aplica: no somos del sector hidrocarburos"];
 const SERVICIO_GAS = "Detección de Gas";
+const perfilDeGas = (area: string, ppciem: string) => `[Área: ${area} · PPCIEM: ${ppciem}]`;
+const masLarga = (textos: string[]) => textos.reduce((a, b) => (b.length > a.length ? b : a));
+/** El perfil más largo posible: así el tope del mensaje no cambia al elegir. */
+const LARGO_PERFIL_GAS = perfilDeGas(masLarga(AREAS), masLarga(PPCIEM)).length;
 const WHATSAPP = `https://wa.me/${SITE_CONFIG.contact.whatsapp}?text=${encodeURIComponent("Hola, vengo del sitio de DIAPSA y quiero información.")}`;
 
 type Paso = "motivo" | "grupo" | "opcion" | "datos";
@@ -131,7 +136,7 @@ export default function ContactForm({ gas = false, curso }: Props) {
     setPaso("datos");
   };
   const atras = () => {
-    if (paso === "datos") setPaso(grupos.length === 0 ? "motivo" : intereses.length ? "opcion" : grupos.length === 1 ? "motivo" : "grupo");
+    if (paso === "datos") setPaso(grupos.length === 0 ? "motivo" : intereses.length && grupoActual ? "opcion" : grupos.length === 1 ? "motivo" : "grupo");
     else if (paso === "opcion") setPaso(grupos.length > 1 ? "grupo" : "motivo");
     else setPaso("motivo");
   };
@@ -198,6 +203,8 @@ export default function ContactForm({ gas = false, curso }: Props) {
     }
   };
 
+  const quitarError = (campo: string) => setFieldErrors((prev) => ({ ...prev, [campo]: "" }));
+
   // Handle blur - validate field
   const handleBlur = (field: string, value: string) => {
 
@@ -206,6 +213,9 @@ export default function ContactForm({ gas = false, curso }: Props) {
       setFieldErrors((prev) => ({ ...prev, [field]: error }));
     }
   };
+
+  const tope = topeDeMensaje(motivo, gas ? LARGO_PERFIL_GAS : 0);
+  const escritos = formData.custom_fields?.message?.length ?? 0;
 
   // Handle submit
   const handleSubmit = async (e: FormEvent) => {
@@ -228,6 +238,8 @@ export default function ContactForm({ gas = false, curso }: Props) {
     if (!aceptaPrivacidad) {
       newErrors.aceptaPrivacidad = "Debes aceptar el aviso de privacidad";
     }
+    // Al cambiar de motivo el tope puede bajar con el mensaje ya escrito
+    if (escritos > tope) newErrors.message = `Tu mensaje pasa del máximo: deja ${tope} caracteres o menos.`;
     if (gas && !perfil.area) newErrors.area = "Elige tu área";
     if (gas && !perfil.ppciem) newErrors.ppciem = "Dinos si ya tienen un PPCIEM";
 
@@ -236,26 +248,17 @@ export default function ContactForm({ gas = false, curso }: Props) {
       return;
     }
 
-    // Preparar datos para envío: las fichas marcadas van al campo del motivo
-    const campo = motivo ? CAMPO_POR_MOTIVO[motivo] : "";
+    // Preparar datos para envío: el motivo y las fichas, en la forma que el CMS
+    // acepta. En gas, el perfil va al inicio del mensaje; el CMS no tiene campo
+    // propio para él y rechazaba la solicitud completa.
     const dataToSubmit: ContactFormData = {
       ...formData,
-      custom_fields: {
-        ...formData.custom_fields,
-        coursesOfInterest: campo === "coursesOfInterest" ? intereses.join(", ") : " ",
-        servicesOfInterest: campo === "servicesOfInterest" ? intereses.join(", ") : " ",
-        ...(campo === "productsOfInterest" ? { productsOfInterest: intereses.join(", ") } : {}),
-        isProvider: motivo === "proveedor" ? "true" : "false",
-        // Gas: el perfil va en su propio campo y al inicio del mensaje, para
-        // que se vea aunque el panel solo muestre el mensaje.
-        ...(gas
-          ? {
-              area: perfil.area,
-              ppciem: perfil.ppciem,
-              message: `[Área: ${perfil.area} · PPCIEM: ${perfil.ppciem}] ${formData.custom_fields?.message ?? ""}`.trim(),
-            }
-          : {}),
-      }
+      ...paraElCms({
+        motivo,
+        intereses,
+        mensaje: formData.custom_fields?.message ?? "",
+        perfil: gas ? perfilDeGas(perfil.area, perfil.ppciem) : undefined,
+      }),
     };
 
     // Sanitizar y enviar
@@ -334,9 +337,6 @@ export default function ContactForm({ gas = false, curso }: Props) {
         {/* COLUMNA DERECHA - FORM */}
         <div className="w-full lg:flex-1 max-w-2xl">
           <form ref={formRef} onSubmit={handleSubmit} className="w-full space-y-4" noValidate>
-            {/* General errors */}
-            {generalErrors.length > 0 && <FormErrors errors={generalErrors} />}
-
             {/* Rate limit banner */}
             {retryAfter && retryAfter > 0 && (
               <RateLimitBanner attemptsRemaining={0} maxAttempts={5} />
@@ -530,7 +530,7 @@ export default function ContactForm({ gas = false, curso }: Props) {
                       id="area"
                       name="area"
                       value={perfil.area}
-                      onChange={(e) => setPerfil((p) => ({ ...p, area: e.target.value }))}
+                      onChange={(e) => { setPerfil((p) => ({ ...p, area: e.target.value })); quitarError("area"); }}
                       required
                       disabled={loading}
                       aria-label="Tu área"
@@ -543,7 +543,7 @@ export default function ContactForm({ gas = false, curso }: Props) {
                       id="ppciem"
                       name="ppciem"
                       value={perfil.ppciem}
-                      onChange={(e) => setPerfil((p) => ({ ...p, ppciem: e.target.value }))}
+                      onChange={(e) => { setPerfil((p) => ({ ...p, ppciem: e.target.value })); quitarError("ppciem"); }}
                       required
                       disabled={loading}
                       aria-label="¿Ya tienen un PPCIEM?"
@@ -566,10 +566,14 @@ export default function ContactForm({ gas = false, curso }: Props) {
                     value={formData.custom_fields?.message}
                     onChange={handleChange}
                     rows={3}
+                    maxLength={tope}
                     disabled={loading}
+                    aria-describedby={escritos ? "message-cuenta" : undefined}
                     className="w-full bg-white px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary focus:border-transparent outline-none transition-all resize-none text-gray-900 placeholder:text-gray-400"
                     placeholder={MENSAJE_POR_MOTIVO[motivo]}
                   />
+                  {escritos > 0 && <p id="message-cuenta" className="text-right text-xs text-white/60">{escritos} de {tope} caracteres</p>}
+                  {fieldErrors.message && <p className="mt-1 text-sm text-red-500" role="alert">{fieldErrors.message}</p>}
                 </div>
 
               </>
@@ -620,6 +624,9 @@ export default function ContactForm({ gas = false, curso }: Props) {
                 {fieldErrors.aceptaPrivacidad && (
                   <p className="text-sm text-red-500 mt-1">{fieldErrors.aceptaPrivacidad}</p>
                 )}
+
+                {/* El aviso va junto al botón: arriba quedaba fuera de la pantalla */}
+                {generalErrors.length > 0 && <FormErrors errors={generalErrors} />}
 
                 <Button
                   type="submit"

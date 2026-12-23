@@ -59,15 +59,6 @@ export const OPCIONES_POR_MOTIVO: Record<Motivo, GrupoOpciones[]> = {
   otro: [],
 };
 
-/** Nombre del campo del CRM en que viaja la selección de cada motivo. */
-export const CAMPO_POR_MOTIVO: Record<Motivo, string> = {
-  servicios: "servicesOfInterest",
-  equipos: "productsOfInterest",
-  cursos: "coursesOfInterest",
-  proveedor: "",
-  otro: "",
-};
-
 export const MENSAJE_POR_MOTIVO: Record<Motivo | "", string> = {
   "": "Cuéntanos cómo podemos ayudarte",
   servicios: "Qué equipos tienes, qué te preocupa y dónde está la planta",
