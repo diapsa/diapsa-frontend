@@ -1,14 +1,15 @@
 import CarruselBloque from "@/components/organisms/CarruselBloque";
-import { APARTADOS_CURSOS, APARTADOS_SERVICIOS, apartadosProductos } from "@/lib/bloques-inicio";
+import InicioCursos from "@/components/organisms/InicioCursos";
+import { APARTADOS_SERVICIOS, apartadosProductos, cursosPortada } from "@/lib/bloques-inicio";
 import { getStorageUrl } from "@/lib/api/config";
 import type { Product } from "@/types/product";
 
 /**
  * InicioBloques
- * "Lo que hacemos" en la portada: tres bloques, cada uno con sus apartados y
- * un carrusel de tarjetas con foto. Servicios (monitoreo de condición,
- * monitoreo continuo y más servicios), cursos (por técnica) y productos
- * (por categoría del CMS). Sustituye al navegador de 23 fichas con ícono,
+ * "Lo que hacemos" en la portada: tres bloques. Servicios (monitoreo de
+ * condición, monitoreo continuo y más servicios) y productos (por categoría
+ * del CMS) llevan sus apartados y un carrusel de tarjetas con foto; cursos
+ * (2026-12-21) es un carrusel de cursos con su fecha y un formulario corto. Sustituye al navegador de 23 fichas con ícono,
  * que resultó complejo.
  *
  * Productos viene del CMS; si la llamada falla o no hay productos, ese
@@ -18,7 +19,13 @@ import type { Product } from "@/types/product";
 // 2026-11-15: menos aire entre bloques y la versión compacta del carrusel
 // (Clarity: la portada se abre y no se lee; en celular cada bloque medía
 // unos 1100 px, estimado por sus clases, y los tres juntos eran la mitad de la página).
-export default function InicioBloques({ productos }: { productos: Product[] }) {
+type Props = {
+  productos: Product[];
+  /** Nombre de cada curso en el CMS, por slug, para que el formulario de cursos lo anote igual. */
+  nombresCursos?: Record<string, string>;
+};
+
+export default function InicioBloques({ productos, nombresCursos }: Props) {
   const bloqueProductos = apartadosProductos(productos, (ruta) => getStorageUrl(ruta) ?? ruta);
 
   return (
@@ -49,15 +56,7 @@ export default function InicioBloques({ productos }: { productos: Product[] }) {
             compacto
             fondo="/images/gallery/campo/vibracion-motor-grande.webp"
           />
-          <CarruselBloque
-            etiqueta="Cursos"
-            titulo={<>Formamos a <span className="text-secondary">tu gente</span></>}
-            texto="Formación técnica, talleres y certificaciones por técnica, y el diplomado en confiabilidad operativa."
-            apartados={APARTADOS_CURSOS}
-            href="/cursos"
-            compacto
-            fondo="/images/cursos/confiabilidad/confiabilidad-09.webp"
-          />
+          <InicioCursos cursos={cursosPortada()} nombres={nombresCursos} />
           {bloqueProductos.length > 0 && (
             <CarruselBloque
               etiqueta="Productos"

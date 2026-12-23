@@ -1,5 +1,5 @@
 {
-  "_nota": "Cámaras termográficas HIKMICRO que vende DIAPSA (series B, M, G y SP). No están en el CMS: se mezclan con los productos del CMS en /productos. Datos tomados de las fichas oficiales en inglés del Box de HIKMICRO (2026-09-28); las fichas están en public/fichas/hikmicro/.",
+  "_nota": "Cámaras termográficas HIKMICRO que vende DIAPSA (series B, M, G y SP). No están en el CMS: se mezclan con los productos del CMS en /productos. Datos tomados de las fichas oficiales en inglés del Box de HIKMICRO (2026-09-28); las fichas están en public/fichas/hikmicro/. 2026-12-21: se sumaron la cámara acústica AI76 (Serie AI, categoría Cámaras acústicas) y la cámara termográfica fija QF310 (Serie QF, categoría Cámaras térmicas fijas), con los datos de sus fichas oficiales; la categoría sale de la serie en lib/productos-locales.ts. En estas dos, pixeles, netd y temp_max van en 0 cuando no aplican. 2026-12-22: se sumaron seis cámaras fijas (QF610, TD2A, TD2A67H, TD2H67H1, QD610 y TD2C68E) y tres de mano con cuerpo distinto (BX20, Pocket2 y Mini3). Sus datos y fotos salen de la lista oficial de HIKMICRO 2026Q1 (sin precios) y la Pocket2 de su ficha; las que llevan datasheet vacío no tienen ficha en PDF todavía.",
   "productos": [
     {
       "id": "hikmicro-1",
@@ -2616,6 +2616,1303 @@
             {
               "label": "Protección",
               "value": "IP54",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hikmicro-24",
+      "slug": "hikmicro-ai76",
+      "model": "AI76",
+      "name": "Cámara acústica de mano",
+      "serie": "Serie AI",
+      "pixeles": 0,
+      "netd": 0,
+      "temp_max": 0,
+      "short_description": "Ve el sonido sobre la imagen: ubica fugas de aire comprimido y gases, y descargas parciales en equipo eléctrico, a una distancia de 0.3 a 150 m.",
+      "description": "Cámara de imagen acústica para detectar fugas de gas y descargas parciales. Con 136 micrófonos MEMS de bajo ruido y un ancho de banda ajustable de 0 a 96 kHz, ubica fugas de aire a presión en planta y descargas parciales en sistemas eléctricos, y muestra el resultado sobre la imagen de la cámara en una pantalla táctil de 4.3\". Estima en tiempo real el caudal, el costo y el nivel de la fuga, e identifica el tipo de descarga: corona, flotante, superficial o por partículas. El software Analyzer Acoustic analiza las imágenes y exporta reportes.",
+      "image": "/images/productos/hikmicro/ai76.webp",
+      "datasheet": "/fichas/hikmicro/ai76-ficha-tecnica.pdf",
+      "specifications": [
+        {
+          "group": "Imagen acústica",
+          "items": [
+            {
+              "label": "Micrófonos MEMS de bajo ruido",
+              "value": "136",
+              "unit": "",
+              "featured": true
+            },
+            {
+              "label": "Ancho de banda",
+              "value": "0 a 96 kHz",
+              "unit": "ajustable",
+              "featured": true
+            },
+            {
+              "label": "Distancia de detección",
+              "value": "0.3 a 150 m",
+              "unit": "",
+              "featured": true
+            },
+            {
+              "label": "Resolución de la imagen acústica",
+              "value": "800 × 480",
+              "unit": "px",
+              "featured": false
+            },
+            {
+              "label": "Campo de visión",
+              "value": "50.2° × 35.4°",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Cuadros por segundo",
+              "value": "25 fps",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Rango dinámico",
+              "value": "De menos de -15 dB a más de 120 dB",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Paletas acústicas",
+              "value": "8",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "Detección",
+          "items": [
+            {
+              "label": "Fuga mínima detectable",
+              "value": "0.0047 l/min a 6 bar desde 0.5 m; 0.0073 l/min a 5 bar desde 1 m",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Estimación de la fuga",
+              "value": "Caudal, costo y nivel, en tiempo real",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Tipos de descarga parcial",
+              "value": "Corona, flotante, superficial y por partículas",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Detección de descargas",
+              "value": "Automática, 50 / 60 Hz",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "Pantalla y almacenamiento",
+          "items": [
+            {
+              "label": "Pantalla",
+              "value": "4.3\" LCD táctil, 800 × 480",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Zoom digital",
+              "value": "1x a 16x continuo",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Almacenamiento",
+              "value": "Tarjeta SD de 64 GB: 18,000 imágenes o 60 horas de video",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Video",
+              "value": "MP4",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Notas",
+              "value": "De voz (hasta 60 s) y de texto",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "General",
+          "items": [
+            {
+              "label": "Wi-Fi",
+              "value": "Sí, 2.4 y 5 GHz",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Bluetooth",
+              "value": "4.1",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Conexiones",
+              "value": "USB tipo C y HDMI",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Batería",
+              "value": "2 h",
+              "unit": "aprox., intercambiable",
+              "featured": false
+            },
+            {
+              "label": "Peso",
+              "value": "1200 g",
+              "unit": "aprox.",
+              "featured": false
+            },
+            {
+              "label": "Protección",
+              "value": "IP54",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Prueba de caída",
+              "value": "1.2 m",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Temperatura de trabajo",
+              "value": "-20 a 50 °C",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Software",
+              "value": "Analyzer Acoustic, para análisis y reportes",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hikmicro-25",
+      "slug": "hikmicro-qf310",
+      "model": "QF310",
+      "name": "Cámara termográfica fija",
+      "serie": "Serie QF",
+      "pixeles": 110592,
+      "netd": 30,
+      "temp_max": 650,
+      "short_description": "Cámara fija y compacta que mide la temperatura de un equipo o proceso de forma continua, con alarmas y salida Modbus para integrarla al PLC o al sistema de la planta.",
+      "description": "Cámara termográfica de red, de caja, para medición continua de temperatura. Compacta, de bajo consumo y fácil de integrar: mide en tiempo real con hasta 21 reglas (puntos, áreas y una línea), marca el punto más caliente de la imagen y entrega los datos crudos por red o USB para análisis. Se comunica por Modbus TCP y RS-485, tiene entrada y salida de alarma, y viene con cinco opciones de lente, de 3 a 18 mm, según la distancia y el campo que haya que cubrir.",
+      "image": "/images/productos/hikmicro/qf310.webp",
+      "datasheet": "/fichas/hikmicro/qf310-ficha-tecnica.pdf",
+      "specifications": [
+        {
+          "group": "Imagen térmica",
+          "items": [
+            {
+              "label": "Resolución infrarroja",
+              "value": "384 × 288",
+              "unit": "px",
+              "featured": true
+            },
+            {
+              "label": "Sensibilidad térmica (NETD)",
+              "value": "≤ 30 mK",
+              "unit": "",
+              "featured": true
+            },
+            {
+              "label": "Detector",
+              "value": "Óxido de vanadio no refrigerado, 12 μm",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Rango espectral",
+              "value": "8 a 14 μm",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Cuadros por segundo",
+              "value": "50 fps",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Enfoque",
+              "value": "Fijo",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "Lentes disponibles",
+          "items": [
+            {
+              "label": "3 mm",
+              "value": "90.0° × 65.0°, desde 0.15 m",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "4 mm",
+              "value": "60.4° × 44.9°, desde 0.25 m",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "8 mm",
+              "value": "34.0° × 26.0°, desde 0.80 m",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "10 mm",
+              "value": "27.0° × 20.4°, desde 1.30 m",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "18 mm",
+              "value": "13.7° × 10.4°, desde 5.00 m",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "Medición",
+          "items": [
+            {
+              "label": "Rango de temperatura",
+              "value": "-20 a 150 °C y 0 a 650 °C",
+              "unit": "",
+              "featured": true
+            },
+            {
+              "label": "Precisión",
+              "value": "±2 °C o ±2 %",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Reglas de medición",
+              "value": "Hasta 21: puntos, áreas y una línea",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Captura radiométrica",
+              "value": "Sí",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Paletas de color",
+              "value": "18",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "Integración",
+          "items": [
+            {
+              "label": "Comunicación",
+              "value": "Ethernet RJ45, RS-485 y USB tipo C",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Protocolos",
+              "value": "Modbus TCP, Modbus RTU / ASCII, ONVIF, RTSP y HTTPS, entre otros",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Alarmas",
+              "value": "1 entrada y 1 salida con relevador",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Salida analógica",
+              "value": "CVBS",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Software",
+              "value": "HIKMICRO Studio",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "General",
+          "items": [
+            {
+              "label": "Alimentación",
+              "value": "12 V CC",
+              "unit": "máx. 3.2 W",
+              "featured": false
+            },
+            {
+              "label": "Temperatura de trabajo",
+              "value": "-20 a 60 °C",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Protección",
+              "value": "IP40",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Peso",
+              "value": "162 a 171 g",
+              "unit": "según el lente",
+              "featured": false
+            },
+            {
+              "label": "Dimensiones",
+              "value": "44.2 × 44.2 mm de sección y de 67.5 a 79.8 mm de largo",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Montaje",
+              "value": "M3",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hikmicro-26",
+      "slug": "hikmicro-qf610",
+      "model": "QF610",
+      "name": "Cámara termográfica fija",
+      "serie": "Serie QF",
+      "pixeles": 327680,
+      "netd": 0,
+      "temp_max": 650,
+      "short_description": "La versión de mayor resolución de la serie QF: más detalle para cubrir un área amplia o un equipo a más distancia con una sola cámara.",
+      "description": "Cámara termográfica fija, de caja, con enfoque fijo y 640 × 512 píxeles, para medir temperatura de forma continua. Se elige con uno de tres lentes, según la distancia y el campo que haya que cubrir, y se integra al PLC o al sistema de la planta por Modbus TCP o RS-485, con entrada y salida de alarma.",
+      "image": "/images/productos/hikmicro/qf610.webp",
+      "datasheet": "",
+      "specifications": [
+        {
+          "group": "Imagen térmica",
+          "items": [
+            {
+              "label": "Resolución infrarroja",
+              "value": "640 × 512",
+              "unit": "px",
+              "featured": true
+            },
+            {
+              "label": "Cuadros por segundo",
+              "value": "50 fps",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Enfoque",
+              "value": "Fijo",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "Lentes disponibles",
+          "items": [
+            {
+              "label": "5 mm",
+              "value": "90° × 70.1°",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "10 mm",
+              "value": "45.2° × 36.1°",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "18 mm",
+              "value": "24.2° × 19.4°",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "Medición",
+          "items": [
+            {
+              "label": "Rango de temperatura",
+              "value": "-20 a 650 °C",
+              "unit": "",
+              "featured": true
+            },
+            {
+              "label": "Precisión",
+              "value": "±2 °C o ±2 %",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "Integración",
+          "items": [
+            {
+              "label": "Protocolos",
+              "value": "Modbus TCP y RS-485",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Alarmas",
+              "value": "Entrada y salida",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "General",
+          "items": [
+            {
+              "label": "Alimentación",
+              "value": "10 a 30 V CC",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hikmicro-27",
+      "slug": "hikmicro-td2a",
+      "model": "TD2A37T y TD2A67T",
+      "name": "Cámara termográfica fija con autoenfoque",
+      "serie": "Serie TD",
+      "pixeles": 327680,
+      "netd": 0,
+      "temp_max": 550,
+      "short_description": "Enfoca sola: para cuando la distancia al equipo cambia o la cámara queda en un lugar difícil de alcanzar para ajustarla.",
+      "description": "Cámara termográfica fija, de caja, con enfoque automático. Viene en dos resoluciones, 384 × 288 (TD2A37T) y 640 × 512 (TD2A67T), cada una con lente de 15 o de 25 mm. Se comunica por Modbus TCP y RS-485, con entrada y salida de alarma.",
+      "image": "/images/productos/hikmicro/td2a.webp",
+      "datasheet": "",
+      "specifications": [
+        {
+          "group": "Imagen térmica",
+          "items": [
+            {
+              "label": "Resolución infrarroja",
+              "value": "384 × 288 o 640 × 512",
+              "unit": "px",
+              "featured": true
+            },
+            {
+              "label": "Cuadros por segundo",
+              "value": "50 fps",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Enfoque",
+              "value": "Automático",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "Lentes disponibles",
+          "items": [
+            {
+              "label": "TD2A37T, 15 mm",
+              "value": "25.3° × 18.9°",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "TD2A37T, 25 mm",
+              "value": "14.8° × 11.1°",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "TD2A67T, 15 mm",
+              "value": "41.9° × 33.4°",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "TD2A67T, 25 mm",
+              "value": "25° × 20°",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "Medición",
+          "items": [
+            {
+              "label": "Rango de temperatura",
+              "value": "-20 a 550 °C",
+              "unit": "",
+              "featured": true
+            },
+            {
+              "label": "Precisión",
+              "value": "±2 °C o ±2 %",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "Integración",
+          "items": [
+            {
+              "label": "Protocolos",
+              "value": "Modbus TCP y RS-485",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Alarmas",
+              "value": "Entrada y salida",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "General",
+          "items": [
+            {
+              "label": "Alimentación",
+              "value": "12 V CC",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hikmicro-28",
+      "slug": "hikmicro-td2a67h",
+      "model": "TD2A67H1 y TD2A67H2",
+      "name": "Cámara termográfica fija de alta temperatura",
+      "serie": "Serie TD",
+      "pixeles": 327680,
+      "netd": 0,
+      "temp_max": 1800,
+      "short_description": "Para procesos muy calientes: mide hasta 1800 °C de forma continua, con aviso cuando la temperatura se sale de rango.",
+      "description": "Cámara termográfica fija, de caja, para procesos de alta temperatura. La TD2A67H2 mide de 0 a 1000 °C con un campo muy abierto y autoenfoque; la TD2A67H1 mide de 0 a 1800 °C, con dos campos de visión a elegir. Las dos se comunican por Modbus TCP y RS-485 y tienen entrada y salida de alarma.",
+      "image": "/images/productos/hikmicro/td2a67h.webp",
+      "datasheet": "",
+      "specifications": [
+        {
+          "group": "Imagen térmica",
+          "items": [
+            {
+              "label": "Resolución infrarroja",
+              "value": "640 × 512",
+              "unit": "px",
+              "featured": true
+            },
+            {
+              "label": "Cuadros por segundo",
+              "value": "50 fps",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "Versiones",
+          "items": [
+            {
+              "label": "TD2A67H2",
+              "value": "0 a 1000 °C, 90° × 73.8°, autoenfoque",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "TD2A67H1, 15 mm",
+              "value": "0 a 1800 °C, 39.9° × 32.4°",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "TD2A67H1, 25 mm",
+              "value": "0 a 1800 °C, 24.9° × 19.9°",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "Medición",
+          "items": [
+            {
+              "label": "Rango de temperatura",
+              "value": "0 a 1000 °C o 0 a 1800 °C",
+              "unit": "",
+              "featured": true
+            },
+            {
+              "label": "Precisión",
+              "value": "±2 °C o ±2 %",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "Integración",
+          "items": [
+            {
+              "label": "Protocolos",
+              "value": "Modbus TCP y RS-485",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Alarmas",
+              "value": "Entrada y salida",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "General",
+          "items": [
+            {
+              "label": "Alimentación",
+              "value": "12 V CC",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hikmicro-29",
+      "slug": "hikmicro-td2h67h1",
+      "model": "TD2H67H1",
+      "name": "Cámara termográfica fija para zonas calientes",
+      "serie": "Serie TD",
+      "pixeles": 327680,
+      "netd": 0,
+      "temp_max": 1800,
+      "short_description": "Con carcasa resistente al calor y enfriamiento adicional trabaja en ambientes de hasta 200 °C, donde una cámara normal no aguanta.",
+      "description": "Cámara termográfica fija tipo bala con carcasa resistente al calor. Con su sistema adicional de enfriamiento, por aire o por líquido, trabaja en ambientes de 0 a 200 °C y mide de 0 a 1800 °C. Se elige con lente de 15 o de 25 mm y tiene entrada y salida de alarma.",
+      "image": "/images/productos/hikmicro/td2h67h1.webp",
+      "datasheet": "",
+      "specifications": [
+        {
+          "group": "Imagen térmica",
+          "items": [
+            {
+              "label": "Resolución infrarroja",
+              "value": "640 × 512",
+              "unit": "px",
+              "featured": true
+            }
+          ]
+        },
+        {
+          "group": "Lentes disponibles",
+          "items": [
+            {
+              "label": "15 mm",
+              "value": "39.9° × 32.4°",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "25 mm",
+              "value": "24.9° × 19.9°",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "Medición",
+          "items": [
+            {
+              "label": "Rango de temperatura",
+              "value": "0 a 1800 °C",
+              "unit": "",
+              "featured": true
+            },
+            {
+              "label": "Precisión",
+              "value": "±2 °C o ±2 %",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "Integración",
+          "items": [
+            {
+              "label": "Alarmas",
+              "value": "Entrada y salida",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "General",
+          "items": [
+            {
+              "label": "Temperatura de trabajo",
+              "value": "0 a 200 °C",
+              "unit": "con enfriamiento adicional",
+              "featured": false
+            },
+            {
+              "label": "Enfriamiento",
+              "value": "Por aire o por líquido (sistema adicional)",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Alimentación",
+              "value": "12 V CC",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hikmicro-30",
+      "slug": "hikmicro-qd610",
+      "model": "QD610",
+      "name": "Cámara termográfica fija para laboratorio",
+      "serie": "Serie QD",
+      "pixeles": 327680,
+      "netd": 0,
+      "temp_max": 650,
+      "short_description": "Más precisión que una cámara de proceso: ±1 °C entre 0 y 150 °C, para laboratorio, investigación y desarrollo de producto.",
+      "description": "Cámara termográfica fija para investigación y desarrollo. Entre 0 y 150 °C mide con ±1 °C o ±1 %, y puede trabajar a 50 cuadros por segundo con la imagen completa o a 100 con 384 × 288. Se comunica por Modbus TCP y RS-485, con entrada y salida de alarma.",
+      "image": "/images/productos/hikmicro/qd610.webp",
+      "datasheet": "",
+      "specifications": [
+        {
+          "group": "Imagen térmica",
+          "items": [
+            {
+              "label": "Resolución infrarroja",
+              "value": "640 × 512",
+              "unit": "px",
+              "featured": true
+            },
+            {
+              "label": "Cuadros por segundo",
+              "value": "50 fps, o 100 fps a 384 × 288",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Campo de visión",
+              "value": "90.4° × 75°",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "Medición",
+          "items": [
+            {
+              "label": "Rango de temperatura",
+              "value": "-20 a 650 °C",
+              "unit": "",
+              "featured": true
+            },
+            {
+              "label": "Precisión",
+              "value": "±1 °C o ±1 %, de 0 a 150 °C",
+              "unit": "",
+              "featured": true
+            }
+          ]
+        },
+        {
+          "group": "Integración",
+          "items": [
+            {
+              "label": "Protocolos",
+              "value": "Modbus TCP y RS-485",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Alarmas",
+              "value": "Entrada y salida",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "General",
+          "items": [
+            {
+              "label": "Alimentación",
+              "value": "12 a 24 V CC",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hikmicro-31",
+      "slug": "hikmicro-td2c68e",
+      "model": "TD2C68E",
+      "name": "Cámara termográfica fija con lente macro",
+      "serie": "Serie TD",
+      "pixeles": 327680,
+      "netd": 0,
+      "temp_max": 650,
+      "short_description": "Cambia de lente normal a macro en la misma cámara: para ver componentes pequeños, como los de una tarjeta electrónica.",
+      "description": "Cámara termográfica fija para investigación y desarrollo, con cambio manual entre lente estándar y lente macro. Entre 0 y 150 °C mide con ±1 °C o ±1 %. Se comunica por Modbus TCP y RS-485, con entrada y salida de alarma.",
+      "image": "/images/productos/hikmicro/td2c68e.webp",
+      "datasheet": "",
+      "specifications": [
+        {
+          "group": "Imagen térmica",
+          "items": [
+            {
+              "label": "Resolución infrarroja",
+              "value": "640 × 512",
+              "unit": "px",
+              "featured": true
+            },
+            {
+              "label": "Cuadros por segundo",
+              "value": "50 fps",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Campo de visión",
+              "value": "17° × 14°",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Lente",
+              "value": "25 mm, con cambio manual entre estándar y macro",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "Medición",
+          "items": [
+            {
+              "label": "Rango de temperatura",
+              "value": "-20 a 650 °C",
+              "unit": "",
+              "featured": true
+            },
+            {
+              "label": "Precisión",
+              "value": "±1 °C o ±1 %, de 0 a 150 °C",
+              "unit": "",
+              "featured": true
+            }
+          ]
+        },
+        {
+          "group": "Integración",
+          "items": [
+            {
+              "label": "Protocolos",
+              "value": "Modbus TCP y RS-485",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Alarmas",
+              "value": "Entrada y salida",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "General",
+          "items": [
+            {
+              "label": "Alimentación",
+              "value": "10 a 30 V CC",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hikmicro-32",
+      "slug": "hikmicro-bx20",
+      "model": "BX20",
+      "name": "Cámara termográfica con protección contra explosión",
+      "serie": "Serie B",
+      "pixeles": 49152,
+      "netd": 40,
+      "temp_max": 550,
+      "short_description": "Certificada ATEX e IECEx para zonas 2 y 22: áreas donde el gas o el polvo combustible aparece solo de forma ocasional y por poco tiempo.",
+      "description": "Cámara termográfica de mano con protección contra explosión certificada ATEX e IECEx para gas (Ex ic IIC T6 Gc) y polvo (Ex ic IIIC T85 °C Dc). Es categoría 3: sirve para zonas 2 y 22, no para zonas 0, 1, 20 o 21. Antes de cotizarla revisamos contigo la clasificación de tu área, para confirmar que esa protección es la que necesitas.",
+      "image": "/images/productos/hikmicro/bx20.webp",
+      "datasheet": "",
+      "specifications": [
+        {
+          "group": "Imagen térmica",
+          "items": [
+            {
+              "label": "Resolución infrarroja",
+              "value": "256 × 192",
+              "unit": "px",
+              "featured": true
+            },
+            {
+              "label": "Sensibilidad térmica (NETD)",
+              "value": "< 40 mK",
+              "unit": "",
+              "featured": true
+            },
+            {
+              "label": "Campo de visión",
+              "value": "37.2° × 50°",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Cuadros por segundo",
+              "value": "25 Hz",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "Medición",
+          "items": [
+            {
+              "label": "Rango de temperatura",
+              "value": "-20 a 550 °C",
+              "unit": "",
+              "featured": true
+            },
+            {
+              "label": "Precisión",
+              "value": "±2 °C o ±2 %",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "Protección contra explosión",
+          "items": [
+            {
+              "label": "Gas",
+              "value": "ATEX II 3 G, Ex ic IIC T6 Gc",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Polvo",
+              "value": "ATEX II 3 D, Ex ic IIIC T85 °C Dc",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "IECEx",
+              "value": "Ex ic IIC T6 Gc y Ex ic IIIC T85 °C Dc",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "Pantalla y cámara",
+          "items": [
+            {
+              "label": "Pantalla",
+              "value": "3.2\" LCD, 320 × 240",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Cámara visual",
+              "value": "2 MP",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "General",
+          "items": [
+            {
+              "label": "Memoria",
+              "value": "16 GB",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Wi-Fi",
+              "value": "Sí",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hikmicro-33",
+      "slug": "hikmicro-pocket2",
+      "model": "Pocket2",
+      "name": "Cámara termográfica de bolsillo",
+      "serie": "Serie Pocket",
+      "pixeles": 49152,
+      "netd": 40,
+      "temp_max": 400,
+      "short_description": "Compacta, de 218 gramos y con pantalla táctil: para traerla siempre encima y revisar tableros, motores y edificios al momento.",
+      "description": "Cámara termográfica de bolsillo con pantalla táctil de 3.5 pulgadas y cámara visual de 8 MP. Pesa unos 218 gramos, aguanta caídas de 2 metros y no hay que enfocarla. Guarda las imágenes en su memoria de 16 GB y las comparte por Wi-Fi.",
+      "image": "/images/productos/hikmicro/pocket2.webp",
+      "datasheet": "/fichas/hikmicro/pocket2-ficha-tecnica.pdf",
+      "specifications": [
+        {
+          "group": "Imagen térmica",
+          "items": [
+            {
+              "label": "Resolución infrarroja",
+              "value": "256 × 192",
+              "unit": "px",
+              "featured": true
+            },
+            {
+              "label": "Sensibilidad térmica (NETD)",
+              "value": "< 40 mK",
+              "unit": "",
+              "featured": true
+            },
+            {
+              "label": "Campo de visión",
+              "value": "50° × 37.2°",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Enfoque",
+              "value": "Libre de enfoque",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "Medición",
+          "items": [
+            {
+              "label": "Rango de temperatura",
+              "value": "-20 a 400 °C",
+              "unit": "",
+              "featured": true
+            },
+            {
+              "label": "Precisión",
+              "value": "±2 °C o ±2 %",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "Pantalla y cámara",
+          "items": [
+            {
+              "label": "Pantalla",
+              "value": "3.5\" LCD táctil",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Cámara visual",
+              "value": "8 MP",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "General",
+          "items": [
+            {
+              "label": "Wi-Fi",
+              "value": "Sí",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Memoria",
+              "value": "16 GB",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Batería",
+              "value": "4 h",
+              "unit": "aprox.",
+              "featured": false
+            },
+            {
+              "label": "Peso",
+              "value": "218 g",
+              "unit": "aprox.",
+              "featured": false
+            },
+            {
+              "label": "Protección",
+              "value": "IP54",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hikmicro-34",
+      "slug": "hikmicro-mini3",
+      "model": "Mini3",
+      "name": "Cámara termográfica para teléfono",
+      "serie": "Serie Mini",
+      "pixeles": 110592,
+      "netd": 30,
+      "temp_max": 650,
+      "short_description": "Se conecta al teléfono Android por USB-C y lo convierte en cámara termográfica de 384 × 288 píxeles.",
+      "description": "Módulo termográfico que se conecta al puerto USB-C de un teléfono Android. Tiene 384 × 288 píxeles, enfoque manual y mide hasta 650 °C. La pantalla es la del propio teléfono.",
+      "image": "/images/productos/hikmicro/mini3.webp",
+      "datasheet": "",
+      "specifications": [
+        {
+          "group": "Imagen térmica",
+          "items": [
+            {
+              "label": "Resolución infrarroja",
+              "value": "384 × 288",
+              "unit": "px",
+              "featured": true
+            },
+            {
+              "label": "Sensibilidad térmica (NETD)",
+              "value": "< 30 mK",
+              "unit": "",
+              "featured": true
+            },
+            {
+              "label": "Campo de visión",
+              "value": "26° × 19°",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Enfoque",
+              "value": "Manual",
+              "unit": "",
+              "featured": false
+            },
+            {
+              "label": "Cuadros por segundo",
+              "value": "25 o 50 Hz",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "Medición",
+          "items": [
+            {
+              "label": "Rango de temperatura",
+              "value": "-20 a 650 °C",
+              "unit": "",
+              "featured": true
+            },
+            {
+              "label": "Precisión",
+              "value": "±2 °C o ±2 %",
+              "unit": "",
+              "featured": false
+            }
+          ]
+        },
+        {
+          "group": "General",
+          "items": [
+            {
+              "label": "Conexión",
+              "value": "USB-C, para teléfono Android",
               "unit": "",
               "featured": false
             }

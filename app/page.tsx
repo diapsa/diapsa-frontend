@@ -3,17 +3,20 @@ import Link from "next/link";
 import Hero from "@/components/organisms/Hero";
 import InicioIndustrias from "@/components/organisms/InicioIndustrias";
 import InicioBloques from "@/components/organisms/InicioBloques";
-import { Clients } from "@/components/organisms/Clients";
+import { ClientesTira } from "@/components/organisms/Clients";
 import GaleriaCampo from "@/components/organisms/GaleriaCampo";
 import CasosDestacados from "@/components/organisms/CasosDestacados";
 import InicioBlog from "@/components/organisms/InicioBlog";
 import ContactForm from "@/components/organisms/ContactForm";
 import AvisoCurso from "@/components/organisms/AvisoCurso";
-import InicioContacto from "@/components/organisms/InicioContacto";
+import InicioResultados from "@/components/organisms/InicioResultados";
+import { enlaceContacto } from "@/lib/contacto-opciones";
 import DescargaRecurso from "@/components/organisms/DescargaRecurso";
 import galeriaMonitoreo from "@/data/monitoreo-condicion-galeria.json";
 import { getBlogs, getFeaturedSuccessCases } from "@/lib/api/posts";
 import { getProducts } from "@/lib/api/products";
+import { getCourses } from "@/lib/api/courses";
+import { productosLocalesPortada } from "@/lib/productos-locales";
 import { leadMagnetsDe } from "@/lib/lead-magnets";
 
 // Se regenera cada hora: productos, casos y blog vienen del CMS.
@@ -92,7 +95,7 @@ export const metadata: Metadata = {
 export default async function Home() {
   // El CMS no debe poder tumbar la home: si alguna llamada falla, la página
   // carga igual y solo se omite la sección que dependía de esos datos.
-  const [cases, blogs, productos] = await Promise.all([
+  const [cases, blogs, productos, nombresCursos] = await Promise.all([
     getFeaturedSuccessCases().catch((error) => {
       console.error("[home] No se pudieron cargar los casos de éxito:", error);
       return [];
@@ -107,31 +110,48 @@ export default async function Home() {
         console.error("[home] No se pudieron cargar los productos:", error);
         return [];
       }),
+    // El nombre de cada curso en el CMS: el formulario de cursos de la portada
+    // lo anota tal cual, que es como el CMS sabe qué temario mandar. Si falla,
+    // el formulario usa el nombre del sitio y el contacto entra igual.
+    getCourses({ per_page: 50 })
+      .then((r): Record<string, string> => Object.fromEntries((r.data ?? []).map((c) => [c.slug, c.name])))
+      .catch((error) => {
+        console.error("[home] No se pudieron cargar los nombres de los cursos:", error);
+        return {} as Record<string, string>;
+      }),
   ]);
 
   return (
     <main>
       {/* El Hero queda fuera de Reveal a propósito: animar lo que ya está
           visible al cargar retrasa la primera impresión y penaliza el LCP. */}
-      <Hero />
-      {/* Ficha de esquina con el curso de termografía del 8 al 11 de diciembre. */}
+      <Hero hrefMedicion={enlaceContacto("servicios", "Análisis de Vibraciones Mecánicas")} logos={<ClientesTira />} />
+      {/* Ficha de esquina con el próximo curso abierto. Sale cuando el
+          visitante ya bajó del hero, para no tapar sus pestañas. */}
       <AvisoCurso />
 
-      {/* Cómo empezar, en la primera pantalla y media. Subirlo el 3 y el 21
-          de octubre llevó "hasta dónde bajan" de 24.2 % a 37.5 %. */}
-      <InicioContacto />
+      {/* La prueba, pegada al hero (2026-12-21): las cifras de los casos
+          destacados. El visor completo de casos sigue más abajo. */}
+      {cases.length > 0 && <InicioResultados casos={cases} />}
 
-      {/* La prueba social justo después: para quién trabajamos, en una línea
-          y con los logotipos, sin el titular largo de su versión completa. */}
-      <Clients compacto />
+      {/* Aquí iba "cómo empezar" (InicioContacto). Se quitó el 2026-12-21 a
+          petición de Emiliano: WhatsApp y la medición sin costo ya son los
+          botones del hero, y las tarjetas que quedaban no se sostenían. */}
 
       {/* Servicios, cursos y equipos */}
-      <InicioBloques productos={productos} />
+      {/* A los equipos del CMS se suman los HIKMICRO, que viven en el sitio
+          (Emiliano, 2026-12-21): las cámaras termográficas de mano, una
+          tarjeta por familia, la térmica fija y la acústica. Las térmicas
+          abren el bloque (el orden está en lib/bloques-inicio.ts). */}
+      <InicioBloques
+        nombresCursos={nombresCursos}
+        productos={[...productos, ...productosLocalesPortada()]}
+      />
 
       {/* El calendario de cursos, por correo, justo después del bloque de
           cursos (data/lead-magnets.json; se apaga ahí mismo). */}
       {leadMagnetsDe("/").map((r) => (
-        <DescargaRecurso key={r.slug} recurso={r} tono="oscuro" />
+        <DescargaRecurso key={r.slug} id={r.slug} recurso={r} tono="oscuro" />
       ))}
 
       {/* Las industrias, con enlace a la página de cada una */}

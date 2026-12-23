@@ -5,14 +5,16 @@ import type { Blog } from "@/types/post";
 
 /**
  * InicioBlog
- * Blog y noticias en la portada.
+ * El blog en la portada.
  *
  * Por qué así (2026-09-27): antes salía solo la entrada destacada del CMS
  * (una) en una rejilla de tres, con mucho hueco. Ahora: la entrada más
- * reciente en grande, las siguientes en una lista compacta con foto, y como
- * noticia el próximo webinar, que es lo único que DIAPSA anuncia hoy (el
- * CMS no tiene anuncios publicados). Si el CMS no responde, la sección no
- * aparece.
+ * reciente en grande y las siguientes en una lista compacta con foto. Si el
+ * CMS no responde, la sección no aparece.
+ *
+ * 2026-12-21: se quitó la ficha "Próximo webinar en línea", que llevaba a
+ * /webinar con una fecha ya pasada (6 de octubre de 2026). Cuando haya
+ * webinar nuevo, vuelve con su fecha.
  */
 
 const fecha = (iso?: string | null) =>
@@ -44,7 +46,7 @@ export default function InicioBlog({ entradas }: { entradas: Blog[] }) {
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-secondary">Blog y noticias</span>
+            <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-secondary">Blog</span>
             <h2 className="text-3xl font-extrabold text-primary lg:text-4xl">
               GUÍAS TÉCNICAS <span className="text-secondary">DE CAMPO</span>
             </h2>
@@ -107,25 +109,6 @@ export default function InicioBlog({ entradas }: { entradas: Blog[] }) {
               </Link>
             ))}
 
-            {/* La noticia: el próximo webinar */}
-            <Link prefetch={false}
-              href="/webinar"
-              className="group mt-auto flex items-center gap-4 rounded-sm bg-primary p-5 text-white shadow-lg transition-colors hover:bg-primary/90"
-            >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
-                <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" />
-                </svg>
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-xs font-semibold uppercase tracking-widest text-secondary">Noticias</span>
-                <span className="block font-extrabold leading-snug">Próximo webinar en línea, sin costo</span>
-                <span className="block text-sm text-white/70">Regístrate y recibe el enlace de acceso.</span>
-              </span>
-              <span className="text-secondary transition-transform group-hover:translate-x-1">
-                <Flecha />
-              </span>
-            </Link>
           </div>
         </div>
       </div>

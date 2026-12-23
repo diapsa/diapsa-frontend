@@ -1,7 +1,7 @@
 import type { ApartadoBloque, TarjetaBloque } from "@/components/organisms/CarruselBloque";
 import servicios from "@/data/servicios.json";
 import menuCursos from "@/data/menu-cursos.json";
-import { galeriaDe } from "@/lib/cursos";
+import { diaMes, fechaConNivel, galeriaDe, proximosGrupos } from "@/lib/cursos";
 import type { Product } from "@/types/product";
 
 /**
@@ -153,21 +153,74 @@ export const APARTADOS_CURSOS: ApartadoBloque[] = (menuCursos as { titulo: strin
   }),
 );
 
-/** El bloque de productos, un apartado por categoría del CMS. */
-export function apartadosProductos(productos: Product[], urlImagen: (ruta: string) => string): ApartadoBloque[] {
+/** Un curso en el carrusel de la portada (components/organisms/InicioCursos). */
+export type CursoPortada = {
+  slug: string;
+  titulo: string;
+  tecnica: string;
+  href: string;
+  imagen?: { src: string; alt: string };
+  /** Del próximo grupo, si lo hay: "25 al 28 de enero de 2027 (Categoría I)". */
+  fecha?: string;
+  dia?: string;
+  mes?: string;
+};
+
+/**
+ * Los cursos de la portada: primero los que tienen grupo por venir, del más
+ * cercano al más lejano, y luego los demás en el orden del menú. Es una
+ * función y no una constante porque las fechas dependen del día: se llama al
+ * armar la página (que se rehace cada hora) y un grupo que ya pasó se cae solo.
+ */
+export function cursosPortada(): CursoPortada[] {
+  const vistos = new Set<string>();
+  const lista: { curso: CursoPortada; inicio?: string }[] = [];
+  for (const a of APARTADOS_CURSOS) {
+    for (const t of a.tarjetas) {
+      const slug = slugDe(t.href);
+      if (vistos.has(slug)) continue;
+      vistos.add(slug);
+      const g = proximosGrupos(slug)[0];
+      lista.push({
+        curso: { slug, titulo: t.titulo, tecnica: a.nombre, href: t.href, imagen: t.imagen, ...(g ? { fecha: fechaConNivel(g), ...diaMes(g) } : {}) },
+        inicio: g?.inicio,
+      });
+    }
+  }
+  const conFecha = lista.filter((x) => x.inicio).sort((x, y) => x.inicio!.localeCompare(y.inicio!));
+  return [...conFecha, ...lista.filter((x) => !x.inicio)].map((x) => x.curso);
+}
+
+// Las categorías que abren el bloque de equipos (Emiliano, 2026-12-22: primero
+// las térmicas fijas y luego las de mano). Las demás siguen en el orden en que
+// llegan del CMS.
+const PRIMERO_EQUIPOS = ["camaras-termicas-fijas", "camaras-termograficas"];
+const lugar = (id: string) => (PRIMERO_EQUIPOS.includes(id) ? PRIMERO_EQUIPOS.indexOf(id) : PRIMERO_EQUIPOS.length);
+
+/** El bloque de productos, un apartado por categoría (del CMS y del sitio). */
+export function apartadosProductos(productos: (Product & { detalle?: string })[], urlImagen: (ruta: string) => string): ApartadoBloque[] {
   const grupos = new Map<string, ApartadoBloque>();
   for (const p of productos) {
     const cat = p.category;
     const id = cat?.slug ?? "otros";
     if (!grupos.has(id))
-      grupos.set(id, { id, nombre: cat?.name ?? "Otros", href: `/productos/${id}`, icono: id.includes("acust") ? "acusticos" : "sensores-vibracion", tarjetas: [] });
+      grupos.set(id, {
+        id,
+        nombre: cat?.name ?? "Otros",
+        // Al catálogo filtrado, no a la página de categoría del CMS: ahí no
+        // salen los equipos que viven en el sitio (HIKMICRO).
+        href: `/productos?categoria=${id}`,
+        icono: id.includes("acust") ? "acusticos" : id.includes("termograf") ? "termografia" : id.includes("termic") ? "camaras" : "sensores-vibracion",
+        tarjetas: [],
+      });
     grupos.get(id)!.tarjetas.push({
       titulo: [p.model, p.name].filter(Boolean).join(" · "),
-      texto: p.brand?.name,
+      texto: [p.brand?.name, p.detalle].filter(Boolean).join(" · "),
       href: `/productos/${id}/${p.slug}`,
       imagen: p.main_image ? { src: urlImagen(p.main_image), alt: p.name } : undefined,
       contener: true,
     });
   }
-  return [...grupos.values()];
+  // sort es estable: dentro de cada lugar se conserva el orden de llegada
+  return [...grupos.values()].sort((a, b) => lugar(a.id) - lugar(b.id));
 }
