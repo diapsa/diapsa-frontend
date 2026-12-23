@@ -7,7 +7,7 @@ import JsonLd, { createBreadcrumbSchema } from "@/components/atoms/JsonLd";
 import Pagination from "@/components/molecules/Pagination";
 import { getStorageUrl } from "@/lib/api/config";
 import { getPaginatedSuccessCases } from "@/lib/api/posts";
-import { formatDate } from "@/lib/utils/formatDate";
+import { cifrasClave, partirCifra } from "@/lib/casos";
 import type { SuccessCase } from "@/types/post";
 
 export const dynamic = "force-dynamic";
@@ -46,73 +46,70 @@ export const metadata: Metadata = {
     },
 };
 
+/**
+ * Tarjeta de un caso en el listado (rehecha el 2026-12-22, junto con la ficha
+ * del caso). Antes era una fila con foto, título, servicio y tres renglones
+ * de introducción: no decía qué se logró. Ahora lleva el reto en una frase y
+ * las dos cifras que más dicen del caso (lib/casos.ts decide cuáles), que es
+ * por lo que alguien abre un caso. Las cifras y los textos son los del CMS.
+ */
 function SuccessCaseCard({ successCase }: { successCase: SuccessCase }) {
     const detail = successCase.success_case;
     const coverImage = (PORTADAS_CASOS[successCase.slug]?.src ?? getStorageUrl(successCase.cover_image)) || "/images/fondo-mantenimiento.webp";
-    const publishedAt = formatDate(successCase.published_at);
+    const cifras = cifrasClave(successCase, 2);
+    const href = `/casos-exito/${successCase.slug}`;
 
     return (
-        <article className="group grid grid-cols-1 lg:grid-cols-[minmax(280px,420px)_1fr] bg-white rounded-sm border border-gray-100 hover:border-secondary/40 shadow-sm hover:shadow-xl overflow-hidden transition-all duration-300">
-            <Link
-                href={`/casos-exito/${successCase.slug}`}
-                className="relative min-h-72 lg:min-h-full overflow-hidden bg-gray-100"
-                aria-label={`Ver caso ${successCase.title}`}
-            >
+        <article className="group relative flex flex-col overflow-hidden rounded-sm bg-white shadow-sm ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-xl">
+            <div className="relative aspect-[16/10] overflow-hidden bg-gray-100">
                 <Image
                     src={coverImage}
-                    alt={`Portada del caso de exito ${successCase.title}`}
+                    alt={`Trabajo de campo del caso: ${successCase.title}`}
                     fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    sizes="(max-width: 1024px) 100vw, 420px"
+                    className={`object-cover transition-transform duration-500 group-hover:scale-105 ${PORTADAS_CASOS[successCase.slug]?.posicion ?? ""}`}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 400px"
                 />
-                <div className="absolute inset-0 bg-primary/20" />
-            </Link>
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent" />
+                <span className="absolute bottom-4 left-4 rounded-full bg-secondary px-3 py-1 text-xs font-bold text-primary">
+                    {detail.industry}
+                </span>
+            </div>
 
-            <div className="flex flex-col p-6 lg:p-8 gap-5">
-                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-                    <div>
-                        <p className="text-secondary text-xs font-semibold uppercase tracking-wider mb-3">
-                            {detail.industry}
-                        </p>
-                        <h2 className="text-2xl lg:text-3xl font-extrabold text-primary leading-tight group-hover:text-secondary transition-colors duration-300">
-                            {successCase.title}
-                        </h2>
-                    </div>
-
-                    {publishedAt && (
-                        <time
-                            dateTime={successCase.published_at}
-                            className="shrink-0 text-xs font-semibold uppercase tracking-wider text-tertiary"
-                        >
-                            {publishedAt}
-                        </time>
-                    )}
-                </div>
-
-                <div className="border-l-2 border-secondary pl-4">
-                    <span className="block text-xs uppercase tracking-wider text-tertiary mb-1">
-                        Servicio aplicado
-                    </span>
-                    <span className="block text-base font-bold text-primary leading-snug">
-                        {detail.service}
-                    </span>
-                </div>
-
-                <p className="text-tertiary text-base leading-relaxed line-clamp-3">
-                    {detail.introduction || successCase.excerpt}
+            <div className="flex flex-1 flex-col p-6">
+                <p className="text-[11px] font-bold uppercase tracking-widest text-secondary-dark">{detail.service}</p>
+                <h2 className="mt-2 text-xl font-extrabold leading-snug text-primary">
+                    {/* El enlace cubre toda la tarjeta */}
+                    <Link href={href} className="after:absolute after:inset-0">
+                        {successCase.title}
+                    </Link>
+                </h2>
+                <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-tertiary">
+                    {detail.challenge || detail.introduction || successCase.excerpt}
                 </p>
 
-                <div className="mt-auto pt-2">
-                    <Link
-                        href={`/casos-exito/${successCase.slug}`}
-                        className="inline-flex items-center gap-2 bg-primary text-white font-bold px-8 py-3 rounded-xs hover:bg-secondary hover:text-primary transition-all duration-300 shadow-md"
-                    >
-                        Ver caso
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
-                        </svg>
-                    </Link>
-                </div>
+                {cifras.length > 0 && (
+                    <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-gray-100 pt-5">
+                        {cifras.map((m) => {
+                            const { valor, unidad } = partirCifra(m.number);
+                            return (
+                                <div key={m.label} className="flex flex-col-reverse justify-end">
+                                    <dt className="mt-1.5 text-xs leading-snug text-tertiary">{m.label}</dt>
+                                    <dd className="text-2xl font-extrabold leading-none text-secondary">
+                                        {valor}
+                                        {unidad && <span className="ml-1 text-xs font-bold">{unidad}</span>}
+                                    </dd>
+                                </div>
+                            );
+                        })}
+                    </dl>
+                )}
+
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-bold text-primary transition-colors group-hover:text-secondary-dark">
+                    Ver el caso completo
+                    <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+                    </svg>
+                </span>
             </div>
         </article>
     );
@@ -180,21 +177,20 @@ export default async function CasosExitoPage({ searchParams }: CasosExitoPagePro
                 subtitle="Proyectos realizados por Grupo DIAPSA y resultados obtenidos en activos industriales críticos"
             />
 
-            <section className="w-full bg-white py-16 lg:py-24">
+            <section className="w-full bg-gray-50 py-14 lg:py-20">
                 <div className="max-w-7xl mx-auto px-6">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl lg:text-4xl font-extrabold text-primary mb-4 leading-tight">
-                            Resultados técnicos con <span className="text-secondary">impacto operativo</span>
+                    <div className="mb-10 max-w-3xl">
+                        <h2 className="text-3xl lg:text-4xl font-extrabold text-primary mb-3 leading-tight">
+                            Qué se encontró y <span className="text-secondary">qué se evitó</span>
                         </h2>
-                        <p className="text-tertiary text-lg leading-relaxed max-w-3xl mx-auto">
-                            Aqui presentamos proyectos ejecutados por nuestro equipo, las condiciones
-                            atendidas y los resultados obtenidos mediante mantenimiento predictivo,
-                            monitoreo de condición y diagnostico especializado.
+                        <p className="text-tertiary text-lg leading-relaxed">
+                            Proyectos de nuestro equipo en planta: el reto, la técnica que se usó y el
+                            resultado, con sus cifras.
                         </p>
                     </div>
 
                     {casosExito.length > 0 ? (
-                        <div className="flex flex-col gap-8">
+                        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                             {casosExito.map((caso) => (
                                 <SuccessCaseCard key={caso.id} successCase={caso} />
                             ))}
@@ -231,10 +227,10 @@ export default async function CasosExitoPage({ searchParams }: CasosExitoPagePro
 
                 <div className="max-w-4xl mx-auto text-center relative z-10">
                     <h2 className="text-3xl lg:text-4xl font-extrabold text-white mb-4 leading-tight">
-                        Listo para construir tu proximo <span className="text-secondary">caso de éxito</span>
+                        ¿Listo para construir tu próximo <span className="text-secondary">caso de éxito?</span>
                     </h2>
                     <p className="text-white/80 text-lg leading-relaxed max-w-2xl mx-auto mb-8">
-                        Permitenos ayudarte a optimizar tus operaciones con soluciones de mantenimiento
+                        Permítenos ayudarte a optimizar tus operaciones con soluciones de mantenimiento
                         predictivo, monitoreo de condición y confiabilidad industrial.
                     </p>
                     <Link

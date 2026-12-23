@@ -1,76 +1,103 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import EscenaDolor from "@/components/organisms/EscenaDolor";
+import { SITE_CONFIG } from "@/lib/constants";
 
 /**
  * Hero
- * La primera pantalla de la portada: un carrusel de cuatro diapositivas,
- * una por puerta de entrada (monitoreo de condición, monitoreo continuo,
- * detección de gas y cursos), que rota solo y se puede mover a mano.
+ * La primera pantalla de la portada: un mensaje fijo y cuatro pestañas, una
+ * por puerta de entrada (monitoreo de condición, sensores 24/7, fugas de gas
+ * y cursos). Quien llega elige la suya; nada cambia solo.
  *
- * Por qué carrusel: Emiliano lo prefiere en movimiento (2026-09-27). Lo que
- * sí cambió respecto al original es el contenido: se fueron las cifras que
- * no se sostenían ("+50 cursos", "IA analítica"), la alianza con Hertzinno
- * y la moneda de ITZAM. La primera diapositiva lleva la escena 3D de la
- * planta arrancando en su cierre (el analista recorre la planta y los
- * hallazgos quedan en IDAP); las otras tres, fotos reales. Todas viven en el
- * DOM y se funden por opacidad, así la escena se monta una sola vez. De
- * fondo, la foto del engranaje del hero original, velada en azul marino.
+ * Por qué pestañas y no carrusel (2026-12-21): se revisaron doce heros de
+ * competidores y de empresas de software y ninguno rota solo. Con el
+ * carrusel, gas, sensores y cursos quedaban escondidos detrás de un cambio
+ * cada 9 s; ahora las cuatro puertas se ven desde el primer segundo. El
+ * movimiento lo sigue poniendo la escena 3D de la primera pestaña (el
+ * analista recorre la planta y los hallazgos quedan en IDAP) y, mientras
+ * la escena no arranca, se ve una imagen fija de esa misma planta; las
+ * otras tres llevan fotos reales. Todas viven en el DOM y se funden por opacidad,
+ * así la escena se monta una sola vez.
+ *
+ * Arriba va la prueba en una línea (sensores monitoreados, analistas
+ * Categoría 3, años), fija para las cuatro pestañas. En el carrusel ese
+ * renglón quedaba tapado por el menú en escritorio. Abajo, la tira de
+ * logotipos de clientes que manda la página.
  */
 
-type Slide = {
+type Boton = { label: string; href: string; whatsapp?: boolean };
+type Foto = { src: string; alt: string };
+
+type Puerta = {
   id: string;
-  badge: string;
+  /** Nombre en la pestaña. */
+  pestana: string;
+  /** Renglón chico bajo el nombre (solo escritorio). */
+  detalle: string;
   title: string;
   titleHighlight: string;
   description: string;
-  cta: { label: string; href: string };
-  ctaSecondary: { label: string; href: string };
-  /** Foto de la columna derecha; si falta, va la escena 3D. */
-  image?: { src: string; alt: string };
-  /** Render de producto con fondo transparente: se muestra completo, sin recortar. */
-  contener?: boolean;
+  cta: Boton;
+  ctaSecondary: Boton;
+  /** Foto de la columna derecha; si faltan foto y mosaico, va la escena 3D. */
+  image?: Foto;
+  /** Tres fotos reales en mosaico: la primera va grande y las otras dos,
+      chicas, a su derecha (2026-12-21). Salen de las fotos de campo que ya
+      tiene el sitio, recortadas y con la luz corregida en public/images/hero. */
+  mosaico?: [Foto, Foto, Foto];
+  /** Etiqueta chica sobre la foto grande del mosaico. */
+  etiqueta?: string;
   /** Muestra lo que certificamos: el sello de ITZAM sobre la foto y las
-      normas bajo el texto (diapositiva de cursos). */
+      normas bajo el texto (pestaña de cursos). */
   certifica?: boolean;
 };
 
-// Lo que certifica DIAPSA, para la diapositiva de cursos.
+// Lo que certifica DIAPSA, para la pestaña de cursos.
 const CERTIFICACIONES = [
   { norma: "ISO 18436-2", tecnica: "Vibraciones, Categorías I y II" },
   { norma: "ISO 18436-7", tecnica: "Termografía, Categorías I y II" },
   { norma: "Ultrasonido", tecnica: "Especialista y analista" },
 ];
 
-const SLIDES: Slide[] = [
+const WHATSAPP = `https://wa.me/${SITE_CONFIG.contact.whatsapp}?text=${encodeURIComponent("Hola, quiero información para mi planta.")}`;
+
+const PUERTAS: Puerta[] = [
   {
     id: "monitoreo",
-    badge: "Más de 20 años · Especialistas Categoría 3",
+    pestana: "Monitoreo de condición",
+    detalle: "Medimos tus equipos en ruta",
     title: "SABEMOS CÓMO ESTÁ CADA EQUIPO DE TU PLANTA",
     titleHighlight: "ANTES DE QUE FALLE",
     description:
-      "Medimos vibraciones, temperatura, ultrasonido, aceite y energía con tus equipos en operación, y te decimos qué intervenir, cuándo y por qué.",
-    cta: { label: "Hablar con un especialista", href: "/contacto" },
-    ctaSecondary: { label: "Ver monitoreo de condición", href: "/servicios/monitoreo-condicion" },
+      "Medimos vibraciones, temperatura, ultrasonido, aceite y energía con tus equipos en operación. Un analista certificado revisa cada hallazgo y te dice qué intervenir y cuándo.",
+    // El destino de la medición sin costo lo manda la página (hrefMedicion).
+    cta: { label: "Medimos tres equipos sin costo", href: "/contacto" },
+    ctaSecondary: { label: "WhatsApp", href: WHATSAPP, whatsapp: true },
   },
   {
     id: "continuo",
-    badge: "Monitoreo continuo",
+    pestana: "Sensores 24/7",
+    detalle: "Monitoreo continuo y diagnóstico remoto",
     title: "SENSORES EN TUS EQUIPOS CRÍTICOS",
     titleHighlight: "LAS 24 HORAS",
     description:
       "Sensores de vibración, cámaras térmicas fijas, sensores acústicos y DGA en línea para cuando la falla no da tiempo de esperar la siguiente ruta.",
     cta: { label: "Ver monitoreo continuo", href: "/servicios/monitoreo-continuo" },
     ctaSecondary: { label: "Solicitar demo", href: "/contacto" },
-    image: { src: "/images/header-sensores.webp", alt: "Sensor de vibración instalado en maquinaria industrial" },
-    contener: true,
+    mosaico: [
+      { src: "/images/hero/sensores-instalacion.webp", alt: "Técnico de DIAPSA instalando un sensor en planta" },
+      { src: "/images/hero/sensores-montado.webp", alt: "Sensor de vibración inalámbrico montado en un equipo de proceso" },
+      { src: "/images/hero/sensores-motor.webp", alt: "Sensor de vibración instalado junto a un motor" },
+    ],
+    etiqueta: "En línea las 24 horas",
   },
   {
     id: "gas",
-    badge: "Detección de fugas de gas",
+    pestana: "Fugas de gas",
+    detalle: "Cámara OGI, acústica y LDAR",
     title: "VE LA FUGA",
     titleHighlight: "ANTES QUE LA MULTA",
     description:
@@ -81,21 +108,23 @@ const SLIDES: Slide[] = [
   },
   {
     id: "cursos",
-    badge: "Cursos y certificaciones",
+    pestana: "Cursos",
+    detalle: "Certificación ISO 18436",
     title: "FORMA A TU GENTE",
     titleHighlight: "CON QUIEN TRABAJA EN CAMPO",
     description:
       "Formación técnica, talleres y certificaciones en vibraciones, termografía y ultrasonido, con respaldo de ITZAM, y el diplomado en confiabilidad operativa.",
     cta: { label: "Ver los cursos", href: "/cursos" },
     ctaSecondary: { label: "Conocer el diplomado", href: "/cursos/diplomado-confiabilidad-operativa" },
-    image: { src: "/images/cursos/vibraciones/vibraciones-01.webp", alt: "Grupo en un curso de vibraciones de DIAPSA" },
+    mosaico: [
+      { src: "/images/hero/cursos-campo.webp", alt: "Instructor de DIAPSA y participantes midiendo vibraciones en un motor" },
+      { src: "/images/hero/cursos-aula.webp", alt: "Clase de termografía con la imagen térmica proyectada" },
+      { src: "/images/hero/cursos-constancias.webp", alt: "Grupo con sus constancias al terminar un curso de certificación" },
+    ],
     certifica: true,
   },
 ];
 
-// 2026-11-15: de 7 a 9 s. Clarity: 8 % de tiempo activo en la portada; con
-// 7 s el titular y su párrafo cambiaban antes de terminar de leerlos.
-const AUTOPLAY_MS = 9000;
 // Segundo de la historia "con" en que entra el analista.
 const INICIO_CIERRE = 12.5;
 
@@ -107,22 +136,59 @@ function Flecha() {
   );
 }
 
-// Agrega la diapositiva al conjunto de las ya vistas (mismo objeto si ya estaba).
+function IconoWhatsApp() {
+  return (
+    <svg className="h-5 w-5 shrink-0 text-[#25D366]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884a9.82 9.82 0 0 1 6.988 2.896 9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.359.101 11.945c0 2.096.549 4.142 1.593 5.945L0 24l6.304-1.654a11.9 11.9 0 0 0 5.740 1.464h.005c6.585 0 11.946-5.359 11.949-11.945a11.87 11.87 0 0 0-3.479-8.416" />
+    </svg>
+  );
+}
+
+const CLASE_PRINCIPAL =
+  "inline-flex items-center gap-2 rounded-xs bg-secondary px-7 py-3 font-bold text-primary shadow-md transition-colors hover:bg-white";
+const CLASE_SECUNDARIO =
+  "inline-flex items-center gap-2 rounded-xs border border-white/40 px-7 py-3 font-bold text-white transition-colors hover:border-secondary hover:text-secondary";
+
+function BotonHero({ boton, principal, activa }: { boton: Boton; principal?: boolean; activa: boolean }) {
+  const clase = principal ? CLASE_PRINCIPAL : CLASE_SECUNDARIO;
+  if (boton.whatsapp) {
+    return (
+      <a
+        href={boton.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        tabIndex={activa ? 0 : -1}
+        aria-label="Escribir por WhatsApp"
+        className={clase}
+      >
+        <IconoWhatsApp /> {boton.label}
+      </a>
+    );
+  }
+  return (
+    <Link href={boton.href} prefetch={false} tabIndex={activa ? 0 : -1} className={clase}>
+      {boton.label} {principal && <Flecha />}
+    </Link>
+  );
+}
+
+// Agrega la pestaña al conjunto de las ya vistas (mismo objeto si ya estaba).
 const anotar = (v: Set<number>, i: number) => (v.has(i) ? v : new Set(v).add(i));
 
-export default function Hero() {
+type Props = {
+  /** Enlace al formulario con la medición sin costo ya elegida. */
+  hrefMedicion?: string;
+  /** Tira de logotipos de clientes, pegada al borde inferior. */
+  logos?: ReactNode;
+};
+
+export default function Hero({ hrefMedicion, logos }: Props) {
   const [actual, setActual] = useState(0);
-  const [pausa, setPausa] = useState(false);
-  // Diapositivas que ya se mostraron: solo esas cargan su foto. Antes las
-  // cuatro fotos se pedían de entrada aunque tres estuvieran ocultas
-  // (Clarity, 2026-10-05: LCP de 5.4 s en la portada).
-  // Se anota al cambiar de diapositiva, no en un efecto aparte (2026-11-15:
-  // el efecto hacía un segundo render en cada cambio y eslint lo marcaba).
+  // Pestañas que ya se mostraron: solo esas cargan su foto. Antes las cuatro
+  // fotos se pedían de entrada aunque tres estuvieran ocultas (Clarity,
+  // 2026-10-05: LCP de 5.4 s en la portada).
   const [vistas, setVistas] = useState<Set<number>>(() => new Set([0]));
-  const reloj = useRef<number | null>(null);
-  // Quien ya movió el carrusel a mano eligió qué leer: no se le cambia más
-  // (2026-11-15). En celular no hay "cursor encima" que lo pause.
-  const [fijo, setFijo] = useState(false);
+  const pestanas = useRef<(HTMLButtonElement | null)[]>([]);
   // La columna de la foto solo existe en escritorio (2026-11-15). La escena
   // se monta solo ahí: su póster lleva prioridad y, oculto con CSS, el
   // celular lo descargaba igual sin mostrarlo.
@@ -135,33 +201,23 @@ export default function Hero() {
     return () => mq.removeEventListener("change", medir);
   }, []);
 
-  useEffect(() => {
-    if (pausa || fijo) return;
-    // Quien pidió menos movimiento tampoco ve el cambio automático.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    reloj.current = window.setTimeout(() => {
-      const siguiente = (actual + 1) % SLIDES.length;
-      setActual(siguiente);
-      setVistas((v) => anotar(v, siguiente));
-    }, AUTOPLAY_MS);
-    return () => {
-      if (reloj.current) window.clearTimeout(reloj.current);
-    };
-  }, [actual, pausa, fijo]);
-
   const irA = (i: number) => {
-    const destino = (i + SLIDES.length) % SLIDES.length;
-    setFijo(true);
+    const destino = (i + PUERTAS.length) % PUERTAS.length;
     setActual(destino);
     setVistas((v) => anotar(v, destino));
+    return destino;
+  };
+
+  // Flechas del teclado entre pestañas, como pide el patrón de pestañas.
+  const alTeclear = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
+    const paso = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!paso) return;
+    e.preventDefault();
+    pestanas.current[irA(i + paso)]?.focus();
   };
 
   return (
-    <section
-      className="relative w-full overflow-hidden bg-primary"
-      onMouseEnter={() => setPausa(true)}
-      onMouseLeave={() => setPausa(false)}
-    >
+    <section id="hero" className="relative w-full overflow-hidden bg-primary">
       {/* La foto del engranaje de fondo, como en el hero original, velada con
           el azul de la marca para que el texto se lea. */}
       <Image src="/images/screen.webp" alt="" fill priority quality={60} sizes="100vw" className="object-cover" />
@@ -169,37 +225,48 @@ export default function Hero() {
       <div className="pointer-events-none absolute -left-32 top-1/3 h-96 w-96 rounded-full bg-secondary/10 blur-3xl" />
       <div className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-white/5 blur-3xl" />
 
-      {/* 2026-11-15: el hero ya no llena toda la pantalla en escritorio y en
-          celular no lleva la foto ni las normas (cerca de 1100 px de alto, estimado por sus clases):
-          así las tarjetas de "cómo empezar" asoman en la primera pantalla.
-          Clarity: la gente baja en promedio al 24 % de la portada. */}
-      <div className="relative mx-auto max-w-7xl px-6 pb-16 pt-28 lg:flex lg:min-h-[calc(100vh-12rem)] lg:flex-col lg:justify-center lg:py-24 2xl:max-w-[88rem] 2xl:px-10">
-        <div className="relative grid grid-cols-1 items-center gap-10 lg:min-h-[32rem] lg:grid-cols-[5fr_6fr] lg:gap-12 2xl:grid-cols-[5fr_7fr] 2xl:gap-16">
-          {SLIDES.map((s, i) => {
+      {/* El menú va fijo encima y mide 131 px en escritorio (108 en celular):
+          el relleno de arriba deja la línea de prueba a la vista. Letra y
+          aires van medidos para que las pestañas quepan en una pantalla de
+          768 px de alto; el renglón chico de cada pestaña solo sale cuando
+          la pantalla es más alta. */}
+      <div className="relative mx-auto max-w-7xl px-6 pb-8 pt-[7.5rem] lg:pt-36 2xl:max-w-[88rem] 2xl:px-10">
+        <p className="mb-4 text-xs font-semibold uppercase leading-relaxed lg:mb-3 tracking-wide text-secondary lg:text-sm lg:tracking-widest">
+          3,000 sensores monitoreados hoy <span aria-hidden="true">·</span> Analistas de vibraciones Categoría 3{" "}
+          <span className="hidden sm:inline">
+            <span aria-hidden="true">·</span> Más de 20 años
+          </span>
+        </p>
+
+        <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-[5fr_6fr] lg:gap-12 2xl:grid-cols-[6fr_7fr] 2xl:gap-16">
+          {PUERTAS.map((s, i) => {
             const activa = i === actual;
+            const cta = i === 0 && hrefMedicion ? { ...s.cta, href: hrefMedicion } : s.cta;
             return (
               <div
                 key={s.id}
+                id={`hero-panel-${s.id}`}
+                role="tabpanel"
+                aria-labelledby={`hero-pestana-${s.id}`}
                 aria-hidden={!activa}
-                className={`col-start-1 row-start-1 grid grid-cols-1 items-center gap-10 transition-opacity duration-700 ease-in-out lg:grid-cols-[5fr_6fr] lg:gap-12 2xl:grid-cols-[5fr_7fr] 2xl:gap-16 ${
+                className={`col-start-1 row-start-1 grid grid-cols-1 items-center gap-10 transition-opacity duration-300 ease-out lg:grid-cols-[5fr_6fr] lg:gap-12 2xl:grid-cols-[6fr_7fr] 2xl:gap-16 ${
                   activa ? "opacity-100" : "pointer-events-none opacity-0"
                 }`}
                 style={{ gridColumn: "1 / -1" }}
               >
                 <div className="flex flex-col">
-                  <p className="mb-5 text-xs font-semibold uppercase tracking-widest text-secondary lg:text-sm">{s.badge}</p>
                   {i === 0 ? (
-                    <h1 className="mb-5 text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl 2xl:text-6xl">
+                    <h1 className="mb-5 text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-[2.6rem] 2xl:text-5xl">
                       {s.title} <span className="text-secondary">{s.titleHighlight}</span>
                     </h1>
                   ) : (
-                    <p role="heading" aria-level={2} className="mb-5 text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl 2xl:text-6xl">
+                    <p role="heading" aria-level={2} className="mb-5 text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-[2.6rem] 2xl:text-5xl">
                       {s.title} <span className="text-secondary">{s.titleHighlight}</span>
                     </p>
                   )}
-                  <p className="mb-8 max-w-xl text-justify text-base leading-relaxed text-white/80 lg:text-lg 2xl:max-w-2xl 2xl:text-xl">{s.description}</p>
+                  <p className="mb-6 max-w-xl text-justify lg:mb-5 text-base leading-relaxed text-white/80 lg:text-lg 2xl:max-w-2xl 2xl:text-xl">{s.description}</p>
                   {s.certifica && (
-                    <ul className="-mt-2 mb-8 hidden max-w-xl sm:grid grid-cols-1 gap-2 sm:grid-cols-3">
+                    <ul className="-mt-1 mb-6 hidden max-w-xl sm:grid grid-cols-1 gap-2 sm:grid-cols-3">
                       {CERTIFICACIONES.map((c) => (
                         <li key={c.norma} className="rounded-sm border border-secondary/40 bg-primary/60 px-3 py-2 backdrop-blur-sm">
                           <p className="text-sm font-extrabold text-secondary">{c.norma}</p>
@@ -209,49 +276,54 @@ export default function Hero() {
                     </ul>
                   )}
                   <div className="flex flex-wrap gap-3">
-                    <Link
-                      href={s.cta.href}
-                      tabIndex={activa ? 0 : -1}
-                      className="inline-flex items-center gap-2 rounded-xs bg-secondary px-7 py-3 font-bold text-primary shadow-md transition-colors hover:bg-white"
-                    >
-                      {s.cta.label} <Flecha />
-                    </Link>
-                    <Link
-                      href={s.ctaSecondary.href}
-                      tabIndex={activa ? 0 : -1}
-                      className="inline-flex items-center gap-2 rounded-xs border border-white/40 px-7 py-3 font-bold text-white transition-colors hover:border-secondary hover:text-secondary"
-                    >
-                      {s.ctaSecondary.label}
-                    </Link>
+                    <BotonHero boton={cta} principal activa={activa} />
+                    <BotonHero boton={s.ctaSecondary} activa={activa} />
                   </div>
                 </div>
 
                 <div className="hidden w-full lg:block">
-                  {s.image ? (
-                    vistas.has(i) && <div
-                      className={`relative w-full overflow-hidden rounded-[14px] ${
-                        s.contener ? "aspect-[4/3]" : "aspect-[16/10] shadow-2xl ring-1 ring-white/10"
-                      }`}
-                    >
-                      <Image
-                        src={s.image.src}
-                        alt={s.image.alt}
-                        fill
-                        sizes="(min-width: 1024px) 55vw, 100vw"
-                        className={s.contener ? "scale-110 object-contain drop-shadow-2xl" : "object-cover"}
-                      />
-                      {s.certifica && (
-                        <div className="absolute bottom-3 right-3 flex items-center gap-3 rounded-full bg-primary/85 py-1.5 pl-1.5 pr-4 shadow-xl ring-1 ring-secondary/40 backdrop-blur-sm sm:bottom-4 sm:right-4">
-                          <Image src="/images/itzam-gold-coin.png" alt="Sello de certificación ITZAM" width={200} height={200} className="h-14 w-14 sm:h-16 sm:w-16" />
-                          <span className="text-left">
-                            <span className="block text-xs font-semibold uppercase tracking-widest text-secondary">Certificamos</span>
-                            <span className="block text-sm font-extrabold leading-tight text-white">Con respaldo de ITZAM</span>
+                  {s.mosaico ? (
+                    vistas.has(i) && (
+                      <div className="relative grid aspect-[16/10] w-full grid-cols-3 grid-rows-2 gap-2">
+                        {s.mosaico.map((f, n) => (
+                          <div
+                            key={f.src}
+                            className={`relative overflow-hidden rounded-[14px] shadow-2xl ring-1 ring-white/10 ${n === 0 ? "col-span-2 row-span-2" : ""}`}
+                          >
+                            <Image
+                              src={f.src}
+                              alt={f.alt}
+                              fill
+                              sizes={n === 0 ? "(min-width: 1024px) 36vw, 100vw" : "(min-width: 1024px) 18vw, 50vw"}
+                              className="object-cover"
+                            />
+                          </div>
+                        ))}
+                        {s.etiqueta && (
+                          <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full bg-primary/85 px-4 py-2 text-sm font-bold text-white shadow-xl ring-1 ring-white/15 backdrop-blur-sm">
+                            <span className="h-2.5 w-2.5 rounded-full bg-[#25D366] motion-safe:animate-pulse" aria-hidden="true" />
+                            {s.etiqueta}
                           </span>
-                        </div>
-                      )}
-                    </div>
+                        )}
+                        {s.certifica && (
+                          <div className="absolute bottom-3 left-3 flex items-center gap-3 rounded-full bg-primary/85 py-1.5 pl-1.5 pr-4 shadow-xl ring-1 ring-secondary/40 backdrop-blur-sm">
+                            <Image src="/images/itzam-gold-coin.png" alt="Sello de certificación ITZAM" width={200} height={200} className="h-14 w-14" />
+                            <span className="text-left">
+                              <span className="block text-xs font-semibold uppercase tracking-widest text-secondary">Certificamos</span>
+                              <span className="block text-sm font-extrabold leading-tight text-white">Con respaldo de ITZAM</span>
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                    )
+                  ) : s.image ? (
+                    vistas.has(i) && (
+                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] shadow-2xl ring-1 ring-white/10">
+                        <Image src={s.image.src} alt={s.image.alt} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+                      </div>
+                    )
                   ) : (
-                    ancha && <EscenaDolor modo="con" inicio={INICIO_CIERRE} poster={{ src: "/videos/idap/idap-equipo.jpg", alt: "Ficha de un equipo en IDAP con su diagnóstico por disciplina" }} />
+                    ancha && <EscenaDolor modo="con" inicio={INICIO_CIERRE} poster={{ src: "/images/hero/planta-idap.webp", alt: "Planta en 3D con sus equipos inspeccionados y los hallazgos priorizados en IDAP" }} />
                   )}
                 </div>
               </div>
@@ -259,41 +331,47 @@ export default function Hero() {
           })}
         </div>
 
-        {/* Controles */}
-        <div className="absolute bottom-6 left-0 right-0 flex items-center justify-center gap-3">
-          <button
-            type="button"
-            onClick={() => irA(actual - 1)}
-            aria-label="Diapositiva anterior"
-            className="p-2 text-white/50 transition-colors hover:text-secondary"
-          >
-            <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-          {SLIDES.map((s, i) => (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => irA(i)}
-              aria-label={`Ir a ${s.badge}`}
-              aria-current={i === actual}
-              className={`h-2 rounded-full transition-all duration-300 ${i === actual ? "w-7 bg-secondary" : "w-2 bg-white/35 hover:bg-white/60"}`}
-            />
-          ))}
-          <button
-            type="button"
-            onClick={() => irA(actual + 1)}
-            aria-label="Siguiente diapositiva"
-            className="p-2 text-white/50 transition-colors hover:text-secondary"
-          >
-            <Flecha />
-          </button>
-        </div>
-        <div className="absolute bottom-7 right-6 font-mono text-xs tabular-nums text-white/40">
-          {String(actual + 1).padStart(2, "0")} / {String(SLIDES.length).padStart(2, "0")}
+        {/* Las cuatro puertas, siempre a la vista */}
+        <div className="mt-7 lg:mt-6">
+          <p id="hero-puertas" className="mb-2 text-xs font-semibold uppercase tracking-widest text-white/60">
+            ¿Por dónde quieres empezar?
+          </p>
+          <div role="tablist" aria-labelledby="hero-puertas" className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-3">
+            {PUERTAS.map((s, i) => {
+              const activa = i === actual;
+              return (
+                <button
+                  key={s.id}
+                  ref={(el) => {
+                    pestanas.current[i] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  id={`hero-pestana-${s.id}`}
+                  aria-selected={activa}
+                  aria-controls={`hero-panel-${s.id}`}
+                  tabIndex={activa ? 0 : -1}
+                  onClick={() => irA(i)}
+                  onKeyDown={(e) => alTeclear(e, i)}
+                  className={`flex items-center gap-3 rounded-sm border px-3 py-2.5 text-left backdrop-blur-sm transition-colors lg:px-4 lg:py-3 ${
+                    activa
+                      ? "border-secondary bg-primary/80 text-white"
+                      : "border-white/20 bg-primary/40 text-white/75 hover:border-white/60 hover:text-white"
+                  }`}
+                >
+                  <span className={`h-8 w-1 shrink-0 rounded-full transition-colors ${activa ? "bg-secondary" : "bg-white/25"}`} aria-hidden="true" />
+                  <span className="min-w-0">
+                    <span className="block text-sm font-bold leading-tight lg:text-base">{s.pestana}</span>
+                    <span className="hidden text-xs leading-snug text-white/60 lg:[@media(min-height:800px)]:block">{s.detalle}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
+
+      {logos}
     </section>
   );
 }

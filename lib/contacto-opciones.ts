@@ -31,6 +31,7 @@ export const OPCIONES_EQUIPOS: GrupoOpciones[] = [
     titulo: "Equipos",
     opciones: [
       "Cámaras acústicas HERTZINNO",
+      "Cámaras acústicas HIKMICRO",
       "Sensores de vibración KCF",
       "Cámaras termográficas HIKMICRO",
       "Cámaras térmicas fijas",
