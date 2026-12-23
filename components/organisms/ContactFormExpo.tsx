@@ -220,7 +220,6 @@ export default function ContactFormExpo({
       className={`space-y-5 ${className}`}
       noValidate
     >
-      {generalErrors.length > 0 && <FormErrors errors={generalErrors} />}
 
       {/* Información Personal */}
       <div className="space-y-4">
@@ -374,6 +373,7 @@ export default function ContactFormExpo({
             id="comments"
             name="comments"
             rows={4}
+            maxLength={500}
             value={formData.custom_fields?.comments || ''}
             onChange={handleChange}
             disabled={loading}
@@ -423,6 +423,9 @@ export default function ContactFormExpo({
         autoComplete="off"
         aria-hidden="true"
       />
+
+      {/* El aviso va junto al botón: arriba quedaba fuera de la pantalla */}
+      {generalErrors.length > 0 && <FormErrors errors={generalErrors} />}
 
       <button
         type="submit"

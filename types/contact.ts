@@ -43,7 +43,7 @@ export interface ContactFormGeneral {
   website?: string; // Honeypot
   custom_fields?: {
     message?: string;
-    preferred_contact?: string;
+    prefered_contact?: string; // Así, con una r: es el nombre que valida el CMS
     [key: string]: string | undefined;
   };
 }

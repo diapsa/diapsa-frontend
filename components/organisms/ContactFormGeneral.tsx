@@ -6,7 +6,8 @@
 'use client';
 
 import { useState, useRef, useEffect, FormEvent } from 'react';
-import { CAMPO_POR_MOTIVO, MENSAJE_POR_MOTIVO, MOTIVOS, OPCIONES_POR_MOTIVO, esMotivo, type Motivo } from '@/lib/contacto-opciones';
+import { paraElCms, topeDeMensaje } from '@/lib/contacto-cms';
+import { MENSAJE_POR_MOTIVO, MOTIVOS, OPCIONES_POR_MOTIVO, esMotivo, type Motivo } from '@/lib/contacto-opciones';
 import { useContactForm } from '@/lib/hooks/useContactForm';
 import { sanitizeContactFormData } from '@/lib/utils/sanitizeFormData';
 import InputField, { TextareaField } from '@/components/atoms/InputField';
@@ -48,7 +49,6 @@ export default function ContactFormGeneral({
     form_type: 'general',
     custom_fields: {
       message: '',
-      preferred_contact: 'email',
       subject: '',
     },
   });
@@ -56,9 +56,8 @@ export default function ContactFormGeneral({
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const formRef = useRef<HTMLFormElement>(null);
 
-  // Intereses marcados para el motivo elegido (fichas). Viven aparte del
-  // estado del formulario porque el tipo del CRM solo admite cadenas; al
-  // enviar se unen con comas en el campo que corresponde al motivo.
+  // Intereses marcados para el motivo elegido (fichas). Al enviar, el motivo y
+  // los intereses se traducen a lo que el CMS acepta (lib/contacto-cms.ts).
   const [intereses, setIntereses] = useState<string[]>([]);
   const motivo = (formData.custom_fields?.subject || '') as Motivo | '';
   const grupos = motivo ? OPCIONES_POR_MOTIVO[motivo] : [];
@@ -88,7 +87,7 @@ export default function ContactFormGeneral({
     const { name, value } = e.target;
 
     if (name === 'subject') setIntereses([]);
-    if (name === 'message' || name === 'preferred_contact' || name === 'subject') {
+    if (name === 'message' || name === 'subject') {
       setFormData((prev) => ({
         ...prev,
         custom_fields: {
@@ -122,6 +121,9 @@ export default function ContactFormGeneral({
     }
   };
 
+  const tope = topeDeMensaje(motivo);
+  const escritos = formData.custom_fields?.message?.length ?? 0;
+
   // Handle submit
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -140,6 +142,9 @@ export default function ContactFormGeneral({
       if (phoneError) newErrors.phone = phoneError;
     }
 
+    // Al cambiar de motivo el tope puede bajar con el mensaje ya escrito
+    if (escritos > tope) newErrors.message = `Tu mensaje pasa del máximo: deja ${tope} caracteres o menos.`;
+
     if (Object.keys(newErrors).length > 0) {
       setFieldErrors(newErrors);
       return;
@@ -147,11 +152,10 @@ export default function ContactFormGeneral({
 
     // Submit
     // Sanitizar datos antes de enviar
-    const campo = motivo ? CAMPO_POR_MOTIVO[motivo] : '';
-    const conIntereses = campo && intereses.length
-      ? { ...formData, custom_fields: { ...formData.custom_fields, [campo]: intereses.join(', ') } }
-      : formData;
-    const sanitizedData = sanitizeContactFormData(conIntereses);
+    const sanitizedData = sanitizeContactFormData({
+      ...formData,
+      ...paraElCms({ motivo, intereses, mensaje: formData.custom_fields?.message ?? '' }),
+    });
     const result = await submitForm(sanitizedData);
 
     if (result) {
@@ -166,7 +170,6 @@ export default function ContactFormGeneral({
         form_type: 'general',
         custom_fields: {
           message: '',
-          preferred_contact: 'email',
         },
       });
       setFieldErrors({});
@@ -217,11 +220,6 @@ export default function ContactFormGeneral({
       className={`space-y-6 ${className}`}
       noValidate
     >
-      {/* General errors */}
-      {generalErrors.length > 0 && (
-        <FormErrors errors={generalErrors} />
-      )}
-
       {/* Rate limit banner */}
       {retryAfter && retryAfter > 0 && (
         <RateLimitBanner attemptsRemaining={0} maxAttempts={5} />
@@ -345,13 +343,15 @@ export default function ContactFormGeneral({
         value={formData.custom_fields?.message || ''}
         onChange={handleChange}
         rows={5}
-        helperText={MENSAJE_POR_MOTIVO[motivo]}
+        maxLength={tope}
+        error={fieldErrors.message}
+        helperText={escritos ? `${MENSAJE_POR_MOTIVO[motivo]} (${escritos} de ${tope} caracteres)` : MENSAJE_POR_MOTIVO[motivo]}
         disabled={loading}
       />
 
       {/* "Medio de contacto preferido" se retiró (2026-08-24): no cambiaba nada
           operativamente, porque se responde por donde el prospecto dejó dato.
-          Se sigue enviando "email" por defecto. */}
+          Se sigue enviando "email" por defecto (lib/contacto-cms.ts). */}
 
       {/* Honeypot field - hidden */}
       <input
@@ -364,6 +364,9 @@ export default function ContactFormGeneral({
         autoComplete="off"
         aria-hidden="true"
       />
+
+      {/* El aviso va junto al botón: arriba quedaba fuera de la pantalla */}
+      {generalErrors.length > 0 && <FormErrors errors={generalErrors} />}
 
       {/* Submit button */}
       <button
