@@ -264,9 +264,6 @@ export default function ContactFormProduct({
                 className="space-y-6"
                 noValidate
             >
-                {/* General errors */}
-                {generalErrors.length > 0 && <FormErrors errors={generalErrors} />}
-
                 {/* Rate limit banner */}
                 {retryAfter && retryAfter > 0 && (
                     <RateLimitBanner attemptsRemaining={0} maxAttempts={5} />
@@ -420,6 +417,7 @@ export default function ContactFormProduct({
                         onChange={handleChange}
                         error={getFieldError('problem_to_resolve')}
                         rows={4}
+                        maxLength={500}
                         helperText="Describe brevemente el problema o necesidad que tienes"
                         required
                         disabled={loading}
@@ -464,6 +462,9 @@ export default function ContactFormProduct({
                     autoComplete="off"
                     aria-hidden="true"
                 />
+
+                {/* El aviso va junto al botón: arriba quedaba fuera de la pantalla */}
+                {generalErrors.length > 0 && <FormErrors errors={generalErrors} />}
 
                 {/* Submit button */}
                 <button
