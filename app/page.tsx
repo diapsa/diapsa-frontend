@@ -4,7 +4,7 @@ import Hero from "@/components/organisms/Hero";
 import InicioIndustrias from "@/components/organisms/InicioIndustrias";
 import InicioBloques from "@/components/organisms/InicioBloques";
 import { ClientesTira } from "@/components/organisms/Clients";
-import GaleriaCampo from "@/components/organisms/GaleriaCampo";
+import InicioCampo from "@/components/organisms/InicioCampo";
 import InicioMapa from "@/components/organisms/InicioMapa";
 import InicioBlog from "@/components/organisms/InicioBlog";
 import ContactForm from "@/components/organisms/ContactForm";
@@ -12,7 +12,6 @@ import AvisoCurso from "@/components/organisms/AvisoCurso";
 import InicioResultados from "@/components/organisms/InicioResultados";
 import { enlaceContacto } from "@/lib/contacto-opciones";
 import DescargaRecurso from "@/components/organisms/DescargaRecurso";
-import galeriaMonitoreo from "@/data/monitoreo-condicion-galeria.json";
 import { getBlogs, getFeaturedSuccessCases } from "@/lib/api/posts";
 import { getProducts } from "@/lib/api/products";
 import { getCourses } from "@/lib/api/courses";
@@ -163,13 +162,8 @@ export default async function Home() {
           el mapa de países, ya sin formulario ni cifras propias. */}
       <InicioMapa />
 
-      {/* Fotos reales de campo */}
-      <GaleriaCampo
-        sinPie
-        prioridad={false}
-        fotos={galeriaMonitoreo}
-        texto="Somos un despacho de ingeniería dedicado al monitoreo de condición, con base en Saltillo y servicio en todo México y Sudamérica. Estas son mediciones reales de nuestros analistas, sin fotos de banco de imágenes."
-      />
+      {/* Fotos reales de campo, una por técnica (data/inicio-campo.json) */}
+      <InicioCampo />
 
       {blogs.length > 0 && <InicioBlog entradas={blogs} />}
 
