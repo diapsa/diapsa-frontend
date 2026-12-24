@@ -1,4 +1,8 @@
 @import "tailwindcss";
+
+/* Escritorio con cursor: lo que se explora al pasar el ratón (IndustriasVisor).
+   Una tableta ancha no entra aquí, porque no puede pasar el cursor. */
+@custom-variant visor (@media (min-width: 64rem) and (hover: hover));
 /* docs/ solo tiene diseños y scripts de referencia: Tailwind no debe leerlo
    (una ruta de Windows en un script rompió el build, 2026-09-28) */
 @source not "../docs";
@@ -255,4 +259,21 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .paso-trazo, .paso-flota, .paso-late, .paso-crece { animation: none; }
   .paso-onda { animation: none; opacity: .6; }
+}
+
+/* La cámara sobre su riel (RobotEnBanda). */
+@keyframes rob-ida { from { transform: translateX(60px); } to { transform: translateX(250px); } }
+@keyframes rob-vuelta { from { transform: translateX(250px); } to { transform: translateX(60px); } }
+@keyframes rob-banda { to { stroke-dashoffset: -28; } }
+@keyframes rob-material { to { transform: translateX(70px); } }
+.rob-ida { animation: rob-ida 2.8s ease-in-out both; }
+.rob-en-punto { transform: translateX(250px); }
+.rob-vuelta { animation: rob-vuelta 2.6s ease-in-out 1.6s both; }
+.rob-cabeza { transform: translateY(-30px); }
+.rob-banda { animation: rob-banda 1.1s linear infinite; }
+.rob-material { animation: rob-material 2.75s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .rob-ida { animation: none; transform: translateX(250px); }
+  .rob-vuelta { animation: none; transform: translateX(60px); }
+  .rob-banda, .rob-material { animation: none; }
 }

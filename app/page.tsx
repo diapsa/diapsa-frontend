@@ -3,6 +3,7 @@ import Link from "next/link";
 import Hero from "@/components/organisms/Hero";
 import InicioIndustrias from "@/components/organisms/InicioIndustrias";
 import InicioBloques from "@/components/organisms/InicioBloques";
+import InicioContinuo from "@/components/organisms/InicioContinuo";
 import { ClientesTira } from "@/components/organisms/Clients";
 import InicioCampo from "@/components/organisms/InicioCampo";
 import InicioMapa from "@/components/organisms/InicioMapa";
@@ -74,8 +75,8 @@ export const metadata: Metadata = {
 // Portada rehecha con el plan de septiembre (docs/designs/plan-home-2026-09.md)
 // y recortada el 2026-11-15. Clarity de noviembre: la gente baja en promedio
 // al 24 % de la página y solo el 8 % de su tiempo ahí es activo ("la abren y
-// no la leen"). Eran quince franjas; quedan diez, con lo que vende primero:
-// hero con clientes, resultados, servicios, cursos y equipos, industrias,
+// no la leen"). Eran quince franjas; quedan once, con lo que vende primero:
+// hero con clientes, resultados, monitoreo continuo, servicios, cursos y equipos, industrias,
 // mapa de países, fotos de campo, guías, el
 // formulario y la línea de cobertura.
 // Salen de la portada (los componentes siguen en el repo) las que repetían
@@ -136,6 +137,11 @@ export default async function Home() {
       {/* Aquí iba "cómo empezar" (InicioContacto). Se quitó el 2026-12-21 a
           petición de Emiliano: WhatsApp y la medición sin costo ya son los
           botones del hero, y las tarjetas que quedaban no se sostenían. */}
+
+      {/* Lo que vigila los equipos todo el día (Emiliano, 2026-12-23: "parece
+          que solo hacemos servicios tradicionales"). Va antes de los
+          servicios para que lo vea quien no baja más. */}
+      <InicioContinuo />
 
       {/* Servicios, cursos y equipos */}
       {/* A los equipos del CMS se suman los HIKMICRO, que viven en el sitio

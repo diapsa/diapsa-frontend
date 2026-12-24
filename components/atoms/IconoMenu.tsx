@@ -39,6 +39,8 @@ const TRAZOS: Record<string, string> = {
   // Señal inalámbrica: sensores de vibración.
   "sensores-vibracion":
     "M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z",
+  // Cámara colgada de su riel: inspección de bandas.
+  riel: "M2.25 4.5h19.5M8.25 4.5v3h7.5v-3M12 7.5v4.5M7.5 12h9v6h-9zM12 13.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3z",
   // Micrófono: sensores acústicos.
   acusticos:
     "M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z",
