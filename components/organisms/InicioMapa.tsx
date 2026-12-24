@@ -6,60 +6,168 @@ import presencia from "@/data/presencia-mexico.json";
 
 /**
  * InicioMapa
- * Los países donde opera DIAPSA como una maqueta inclinada. Sustituye al globo,
- * que se trababa (Emiliano, 2026-12-24): aquí el navegador no calcula nada.
- * La perspectiva ya viene resuelta de docs/designs/mapa-paises.py, que
- * escribe la placa con la tierra (public/images/mapa-paises.svg) y las piezas,
- * los arcos y el lugar de cada ficha (data/mapa-paises.json).
+ * El mapa de rutas de la portada, en lugar del globo en canvas (Emiliano,
+ * 2026-12-24: "el mapa no me agrada, se traba mucho"; de dos propuestas eligió
+ * esta, la plana, y pidió sumar Guatemala y Costa Rica).
  *
- * La lista de países sale de data/presencia-mexico.json. Un país nuevo
- * necesita su contorno en docs/designs/contornos-paises.json, su renglón en FICHAS
- * del script y su bandera en atoms/Bandera.
+ * No hay nada que se pueda trabar: es componente de servidor, sin canvas, sin
+ * JavaScript en el navegador, sin filtros ni máscaras animadas. La tierra es
+ * una imagen aparte (public/images/mapa-paises.svg) y encima va un SVG ligero
+ * con los países, las rutas y los nombres. Solo cambia la opacidad al pasar el
+ * cursor, y con movimiento reducido, sin transición.
+ *
+ * Todo lo dibuja docs/designs/mapa-paises.py. Un país nuevo necesita su nombre
+ * en data/presencia-mexico.json (y en docs/designs/mapa-mexico.py, que lo
+ * escribe), su contorno en docs/designs/contornos-paises.json, su punto en
+ * SITIOS de mapa-paises.py, su bandera en atoms/Bandera y su entrada en
+ * ROTULOS. Los países chicos (r > 0) van ampliados dentro de un círculo en su propio lugar.
  */
 
-const NOMBRES = ["México", ...presencia.internacional];
-const PAISES = mapa.paises.filter((p) => NOMBRES.includes(p.pais));
+type Pais = { cx: number; cy: number; r: number; d: string; islas?: string };
+const FIGURAS = mapa.paises as Record<string, Pais>;
+const PAISES = ["México", ...presencia.internacional].filter((p) => FIGURAS[p]);
 const ESTADOS = presencia.estados.filter((e) => e.trabajamos).length;
+const BASE = FIGURAS["México"];
 
-const pct = (v: number, total: number) => `${((100 * v) / total).toFixed(2)}%`;
-
-// De qué lado del poste va la ficha, para que no se encimen.
-const LADO: Record<string, string> = {
-  centro: "-translate-x-1/2",
-  der: "-translate-x-px",
-  izq: "-translate-x-[calc(100%-1px)]",
+/**
+ * arco: cuánto se abre la ruta hacia el Atlántico (negativo, al Pacífico), en
+ * abanico para que ninguna se cruce. x, y: el nombre; hasta: su línea guía;
+ * menudo: va sin círculo, con punto chico y borde oscuro que lo separa del
+ * vecino; corto: el nombre en celular, si completo no cabe sobre el mar.
+ */
+const ROTULOS: Record<string, { arco: number; x: number; y: number; hasta?: number; menudo?: boolean; derecha?: boolean; corto?: string }> = {
+  Guatemala: { arco: 10, x: 296, y: 192, hasta: 337, menudo: true },
+  "Costa Rica": { arco: 40, x: 314, y: 212, hasta: 361, menudo: true },
+  "Panamá": { arco: 42, x: 334, y: 231, hasta: 390, menudo: true },
+  Ecuador: { arco: 92, x: 365, y: 284 },
+  "República Dominicana": { arco: 34, x: 496, y: 155, derecha: true, corto: "Rep. Dominicana" },
+  Uruguay: { arco: 200, x: 547, y: 442, derecha: true },
+  Argentina: { arco: 236, x: 402, y: 505, hasta: 441 },
+  "España": { arco: 84, x: 684, y: 72, hasta: 711 },
 };
 
-// Al pasar por una ficha o su pieza se atenúan las demás, menos México, de
-// donde sale el arco. Solo CSS.
-const RESALTE = PAISES.slice(1)
-  .map((_, i) => `#mapa:has([data-pieza="${i + 1}"]:hover) [data-pieza]:not([data-pieza="0"],[data-pieza="${i + 1}"])`)
-  .join(",");
+// Los chicos al final: su círculo va encima del vecino.
+const CAPAS = PAISES.map((p, i) => ({ p, i, f: FIGURAS[p] })).sort((a, b) => a.f.r - b.f.r);
+
+// Al pasar por un país, en la lista o en el mapa, se atenúan las rutas y los
+// nombres de los demás. Con México no: de ahí salen todas.
+const CSS = PAISES.map((_, i) => {
+  const pasa = `.mapa-p:has([data-pais="${i}"]:hover)`;
+  return `${pasa} li[data-pais="${i}"]{color:#fc9f01}${i ? `${pasa} .mapa-p-p:not([data-pais="${i}"]){opacity:.25}` : ""}`;
+}).join("");
+
+const red = (v: number) => Math.round(v * 10) / 10;
+
+/** Ruta desde Saltillo al centro del país, o a la orilla de su círculo. */
+function ruta({ cx: x, cy: y, r }: Pais, arco: number) {
+  const largo = Math.hypot(x - BASE.cx, y - BASE.cy);
+  const cx = (x + BASE.cx) / 2 + ((y - BASE.cy) / largo) * arco;
+  const cy = (y + BASE.cy) / 2 - ((x - BASE.cx) / largo) * arco;
+  const k = r / Math.hypot(cx - x, cy - y);
+  return `M${BASE.cx} ${BASE.cy}Q${red(cx)} ${red(cy)} ${red(x + (cx - x) * k)} ${red(y + (cy - y) * k)}`;
+}
+
+const GUIA = "#9db9c9";
+const NOMBRE = "fill-white text-[19px] font-bold md:text-[15px]";
+const GRUPO = "mapa-p-p transition-opacity duration-200 motion-reduce:transition-none";
 
 export default function InicioMapa() {
-  const base = PAISES[0];
   return (
     <section
       id="mapa"
-      className="relative w-full overflow-hidden text-white"
-      style={{ background: "radial-gradient(75% 85% at 52% 50%, #0b4a70 0%, rgba(8, 62, 95, .75) 50%, rgba(0, 38, 59, 0) 100%) #00263b" }}
+      className="mapa-p relative w-full overflow-hidden bg-[#002338] py-12 text-white lg:flex lg:h-[540px] lg:flex-col lg:justify-center lg:py-0 xl:h-[560px] 2xl:h-[620px]"
       aria-labelledby="mapa-titulo"
     >
-      <style>{`[data-pieza]{transition:opacity .2s}${RESALTE}{opacity:.35}`}</style>
-      {/* Desde tableta el texto va sobre el Pacífico, debajo de México; el margen lo alinea con los demás apartados (max-w-7xl). */}
-      <div className="relative mx-auto max-w-[1480px] md:pb-[165px] lg:pb-12 xl:pb-0">
-        <div className="relative z-10 px-6 pt-12 md:absolute md:bottom-0 md:left-0 md:w-[372px] md:pt-0 md:pb-10 lg:w-[540px] lg:pb-9 xl:left-[max(0px,calc(50%-683px))] xl:w-[600px] xl:pb-11 xl:pl-16">
-          <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-secondary lg:mb-2">Dónde operamos</span>
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
+
+      <div className="pointer-events-none relative z-10 mx-auto w-full max-w-7xl px-6">
+        <div className="pointer-events-auto lg:w-[300px] xl:w-[400px]">
+          <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-secondary">Dónde operamos</span>
           <h2 id="mapa-titulo" className="text-3xl font-extrabold leading-tight xl:text-4xl">
             TRABAJAMOS EN <span className="whitespace-nowrap text-secondary">{PAISES.length} PAÍSES</span>
           </h2>
-          <p className="mt-4 text-lg leading-relaxed text-white/85 md:mt-3 md:text-base xl:text-lg">
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/80 xl:text-lg">
             Salimos de nuestra base en Saltillo a plantas de {ESTADOS} estados de México y atendemos proyectos en otros {PAISES.length - 1} países.
           </p>
+        </div>
+      </div>
+
+      {/* El mapa: en celular y tableta va entre el texto y la lista; en escritorio ocupa todo el fondo. */}
+      <div className="relative my-6 aspect-[603/560] overflow-hidden md:aspect-[900/560] lg:absolute lg:inset-0 lg:my-0 lg:aspect-auto">
+        <div className="absolute left-[-28.5%] top-0 aspect-[1240/560] w-[205.6%] md:left-[-8%] md:w-[137.8%] lg:left-[calc(50%-307px)] lg:h-full lg:w-auto xl:left-[calc(50%-300px)]">
+          <Image src="/images/mapa-paises.svg" alt="" width={mapa.ancho} height={mapa.alto} unoptimized className="absolute inset-0 h-full w-full max-w-none" />
+          <svg viewBox={`0 0 ${mapa.ancho} ${mapa.alto}`} className="absolute inset-0 h-full w-full" role="img" aria-label={`Mapa de los países donde opera DIAPSA, con rutas desde la base en Saltillo: ${PAISES.join(", ")}`}>
+            <defs>
+              {/* Las rutas salen tenues de Saltillo, donde se juntan, y llegan plenas. */}
+              <radialGradient id="mapa-p-ruta" gradientUnits="userSpaceOnUse" cx={BASE.cx} cy={BASE.cy} r={150}>
+                <stop stopColor="#fff" stopOpacity={0.5} />
+                <stop offset="1" stopColor="#fff" />
+              </radialGradient>
+            </defs>
+            {CAPAS.map(({ p, i, f }) => (
+              <g key={p} data-pais={i}>
+                {f.r > 0 && <circle cx={f.cx} cy={f.cy} r={f.r} fill="#001526" stroke="#fff" strokeWidth={1.4} />}
+                <path d={f.d} fill="#fc9f01" stroke={ROTULOS[p]?.menudo ? "#002338" : "#fff"} strokeWidth={0.8} strokeLinejoin="round" />
+                {f.islas && <path d={f.islas} fill="#fc9f01" />}
+              </g>
+            ))}
+            {CAPAS.map(({ p, i, f }) => {
+              const t = ROTULOS[p];
+              if (!t) return null;
+              return (
+                <g key={p} data-pais={i} className={GRUPO}>
+                  <path d={ruta(f, t.arco)} fill="none" stroke="url(#mapa-p-ruta)" strokeWidth={1.5} strokeLinecap="round" />
+                  {!f.r && <circle cx={f.cx} cy={f.cy} r={t.menudo ? 2.2 : 3.4} fill="#fff" stroke="#002338" strokeWidth={t.menudo ? 1 : 1.4} />}
+                  {t.hasta && <path d={`M${t.x + 6} ${t.y - 5}H${t.hasta}`} stroke={GUIA} strokeWidth={1} />}
+                  <text x={t.x} y={t.y} textAnchor={t.derecha ? "start" : "end"} className={NOMBRE}>
+                    {t.corto ? (
+                      <>
+                        <tspan className="max-md:hidden">{p}</tspan>
+                        <tspan className="md:hidden">{t.corto}</tspan>
+                      </>
+                    ) : (
+                      p
+                    )}
+                  </text>
+                </g>
+              );
+            })}
+            {/* La base */}
+            <g data-pais={0}>
+              <circle cx={BASE.cx} cy={BASE.cy} r={9} fill="#002338" />
+              <circle cx={BASE.cx} cy={BASE.cy} r={5} fill="#fff" />
+              <text x={188} y={162} className={`${NOMBRE} md:hidden`}>
+                México
+              </text>
+              <path d="M258 156H284" stroke={GUIA} strokeWidth={1} className="md:hidden" />
+              <g className="max-md:hidden">
+                <path d={`M226 ${BASE.cy}H242`} stroke={GUIA} strokeWidth={1} />
+                <text x={220} y={BASE.cy + 1} textAnchor="end" className="fill-white text-[19px] font-extrabold">
+                  México
+                </text>
+                <text x={220} y={BASE.cy + 18} textAnchor="end" className="fill-[#d9e2e8] text-[14px] font-semibold">
+                  Base en Saltillo
+                </text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div className="pointer-events-none relative z-10 mx-auto w-full max-w-7xl px-6">
+        <div className="pointer-events-auto lg:w-[340px] xl:w-[430px]">
+          <ul className="flex flex-wrap gap-x-4 gap-y-3 text-sm font-semibold md:max-w-[600px] lg:mt-5">
+            {PAISES.map((p, i) => (
+              <li key={p} data-pais={i} className="inline-flex items-center gap-2 transition-colors motion-reduce:transition-none">
+                <Bandera pais={p} />
+                {p}
+              </li>
+            ))}
+          </ul>
           <Link
             href="/contacto?motivo=servicios"
             prefetch={false}
-            className="mt-7 inline-flex items-center gap-2 rounded-xs bg-secondary px-6 py-3 font-bold text-primary transition-colors hover:bg-white md:mt-5"
+            className="mt-7 inline-flex items-center gap-2 whitespace-nowrap rounded-xs bg-secondary px-6 py-3 font-bold text-primary transition-colors hover:bg-white"
           >
             Cuéntanos dónde está tu planta
             <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24" aria-hidden="true">
@@ -67,95 +175,6 @@ export default function InicioMapa() {
             </svg>
           </Link>
         </div>
-
-        {/* En pantallas chicas se recorta la orilla izquierda, que es puro mar. */}
-        <div
-          className="relative mt-8 -ml-[10%] w-[112%] md:mt-0 md:-ml-[9%] md:w-[110%] lg:ml-0 lg:w-full"
-          style={{ aspectRatio: `${mapa.ancho} / ${mapa.alto}` }}
-          role="img"
-          aria-label={`Mapa de los países donde opera DIAPSA: ${PAISES.map((p) => p.pais).join(", ")}. La base está en Saltillo, México.`}
-        >
-          <Image
-            src="/images/mapa-paises.svg"
-            alt=""
-            width={mapa.anchoPlaca}
-            height={mapa.alto}
-            unoptimized
-            loading="lazy"
-            className="absolute top-0 left-0 h-full max-w-none"
-            style={{ width: pct(mapa.anchoPlaca, mapa.ancho) }}
-          />
-
-          <svg viewBox={`0 0 ${mapa.ancho} ${mapa.alto}`} className="absolute inset-0 h-full w-full" aria-hidden="true">
-            <defs>
-              <linearGradient id="mapa-cima" x1="0" y1="0" x2="0.25" y2="1">
-                <stop offset="0" stopColor="#fbab2c" />
-                <stop offset="1" stopColor="#ec8b00" />
-              </linearGradient>
-              {/* México, la base, va un tono más claro que los demás. */}
-              <linearGradient id="mapa-base" x1="0" y1="0" x2="0.25" y2="1">
-                <stop offset="0" stopColor="#ffcf73" />
-                <stop offset="1" stopColor="#fc9f01" />
-              </linearGradient>
-              <linearGradient id="mapa-arco">
-                <stop offset="0" stopColor="#ffe2b0" stopOpacity={0.35} />
-                <stop offset="0.6" stopColor="#ffe2b0" />
-              </linearGradient>
-            </defs>
-            {PAISES.map((p, i) => (
-              <g key={p.pais} data-pieza={i} strokeLinejoin="round">
-                <path d={p.sombra} fill="#8a4a00" stroke="#8a4a00" strokeWidth={0.6} />
-                <path d={p.luz} fill="#b96800" stroke="#b96800" strokeWidth={0.6} />
-                <path data-cima="" d={p.cima} fill={i ? "url(#mapa-cima)" : "url(#mapa-base)"} stroke="#ffd894" strokeWidth={0.8} />
-              </g>
-            ))}
-            {/* Los estados de México con trabajo. */}
-            <path className="max-sm:hidden" d={mapa.estados} stroke="#7a4100" strokeWidth={1} />
-            <path className="max-sm:hidden" d={mapa.cabezas} stroke="#fff" strokeWidth={4.6} strokeLinecap="round" />
-            {PAISES.map((p, i) =>
-              p.arco ? <path key={p.pais} data-pieza={i} data-arco="" d={p.arco} fill="none" stroke="url(#mapa-arco)" strokeWidth={1.6} strokeLinecap="round" /> : null,
-            )}
-            {PAISES.map((p, i) => (
-              <g key={p.pais} data-pieza={i}>
-                <path d={`M${p.x} ${p.y}V${p.y - p.poste}`} stroke="#fff" strokeWidth={1.6} />
-                <ellipse cx={p.x} cy={p.y} rx={i ? 3.6 : 5.5} ry={i ? 2.1 : 3.2} fill="#fff" stroke="#7a4100" strokeWidth={1} />
-              </g>
-            ))}
-          </svg>
-
-          <span
-            className="pointer-events-none absolute -mt-[7px] -ml-[12px] h-[14px] w-[24px] animate-ping rounded-[50%] border-2 border-white [animation-duration:2.8s] motion-reduce:hidden"
-            style={{ left: pct(base.x, mapa.ancho), top: pct(base.y, mapa.alto) }}
-            aria-hidden="true"
-          />
-
-          {PAISES.map((p, i) => (
-            <span
-              key={p.pais}
-              data-ficha
-              data-pieza={i}
-              aria-hidden="true"
-              className={`absolute flex -translate-y-full items-center gap-1.5 rounded-[3px] xl:gap-2 bg-white p-[3px] font-bold whitespace-nowrap text-primary sm:py-1 sm:pr-2 sm:pl-1 xl:py-1.5 xl:pr-3 xl:pl-1.5 ${i ? "text-xs xl:text-[13px]" : "text-sm xl:text-base"} ${LADO[p.lado]}`}
-              style={{ left: pct(p.x, mapa.ancho), top: pct(p.y - p.poste, mapa.alto) }}
-            >
-              <Bandera pais={p.pais} className="h-auto w-[18px] sm:w-5 xl:w-7" />
-              <span className="hidden leading-tight sm:block">
-                {p.pais}
-                {i === 0 && <span className="block text-xs font-medium text-primary/80">Base en Saltillo</span>}
-              </span>
-            </span>
-          ))}
-        </div>
-
-        {/* En celular los nombres no caben sobre el mapa: la lista es la leyenda. */}
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5 px-6 pt-7 pb-10 text-sm font-semibold sm:hidden">
-          {PAISES.map((p) => (
-            <li key={p.pais} className="flex items-center gap-2.5 leading-tight">
-              <Bandera pais={p.pais} />
-              {p.pais}
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

@@ -1,99 +1,220 @@
-"""Mapa de la portada (InicioMapa): maqueta inclinada.
+"""Mapa de rutas de la portada (InicioMapa).
 
-Proyecta el mapa como una maqueta girada y vista en perspectiva suave, y escribe:
-  public/images/mapa-paises.svg  el mar, la retícula, la tierra en relieve con puntos y las sombras
-  data/mapa-paises.json          los siete países con grosor, los arcos y dónde va cada ficha
-Todo sale calculado de aquí: el navegador solo pinta dos SVG quietos.
+Genera dos archivos:
+  public/images/mapa-paises.svg   la tierra, las fronteras y la retícula.
+  data/mapa-paises.json           lo ligero que va en línea: los países
+                                    y dónde cae cada marca.
 
-El giro acuesta la diagonal de México a Argentina, así el mapa llena un apartado
-ancho y bajo. España va en una placa aparte, a la misma escala: en su lugar real
-obligaba a achicar todo lo demás y dejaba medio mapa de océano.
-
-La tierra sale de data/diplomado-mapa.json (lon = -125 + 0.1747 x, lat = 62 - 0.1747 y),
-los contornos de los países de docs/designs/contornos-paises.json y los estados con
-trabajo de data/presencia-mexico.json. Es ilustrativo, no son límites exactos.
-Uso: py -3 -X utf8 docs/designs/mapa-paises.py (desde la raíz).
+La máscara de data/diplomado-mapa.json tiene un punto cada 1.6 grados: alcanza
+para revisar, no para trazar una costa. Por eso los continentes van aquí con
+costa propia simplificada (lon,lat), ilustrativa, igual que los países de
+contornos-paises.json, y la máscara se usa para medir que coincidan (lo imprime al
+final). Proyección Natural Earth centrada en 50 O, que deforma poco América.
+Uso: py -3 -X utf8 docs/designs/mapa-paises.py (desde la raíz del repo).
 """
 import gzip, json, math
 
-# ---------- cámara ----------
-ANCHO, ALTO = 1366, 556
-ANCHO_PLACA = 1480             # la imagen sobra a la derecha para no cortarse en pantallas anchas
-GIRO = math.radians(26)         # contra el reloj
-INCLINA = math.radians(62)      # 0 es visto desde arriba
-DIST = 2900                     # más chico, más perspectiva
-LON0, V0 = -79.0, 2.0           # punto al que mira
-ESC = 11.15                      # px por grado en ese punto
-CX, CY = 694, 240
-S, C = math.sin(INCLINA), math.cos(INCLINA)
-SG, CG = math.sin(GIRO), math.cos(GIRO)
-ALTO_PAIS = {"México": 3.2}     # grosor de las piezas, en grados; las demás:
-ALTO_OTROS = 1.7
-ALTO_TIERRA = 0.55
+ESCALA, LON0, X0, ANCHO, ALTO, LAT_ARRIBA = 5.3, -50, 530, 1240, 560, 49
 
-# latitud estirada parejo: con Mercator Argentina se comía a México
-ESTIRA = 1.05
-alto_de = lambda la: la * ESTIRA
-lat_de = lambda v: v / ESTIRA
-
-def cam(x, y, h=0.0):
-    """Punto ya girado (derecha, fondo, altura) a pantalla."""
-    f = ESC * DIST / (DIST + (y * S - h * C) * ESC)
-    return CX + x * f, CY - (y * C + h * S) * f
-
-def gira_mar(lo, la):
-    x, y = lo - LON0, alto_de(la) - V0
-    return x * CG - y * SG, x * SG + y * CG
-
-# La placa de España: qué tramo del mapa trae y dónde queda su centro en pantalla.
-E_OESTE, E_ESTE, E_SUR, E_NORTE = -13, 6.5, 34.2, 46
-E_X, E_Y = 1196, 112
-ATLANTICO = -30                 # al este de aquí todo va en la placa de España
-_x, _y = (E_X - CX) / ESC, (CY - E_Y) / (ESC * C)
-_k = 1 / (1 - _y * S * ESC / DIST)
-_c = gira_mar((E_OESTE + E_ESTE) / 2, (E_SUR + E_NORTE) / 2)
-CORRE = (_x * _k - _c[0], _y * _k - _c[1])
-
-def gira(lo, la):
-    x, y = gira_mar(lo, la)
-    return (x + CORRE[0], y + CORRE[1]) if lo > ATLANTICO else (x, y)
-
-def suelta(x, y):
-    """Lo contrario de gira_mar."""
-    return LON0 + x * CG + y * SG, lat_de(V0 - x * SG + y * CG)
-
-P = lambda lo, la, h=0.0: cam(*gira(lo, la), h)
-n1 = lambda v: ("%.1f" % v).rstrip("0").rstrip(".").replace("-0.", "-.") if abs(v) >= 0.05 else "0"
-
-def trazo(pts, cierra=True):
-    """Camino con coordenadas relativas, que pesa menos."""
-    x, y = round(pts[0][0], 1), round(pts[0][1], 1)
-    s = f"M{n1(x)} {n1(y)}l"
-    for a, b in pts[1:]:
-        dx, dy = round(a - x, 1), round(b - y, 1)
-        x, y = round(x + dx, 1), round(y + dy, 1)
-        s += f"{n1(dx)} {n1(dy)} "
-    return s.strip().replace(" -", "-") + ("z" if cierra else "")
-
-# ---------- países ----------
 pol = lambda s: [tuple(map(float, q.split(","))) for q in s.split()]
+
+# ------------------------------------------------------------------ países
 contornos = json.load(open("docs/designs/contornos-paises.json", encoding="utf8"))
-PAISES = {k: [pol(v) for v in vs] for k, vs in contornos.items() if k != "_nota"}
+P = {k: [pol(v) for v in vs] for k, vs in contornos.items() if k != "_nota"}
+# Baleares y Canarias van sin borde: a esta escala el borde se las come.
+ISLAS = {"España": [pol("2.4,39.55 3.1,39.92 3.45,39.7 3.05,39.28"), pol("-14.5,28.1 -13.9,28.75 -13.4,29.2 -13.8,28.3"), pol("-15.85,28.1 -15.4,28.15 -15.4,27.75 -15.8,27.8"), pol("-16.9,28.35 -16.15,28.6 -16.45,28 -16.75,28.05")]}
 
-# Los dos más chicos van un poco más grandes que su tamaño real para que se vean.
-for k, z in (("Panamá", 1.25), ("República Dominicana", 1.4)):
-    q = PAISES[k][0]
-    a, b = (sum(c[i] for c in q) / len(q) for i in (0, 1))
-    PAISES[k] = [[(a + (x - a) * z, b + (y - b) * z) for x, y in q]]
+# ------------------------------------------------------------------ costa
+TIERRA = {
+"norteamerica": "-135,62 -135,59.5 -132,56.5 -130.5,54.8 -128.5,52.5 -127.5,51 -125,50 -123.2,49 -122.6,47.8 -122.9,47.1 -123.1,48.1 -124.7,48.4 -124.1,46.9 -124,46.2 -124.1,44.6 -124.5,42.8 -124.1,41.8 -124.4,40.4 -123.8,39.2 -122.9,38 -122.5,37.7 -122.4,37.2 -121.9,36.6 -121.3,35.7 -120.6,34.6 -119.2,34.1 -118.4,33.8 -117.3,33 -117.13,32.5 -114.6,32.3 -112,31 -108,30.5 -104,28.3 -102,28.5 -100,27 -98.6,25.4 -97.3,25.2 -97.14,25.87 -97.4,26.8 -97.2,27.6 -96.4,28.4 -95.2,29 -94.7,29.5 -93.8,29.7 -92.3,29.55 -91.4,29.4 -90.9,29.1 -90.1,29.1 -89.4,29 -89.3,29.6 -89.6,30.2 -88.4,30.35 -88,30.6 -87.4,30.3 -86.3,30.4 -85.3,29.7 -84.1,30.1 -83.2,29.3 -82.7,28.4 -82.8,27.8 -82.2,26.8 -81.8,26 -81.1,25.15 -80.4,25.2 -80.1,25.9 -80.05,26.9 -80.6,28.2 -81.3,29.7 -81.4,30.7 -81.1,31.9 -79.9,32.7 -79.1,33.4 -78.5,33.9 -77.9,34 -76.6,34.7 -75.6,35.25 -76,36.6 -76.1,37 -76.4,37.4 -76.3,38.3 -76.5,39.1 -76.1,39.4 -76.2,38.6 -75.9,37.4 -75.4,38 -75.1,38.7 -75.5,39.4 -74.9,39 -74.1,39.8 -74,40.6 -72.2,40.85 -72.4,41.2 -71.4,41.5 -70.6,41.6 -70,41.65 -70.1,42.1 -70.8,42.3 -70.8,42.9 -70.1,43.7 -68.5,44.3 -67,44.8 -66,45.2 -64.6,45.6 -64.3,45.3 -66.1,44.3 -65.5,43.5 -64,44.4 -61.1,45.3 -61.5,45.9 -63.2,45.8 -64.3,46.3 -65,47.2 -65.1,48 -64.3,48.7 -65.1,49.2 -67,49.2 -68.6,48.5 -70.3,47 -69.3,48 -67.5,49.4 -66.3,50.2 -60,50.2 -58.6,51.2 -56.9,51.5 -55.7,52.5 -57.5,54.6 -61.4,56.9 -62.5,58.2 -64.6,60.3 -66,58.8 -69,58.9 -69.5,61 -73,62",
+"centroamerica": "-92.23,14.54 -91.2,13.95 -90,13.75 -88.5,13.2 -87.75,13.1 -87.5,13.35 -87.3,12.95 -86.7,12.1 -85.9,11.3 -85.7,11 -85.85,10.3 -85.3,9.85 -84.9,9.8 -84.8,10 -83.9,9.35 -83.6,8.8 -83.7,8.5 -83.3,8.6 -83.03,8.3 -82.4,8.5 -82.4,9.2 -82.56,9.57 -83.4,10.4 -83.7,11 -83.7,12 -83.5,12.9 -83.3,14.3 -83.15,15 -84.3,15.85 -85.7,15.95 -87.5,15.8 -88.2,15.7 -88.9,15.9 -88.3,16.6 -88.1,17.9 -88.1,18.4 -89.5,18.5 -91.5,17.8 -91.4,16.2 -92.5,15.7",
+"sudamerica": "-77.35,8.67 -76.85,7.95 -76.75,8.6 -76.1,9.3 -75.6,10.2 -75.5,10.6 -74.9,11.05 -74.2,11.3 -73.3,11.3 -72.2,12 -71.5,12.4 -71.2,12.1 -71.9,11.6 -71.6,10.8 -72.1,9.9 -71.6,9.05 -71.05,9.3 -71.1,9.9 -71.4,10.9 -70.2,11.4 -70,12.15 -69.5,11.5 -68.4,11.2 -68,10.5 -66.2,10.6 -65,10.1 -64.2,10.5 -62,10.7 -62.8,10.4 -61,9.6 -60.7,8.6 -59.2,8 -58.5,7.2 -58.4,6.8 -57.1,5.95 -55.9,5.9 -54,5.8 -52.9,5.4 -51.7,4.2 -51.1,3.7 -50.5,1.9 -49.95,1.7 -49.9,1.05 -50.7,0.2 -50.4,-0.1 -48.6,-0.2 -48.6,-1.2 -47.8,-0.6 -46.6,-0.95 -44.9,-1.55 -44.4,-2.1 -44.6,-2.7 -43.4,-2.4 -41.5,-2.9 -40,-2.9 -38.5,-3.7 -37.2,-4.8 -36.5,-5.1 -35.6,-5.15 -35.2,-5.5 -34.8,-6.8 -34.8,-7.3 -35.1,-9 -35.7,-9.7 -37,-11 -37.7,-12.2 -38.4,-13 -38.9,-13 -39,-13.8 -38.9,-15.7 -39.2,-17.2 -39.6,-18.3 -39.8,-19.6 -40.8,-20.9 -41,-22 -42,-22.95 -43.1,-23 -44.6,-23.3 -45.4,-23.8 -46.5,-24.1 -47.7,-24.9 -48.5,-25.9 -48.7,-26.6 -48.5,-27.2 -48.6,-28.2 -48.9,-28.7 -49.6,-29.2 -50.4,-30.4 -51.2,-31.4 -52.2,-32.2 -52.7,-33.2 -53.4,-33.8 -53.81,-34.4 -54.94,-34.95 -56.22,-34.86 -57.14,-34.43 -58.3,-33.95 -58.5,-34.43 -57.23,-35.29 -56.74,-36.41 -57.75,-38.18 -59.23,-38.72 -62.34,-38.83 -62.15,-40.68 -63.77,-41.17 -65.12,-41.06 -64.98,-42.06 -63.46,-42.56 -65.18,-43.5 -65.57,-45.04 -67.29,-45.55 -67.58,-46.3 -65.64,-47.24 -65.99,-48.13 -67.17,-48.7 -67.82,-49.87 -69.14,-50.73 -68.15,-52.35 -68.9,-52.4 -70.5,-52.75 -70.9,-53.6 -71.4,-53.85 -73.4,-52.9 -74.9,-52.3 -75.3,-51.6 -74.9,-50.5 -75.6,-48.7 -75.2,-47.7 -74.1,-46.9 -75.6,-46.6 -74.7,-45.8 -74.4,-44.6 -73.2,-44.3 -72.7,-42.6 -72.8,-41.6 -73.8,-41.5 -73.7,-39.9 -73.2,-39.3 -73.5,-38.3 -73.6,-37.2 -72.7,-35.7 -71.9,-33.9 -71.4,-32.4 -71.7,-30.9 -71.4,-30.1 -71.5,-28.9 -70.9,-27.6 -70.7,-25.7 -70.4,-23.6 -70.1,-21.4 -70.2,-19.8 -70.4,-18.35 -71.4,-17.8 -73.4,-16.4 -75.2,-15.3 -76,-14.6 -76.4,-13.8 -76.3,-13.5 -77.1,-12.2 -78.1,-10.4 -79,-8.4 -79.4,-7.9 -79.8,-7.2 -80.5,-6.5 -81.25,-6.1 -80.9,-5.7 -81.35,-4.7 -80.3,-3.4 -79.5,-3 -79.5,-2 -80.3,-1.8 -80.2,-0.5 -79.8,0.5 -78.86,1.38 -78.9,1.7 -78.6,1.8 -78.7,2.3 -78.4,2.6 -77.9,2.7 -77.1,3.85 -77.5,4.1 -77.3,4.7 -77.5,5.6 -77.3,6.5 -77.88,7.22 -77.9,7.8",
+"terranova": "-59.3,47.7 -55.9,46.9 -54,47 -53,46.7 -52.7,47.5 -53.5,48.5 -55.5,49.9 -55.5,51.5 -57.4,50.7 -59,48.5",
+"vancouver": "-128.3,50.8 -125.5,50.2 -123.5,48.5 -125.2,48.8",
+"cuba": "-84.9,21.9 -84.3,22.6 -83,23 -81.6,23.15 -80.4,23 -79.3,22.4 -77.6,21.9 -77,21.6 -75.7,21.1 -75.6,20.7 -74.2,20.3 -75.6,19.9 -77.7,19.85 -77.1,20.6 -78.1,20.75 -78.6,21.6 -79.9,21.7 -81.2,22.1 -82.2,22.4 -83.4,22.2 -84.1,21.9",
+"jamaica": "-78.3,18.3 -77.3,18.5 -76.3,18.15 -76.8,17.85 -77.7,17.85",
+"haiti": "-71.71,19.71 -72.8,19.95 -73.4,19.8 -72.8,19.4 -72.35,18.65 -73.9,18.6 -74.4,18.6 -74.4,18.3 -73.5,18.2 -72.3,18.2 -71.72,18.04 -71.4,18.6 -71.3,19.2",
+"puerto_rico": "-67.2,18.5 -65.7,18.45 -65.6,18.2 -66.2,17.95 -67.2,17.95",
+"andros": "-78.2,25.2 -77.8,24.6 -78,23.9 -78.4,24.5",
+"abaco": "-77.9,26.9 -77,26.5 -77.2,26 -77.4,26.5",
+"trinidad": "-61.9,10.1 -61,10.1 -60.9,10.8 -61.6,10.7",
+"guadalupe": "-61.8,16.3 -61.3,16.4 -61.3,15.9 -61.7,15.9",
+"martinica": "-61.2,14.9 -60.8,14.7 -60.9,14.4 -61.2,14.5",
+"san_vicente": "-61.3,13.4 -61.1,13.4 -61.1,13 -61.3,13.1",
+"chiloe": "-74.2,-41.9 -73.5,-42 -73.6,-43.2 -74.3,-43.3",
+"tierra_fuego": "-69.3,-52.5 -68.4,-52.7 -68.4,-54.8 -69.5,-55.3 -71,-54.9 -72.5,-54.4 -71,-54.1 -70.2,-53.6 -70.3,-52.9",
+"malvinas_o": "-61.2,-51.8 -60,-51.2 -59.5,-51.4 -60.5,-52.2",
+"malvinas_e": "-59,-51.3 -57.8,-51.5 -58.5,-52 -59.4,-52",
+"galapagos": "-91.5,-0.4 -91.1,-0.2 -90.8,-0.9 -91.4,-1",
+"europa": "-9.03,41.88 -9.25,43 -8.9,43.25 -7.98,43.75 -5.41,43.57 -1.9,43.42 -1.4,44 -1.2,45 -1.1,46 -2.2,47.1 -4.4,47.9 -4.7,48.5 -3,48.8 -1.6,48.65 -1.9,49.7 -1.2,49.35 0.2,49.6 1.5,50.2 1.6,50.9 3.5,51.4 4.7,53 6.9,53.5 8.6,53.9 8.1,55.5 8.2,57 10.5,57.6 10.9,54.3 14,54 18.5,54.7 21,55.3 21.5,57.5 24,57 23.5,59.2 28,59.6 28,62 90,62 90,22 85,20 82,17 80,15.5 80,13 77.5,8 76.5,9 74.5,14 73,18 72.7,21 70,21 67.5,23.9 66.5,25.4 61.5,25.1 57.5,25.6 57,26.9 54.7,26.5 51.5,27.9 50.2,30 48,30 48.5,28.4 50.2,26.7 51.3,26 51.6,24.6 54,24.2 56.2,26.2 56.4,24.9 58.6,23.7 59.8,22.5 57.8,19 55.3,17.3 52.2,15.7 48.7,14 45,12.8 43.3,12.7 42.7,16.5 41,18.5 39.1,21 39.1,22 37,25.5 35.2,28 34.9,29.5 34.2,27.8 32.6,29.9 32.3,31.2 34.2,31.3 34.6,32 35.9,35.5 36,36.8 34,36.2 32.4,36.1 30.6,36.8 28.3,36.7 27.3,37.1 26.8,38.4 26.2,39.5 27.3,40.3 29,40.5 29.1,41.2 32,41.6 35,42 36,41.6 38,41 41.6,41.5 41.5,42.3 39,44 37,45.2 38,46 39.2,47.2 37.5,47 35,46 36.3,45.1 33.6,44.4 32.5,45.4 33.3,46.1 30.8,46.5 29.7,45.2 28.6,43.7 27.7,42.6 28,42 29,41.1 27.5,40.9 26.5,40.2 26.1,40.7 24.5,40.9 23.9,40 23.7,40.3 22.9,40.4 23,39 24,37.7 22.9,37.5 23.2,36.5 22.5,36.5 21.7,36.9 21.3,37.7 20.7,39 19.4,40.4 19.4,41.9 17.5,42.9 15.3,43.9 14.9,45 13.6,45 13.7,45.6 12.3,45.3 12.4,44.3 13.6,43.6 14.2,42.5 16.1,41.8 18.4,40.4 18.5,39.9 16.9,40.4 17.1,39 16.5,38.4 15.7,38 16.1,38.9 15.3,40 14,40.8 12.6,41.4 11.9,42 10.5,42.9 10.2,43.9 8.8,44.4 7.5,43.75 6.2,43.05 4.5,43.4 3.1,43.1 3.05,42.5 3,41.9 2.09,41.23 0.72,40.68 -0.28,39.31 0.1,38.74 -0.68,37.64 -2.15,36.7 -4.37,36.7 -5.6,36.03 -6.4,36.8 -7.4,37.15 -7.9,37 -8.9,36.95 -8.8,38.4 -9.5,38.7 -9.4,39.4 -8.9,40.1 -8.7,41",
+"gran_bretana": "-5.7,50.1 -3.5,50.3 1.4,51.2 1.7,52.7 0.3,53 -1.5,55 -2,57.6 -5,58.6 -5.5,56 -3,54 -4.5,53.2 -4,52.3 -5,51.8 -3,51.4",
+"irlanda": "-10,51.6 -6.3,52.2 -6,54 -8,55.2 -10,54.2",
+"cerdena": "8.2,40.9 9.2,41.2 9.8,40.5 9.5,39.1 8.6,38.9 8.4,39.9",
+"corcega": "8.6,42.4 9.4,43 9.5,42.1 9.2,41.4 8.7,41.7",
+"sicilia": "12.5,37.9 15.6,38.3 15.1,36.7 13,37.4",
+"creta": "23.5,35.5 26.3,35.2 25,34.95 23.6,35.2",
+"chipre": "32.3,35 34.5,35.6 33.9,34.9 33,34.6",
+"africa": "-5.9,35.8 -5.2,35.5 -4,35.2 -3,35.4 -2,35.1 0,35.9 1.5,36.6 4,36.9 8,36.95 9.7,37.3 11,36.9 10.5,36.3 10.9,35.2 10.1,34.2 11.2,33.2 13.5,32.9 15.2,32.3 16,31.2 18,30.4 19.9,30.7 20.1,32.2 21.5,32.9 23.2,32.2 25,31.6 29,30.9 31,31.5 32.3,31.2 32.6,29.9 33.6,27.8 35.5,23.9 37.2,21 37.3,19 38.6,18 39.5,15.6 41.2,14.6 43.1,12.7 43.3,11.5 44.3,10.4 47,11.1 51.1,12 51,10.4 49.5,6.8 47.7,4.2 45,1.9 42,-1 40.2,-2.7 39.2,-4.7 38.8,-6.4 39.5,-7 40.5,-10.8 40.8,-14.7 39.5,-16.7 36.5,-18.8 34.8,-19.8 35.5,-22 35.4,-24 32.8,-25.5 32.9,-27 32.2,-28.8 30.6,-30.9 28.2,-32.8 25.7,-34 22.5,-34 20,-34.8 18.4,-34.1 18.3,-32.5 17.3,-30.3 15.2,-27 14.5,-22.7 12.8,-19 11.8,-16.5 12.5,-13.5 13.7,-11 13.4,-8.8 12.3,-6 11.1,-4 9.4,-2.1 8.8,-0.7 9.4,0.3 9.8,1.5 9.7,3.8 8.6,4.7 7,4.4 6,4.3 4.3,6.3 2.7,6.3 1,5.9 -2,4.75 -4.5,5.2 -7.5,4.35 -9.3,5.5 -11.4,6.9 -13.2,8.6 -13.3,9.2 -15,10.9 -16.7,12.3 -16.8,13.3 -17.5,14.7 -16.5,16 -16.3,19 -16.9,21 -16,23.7 -14.8,25.7 -13.1,27.7 -11.4,28.3 -10,29.5 -9.7,31 -9.2,32.5 -7,33.9 -6.2,35",
+"madagascar": "49.3,-12 50.4,-15.6 47.2,-24.8 45.2,-25.5 43.5,-22.5 44.4,-19.8 44.4,-16.3 47.5,-14.8",
+}
+AGUA = [  # Hudson y los Grandes Lagos
+"-78,62.5 -77.5,60 -78.5,58.7 -76.6,57.2 -76.5,56.3 -78.5,55.2 -79.7,54.6 -79,52 -79,51.2 -80.5,51.3 -82.2,53 -82.2,55.1 -85,55.3 -88,56.5 -92.4,57 -94.6,58.8 -94.6,60.5 -95,62.5",
+"-92,46.7 -90.4,46.6 -88.4,47.3 -87.6,46.5 -84.8,46.5 -84.7,47 -86,48.7 -88.3,48.8 -90,47.9",
+"-87.8,42.2 -87.5,41.7 -86.6,41.9 -86.2,43 -86.5,44 -85.5,45 -85,45.8 -87,45.7 -88,44.6 -87.7,43.5",
+"-84.6,45.8 -83.4,45.1 -83.4,44.3 -83.9,43.7 -82.4,43.1 -81.7,43.6 -81.5,45 -80.2,44.5 -80,45 -81,45.9 -83,46.1",
+"-83.3,41.8 -82.5,41.5 -81.3,41.8 -79,42.7 -79.1,42.9 -81.2,42.65 -82.5,42.1",
+"-79.7,43.3 -79,43.3 -76.3,43.55 -76.3,44.1 -77.5,43.95 -79.3,43.7",
+]
+FRONTERAS = [
+# Solo América: África y Europa son contexto y sin fronteras no compiten.
+# Las de los países donde opera DIAPSA van con su propio contorno.
+"-123,49 -95.15,49 -94.64,48.74 -93.6,48.6 -92,48.3 -90.8,48.2 -89.6,48",
+"-84.6,46.5 -83.6,46.1", "-82.4,43 -83.1,42.1", "-79,42.85 -79.2,43.3", "-76.5,44.1 -75,45 -71.5,45 -70.3,45.9 -70,46.7 -69.2,47.45 -68,47.35 -67.8,45.7 -67,44.8",
+"-89.14,17.81 -89.15,17.02 -89.23,15.89", "-88.23,15.73 -89.15,15.07 -89.35,14.42 -90.1,13.74", "-89.35,14.42 -88.5,13.9 -87.79,13.38", "-87.32,12.98 -86.75,13.25 -86.1,14.04 -85.1,14.6 -84.4,14.7 -83.15,15", "-85.71,11.09 -84.7,11.08 -83.7,10.94",
+"-71.33,11.78 -71.97,11.6 -72.23,11.11 -72.9,10.45 -73.3,9.15 -72.79,9.09 -72.66,8.63 -72.36,8 -72.44,7.42 -71.96,6.99 -70.67,7.09 -70.09,6.96 -69.39,6.1 -68.27,6.15 -67.7,6.27 -67.34,6.1 -67.52,5.56 -67.74,5.22 -67.82,4.5 -67.62,3.84 -67.3,3.32 -67.81,2.82 -67.18,2.25 -66.88,1.25",
+"-66.88,1.25 -67.07,1.13 -67.26,1.72 -67.54,2.04 -67.87,1.69 -69.82,1.71 -69.8,1.09 -69.22,0.99 -69.25,0.6 -70.02,0.54 -70.02,-0.19 -69.58,-0.55 -69.42,-1.12 -69.44,-1.56 -69.89,-4.3",
+"-69.89,-4.3 -70.39,-3.77 -70.69,-3.74 -70.05,-2.73 -70.81,-2.26 -71.41,-2.34 -72.33,-2.43 -73.07,-2.31 -73.66,-1.26 -74.12,-1 -74.44,-0.53 -75.11,-0.06 -75.37,-0.15",
+"-66.88,1.25 -66.33,0.72 -65.55,0.79 -65.35,1.1 -64.2,1.49 -64.08,1.92 -63.37,2.2 -63.42,2.41 -64.27,2.5 -64.41,3.13 -64.37,3.8 -64.82,4.06 -63.89,4.02 -63.09,3.77 -62.09,4.16 -60.97,4.54 -60.6,4.92 -60.73,5.2 -61.41,5.96 -61.14,6.23 -61.16,6.7 -60.3,7.04 -60.64,7.41 -60.55,7.78 -59.76,8.37",
+"-60.73,5.2 -59.98,5.01 -60.11,4.57 -59.54,3.96 -59.82,3.61 -59.97,2.76 -59.72,2.25 -59.65,1.79 -59.03,1.32 -58.54,1.27 -57.66,1.68 -57.34,1.95 -56.54,1.9 -55.9,1.82 -55.97,2.51 -55.1,2.52 -54.52,2.31 -54.09,2.11 -53.55,2.33 -52.94,2.12 -52.56,2.5 -52.25,3.24 -51.66,4.16",
+"-57.15,5.97 -57.31,5.07 -57.91,4.81 -58.04,4.06 -57.6,3.33 -57.28,3.33 -57.15,2.77 -56.54,1.9", "-53.96,5.76 -54.48,4.9 -54.4,4.21 -54.01,3.62 -54.27,2.73 -54.52,2.31",
+"-69.89,-4.3 -70.79,-4.25 -71.75,-4.59 -72.89,-5.27 -72.96,-5.74 -73.22,-6.09 -73.12,-6.63 -73.72,-6.92 -73.99,-7.52 -73.57,-8.42 -73.02,-9.03 -73.23,-9.46 -72.56,-9.52 -72.18,-10.05 -71.3,-10.08 -70.48,-9.49 -70.55,-11.01 -69.53,-10.95",
+"-69.53,-10.95 -68.67,-12.56 -68.93,-13.6 -68.95,-14.45 -69.34,-14.95 -69.16,-15.32 -69.39,-15.66 -68.96,-16.5 -69.59,-17.58 -69.86,-18.09 -70.37,-18.35",
+"-69.59,-17.58 -69.1,-18.26 -68.97,-18.98 -68.44,-19.41 -68.76,-20.37 -68.22,-21.49 -67.83,-22.87 -66.99,-22.99",
+"-69.53,-10.95 -68.79,-11.04 -68.27,-11.01 -67.17,-10.31 -66.65,-9.93 -65.34,-9.76 -65.44,-10.51 -65.4,-11.57 -64.32,-12.46 -63.2,-12.63 -62.13,-13.2 -61.08,-13.48 -60.5,-13.78 -60.26,-14.65 -60.25,-15.08 -60.16,-16.26 -58.24,-16.3 -58.39,-16.88 -57.73,-17.55 -57.5,-18.17 -57.68,-18.96 -57.95,-19.4 -57.85,-19.97 -58.17,-20.18",
+"-58.17,-20.18 -58.18,-19.87 -59.12,-19.36 -60.04,-19.34 -61.79,-19.63 -62.27,-20.51 -62.69,-22.25",
+"-58.17,-20.18 -57.87,-20.73 -57.94,-22.09 -56.88,-22.28 -56.47,-22.09 -55.8,-22.36 -55.52,-23.57 -55.4,-23.96 -54.65,-23.84 -54.29,-24.02 -54.43,-25.16 -54.63,-25.74",
+]
 
-def redondea(p, q=0.2):
-    """Una pasada de Chaikin corta: quita el pico sin perder la forma."""
-    r = []
-    for i, (a, b) in enumerate(p):
-        c, d = p[(i + 1) % len(p)]
-        r += [(a + (c - a) * q, b + (d - b) * q), (c - (c - a) * q, d - (d - b) * q)]
-    return r
 
+# ------------------------------------------------------------------ dibujo
+def ne(lon, lat):
+    """Natural Earth (Patterson), en grados de escala."""
+    l, f = math.radians(lon - LON0), math.radians(lat)
+    f2 = f * f
+    f4 = f2 * f2
+    x = l * (0.8707 - 0.131979 * f2 + f4 * (-0.013791 + f4 * (0.003971 * f2 - 0.001529 * f4)))
+    y = f * (1.007226 + f2 * (0.015085 + f4 * (-0.044475 + 0.028874 * f2 - 0.005916 * f4)))
+    return math.degrees(x), math.degrees(y)
+
+Y0 = ne(LON0, LAT_ARRIBA)[1] * ESCALA
+
+def xy(lon, lat):
+    x, y = ne(lon, lat)
+    return X0 + x * ESCALA, Y0 - y * ESCALA
+
+def n(v):
+    s = f"{v:.1f}"
+    s = s[:-2] if s.endswith(".0") else s
+    return "0" if s == "-0" else s
+
+class Trazo:
+    """Escribe en coordenadas relativas y cuida el redondeo acumulado."""
+    def __init__(self):
+        self.s, self.x, self.y = "", 0.0, 0.0
+    def _par(self, x, y):
+        a, b = round(x - self.x, 1), round(y - self.y, 1)
+        return n(a) + ("" if n(b).startswith("-") else " ") + n(b), a, b
+    def m(self, x, y):
+        self.x, self.y = round(x, 1), round(y, 1)
+        self.s += f"M{n(self.x)} {n(self.y)}"
+    def l(self, x, y):
+        t, a, b = self._par(x, y)
+        self.s += "l" + t; self.x += a; self.y += b
+    def q(self, cx, cy, x, y):
+        t1, _, _ = self._par(cx, cy)
+        t2, a, b = self._par(x, y)
+        self.s += "q" + t1 + ("" if t2.startswith("-") else " ") + t2; self.x += a; self.y += b
+
+def densa(pts, cerrada, paso=6.0):
+    """Los tramos rectos largos se parten para que sigan la curva de la proyección."""
+    out = []
+    for i, (a, b) in enumerate(pts):
+        out.append((a, b))
+        if i + 1 == len(pts) and not cerrada:
+            break
+        c, d = pts[(i + 1) % len(pts)]
+        k = int(math.hypot(c - a, d - b) // paso)
+        out += [(a + (c - a) * j / (k + 1), b + (d - b) * j / (k + 1)) for j in range(1, k + 1)]
+    return out
+
+def linea(pts):
+    w = Trazo(); w.m(*pts[0])
+    for a in pts[1:]:
+        w.l(*a)
+    return w.s
+
+def trazo(pts, cerrada=True, t=0.22):
+    """Vértices con las puntas apenas redondeadas: silueta limpia, no angulosa."""
+    p, w = pts, Trazo()
+    mez = lambda a, b, k: (a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k)
+    L = len(p)
+    if cerrada:
+        w.m(*mez(p[0], p[1], t))
+        for i in range(1, L + 1):
+            v, a, b = p[i % L], p[i - 1], p[(i + 1) % L]
+            w.l(*mez(v, a, t)); w.q(*v, *mez(v, b, t))
+        return w.s + "z"
+    return linea(p)
+
+def horario(q):
+    s = sum((q[i][0] - q[i - 1][0]) * (q[i][1] + q[i - 1][1]) for i in range(len(q)))
+    return q if s > 0 else q[::-1]
+
+figura = lambda polis, f=xy: "".join(trazo([f(*c) for c in densa(horario(q), True)]) for q in polis)
+
+tierra = figura([pol(v) for v in TIERRA.values()])
+agua = figura([pol(v) for v in AGUA])
+fronteras = "".join(trazo([xy(*c) for c in densa(pol(v), False)], False) for v in FRONTERAS)
+paises = {k: figura(v) for k, v in P.items()}
+JUNTOS = ("Costa Rica", "Panamá")  # van ampliados: su silueta real asomaría por detrás
+fondo = "".join(v for k, v in paises.items() if k not in JUNTOS)  # bajo ellos, la tierra sigue completa
+
+reticula = "".join(linea([xy(lo, la) for la in range(-60, 61, 5)]) for lo in range(-155, 86, 15))
+reticula += "".join(linea([xy(lo, la) for lo in range(-160, 91, 10)]) for la in range(-45, 46, 15))
+
+# ------------------------------------------------------------------ países chicos
+# Guatemala, Costa Rica y Panamá están tan juntos que tres círculos se
+# encimarían: van sin círculo, y los dos últimos ampliados desde su frontera.
+FRONTERA, AUMENTO = xy(-82.9, 9.1), 1.45
+def ampliado(lon, lat):
+    x, y = xy(lon, lat)
+    return FRONTERA[0] + (x - FRONTERA[0]) * AUMENTO, FRONTERA[1] + (y - FRONTERA[1]) * AUMENTO
+for k in JUNTOS:
+    paises[k] = figura(P[k], ampliado)
+
+# Un círculo en su propio lugar del mapa, con el país ampliado adentro (el
+# círculo lo pone el componente): centro lon,lat; centro del círculo; radio y aumento.
+LENTES = {
+    "Ecuador": (-78.1, -1.75, 401, 274, 26, 1.25),
+    "República Dominicana": (-70.1, 18.75, 460, 150, 26, 2.45),
+    "Uruguay": (-55.8, -32.55, 511, 437, 26, 1.5),
+}
+lentes = {}
+for k, (lo, la, cx, cy, r, z) in LENTES.items():
+    a, b = xy(lo, la)
+    lentes[k] = {"cx": cx, "cy": cy, "r": r,
+                 "d": figura(P[k], lambda u, v, a=a, b=b, z=z, cx=cx, cy=cy: ((lambda s: (cx + (s[0] - a) * z, cy + (s[1] - b) * z))(xy(u, v))))}
+
+xe = lambda lon: n(xy(lon, 10)[0])
+svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {ANCHO} {ALTO}"><defs>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="{xe(8)}" x2="{xe(58)}" y1="0" y2="0"><stop stop-color="#1b4a67"/><stop offset="1" stop-color="#1b4a67" stop-opacity="0"/></linearGradient>
+<linearGradient id="r" gradientUnits="userSpaceOnUse" x1="0" x2="{ANCHO}" y1="0" y2="0"><stop stop-color="#d9e2e8" stop-opacity="0"/><stop offset=".22" stop-color="#d9e2e8" stop-opacity=".09"/><stop offset=".72" stop-color="#d9e2e8" stop-opacity=".09"/><stop offset=".96" stop-color="#d9e2e8" stop-opacity="0"/></linearGradient>
+<linearGradient id="k" href="#g"><stop stop-color="#3d7494"/><stop offset="1" stop-color="#3d7494" stop-opacity="0"/></linearGradient>
+<path id="t" d="{tierra}{fondo}"/><path id="f" fill="none" stroke-linejoin="round" d="{fronteras}"/></defs>
+<path d="{reticula}" fill="none" stroke="url(#r)"/><use href="#t" fill="url(#g)" stroke="url(#k)" stroke-width=".8"/><path d="{agua}" fill="#00253b"/><use href="#f" stroke="#002338" stroke-width=".9" stroke-opacity=".85"/>
+</svg>
+'''
+open("public/images/mapa-paises.svg", "w", encoding="utf8", newline="\n").write(svg)
+
+SITIOS = {"México": (-101, 25.4), "Guatemala": (-90.4, 15.6), "Costa Rica": (-84.1, 9.95), "Panamá": (-79.9, 8.8), "República Dominicana": (-70.2, 18.9), "Ecuador": (-78.6, -1.4), "Uruguay": (-56, -32.8),  # México es Saltillo
+          "Argentina": (-64.5, -35), "España": (-3.7, 40.3)}
+datos = {"_nota": "Generado con docs/designs/mapa-paises.py; contornos simplificados, ilustrativos.", "ancho": ANCHO, "alto": ALTO, "paises": {}}
+for k, c in SITIOS.items():
+    x, y = ampliado(*c) if k in JUNTOS else xy(*c)
+    datos["paises"][k] = lentes[k] if k in lentes else {"cx": round(x, 1), "cy": round(y, 1), "r": 0, "d": paises[k], **({"islas": figura(ISLAS[k])} if k in ISLAS else {})}
+json.dump(datos, open("data/mapa-paises.json", "w", encoding="utf8", newline="\n"), ensure_ascii=False, separators=(",", ":"))
+
+# ------------------------------------------------------------------ revisión contra la máscara
 def dentro(x, y, p):
     c = False
     for i in range(len(p)):
@@ -101,283 +222,21 @@ def dentro(x, y, p):
         if (b > y) != (e > y) and x < (d - a) * (y - b) / (e - b) + a:
             c = not c
     return c
-
-def en_pais(lo, la, aire=0.0):
-    prueba = ((0, 0),) if not aire else ((0, 0), (aire, 0), (-aire, 0), (0, aire), (0, -aire))
-    return any(dentro(lo + dx, la + dy, q) for qs in PAISES.values() for q in qs for dx, dy in prueba)
-
-def cantos(p, h):
-    """Paredes que dan al frente, juntas por tramos: las que ven a la izquierda
-    (con luz) y las que ven a la derecha (en sombra)."""
-    arriba = [P(lo, la, h) for lo, la in p]
-    abajo = [P(lo, la, ALTO_TIERRA * 0.6) for lo, la in p]
-    n = len(p)
-    area = sum(arriba[i][0] * arriba[(i + 1) % n][1] - arriba[(i + 1) % n][0] * arriba[i][1] for i in range(n))
-    sg = 1 if area > 0 else -1
-    tono = []
-    for i in range(n):
-        (a, b), (c, d) = arriba[i], arriba[(i + 1) % n]
-        nx, ny = sg * (d - b), -sg * (c - a)
-        tono.append(None if ny <= 0 else ("luz" if nx < 0.15 * ny else "sombra"))
-    r = {"luz": "", "sombra": ""}
-    ini = next(i for i in range(n) if tono[i] != tono[i - 1])
-    i = 0
-    while i < n:
-        t = tono[(ini + i) % n]
-        j = i
-        while j < n and tono[(ini + j) % n] == t:
-            j += 1
-        if t:
-            ids = [(ini + k) % n for k in range(i, j + 1)]
-            r[t] += trazo([arriba[k] for k in ids] + [abajo[k] for k in reversed(ids)])
-        i = j
-    return r
-
-# ---------- tierra ----------
-K = 0.1747
-celdas = {}
-for x, y in json.load(open("data/diplomado-mapa.json", encoding="utf8"))["puntos"]:
-    lo, la = -125 + K * x, 62 - K * y
-    celdas.setdefault((math.floor(lo / 3), math.floor(la / 3)), []).append((lo, la))
-
-# La máscara corta el istmo y La Española: se cosen a mano.
-for lo, la in ((-85.2, 11), (-84.4, 10.3), (-83.6, 9.6), (-77.4, 7.9), (-76.6, 7.6), (-76, 8.8), (-72.6, 19), (-73.4, 18.5)):
-    celdas.setdefault((math.floor(lo / 3), math.floor(la / 3)), []).append((lo, la))
-
-def campo(lo, la):
-    """La máscara es gruesa (1.6 grados): se suaviza la costa con una suma de
-    campanas. Mayor que 1 es tierra. Los siete países siempre lo son."""
-    s, cerca = 0, 9
-    i0, j0 = math.floor(lo / 3), math.floor(la / 3)
-    for i in (-1, 0, 1):
-        for j in (-1, 0, 1):
-            for a, b in celdas.get((i0 + i, j0 + j), []):
-                d = (lo - a) ** 2 + (la - b) ** 2
-                s += math.exp(-d / 1.5)
-                cerca = min(cerca, d)
-    s = max(s / 0.98, 1.5 - 1.4 * cerca)
-    return max(s, 1.35) if en_pais(lo, la) else s
-
-def costas(paso=0.8):
-    """Contornos de la tierra (cuadros marchantes sobre el campo), ya encadenados."""
-    nx, ny = int(160 / paso), int(121 / paso)
-    val = [[campo(-126.5 + i * paso, -58.5 + j * paso) if 0 < i < nx and 0 < j < ny else 0 for i in range(nx + 1)] for j in range(ny + 1)]
-    sig, punto = {}, {}
-    def cruce(i, j, k, l):
-        """Punto en la arista entre dos nudos; la llave no depende del orden."""
-        ll = (min((i, j), (k, l)), max((i, j), (k, l)))
-        a, b = val[j][i], val[l][k]
-        t = (1 - a) / (b - a)
-        punto[ll] = (-126.5 + (i + (k - i) * t) * paso, -58.5 + (j + (l - j) * t) * paso)
-        return ll
-    for j in range(ny):
-        for i in range(nx):
-            q = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]
-            d = [val[b][a] >= 1 for a, b in q]
-            sale = [cruce(*q[k], *q[(k + 1) % 4]) for k in range(4) if d[k] and not d[(k + 1) % 4]]
-            entra = [cruce(*q[k], *q[(k + 1) % 4]) for k in range(4) if not d[k] and d[(k + 1) % 4]]
-            if len(sale) == 2 and d[0]:
-                entra.reverse()
-            for a, b in zip(sale, entra):
-                sig[a] = b
-    anillos = []
-    while sig:
-        ini, a = next(iter(sig.items()))
-        r = [ini]
-        del sig[ini]
-        while a != ini and a in sig:
-            r.append(a)
-            a = sig.pop(a)
-        anillos.append([punto[k] for k in r])
-    return anillos
-
-def simplifica(p, tol):
-    """Douglas-Peucker."""
-    if len(p) < 3:
-        return p
-    (a, b), (c, d) = p[0], p[-1]
-    l = math.hypot(c - a, d - b) or 1e-9
-    k, m = max(((i, abs((c - a) * (b - y) - (a - x) * (d - b)) / l if l > 1e-6 else math.hypot(x - a, y - b)) for i, (x, y) in enumerate(p[1:-1], 1)), key=lambda q: q[1])
-    return simplifica(p[:k + 1], tol)[:-1] + simplifica(p[k:], tol) if m > tol else [p[0], p[-1]]
-
-def visible(p):
-    q = [P(lo, la) for lo, la in p]
-    return min(x for x, _ in q) < ANCHO_PLACA + 10 and max(x for x, _ in q) > -10 and max(y for _, y in q) > -10
-
-def recorta(p):
-    """Deja solo lo que cae dentro de la placa de España."""
-    for eje, lim, sg in ((0, E_OESTE, 1), (0, E_ESTE, -1), (1, E_SUR, 1), (1, E_NORTE, -1)):
-        r = []
-        for i, q in enumerate(p):
-            o = p[i - 1]
-            a, b = sg * (o[eje] - lim), sg * (q[eje] - lim)
-            if (a >= 0) != (b >= 0):
-                t = a / (a - b)
-                r.append(tuple(o[k] + (q[k] - o[k]) * t for k in (0, 1)))
-            if b >= 0:
-                r.append(q)
-        p = r
-    return p
-
-ANILLOS, ANILLOS_E = [], []
-for r in costas():
-    if max(a for a, _ in r) > ATLANTICO:
-        q = recorta(redondea(r, 0.25))
-        if len(q) > 4:
-            ANILLOS_E.append(simplifica(q, 0.05))
-        continue
-    if len(r) < 5 or not visible(r):
-        continue
-    m = len(r) // 2
-    s = simplifica(r[:m + 1], 0.13)[:-1] + simplifica(r[m:] + r[:1], 0.13)[:-1]
-    ANILLOS.append(redondea(s, 0.25))
-relieve = lambda rs, h: "".join(trazo([P(lo, la, h) for lo, la in r]) for r in rs)
-tierra_arriba, tierra_abajo = relieve(ANILLOS, ALTO_TIERRA), relieve(ANILLOS, -0.35)
-
-# Puntos en renglones paralelos a la pantalla: cada renglón es una sola línea
-# de rayas de largo cero con punta redonda, que pesa casi nada.
-PASO = 0.92
-puntos = 0
-def renglones(cabe, corre=(0, 0)):
-    global puntos
-    filas, y, f = [], -75.0, 0
-    while y < 84:
-        x, tramos, ini, ant = -75 + (PASO / 2 if f % 2 else 0), [], None, None
-        while x < 80:
-            lo, la = suelta(x - corre[0], y - corre[1])
-            px, py = cam(x, y, ALTO_TIERRA)
-            if -10 < px < ANCHO_PLACA + 5 and -5 < py < ALTO + 5 and cabe(lo, la) and campo(lo, la) > 1.18 and not en_pais(lo, la, 0.5):
-                ini = x if ini is None else ini
-                ant = x
-                puntos += 1
-            elif ini is not None:
-                tramos.append((ini, ant)); ini = None
-            x += PASO
-        if ini is not None:
-            tramos.append((ini, ant))
-        if tramos:
-            en = lambda a: cam(a, y, ALTO_TIERRA)
-            paso = en(PASO)[0] - en(0)[0]
-            d = "".join(f"M{n1(en(a)[0])} {n1(en(a)[1])}h{n1(en(b)[0] - en(a)[0] + 0.3)}" for a, b in tramos)
-            filas.append(f'<path d="{d}" stroke-dasharray="0 {paso:.3f}" stroke-width="{paso * 0.27:.2f}"/>')
-        y += PASO * 1.06
-        f += 1
-    return chr(10).join(filas)
-
-filas = renglones(lambda lo, la: lo < ATLANTICO)
-filas_e = renglones(lambda lo, la: E_OESTE + 0.6 < lo < E_ESTE - 0.6 and E_SUR + 0.6 < la < E_NORTE - 0.6, CORRE)
-
-# ---------- mar ----------
-lin = lambda a, b: "M%s %sL%s %s" % tuple(n1(q) for q in (*a, *b))
-M = lambda lo, la: cam(*gira_mar(lo, la))
-reticula = "".join(lin(M(lo, 75), M(lo, -75)) for lo in range(-180, 46, 15))
-reticula += "".join(lin(M(-185, la), M(45, la)) for la in range(-75, 76, 15))
-
-def placa(h, r=1.6):
-    """Contorno de la placa de España, con las esquinas redondeadas."""
-    pts = []
-    for cx, cy, a0 in ((E_ESTE - r, E_NORTE - r, 90), (E_ESTE - r, E_SUR + r, 0), (E_OESTE + r, E_SUR + r, -90), (E_OESTE + r, E_NORTE - r, 180)):
-        for k in range(5):
-            a = math.radians(a0 - k * 22.5)
-            pts.append(P(cx + r * math.cos(a), cy + r * math.sin(a), h))
-    return pts
-E_GRUESO = -1.5
-cara, fondo = placa(0), placa(E_GRUESO)
-# la envolvente de las dos caras es la silueta de la placa con su canto
-def envolvente(p):
-    p = sorted(set(p))
-    def media(q):
-        r = []
-        for v in q:
-            while len(r) > 1 and (r[-1][0] - r[-2][0]) * (v[1] - r[-2][1]) - (r[-1][1] - r[-2][1]) * (v[0] - r[-2][0]) <= 0:
-                r.pop()
-            r.append(v)
-        return r[:-1]
-    return media(p) + media(p[::-1])
-canto_e = trazo(envolvente(cara + fondo))
-sombra_e = trazo([(x + 10, y + 16) for x, y in envolvente(cara + fondo)])
-
-suave = {k: [redondea(q) for q in qs] for k, qs in PAISES.items()}
-def sombra_de(k):
-    """La sombra cae al frente y a la derecha, sin desenfoque."""
-    h = ALTO_PAIS.get(k, ALTO_OTROS)
-    return "".join(trazo([cam(gira(lo, la)[0] + h * 0.6, gira(lo, la)[1] - h * 0.55, ALTO_TIERRA) for lo, la in q]) for q in suave[k])
-sombras = "".join(sombra_de(k) for k in suave if k != "España")
-
-# ---------- piezas, arcos y fichas ----------
-SALTILLO = (-101.0, 25.4)
-# dónde se clava el poste, qué tan alto es (px), hacia qué lado va la ficha y
-# cuánto se levanta el arco (px): así ningún arco pasa por detrás de una ficha
-FICHAS = {
-    "México": (*SALTILLO, 60, "centro", 0),
-    "República Dominicana": (-70.3, 18.9, 45, "der", 76),
-    "Panamá": (-81.6, 8.5, 72, "izq", 45),
-    "Ecuador": (-78.3, -1.2, 36, "der", 60),
-    "Argentina": (-66.3, -43, 24, "der", 190),
-    "Uruguay": (-56.0, -32.8, 42, "der", 150),
-    "España": (-3.8, 40.0, 32, "centro", 94),
-}
-salida = {"_nota": "Generado con docs/designs/mapa-paises.py. No se edita a mano.", "ancho": ANCHO, "alto": ALTO, "anchoPlaca": ANCHO_PLACA, "estados": "", "cabezas": "", "paises": []}
-hm = ALTO_PAIS["México"]
-ox, oy = P(*SALTILLO, hm)
-for k, (lo, la, poste, lado, alza) in FICHAS.items():
-    h = ALTO_PAIS.get(k, ALTO_OTROS)
-    x, y = P(lo, la, h)
-    luz = sombra = cima = ""
-    for q in sorted(suave[k], key=lambda q: -max(gira(a, b)[1] for a, b in q)):
-        c = cantos(q, h)
-        luz += c["luz"]; sombra += c["sombra"]
-        cima += trazo([P(a, b, h) for a, b in q])
-    pais = {"pais": k, "cima": cima, "luz": luz, "sombra": sombra, "x": round(x, 1), "y": round(y, 1), "poste": poste, "lado": lado}
-    if k != "México":
-        pais["arco"] = f"M{n1(ox)} {n1(oy)}Q{n1((ox + x) / 2)} {n1((oy + y) / 2 - 2 * alza)} {n1(x)} {n1(y)}"
-    salida["paises"].append(pais)
-
-# Los estados con trabajo, como alfileres sobre México. La lista trae su propio
-# cuadro (883 x 570); se pasa a grados con Saltillo y la punta de Baja California.
-pres = json.load(open("data/presencia-mexico.json", encoding="utf8"))
-bx, by = pres["base"]["x"], pres["base"]["y"]
-for e in pres["estados"]:
-    if e["trabajamos"] and e["nombre"] != "Coahuila":
-        c = [sum(q[i] for q in e["puntos"]) / len(e["puntos"]) for i in (0, 1)]
-        lo, la = SALTILLO[0] + (c[0] - bx) * 0.0369, SALTILLO[1] - (c[1] - by) * 0.0345
-        if not dentro(lo, la, PAISES["México"][0]):
-            print("fuera de México:", e["nombre"], round(lo, 1), round(la, 1))
-        x, y = P(lo, la, hm)
-        salida["estados"] += f"M{n1(x)} {n1(y)}v-9"
-        salida["cabezas"] += f"M{n1(x)} {n1(y - 9)}h.01"
-json.dump(salida, open("data/mapa-paises.json", "w", encoding="utf8", newline="\n"), ensure_ascii=False, indent=1)
-
-# La tierra se desvanece hacia el norte, antes de tocar la orilla de arriba.
-# El eje del degradado va perpendicular a los paralelos ya proyectados.
-(ax, ay), (bx_, by_), (qx, qy) = P(-110, 50), P(-60, 50), P(-95, 34)
-t = ((qx - ax) * (bx_ - ax) + (qy - ay) * (by_ - ay)) / ((bx_ - ax) ** 2 + (by_ - ay) ** 2)
-EJE = 'gradientUnits="userSpaceOnUse" x1="%s" y1="%s" x2="%s" y2="%s"' % tuple(n1(v) for v in (ax + t * (bx_ - ax), ay + t * (by_ - ay), qx, qy))
-norte = lambda i, col, o=1: f'<linearGradient id="{i}" {EJE}><stop offset="0" stop-color="{col}" stop-opacity="0"/><stop offset="1" stop-color="{col}" stop-opacity="{o}"/></linearGradient>'
-
-svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {ANCHO_PLACA} {ALTO}">
-<defs>
-<radialGradient id="r" gradientUnits="userSpaceOnUse" cx="740" cy="{ALTO / 2:g}" r="740" gradientTransform="matrix(1 0 0 .37 0 {n1(ALTO / 2 * 0.63)})"><stop offset="0" stop-color="#8fc3e4" stop-opacity=".16"/><stop offset=".6" stop-color="#8fc3e4" stop-opacity=".09"/><stop offset="1" stop-color="#8fc3e4" stop-opacity="0"/></radialGradient>
-{norte("t", "#1b5c80")}{norte("o", "#5b9cc0", 0.55)}{norte("b", "#02273d")}{norte("q", "#86bddc", 0.6)}
-</defs>
-<path d="{reticula}" stroke="url(#r)" fill="none"/>
-<path d="{tierra_abajo}" fill="url(#b)" stroke="url(#b)" stroke-width="1.5"/>
-<path d="{tierra_arriba}" fill="url(#t)" stroke="url(#o)" stroke-width=".8"/>
-<g stroke="url(#q)" stroke-linecap="round" fill="none">
-{filas}
-</g>
-<path d="{sombras}" fill="#00121f" fill-opacity=".45"/>
-<path d="{sombra_e}" fill="#00121f" fill-opacity=".4"/>
-<path d="{canto_e}" fill="#04263b"/>
-<path d="{trazo(cara)}" fill="#0c4a70" stroke="#7fb6d6" stroke-opacity=".7"/>
-<path d="{relieve(ANILLOS_E, 0)}" fill="#02273d"/>
-<path d="{relieve(ANILLOS_E, ALTO_TIERRA)}" fill="#1b5c80" stroke="#5b9cc0" stroke-opacity=".55" stroke-width=".8"/>
-<g stroke="#86bddc" stroke-opacity=".6" stroke-linecap="round" fill="none">
-{filas_e}
-</g>
-<path d="{sombra_de("España")}" fill="#00121f" fill-opacity=".45"/>
-</svg>
-'''
-open("public/images/mapa-paises.svg", "w", encoding="utf8", newline="\n").write(svg)
-b = svg.encode("utf8")
-print(f"puntos {puntos}, anillos {len(ANILLOS)}, tierra {len(tierra_arriba) / 1024:.1f} KB, svg {len(b) / 1024:.1f} KB, comprimido {len(gzip.compress(b)) / 1024:.1f} KB, json {len(json.dumps(salida)) / 1024:.1f} KB")
+suelo = [pol(v) for v in TIERRA.values()] + [q for v in P.values() for q in v]
+lagos = [pol(v) for v in AGUA]
+m = json.load(open("data/diplomado-mapa.json", encoding="utf8"))
+ok = tot = 0
+fil = sorted({y for _, y in m["puntos"]})
+for y in fil:
+    xs = [x for x, yy in m["puntos"] if yy == y]
+    x = min(xs) % 9
+    while x < 900:
+        lo, la = -125 + 0.1747 * x, 62 - 0.1747 * y
+        if la < 47:
+            es = any(dentro(lo, la, q) for q in suelo) and not any(dentro(lo, la, q) for q in lagos)
+            ok += es == any(abs(x - a) < 1 for a in xs); tot += 1
+        x += 9
+crudo = svg.encode()
+print(f"coincide con la máscara: {100 * ok / tot:.1f} % de {tot} puntos")
+print(f"svg {len(crudo) / 1024:.1f} KB, comprimido {len(gzip.compress(crudo, 9)) / 1024:.1f} KB; en línea {len(json.dumps(datos, ensure_ascii=False)) / 1024:.1f} KB")
+print({k: (v["cx"], v["cy"]) for k, v in datos["paises"].items()})

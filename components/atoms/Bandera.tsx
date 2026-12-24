@@ -88,6 +88,20 @@ const DIBUJOS: Record<string, React.ReactNode> = {
       <Estrella cx={W / 2} cy={H / 2} r={1.8} fill="#f6b40e" />
     </>
   ),
+  "Costa Rica": (
+    <>
+      <rect width={W} height={H} fill="#002b7f" />
+      <rect y={H / 6} width={W} height={(4 * H) / 6} fill="#fff" />
+      <rect y={(2 * H) / 6} width={W} height={(2 * H) / 6} fill="#ce1126" />
+    </>
+  ),
+  Guatemala: (
+    <>
+      <rect width={W} height={H} fill="#4997d0" />
+      <rect x={W / 3} width={W / 3} height={H} fill="#fff" />
+      <Estrella cx={W / 2} cy={H / 2} r={2.2} fill="#4d8c3a" />
+    </>
+  ),
   "Panamá": (
     <>
       <rect width={W / 2} height={H / 2} fill="#fff" />
