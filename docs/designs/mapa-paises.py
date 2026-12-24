@@ -1,8 +1,8 @@
-"""Mapa de la portada, versión A: maqueta inclinada.
+"""Mapa de la portada (InicioMapa): maqueta inclinada.
 
 Proyecta el mapa como una maqueta girada y vista en perspectiva suave, y escribe:
-  public/images/mapa-paises-a.svg  el mar, la retícula, la tierra en relieve con puntos y las sombras
-  data/mapa-paises-a.json          los siete países con grosor, los arcos y dónde va cada ficha
+  public/images/mapa-paises.svg  el mar, la retícula, la tierra en relieve con puntos y las sombras
+  data/mapa-paises.json          los siete países con grosor, los arcos y dónde va cada ficha
 Todo sale calculado de aquí: el navegador solo pinta dos SVG quietos.
 
 El giro acuesta la diagonal de México a Argentina, así el mapa llena un apartado
@@ -10,11 +10,11 @@ ancho y bajo. España va en una placa aparte, a la misma escala: en su lugar rea
 obligaba a achicar todo lo demás y dejaba medio mapa de océano.
 
 La tierra sale de data/diplomado-mapa.json (lon = -125 + 0.1747 x, lat = 62 - 0.1747 y),
-los contornos de los países de docs/designs/globo-paises.py y los estados con
+los contornos de los países de docs/designs/contornos-paises.json y los estados con
 trabajo de data/presencia-mexico.json. Es ilustrativo, no son límites exactos.
-Uso: py -3 -X utf8 docs/designs/mapa-paises-a.py (desde la raíz).
+Uso: py -3 -X utf8 docs/designs/mapa-paises.py (desde la raíz).
 """
-import gzip, json, math, re
+import gzip, json, math
 
 # ---------- cámara ----------
 ANCHO, ALTO = 1366, 556
@@ -76,10 +76,9 @@ def trazo(pts, cierra=True):
     return s.strip().replace(" -", "-") + ("z" if cierra else "")
 
 # ---------- países ----------
-fuente = open("docs/designs/globo-paises.py", encoding="utf8").read()
 pol = lambda s: [tuple(map(float, q.split(","))) for q in s.split()]
-PAISES = {k: [pol(v)] for k, v in re.findall(r'^"([^"]+)": "([^"]+)"', fuente, re.M)}
-PAISES["Argentina"].append(pol(re.search(r'TIERRA_FUEGO = "([^"]+)"', fuente).group(1)))
+contornos = json.load(open("docs/designs/contornos-paises.json", encoding="utf8"))
+PAISES = {k: [pol(v) for v in vs] for k, vs in contornos.items() if k != "_nota"}
 
 # Los dos más chicos van un poco más grandes que su tamaño real para que se vean.
 for k, z in (("Panamá", 1.25), ("República Dominicana", 1.4)):
@@ -318,7 +317,7 @@ FICHAS = {
     "Uruguay": (-56.0, -32.8, 42, "der", 150),
     "España": (-3.8, 40.0, 32, "centro", 94),
 }
-salida = {"_nota": "Generado con docs/designs/mapa-paises-a.py. No se edita a mano.", "ancho": ANCHO, "alto": ALTO, "anchoPlaca": ANCHO_PLACA, "estados": "", "cabezas": "", "paises": []}
+salida = {"_nota": "Generado con docs/designs/mapa-paises.py. No se edita a mano.", "ancho": ANCHO, "alto": ALTO, "anchoPlaca": ANCHO_PLACA, "estados": "", "cabezas": "", "paises": []}
 hm = ALTO_PAIS["México"]
 ox, oy = P(*SALTILLO, hm)
 for k, (lo, la, poste, lado, alza) in FICHAS.items():
@@ -347,7 +346,7 @@ for e in pres["estados"]:
         x, y = P(lo, la, hm)
         salida["estados"] += f"M{n1(x)} {n1(y)}v-9"
         salida["cabezas"] += f"M{n1(x)} {n1(y - 9)}h.01"
-json.dump(salida, open("data/mapa-paises-a.json", "w", encoding="utf8", newline="\n"), ensure_ascii=False, indent=1)
+json.dump(salida, open("data/mapa-paises.json", "w", encoding="utf8", newline="\n"), ensure_ascii=False, indent=1)
 
 # La tierra se desvanece hacia el norte, antes de tocar la orilla de arriba.
 # El eje del degradado va perpendicular a los paralelos ya proyectados.
@@ -379,6 +378,6 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {ANCHO_PLACA} {AL
 <path d="{sombra_de("España")}" fill="#00121f" fill-opacity=".45"/>
 </svg>
 '''
-open("public/images/mapa-paises-a.svg", "w", encoding="utf8", newline="\n").write(svg)
+open("public/images/mapa-paises.svg", "w", encoding="utf8", newline="\n").write(svg)
 b = svg.encode("utf8")
 print(f"puntos {puntos}, anillos {len(ANILLOS)}, tierra {len(tierra_arriba) / 1024:.1f} KB, svg {len(b) / 1024:.1f} KB, comprimido {len(gzip.compress(b)) / 1024:.1f} KB, json {len(json.dumps(salida)) / 1024:.1f} KB")
