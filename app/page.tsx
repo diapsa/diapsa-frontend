@@ -76,7 +76,7 @@ export const metadata: Metadata = {
 // y recortada el 2026-11-15. Clarity de noviembre: la gente baja en promedio
 // al 24 % de la página y solo el 8 % de su tiempo ahí es activo ("la abren y
 // no la leen"). Eran quince franjas; quedan once, con lo que vende primero:
-// hero con clientes, resultados, monitoreo continuo, servicios, cursos y equipos, industrias,
+// hero con clientes, resultados, servicios, monitoreo continuo, cursos y equipos, industrias,
 // mapa de países, fotos de campo, guías, el
 // formulario y la línea de cobertura.
 // Salen de la portada (los componentes siguen en el repo) las que repetían
@@ -138,18 +138,15 @@ export default async function Home() {
           petición de Emiliano: WhatsApp y la medición sin costo ya son los
           botones del hero, y las tarjetas que quedaban no se sostenían. */}
 
-      {/* Lo que vigila los equipos todo el día (Emiliano, 2026-12-23: "parece
-          que solo hacemos servicios tradicionales"). Va antes de los
-          servicios para que lo vea quien no baja más. */}
-      <InicioContinuo />
-
-      {/* Servicios, cursos y equipos */}
+      {/* Servicios, cursos y equipos. Entre los servicios y los cursos va lo
+          que vigila los equipos todo el día (Emiliano, 2026-12-24). */}
       {/* A los equipos del CMS se suman los HIKMICRO, que viven en el sitio
           (Emiliano, 2026-12-21): las cámaras termográficas de mano, una
           tarjeta por familia, la térmica fija y la acústica. Las térmicas
           abren el bloque (el orden está en lib/bloques-inicio.ts). */}
       <InicioBloques
         nombresCursos={nombresCursos}
+        entre={<InicioContinuo />}
         productos={[...productos, ...productosLocalesPortada()]}
       />
 

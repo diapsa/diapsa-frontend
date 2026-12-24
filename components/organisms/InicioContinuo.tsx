@@ -124,7 +124,7 @@ export default function InicioContinuo() {
   return (
     <section
       id="monitoreo-continuo"
-      className="mt-10 w-full scroll-mt-20 py-10 text-white lg:mt-12 lg:py-12"
+      className="w-full scroll-mt-20 py-10 text-white lg:py-12"
       style={{ background: "linear-gradient(135deg, #001526 0%, #002e46 55%, #063a60 100%)" }}
       aria-labelledby="inicio-continuo"
     >
