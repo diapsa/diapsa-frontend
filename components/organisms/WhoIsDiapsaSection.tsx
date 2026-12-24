@@ -9,7 +9,7 @@ export function WhoIsDiapsaSection() {
                         <hr className="border-2 border-secondary w-16 " />
                         <h2 className="text-black text-4xl font-extrabold leading-tight">¿Quiénes son <br /> <span className="text-secondary">GRUPO DIAPSA?</span> </h2>
                         <p className="text-black text-lg">Somos una empresa mexicana lider en mantenimiento predictivo industrial, especializada en ofrecer servicios,
-                            equipos y capacitacion en monitoreo de condicion para sectores estrategicos en Mexico y Sudamerica. </p>
+                            equipos y capacitación en monitoreo de condición para sectores estratégicos en México y Latinoamérica. </p>
                         <p className="text-black text-lg"> Ayudamos a las organizaciones a
                             incrementar la confiabilidad de sus equipos críticos, reducir fallas no programadas y optimizar la operación, mediante el uso de tecnologías
                         </p>

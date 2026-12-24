@@ -48,7 +48,7 @@ export const metadata: Metadata = {
         creator: "@grupodiapsa",
         title: "Grupo DIAPSA | Monitoreo de Condición",
         description:
-            "Mantenimiento predictivo, monitoreo de condición y servicios de mantenimiento industrial para Mexico y Sudamérica.",
+            "Mantenimiento predictivo, monitoreo de condición y servicios de mantenimiento industrial para México y Latinoamérica.",
         images: [OG_IMAGE],
     },
 };

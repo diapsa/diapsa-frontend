@@ -12,6 +12,6 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   return renderOgImage({
     seccion: "Blog",
     titulo: post?.title ?? "Mantenimiento predictivo industrial",
-    pie: "Grupo DIAPSA · México y Sudamérica",
+    pie: "Grupo DIAPSA · México y Latinoamérica",
   });
 }

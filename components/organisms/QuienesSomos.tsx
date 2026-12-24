@@ -8,7 +8,7 @@ import CarruselFotos from "@/components/molecules/CarruselFotos";
  *
  * Solo lo que se sostiene (decisión de Emiliano, 2026-09-27): más de veinte
  * años, especialistas Categoría 3, base en Saltillo y trabajo en México y
- * Sudamérica. Sin misión ni cifras de fallas. La foto es un carrusel de
+ * Latinoamérica. Sin misión ni cifras de fallas. La foto es un carrusel de
  * analistas reales en planta, sin textos, que cambia solo.
  */
 
@@ -22,7 +22,7 @@ const FOTOS = [
 const DATOS = [
   { valor: "+20", texto: "años midiendo equipos industriales" },
   { valor: "Cat. 3", texto: "especialistas certificados en cada técnica" },
-  { valor: "Saltillo", texto: "base de operaciones, con servicio en todo México y Sudamérica" },
+  { valor: "Saltillo", texto: "base de operaciones, con servicio en México y Latinoamérica" },
 ];
 
 export default function QuienesSomos() {

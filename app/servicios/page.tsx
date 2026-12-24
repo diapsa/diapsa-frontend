@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     "mantenimiento predictivo",
     "monitoreo de condicion",
     "monitoreo de condición industrial",
-    "mantenimiento industrial Sudamerica",
+    "mantenimiento industrial Latinoamérica",
     "monitoreo continuo",
     "DIAPSA START",
     "IDAP plataforma activos industriales",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Servicios | Grupo DIAPSA",
     description:
-      "Servicios de mantenimiento predictivo y monitoreo de condicion para proteger activos industriales en Mexico y Sudamerica.",
+      "Servicios de mantenimiento predictivo y monitoreo de condición para proteger activos industriales en México y Latinoamérica.",
     url: "/servicios",
     type: "website",
     locale: "es_MX",
@@ -215,7 +215,7 @@ export default function ServiciosProductosPage() {
     <main className="bg-white">
       <PageHeader
         title="SERVICIOS"
-        subtitle="Soluciones integrales de mantenimiento predictivo para industrias en Mexico y Sudamerica"
+        subtitle="Soluciones integrales de mantenimiento predictivo para industrias en México y Latinoamérica"
       />
 
       {/* ── Filosofía: el ecosistema ──────────────────────────────────── */}
@@ -235,7 +235,7 @@ export default function ServiciosProductosPage() {
                 específico en la madurez de tu programa de mantenimiento.
                 Puedes empezar desde cero o integrar lo que ya tienes —
                 siempre con un objetivo claro: cero paros no programados en plantas
-                industriales de Mexico y Sudamérica.
+                industriales de México y Latinoamérica.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-4">
