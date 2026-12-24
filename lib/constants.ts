@@ -21,7 +21,7 @@ export const SITE_CONFIG = {
   slogan: "Mantenimiento Predictivo Industrial",
   
   description:
-    "Empresa líder en mantenimiento predictivo industrial, monitoreo de condición y servicios de mantenimiento para México y Sudamérica.",
+    "Empresa líder en mantenimiento predictivo industrial, monitoreo de condición y servicios de mantenimiento para México y Latinoamérica.",
   
   /**
    * Primary contact info

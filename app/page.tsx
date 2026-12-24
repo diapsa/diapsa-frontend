@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     "Medimos tus equipos en operación con vibraciones, termografía, ultrasonido y aceite, y te decimos qué intervenir, cuándo y por qué. Diagnóstico sin costo.",
   keywords: [
     "mantenimiento predictivo México",
-    "mantenimiento predictivo Sudamérica",
+    "mantenimiento predictivo Latinoamérica",
     "mantenimiento predictivo",
     "monitoreo de condición",
     "servicios de mantenimiento",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Grupo DIAPSA | Mantenimiento Predictivo Industrial",
     description:
-      "Mantenimiento predictivo, monitoreo de condición y servicios de mantenimiento industrial para México y Sudamérica.",
+      "Mantenimiento predictivo, monitoreo de condición y servicios de mantenimiento industrial para México y Latinoamérica.",
     url: "/",
     type: "website",
     locale: "es_MX",
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     creator: "@grupodiapsa",
     title: "Grupo DIAPSA | Mantenimiento Predictivo Industrial",
     description:
-      "Mantenimiento predictivo, monitoreo de condición y servicios de mantenimiento industrial para Mexico y Sudamérica.",
+      "Mantenimiento predictivo, monitoreo de condición y servicios de mantenimiento industrial para México y Latinoamérica.",
     images: [OG_IMAGE],
   },
 };
@@ -186,7 +186,7 @@ export default async function Home() {
           >
             análisis de vibraciones
           </Link>
-          , diagnóstico de maquinaria y confiabilidad de activos a plantas en México y toda Sudamérica.
+          , diagnóstico de maquinaria y confiabilidad de activos a plantas en México y Latinoamérica.
         </p>
       </section>
     </main>

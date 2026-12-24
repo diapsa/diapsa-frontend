@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     template: "%s | DIAPSA",
   },
   description:
-    "Empresa líder en mantenimiento predictivo industrial, monitoreo de condición y servicios de mantenimiento para Mexico y Sudamérica.",
+    "Empresa líder en mantenimiento predictivo industrial, monitoreo de condición y servicios de mantenimiento para México y Latinoamérica.",
   keywords: [
     "mantenimiento predictivo",
     "monitoreo de condición",
@@ -51,8 +51,8 @@ export const metadata: Metadata = {
     "cámaras termográficas",
     "HIKMIKRO",
     "mantenimiento industrial México",
-    "mantenimiento predictivo Sudamérica",
-    "monitoreo de condición Sudamérica",
+    "mantenimiento predictivo Latinoamérica",
+    "monitoreo de condición Latinoamérica",
     "confiabilidad de equipos",
     "Grupo DIAPSA",
   ],
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
     siteName: "Grupo DIAPSA",
     title: "Grupo DIAPSA | Mantenimiento Predictivo Industrial",
     description:
-      "Mantenimiento predictivo, monitoreo de condición y servicios de mantenimiento industrial para Mexico y Sudamérica.",
+      "Mantenimiento predictivo, monitoreo de condición y servicios de mantenimiento industrial para México y Latinoamérica.",
     images: [
       {
         url: SITE_CONFIG.defaultOgImage,
@@ -88,7 +88,7 @@ export const metadata: Metadata = {
     creator: "@grupodiapsa",
     title: "Grupo DIAPSA | Mantenimiento Predictivo Industrial",
     description:
-      "Mantenimiento predictivo, monitoreo de condición y servicios de mantenimiento industrial para Mexico y Sudamérica.",
+      "Mantenimiento predictivo, monitoreo de condición y servicios de mantenimiento industrial para México y Latinoamérica.",
     images: [SITE_CONFIG.defaultOgImage],
   },
   robots: {

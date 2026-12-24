@@ -23,7 +23,7 @@ type CasosExitoPageProps = {
 export const metadata: Metadata = {
     title: "Casos de éxito en mantenimiento predictivo",
     description:
-        "Fallas detectadas antes del paro en plantas de México y Sudamérica: qué se encontró, con qué técnica y qué se evitó. Casos reales de monitoreo.",
+        "Fallas detectadas antes del paro en plantas de México y Latinoamérica: qué se encontró, con qué técnica y qué se evitó. Casos reales de monitoreo.",
     keywords: [
         "casos de éxito mantenimiento predictivo",
         "mantenimiento predictivo",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
         "resultados mantenimiento industrial",
         "casos de éxito monitoreo de condición",
         "ahorro mantenimiento predictivo",
-        "mantenimiento predictivo Sudamérica",
+        "mantenimiento predictivo Latinoamérica",
     ],
     alternates: {
         canonical: "/casos-exito",
