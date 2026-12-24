@@ -25,7 +25,7 @@ import IconoMenu from "@/components/atoms/IconoMenu";
  * la pestaña elegida y solo mientras el apartado anda cerca de la pantalla.
  */
 
-const MOSTRAR_RIEL = true;
+const MOSTRAR_RIEL = false;
 
 const Hueco = () => <div className="aspect-[4/3] w-full rounded-md bg-white/10" />;
 const EscenaTermicas = dynamic(() => import("./EscenaTermicas"), { ssr: false, loading: Hueco });
