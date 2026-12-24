@@ -234,11 +234,11 @@ export default function ContactPage() {
             <section className="w-full bg-white py-12 lg:py-16">
                 <div className="max-w-7xl mx-auto px-6">
                     <p className="text-center text-xs font-semibold uppercase tracking-widest text-tertiary">Plantas que ya miden con nosotros</p>
-                    <ul className="mt-8 grid grid-cols-3 items-center gap-x-8 gap-y-8 sm:grid-cols-4 lg:grid-cols-6">
+                    <ul className="mt-8 grid grid-cols-3 items-center gap-x-6 gap-y-8 sm:grid-cols-4 sm:gap-x-8 lg:grid-cols-6">
                         {LOGOS.map((c) => (
-                            <li key={c.name} className="flex items-center justify-center">
+                            <li key={c.name} className="flex min-w-0 items-center justify-center">
                                 {/* Sin efecto al pasar el mouse: parecían enlaces y no lo son (2026-11-15) */}
-                                <Image src={c.logo} alt={c.name} width={160} height={64} className="h-10 w-auto max-w-[9rem] object-contain brightness-0 opacity-60" />
+                                <Image src={c.logo} alt={c.name} width={160} height={64} className="h-10 w-auto max-w-[min(100%,9rem)] object-contain brightness-0 opacity-60" />
                             </li>
                         ))}
                     </ul>

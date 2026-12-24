@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     "mantenimiento predictivo",
     "monitoreo de condicion",
     "servicios de mantenimiento",
-    "mantenimiento predictivo Sudamerica",
+    "mantenimiento predictivo Latinoamérica",
     "historia DIAPSA",
     "expertos termografía México",
     "consultoría industrial",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Grupo DIAPSA: empresa de mantenimiento predictivo industrial en México",
     description:
-      "Especialistas en mantenimiento predictivo, monitoreo de condicion y servicios de mantenimiento para Mexico y Sudamerica.",
+      "Especialistas en mantenimiento predictivo, monitoreo de condición y servicios de mantenimiento para México y Latinoamérica.",
     url: "/acerca-de",
     type: "website",
   },
@@ -41,7 +41,7 @@ export default function AcercaDePage() {
     <main>
       <PageHeader
         title="Acerca de DIAPSA"
-        subtitle="Mantenimiento predictivo y monitoreo de condición para México y Sudamérica"
+        subtitle="Mantenimiento predictivo y monitoreo de condición para México y Latinoamérica"
       />
 
       <WhoIsDiapsaSection />

@@ -155,7 +155,7 @@ export async function generateMetadata({
             "monitoreo de condicion",
             "servicios de mantenimiento",
             "confiabilidad industrial",
-            "mantenimiento predictivo Sudamerica",
+            "mantenimiento predictivo Latinoamérica",
             "DIAPSA",
             "resultados",
         ];

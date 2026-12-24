@@ -1,4 +1,5 @@
 import { SITE_CONFIG } from "@/lib/constants";
+import presencia from "@/data/presencia-mexico.json";
 
 interface JsonLdProps {
   data: Record<string, unknown>;
@@ -17,6 +18,9 @@ export default function JsonLd({ data }: JsonLdProps) {
   );
 }
 
+// Los mismos países que enseña el mapa de la portada.
+const PAISES = ["México", ...presencia.internacional].map((name) => ({ "@type": "Country", name }));
+
 // Esquemas predefinidos para reutilizar
 
 export const organizationSchema = {
@@ -27,18 +31,9 @@ export const organizationSchema = {
   url: SITE_CONFIG.baseUrl,
   logo: `${SITE_CONFIG.baseUrl}/images/logo-diapsa.webp`,
   description:
-    "Empresa líder en mantenimiento predictivo industrial, monitoreo de condición y servicios de mantenimiento para Mexico y Sudamérica.",
+    "Empresa líder en mantenimiento predictivo industrial, monitoreo de condición y servicios de mantenimiento para México y Latinoamérica.",
   foundingDate: "2002",
-  areaServed: [
-    {
-      "@type": "Country",
-      name: "Mexico",
-    },
-    {
-      "@type": "Place",
-      name: "Sudamérica",
-    },
-  ],
+  areaServed: PAISES,
   address: {
     "@type": "PostalAddress",
     addressCountry: "MX",
@@ -76,7 +71,7 @@ export const localBusinessSchema = {
   image: `${SITE_CONFIG.baseUrl}/images/logo-diapsa.webp`,
   url: SITE_CONFIG.baseUrl,
   description:
-    "Servicios de mantenimiento predictivo industrial, monitoreo de condición, termografía, vibraciones, ultrasonido y estudios eléctricos para Mexico y Sudamérica.",
+    "Servicios de mantenimiento predictivo industrial, monitoreo de condición, termografía, vibraciones, ultrasonido y estudios eléctricos para México y Latinoamérica.",
   priceRange: "$$",
   address: {
     "@type": "PostalAddress",
@@ -93,16 +88,7 @@ export const localBusinessSchema = {
     opens: "09:00",
     closes: "18:00",
   },
-  areaServed: [
-    {
-      "@type": "Country",
-      name: "Mexico",
-    },
-    {
-      "@type": "Place",
-      name: "Sudamérica",
-    },
-  ],
+  areaServed: PAISES,
 };
 
 export function createProductSchema(product: {
@@ -165,16 +151,7 @@ export function createServiceSchema(service: {
       name: "Grupo DIAPSA",
       url: SITE_CONFIG.baseUrl,
     },
-    areaServed: [
-      {
-        "@type": "Country",
-        name: "Mexico",
-      },
-      {
-        "@type": "Place",
-        name: "Sudamérica",
-      },
-    ],
+    areaServed: PAISES,
   };
 }
 
@@ -281,7 +258,7 @@ export function createWebsiteSchema() {
     name: "Grupo DIAPSA",
     url: SITE_CONFIG.baseUrl,
     description:
-      "Mantenimiento predictivo industrial, monitoreo de condición y servicios de mantenimiento para Mexico y Sudamérica.",
+      "Mantenimiento predictivo industrial, monitoreo de condición y servicios de mantenimiento para México y Latinoamérica.",
     publisher: {
       "@type": "Organization",
       name: "Grupo DIAPSA",
