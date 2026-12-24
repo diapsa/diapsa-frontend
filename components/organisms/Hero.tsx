@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 
 import Image from "next/image";
 import Link from "next/link";
 import EscenaDolor from "@/components/organisms/EscenaDolor";
+import EscenaHero, { type VarianteHero } from "@/components/organisms/EscenaHero";
 import { SITE_CONFIG } from "@/lib/constants";
 
 /**
@@ -201,6 +202,17 @@ export default function Hero({ hrefMedicion, logos }: Props) {
     return () => mq.removeEventListener("change", medir);
   }, []);
 
+  // Solo para comparar en local (2026-12-24): ?escena=radiografia, ronda o
+  // actual. Al elegir una se quita esto y queda fija.
+  const [escena, setEscena] = useState<VarianteHero | "actual">("radiografia");
+  useEffect(() => {
+    const leer = () => {
+      const e = new URLSearchParams(window.location.search).get("escena");
+      if (e === "ronda" || e === "actual") setEscena(e);
+    };
+    leer();
+  }, []);
+
   const irA = (i: number) => {
     const destino = (i + PUERTAS.length) % PUERTAS.length;
     setActual(destino);
@@ -323,7 +335,7 @@ export default function Hero({ hrefMedicion, logos }: Props) {
                       </div>
                     )
                   ) : (
-                    ancha && <EscenaDolor modo="con" inicio={INICIO_CIERRE} poster={{ src: "/images/hero/planta-idap.webp", alt: "Planta en 3D con sus equipos inspeccionados y los hallazgos priorizados en IDAP" }} />
+                    ancha && (escena !== "actual" ? <EscenaHero key={escena} variante={escena} /> : <EscenaDolor modo="con" inicio={INICIO_CIERRE} poster={{ src: "/images/hero/planta-idap.webp", alt: "Planta en 3D con sus equipos inspeccionados y los hallazgos priorizados en IDAP" }} />)
                   )}
                 </div>
               </div>
