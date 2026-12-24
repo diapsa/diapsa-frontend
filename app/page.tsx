@@ -5,7 +5,7 @@ import InicioIndustrias from "@/components/organisms/InicioIndustrias";
 import InicioBloques from "@/components/organisms/InicioBloques";
 import { ClientesTira } from "@/components/organisms/Clients";
 import GaleriaCampo from "@/components/organisms/GaleriaCampo";
-import CasosDestacados from "@/components/organisms/CasosDestacados";
+import InicioMapa from "@/components/organisms/InicioMapa";
 import InicioBlog from "@/components/organisms/InicioBlog";
 import ContactForm from "@/components/organisms/ContactForm";
 import AvisoCurso from "@/components/organisms/AvisoCurso";
@@ -76,8 +76,8 @@ export const metadata: Metadata = {
 // y recortada el 2026-11-15. Clarity de noviembre: la gente baja en promedio
 // al 24 % de la página y solo el 8 % de su tiempo ahí es activo ("la abren y
 // no la leen"). Eran quince franjas; quedan diez, con lo que vende primero:
-// hero, cómo empezar (WhatsApp es el botón más usado del sitio), clientes,
-// servicios, cursos y equipos, industrias, casos, fotos de campo, guías, el
+// hero con clientes, resultados, servicios, cursos y equipos, industrias,
+// mapa de países, fotos de campo, guías, el
 // formulario y la línea de cobertura.
 // Salen de la portada (los componentes siguen en el repo) las que repetían
 // otra franja: InicioGas (ya es la diapositiva 3 del hero y una tarjeta de
@@ -131,7 +131,7 @@ export default async function Home() {
       <AvisoCurso />
 
       {/* La prueba, pegada al hero (2026-12-21): las cifras de los casos
-          destacados. El visor completo de casos sigue más abajo. */}
+          destacados. Es la única franja de resultados de la portada. */}
       {cases.length > 0 && <InicioResultados casos={cases} />}
 
       {/* Aquí iba "cómo empezar" (InicioContacto). Se quitó el 2026-12-21 a
@@ -157,8 +157,13 @@ export default async function Home() {
       {/* Las industrias, con enlace a la página de cada una */}
       <InicioIndustrias />
 
-      {/* Resultados documentados y fotos reales de campo */}
-      {cases.length > 0 && <CasosDestacados casos={cases} />}
+      {/* Aquí iba el visor grande de casos (CasosDestacados). Se quitó el
+          2026-12-23 a petición de Emiliano: repetía los casos y las cifras
+          de la franja de resultados que va bajo el hero. En su lugar vuelve
+          el mapa de países, ya sin formulario ni cifras propias. */}
+      <InicioMapa />
+
+      {/* Fotos reales de campo */}
       <GaleriaCampo
         sinPie
         prioridad={false}

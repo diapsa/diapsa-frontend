@@ -65,6 +65,15 @@ const DIBUJOS: Record<string, React.ReactNode> = {
       <rect y={H / 2 - 2} width={W} height={4} fill="#fff" />
     </>
   ),
+  Uruguay: (
+    <>
+      {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+        <rect key={i} y={(i * H) / 9} width={W} height={H / 9} fill={i % 2 ? "#0038a8" : "#fff"} />
+      ))}
+      <rect width={W * 0.4} height={(5 * H) / 9} fill="#fff" />
+      <Estrella cx={W * 0.2} cy={(2.5 * H) / 9} r={2.8} fill="#fcd116" />
+    </>
+  ),
   Ecuador: (
     <>
       <rect width={W} height={H / 2} fill="#ffdd00" />

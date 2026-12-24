@@ -11,7 +11,8 @@ import { PORTADAS_CASOS } from "@/lib/portadas-casos";
  * Por qué: el visor completo de casos (CasosDestacados) empieza a más de la
  * mitad de la portada y en Clarity la gente baja en promedio al 24 %, así
  * que casi nadie veía los resultados documentados. Aquí va lo esencial de
- * cada caso; el visor con la historia completa sigue más abajo.
+ * cada caso; la historia completa está en su página. Desde el 2026-12-23 el
+ * visor ya no va en la portada: repetía estos mismos casos.
  *
  * De cada caso salen dos cifras: primero la de dinero y después la de
  * porcentaje. Solo entran los casos que tienen al menos una cifra de dinero
