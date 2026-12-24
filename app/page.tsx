@@ -100,7 +100,7 @@ export default async function Home() {
       console.error("[home] No se pudieron cargar los casos de éxito:", error);
       return [];
     }),
-    getBlogs({ limit: 6 }).catch((error) => {
+    getBlogs().catch((error) => {
       console.error("[home] No se pudieron cargar las entradas de blog:", error);
       return [];
     }),

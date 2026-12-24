@@ -1,15 +1,10 @@
 {
-  "_nota": "Lo que la portada dice de cada industria (InicioIndustrias): sus equipos críticos y qué los vigila en línea. Sale de las áreas de data/industrias/<slug>.json; si cambian allá, se cambian aquí.",
+  "_nota": "Los equipos críticos que la portada enseña de cada industria (InicioIndustrias). Salen de las áreas de data/industrias/<slug>.json; si cambian allá, se cambian aquí.",
   "generacion-de-energia": {
     "equipos": [
       "Turbinas y generadores",
       "Transformadores",
       "Bombas y ventiladores"
-    ],
-    "enLinea": [
-      "Sensores de vibración",
-      "Gases del aceite",
-      "Cámaras térmicas"
     ]
   },
   "energias-renovables": {
@@ -17,10 +12,6 @@
       "Inversores y transformadores",
       "Multiplicadora y generador",
       "Subestación colectora"
-    ],
-    "enLinea": [
-      "Sensores de vibración",
-      "Gases del aceite"
     ]
   },
   "petroleo-y-gas": {
@@ -28,12 +19,6 @@
       "Compresores y bombas",
       "Bridas, válvulas y ductos",
       "Subestación y tableros"
-    ],
-    "enLinea": [
-      "Sensores de vibración",
-      "Sensores acústicos",
-      "Gases del aceite",
-      "Cámaras térmicas"
     ]
   },
   "petroquimica": {
@@ -41,10 +26,6 @@
       "Bombas y compresores",
       "Reactores y extrusoras",
       "Subestación y tableros"
-    ],
-    "enLinea": [
-      "Sensores de vibración",
-      "Gases del aceite"
     ]
   },
   "alimentos-y-bebidas": {
@@ -52,10 +33,6 @@
       "Líneas de envasado",
       "Compresores de refrigeración",
       "Tableros y subestación"
-    ],
-    "enLinea": [
-      "Sensores de vibración",
-      "Cámaras térmicas"
     ]
   },
   "automotriz": {
@@ -63,10 +40,6 @@
       "Prensas y reductores",
       "Transportadores y robots",
       "Compresores de aire"
-    ],
-    "enLinea": [
-      "Sensores de vibración",
-      "Cámaras térmicas"
     ]
   },
   "manufactura": {
@@ -74,10 +47,6 @@
       "Motores, bombas y ventiladores",
       "Reductores y compresores",
       "Tableros y subestación"
-    ],
-    "enLinea": [
-      "Sensores de vibración",
-      "Cámaras térmicas"
     ]
   },
   "cemento-y-materiales": {
@@ -85,10 +54,6 @@
       "Molinos y reductores",
       "Horno y ventiladores",
       "Bandas y trituradoras"
-    ],
-    "enLinea": [
-      "Sensores de vibración",
-      "Gases del aceite"
     ]
   },
   "mineria": {
@@ -96,10 +61,6 @@
       "Molinos y trituradoras",
       "Bandas transportadoras",
       "Transformadores"
-    ],
-    "enLinea": [
-      "Sensores de vibración",
-      "Gases del aceite"
     ]
   },
   "tratamiento-de-agua": {
@@ -107,10 +68,6 @@
       "Bombas y motores",
       "Sopladores y agitadores",
       "Tableros y subestación"
-    ],
-    "enLinea": [
-      "Sensores de vibración",
-      "Cámaras térmicas"
     ]
   },
   "centros-de-datos": {
@@ -118,11 +75,6 @@
       "Subestación, PDU y UPS",
       "Bancos de baterías",
       "Chillers y bombas"
-    ],
-    "enLinea": [
-      "Cámaras térmicas",
-      "Sensores de vibración",
-      "Gases del aceite"
     ]
   }
 }

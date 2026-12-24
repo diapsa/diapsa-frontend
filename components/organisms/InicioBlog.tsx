@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getStorageUrl } from "@/lib/api/config";
 import type { Blog } from "@/types/post";
+import temas from "@/data/inicio-blog.json";
 
 /**
  * InicioBlog
@@ -12,6 +13,9 @@ import type { Blog } from "@/types/post";
  * reciente en grande y las siguientes en una lista compacta con foto. Si el
  * CMS no responde, la sección no aparece.
  *
+ * 2026-12-24: una guía por tema (data/inicio-blog.json). Salían juntas las
+ * tres últimas, todas de vibraciones, y sus fotos parecían la misma.
+ *
  * 2026-12-21: se quitó la ficha "Próximo webinar en línea", que llevaba a
  * /webinar con una fecha ya pasada (6 de octubre de 2026). Cuando haya
  * webinar nuevo, vuelve con su fecha.
@@ -19,6 +23,20 @@ import type { Blog } from "@/types/post";
 
 const fecha = (iso?: string | null) =>
   iso ? new Date(iso).toLocaleDateString("es-MX", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }) : null;
+
+const TEMA = new Map(
+  Object.entries(temas).flatMap(([tema, slugs]) => (Array.isArray(slugs) ? slugs.map((s) => [s, tema] as const) : [])),
+);
+
+/** La más nueva de cada tema; si faltan, se completa con las siguientes. */
+function unaPorTema(guias: Blog[], cuantas: number) {
+  const vistos = new Set<string>();
+  const elegidas = guias.filter((g) => {
+    const tema = TEMA.get(g.slug) ?? g.slug;
+    return !vistos.has(tema) && vistos.add(tema);
+  });
+  return [...elegidas, ...guias.filter((g) => !elegidas.includes(g))].slice(0, cuantas);
+}
 
 function Flecha() {
   return (
@@ -30,10 +48,12 @@ function Flecha() {
 
 export default function InicioBlog({ entradas }: { entradas: Blog[] }) {
   // Las publicadas primero y de la más reciente a la más antigua.
-  const lista = [...entradas]
-    .filter((e) => e.slug && e.title)
-    .sort((a, b) => (b.published_at ?? "").localeCompare(a.published_at ?? ""))
-    .slice(0, 4);
+  const lista = unaPorTema(
+    [...entradas]
+      .filter((e) => e.slug && e.title)
+      .sort((a, b) => (b.published_at ?? "").localeCompare(a.published_at ?? "")),
+    4,
+  );
   if (lista.length === 0) return null;
   const [principal, ...resto] = lista;
   const portada = (e: Blog) => getStorageUrl(e.cover_image) || "/images/fondo-mantenimiento.webp";
@@ -45,7 +65,7 @@ export default function InicioBlog({ entradas }: { entradas: Blog[] }) {
     <section className="w-full bg-white py-14 lg:py-20">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
+          <div className="max-w-3xl">
             <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-secondary">Blog</span>
             <h2 className="text-3xl font-extrabold text-primary lg:text-4xl">
               GUÍAS TÉCNICAS <span className="text-secondary">DE CAMPO</span>
@@ -95,14 +115,14 @@ export default function InicioBlog({ entradas }: { entradas: Blog[] }) {
               <Link prefetch={false}
                 key={e.slug}
                 href={`/blog/${e.slug}`}
-                className="group flex gap-4 rounded-sm bg-white p-3 shadow-sm ring-1 ring-black/5 transition-shadow hover:shadow-md"
+                className="group flex min-h-32 flex-1 overflow-hidden rounded-sm bg-white shadow-sm ring-1 ring-black/10 transition-shadow hover:shadow-md"
               >
-                <div className="relative h-24 w-28 shrink-0 overflow-hidden rounded-sm sm:w-32">
-                  <Image src={portada(e)} alt="" fill sizes="128px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div className="relative w-32 shrink-0 overflow-hidden sm:w-52 lg:w-48">
+                  <Image src={portada(e)} alt="" fill sizes="(min-width: 640px) 208px, 128px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                 </div>
-                <div className="flex min-w-0 flex-col justify-center">
-                  {fecha(e.published_at) && <p className="text-xs text-tertiary">{fecha(e.published_at)}</p>}
-                  <h3 className="mt-0.5 line-clamp-2 font-bold leading-snug text-primary transition-colors group-hover:text-secondary">
+                <div className="flex min-w-0 flex-col justify-center p-4">
+                  {TEMA.has(e.slug) && <p className="text-sm font-bold text-secondary-dark">{TEMA.get(e.slug)}</p>}
+                  <h3 className="mt-1 line-clamp-3 font-bold leading-snug text-primary transition-colors group-hover:text-secondary">
                     {e.title}
                   </h3>
                 </div>
