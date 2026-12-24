@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { webglPorSoftware } from "@/lib/webgl";
 
 /**
  * EscenaTermicas
@@ -41,6 +42,11 @@ export default function EscenaTermicas({ foto, pie }: Props) {
       observador.disconnect();
       window.removeEventListener("scroll", comprobar);
       window.removeEventListener("resize", comprobar);
+      // Sin tarjeta de video la escena traba la página: se queda la foto.
+      if (webglPorSoftware()) {
+        root.dataset.escena = "foto";
+        return;
+      }
       root.dataset.escena = "cargando";
       Promise.all([import("three"), import("@/lib/escena-termicas")])
         .then(([THREE, { montarEscenaTermicas }]) => {

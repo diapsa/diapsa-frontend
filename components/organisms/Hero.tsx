@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import EscenaDolor from "@/components/organisms/EscenaDolor";
+import EscenaHero from "@/components/organisms/EscenaHero";
 import { SITE_CONFIG } from "@/lib/constants";
 
 /**
@@ -16,9 +16,9 @@ import { SITE_CONFIG } from "@/lib/constants";
  * competidores y de empresas de software y ninguno rota solo. Con el
  * carrusel, gas, sensores y cursos quedaban escondidos detrás de un cambio
  * cada 9 s; ahora las cuatro puertas se ven desde el primer segundo. El
- * movimiento lo sigue poniendo la escena 3D de la primera pestaña (el
- * analista recorre la planta y los hallazgos quedan en IDAP) y, mientras
- * la escena no arranca, se ve una imagen fija de esa misma planta; las
+ * movimiento lo sigue poniendo la escena 3D de la primera pestaña (La
+ * ronda: cinco equipos, una técnica en cada uno, y los hallazgos quedan en
+ * IDAP) y, mientras no arranca, se ve su primer cuadro como imagen fija; las
  * otras tres llevan fotos reales. Todas viven en el DOM y se funden por opacidad,
  * así la escena se monta una sola vez.
  *
@@ -124,9 +124,6 @@ const PUERTAS: Puerta[] = [
     certifica: true,
   },
 ];
-
-// Segundo de la historia "con" en que entra el analista.
-const INICIO_CIERRE = 12.5;
 
 function Flecha() {
   return (
@@ -323,7 +320,7 @@ export default function Hero({ hrefMedicion, logos }: Props) {
                       </div>
                     )
                   ) : (
-                    ancha && <EscenaDolor modo="con" inicio={INICIO_CIERRE} poster={{ src: "/images/hero/planta-idap.webp", alt: "Planta en 3D con sus equipos inspeccionados y los hallazgos priorizados en IDAP" }} />
+                    ancha && <EscenaHero />
                   )}
                 </div>
               </div>

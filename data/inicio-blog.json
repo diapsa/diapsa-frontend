@@ -1,0 +1,25 @@
+{
+  "_nota": "El tema de las guías más recientes. La portada (InicioBlog) enseña la más nueva de cada tema, para que no salgan juntas tres del mismo tema con fotos casi iguales. Una guía que no esté aquí cuenta como tema propio y sale sin etiqueta.",
+  "Vibraciones": [
+    "que-pedirle-a-un-servicio-de-diagnostico-remoto-de-vibraciones",
+    "inteligencia-artificial-en-monitoreo-de-vibraciones-que-hace-y-que-no",
+    "compre-sensores-de-vibracion-quien-analiza-los-datos",
+    "frecuencia-de-banda-en-el-espectro-de-vibraciones-fallas-de-bandas-y-poleas",
+    "tension-de-bandas-en-v-como-medirla-y-cuanto-debe-tener",
+    "alineacion-de-poleas-y-bandas-tolerancias-y-como-se-corrige"
+  ],
+  "Termografía": [
+    "termografia-industrial-una-herramienta-clave-para-el-mantenimiento-predictivo"
+  ],
+  "Plan de mantenimiento": [
+    "mantenimiento-predictivo-que-es-tecnicas-y-ejemplos-reales",
+    "tipos-de-mantenimiento-industrial"
+  ],
+  "Drones": [
+    "termografia-con-drones-en-parques-solares",
+    "inspeccion-termografica-de-lineas-de-transmision-con-drones",
+    "termografia-con-drones-en-parques-eolicos",
+    "termografia-aerea-de-torres-de-enfriamiento",
+    "humedad-en-techos-industriales-con-termografia-aerea"
+  ]
+}

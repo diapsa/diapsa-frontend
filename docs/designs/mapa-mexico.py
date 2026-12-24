@@ -94,7 +94,7 @@ salida = {
     "_nota": "Estados donde trabaja DIAPSA (lista de Emiliano, 2026-09-28). Mapa de puntos ilustrativo generado con scratchpad/mapa-mexico.py: contorno aproximado y cada punto asignado al estado más cercano, no son límites exactos.",
     "ancho": W, "alto": H, "radio": 3.6,
     "base": base,
-    "internacional": ["Panamá", "República Dominicana", "Ecuador", "Uruguay", "Argentina", "España"],
+    "internacional": ["Guatemala", "Costa Rica", "Panamá", "República Dominicana", "Ecuador", "Uruguay", "Argentina", "España"],
     "estados": [{"nombre": e, "trabajamos": e in TRABAJAMOS, "puntos": estados[e]} for e in SEMILLAS],
 }
 json.dump(salida, open("data/presencia-mexico.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

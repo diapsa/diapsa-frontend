@@ -1,4 +1,8 @@
 @import "tailwindcss";
+
+/* Escritorio con cursor: lo que se explora al pasar el ratón (IndustriasVisor).
+   Una tableta ancha no entra aquí, porque no puede pasar el cursor. */
+@custom-variant visor (@media (min-width: 64rem) and (hover: hover));
 /* docs/ solo tiene diseños y scripts de referencia: Tailwind no debe leerlo
    (una ruta de Windows en un script rompió el build, 2026-09-28) */
 @source not "../docs";
@@ -25,11 +29,10 @@
   --color-secondary-dark: #b45f00;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* El sitio solo tiene versión clara. Con el modo oscuro del equipo el cuerpo se
+   ponía negro y se asomaba como una barra entre secciones (2026-12-23). */
+html {
+  color-scheme: light;
 }
 
 body {
@@ -256,3 +259,4 @@ body {
   .paso-trazo, .paso-flota, .paso-late, .paso-crece { animation: none; }
   .paso-onda { animation: none; opacity: .6; }
 }
+

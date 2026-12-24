@@ -65,6 +65,15 @@ const DIBUJOS: Record<string, React.ReactNode> = {
       <rect y={H / 2 - 2} width={W} height={4} fill="#fff" />
     </>
   ),
+  Uruguay: (
+    <>
+      {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+        <rect key={i} y={(i * H) / 9} width={W} height={H / 9} fill={i % 2 ? "#0038a8" : "#fff"} />
+      ))}
+      <rect width={W * 0.4} height={(5 * H) / 9} fill="#fff" />
+      <Estrella cx={W * 0.2} cy={(2.5 * H) / 9} r={2.8} fill="#fcd116" />
+    </>
+  ),
   Ecuador: (
     <>
       <rect width={W} height={H / 2} fill="#ffdd00" />
@@ -77,6 +86,20 @@ const DIBUJOS: Record<string, React.ReactNode> = {
       <rect width={W} height={H} fill="#74acdf" />
       <rect y={H / 3} width={W} height={H / 3} fill="#fff" />
       <Estrella cx={W / 2} cy={H / 2} r={1.8} fill="#f6b40e" />
+    </>
+  ),
+  "Costa Rica": (
+    <>
+      <rect width={W} height={H} fill="#002b7f" />
+      <rect y={H / 6} width={W} height={(4 * H) / 6} fill="#fff" />
+      <rect y={(2 * H) / 6} width={W} height={(2 * H) / 6} fill="#ce1126" />
+    </>
+  ),
+  Guatemala: (
+    <>
+      <rect width={W} height={H} fill="#4997d0" />
+      <rect x={W / 3} width={W / 3} height={H} fill="#fff" />
+      <Estrella cx={W / 2} cy={H / 2} r={2.2} fill="#4d8c3a" />
     </>
   ),
   "Panamá": (
