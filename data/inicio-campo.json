@@ -1,5 +1,16 @@
 [
   {
+    "tecnica": "Dron",
+    "src": "/images/gallery/campo/dron-caldera.webp",
+    "srcVertical": "/images/gallery/campo/dron-caldera-vertical.webp",
+    "arriba": true,
+    "alt": "Piloto con el control en las manos y el dron a punto de despegar frente a la caldera de una planta",
+    "texto": "El dron revisa las paredes de la caldera sin montar andamios.",
+    "href": "/servicios/monitoreo-condicion/termografia-con-drones",
+    "enlace": "Ver termografía con drones",
+    "foco": "50%"
+  },
+  {
     "tecnica": "Vibraciones",
     "src": "/images/gallery/campo/vibracion-ventilador-torre.webp",
     "alt": "Analista de DIAPSA midiendo vibraciones en el motor de un ventilador de torre de enfriamiento",

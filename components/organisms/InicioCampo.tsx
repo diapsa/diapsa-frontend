@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import fotos from "@/data/inicio-campo.json";
+import datos from "@/data/inicio-campo.json";
 
 /**
  * InicioCampo
@@ -19,10 +19,14 @@ import fotos from "@/data/inicio-campo.json";
  * pausa, y no corre con movimiento reducido (la barra no se pinta).
  *
  * Las fotos viven en data/inicio-campo.json; `foco` es el punto horizontal que
- * se conserva en celular, donde la foto se recorta a lo alto. Con menos de cinco se vería el
- * salto de la que da la vuelta de un extremo al otro.
+ * se conserva en celular, donde la foto se recorta a lo alto; `srcVertical`,
+ * otro encuadre para celular, y `arriba` sube el letrero cuando lo importante
+ * está abajo (el dron en el piso). Con menos de cinco se vería el salto de la
+ * que da la vuelta de un extremo al otro.
  */
 
+type Foto = { tecnica: string; src: string; alt: string; texto: string; href: string; enlace: string; foco: string; srcVertical?: string; arriba?: boolean };
+const fotos: Foto[] = datos;
 const TOTAL = fotos.length;
 const SEGUNDOS = 6;
 
@@ -83,7 +87,7 @@ export default function InicioCampo() {
           <h2 id="inicio-campo" className="text-3xl font-extrabold leading-tight text-primary lg:text-4xl">
             DIAPSA <span className="text-secondary">en campo</span>
           </h2>
-          <p className="mt-2 max-w-2xl text-lg text-tertiary">Nuestros analistas midiendo en planta. Sin fotos de banco de imágenes.</p>
+          <p className="mt-2 max-w-2xl text-lg text-tertiary">Así se mide en planta. Sin fotos de banco de imágenes.</p>
         </div>
         <div className="hidden shrink-0 gap-2 sm:flex">
           {[-1, 1].map((paso) => (
@@ -145,14 +149,25 @@ export default function InicioCampo() {
                   opacity: es ? 1 : Math.abs(d) === 1 ? 0.45 : 0,
                 }}
               >
-                <Image src={f.src} alt={f.alt} fill draggable={false} className="object-cover" style={{ objectPosition: `${f.foco} 50%` }} sizes="(max-width: 640px) 92vw, 752px" />
+                <Image
+                  src={f.src}
+                  alt={f.alt}
+                  fill
+                  draggable={false}
+                  className={`object-cover ${f.srcVertical ? "max-sm:hidden" : ""}`}
+                  style={{ objectPosition: `${f.foco} 50%` }}
+                  sizes="(max-width: 640px) 92vw, 752px"
+                />
+                {f.srcVertical && <Image src={f.srcVertical} alt={f.alt} fill draggable={false} className="object-cover sm:hidden" sizes="92vw" />}
                 <figcaption
-                  className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#001526] via-[#001526]/80 to-transparent px-5 pb-5 pt-20 text-white transition-opacity duration-500 sm:px-7 sm:pb-6 ${
+                  className={`absolute inset-x-0 from-[#001526] via-[#001526]/80 to-transparent px-5 text-white transition-opacity duration-500 sm:px-7 ${
+                    f.arriba ? "top-0 bg-gradient-to-b pb-20 pt-5 sm:bottom-0 sm:bg-gradient-to-br sm:from-10% sm:via-[28%] sm:to-[58%] sm:pt-6" : "bottom-0 bg-gradient-to-t pb-5 pt-20 sm:pb-6"
+                  } ${
                     es ? "opacity-100 delay-200" : "opacity-0"
                   }`}
                 >
                   <span className="text-2xl font-extrabold sm:text-3xl">{f.tecnica}</span>
-                  <span className="mt-1 block max-w-xl text-base leading-snug text-white/90 sm:text-lg">{f.texto}</span>
+                  <span className={`mt-1 block max-w-xl text-base leading-snug text-white/90 sm:text-lg ${f.arriba ? "sm:max-w-[26rem]" : ""}`}>{f.texto}</span>
                   <Link
                     href={f.href}
                     prefetch={false}
