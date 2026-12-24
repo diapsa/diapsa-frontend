@@ -1,0 +1,80 @@
+{
+  "_nota": "Los equipos críticos que la portada enseña de cada industria (InicioIndustrias). Salen de las áreas de data/industrias/<slug>.json; si cambian allá, se cambian aquí.",
+  "generacion-de-energia": {
+    "equipos": [
+      "Turbinas y generadores",
+      "Transformadores",
+      "Bombas y ventiladores"
+    ]
+  },
+  "energias-renovables": {
+    "equipos": [
+      "Inversores y transformadores",
+      "Multiplicadora y generador",
+      "Subestación colectora"
+    ]
+  },
+  "petroleo-y-gas": {
+    "equipos": [
+      "Compresores y bombas",
+      "Bridas, válvulas y ductos",
+      "Subestación y tableros"
+    ]
+  },
+  "petroquimica": {
+    "equipos": [
+      "Bombas y compresores",
+      "Reactores y extrusoras",
+      "Subestación y tableros"
+    ]
+  },
+  "alimentos-y-bebidas": {
+    "equipos": [
+      "Líneas de envasado",
+      "Compresores de refrigeración",
+      "Tableros y subestación"
+    ]
+  },
+  "automotriz": {
+    "equipos": [
+      "Prensas y reductores",
+      "Transportadores y robots",
+      "Compresores de aire"
+    ]
+  },
+  "manufactura": {
+    "equipos": [
+      "Motores, bombas y ventiladores",
+      "Reductores y compresores",
+      "Tableros y subestación"
+    ]
+  },
+  "cemento-y-materiales": {
+    "equipos": [
+      "Molinos y reductores",
+      "Horno y ventiladores",
+      "Bandas y trituradoras"
+    ]
+  },
+  "mineria": {
+    "equipos": [
+      "Molinos y trituradoras",
+      "Bandas transportadoras",
+      "Transformadores"
+    ]
+  },
+  "tratamiento-de-agua": {
+    "equipos": [
+      "Bombas y motores",
+      "Sopladores y agitadores",
+      "Tableros y subestación"
+    ]
+  },
+  "centros-de-datos": {
+    "equipos": [
+      "Subestación, PDU y UPS",
+      "Bancos de baterías",
+      "Chillers y bombas"
+    ]
+  }
+}

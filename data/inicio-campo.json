@@ -1,0 +1,67 @@
+[
+  {
+    "tecnica": "Dron",
+    "src": "/images/gallery/campo/dron-caldera.webp",
+    "srcVertical": "/images/gallery/campo/dron-caldera-vertical.webp",
+    "arriba": true,
+    "alt": "Piloto con el control en las manos y el dron a punto de despegar frente a la caldera de una planta",
+    "texto": "El dron revisa las paredes de la caldera sin montar andamios.",
+    "href": "/servicios/monitoreo-condicion/termografia-con-drones",
+    "enlace": "Ver termografía con drones",
+    "foco": "50%"
+  },
+  {
+    "tecnica": "Vibraciones",
+    "src": "/images/gallery/campo/vibracion-ventilador-torre.webp",
+    "alt": "Analista de DIAPSA midiendo vibraciones en el motor de un ventilador de torre de enfriamiento",
+    "texto": "Medimos el motor del ventilador en lo alto de una torre de enfriamiento.",
+    "href": "/servicios/monitoreo-condicion/vibraciones-mecanicas",
+    "enlace": "Ver análisis de vibraciones",
+    "foco": "72%"
+  },
+  {
+    "tecnica": "Termografía",
+    "src": "/images/servicios/diagnostico-integral/campo-termografia-ruta.webp",
+    "alt": "Analista tomando una termografía de un equipo de proceso mientras otro analista mide",
+    "texto": "Un analista toma la termografía y otro mide el equipo, en la misma ruta.",
+    "href": "/servicios/monitoreo-condicion/termografia-infrarroja",
+    "enlace": "Ver termografía infrarroja",
+    "foco": "35%"
+  },
+  {
+    "tecnica": "Ultrasonido",
+    "src": "/images/servicios/analisis-de-ultrasonido/campo-trampas-vapor.webp",
+    "alt": "Analista de DIAPSA con audífonos y detector de ultrasonido revisando una línea de vapor",
+    "texto": "Escuchamos una línea de vapor con el detector de ultrasonido y audífonos.",
+    "href": "/servicios/monitoreo-condicion/analisis-de-ultrasonido",
+    "enlace": "Ver análisis de ultrasonido",
+    "foco": "50%"
+  },
+  {
+    "tecnica": "Cámara acústica",
+    "src": "/images/gallery/campo/acustica-lineas-alta-tension.webp",
+    "alt": "Analista apuntando una cámara acústica a las líneas y herrajes de alta tensión",
+    "texto": "La cámara ubica de dónde viene el sonido en alta tensión, sin tener que acercarse.",
+    "href": "/servicios/monitoreo-condicion/analisis-de-ultrasonido",
+    "enlace": "Ver cámaras acústicas en campo",
+    "foco": "100%"
+  },
+  {
+    "tecnica": "Análisis de aceite",
+    "src": "/images/servicios/analisis-de-aceite/toma-de-muestra.webp",
+    "alt": "Analista de DIAPSA extrayendo una muestra de aceite junto a un motor",
+    "texto": "Tomamos la muestra de aceite con el equipo en operación.",
+    "href": "/servicios/monitoreo-condicion/analisis-de-aceite",
+    "enlace": "Ver análisis de aceite",
+    "foco": "25%"
+  },
+  {
+    "tecnica": "Tierras físicas",
+    "src": "/images/servicios/tierras-fisicas/medicion-registro-2.webp",
+    "alt": "Analista de DIAPSA midiendo la resistencia a tierra en un registro",
+    "texto": "Medimos la resistencia a tierra registro por registro.",
+    "href": "/servicios/monitoreo-condicion/tierras-fisicas",
+    "enlace": "Ver tierras físicas",
+    "foco": "50%"
+  }
+]
