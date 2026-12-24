@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import EscenaDolor from "@/components/organisms/EscenaDolor";
-import EscenaHero, { type VarianteHero } from "@/components/organisms/EscenaHero";
+import EscenaHero from "@/components/organisms/EscenaHero";
 import { SITE_CONFIG } from "@/lib/constants";
 
 /**
@@ -17,9 +16,9 @@ import { SITE_CONFIG } from "@/lib/constants";
  * competidores y de empresas de software y ninguno rota solo. Con el
  * carrusel, gas, sensores y cursos quedaban escondidos detrás de un cambio
  * cada 9 s; ahora las cuatro puertas se ven desde el primer segundo. El
- * movimiento lo sigue poniendo la escena 3D de la primera pestaña (el
- * analista recorre la planta y los hallazgos quedan en IDAP) y, mientras
- * la escena no arranca, se ve una imagen fija de esa misma planta; las
+ * movimiento lo sigue poniendo la escena 3D de la primera pestaña (La
+ * ronda: cinco equipos, una técnica en cada uno, y los hallazgos quedan en
+ * IDAP) y, mientras no arranca, se ve su primer cuadro como imagen fija; las
  * otras tres llevan fotos reales. Todas viven en el DOM y se funden por opacidad,
  * así la escena se monta una sola vez.
  *
@@ -126,9 +125,6 @@ const PUERTAS: Puerta[] = [
   },
 ];
 
-// Segundo de la historia "con" en que entra el analista.
-const INICIO_CIERRE = 12.5;
-
 function Flecha() {
   return (
     <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24" aria-hidden="true">
@@ -200,17 +196,6 @@ export default function Hero({ hrefMedicion, logos }: Props) {
     medir();
     mq.addEventListener("change", medir);
     return () => mq.removeEventListener("change", medir);
-  }, []);
-
-  // Solo para comparar en local (2026-12-24): ?escena=radiografia, ronda o
-  // actual. Al elegir una se quita esto y queda fija.
-  const [escena, setEscena] = useState<VarianteHero | "actual">("radiografia");
-  useEffect(() => {
-    const leer = () => {
-      const e = new URLSearchParams(window.location.search).get("escena");
-      if (e === "ronda" || e === "actual") setEscena(e);
-    };
-    leer();
   }, []);
 
   const irA = (i: number) => {
@@ -335,7 +320,7 @@ export default function Hero({ hrefMedicion, logos }: Props) {
                       </div>
                     )
                   ) : (
-                    ancha && (escena !== "actual" ? <EscenaHero key={escena} variante={escena} /> : <EscenaDolor modo="con" inicio={INICIO_CIERRE} poster={{ src: "/images/hero/planta-idap.webp", alt: "Planta en 3D con sus equipos inspeccionados y los hallazgos priorizados en IDAP" }} />)
+                    ancha && <EscenaHero />
                   )}
                 </div>
               </div>

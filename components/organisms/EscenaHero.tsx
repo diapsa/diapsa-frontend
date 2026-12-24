@@ -6,8 +6,9 @@ import { webglPorSoftware } from "@/lib/webgl";
 
 /**
  * EscenaHero
- * La escena 3D de la portada (propuesta 2026-12-24). Sustituye en el Hero a
- * EscenaDolor, que sigue en la página de monitoreo de condición.
+ * La escena 3D de la portada, "La ronda" (lib/escena-hero-ronda.js; la eligió
+ * Emiliano el 2026-12-24). Sustituye en el Hero a EscenaDolor, que sigue en la
+ * página de monitoreo de condición y cerraba cada vuelta con un velo blanco.
  *
  * El póster es el primer cuadro de la propia escena, así que el cambio de
  * imagen fija a 3D no se nota. Igual que antes, la escena espera a que la
@@ -15,25 +16,12 @@ import { webglPorSoftware } from "@/lib/webgl";
  * por software: ahí se queda el póster.
  */
 
-export type VarianteHero = "ronda" | "radiografia";
-
-const VARIANTES: Record<VarianteHero, { cargar: () => Promise<(three: typeof import("three"), el: HTMLElement) => () => void>; poster: string; alt: string }> = {
-  ronda: {
-    cargar: () => import("@/lib/escena-hero-ronda").then((m) => m.montarHeroRonda),
-    poster: "/images/hero/escena-ronda.webp",
-    alt: "Planta en 3D con cinco equipos medidos por vibraciones, temperatura, ultrasonido, aceite y energía, y sus hallazgos en IDAP",
-  },
-  radiografia: {
-    cargar: () => import("@/lib/escena-hero-radiografia").then((m) => m.montarHeroRadiografia),
-    poster: "/images/hero/escena-radiografia.webp",
-    alt: "Motor y bomba en 3D vistos por dentro, con un rodamiento dañado que se detecta antes de la falla",
-  },
-};
+const POSTER = "/images/hero/escena-ronda.webp";
+const ALT = "Planta en 3D con cinco equipos medidos por vibraciones, temperatura, ultrasonido, aceite y energía, y sus hallazgos en IDAP";
 
 const EVENTOS = ["pointermove", "pointerdown", "keydown", "wheel", "touchstart", "scroll"] as const;
 
-export default function EscenaHero({ variante }: { variante: VarianteHero }) {
-  const { cargar, poster, alt } = VARIANTES[variante];
+export default function EscenaHero() {
   const cuadro = useRef<HTMLDivElement>(null);
   const [montada, setMontada] = useState(false);
 
@@ -44,10 +32,10 @@ export default function EscenaHero({ variante }: { variante: VarianteHero }) {
     let limpiar: (() => void) | undefined;
     const quitar = () => EVENTOS.forEach((e) => window.removeEventListener(e, activar));
     const montar = () =>
-      Promise.all([import("three"), cargar()])
-        .then(([THREE, montarEscena]) => {
+      Promise.all([import("three"), import("@/lib/escena-hero-ronda")])
+        .then(([THREE, { montarHeroRonda }]) => {
           if (cancelado) return;
-          limpiar = montarEscena(THREE, root);
+          limpiar = montarHeroRonda(THREE, root);
           root.dataset.escena = "montada";
           setMontada(true);
         })
@@ -68,13 +56,13 @@ export default function EscenaHero({ variante }: { variante: VarianteHero }) {
       limpiar?.();
       setMontada(false);
     };
-  }, [cargar]);
+  }, []);
 
   return (
     <div className="relative aspect-video w-full overflow-hidden rounded-[14px] bg-[#f3f6f8] shadow-2xl ring-1 ring-white/10">
-      <div ref={cuadro} className="absolute inset-0" role="img" aria-label={alt} />
+      <div ref={cuadro} className="absolute inset-0" role="img" aria-label={ALT} />
       <Image
-        src={poster}
+        src={POSTER}
         alt=""
         fill
         sizes="(min-width: 1024px) 50vw, 100vw"
