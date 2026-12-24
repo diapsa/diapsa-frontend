@@ -50,17 +50,22 @@ const TECNOLOGIAS = [
       <EscenaTermicas foto={{ src: "/images/servicios/termografia-infrarroja/campo-02.webp", alt: "Termograma de un tablero con un punto caliente" }} />
     ),
   },
-  {
-    id: "riel",
-    icono: "riel",
-    nombre: "Cámara sobre riel",
-    vigila: "Bandas transportadoras",
-    titulo: "Una cámara que recorre toda la banda",
-    texto: "Va por su riel a lo largo de la banda y encuentra el rodillo caliente antes de que se trabe.",
-    href: "/contacto?motivo=servicios&interes=Proyectos+de+C%C3%A1maras+T%C3%A9rmicas",
-    enlace: "Preguntar por este proyecto",
-    escena: <EscenaRiel />,
-  },
+  // Dentro de la condición para que, apagada, ni su texto llegue al navegador.
+  ...(MOSTRAR_RIEL
+    ? [
+        {
+          id: "riel",
+          icono: "riel",
+          nombre: "Cámara sobre riel",
+          vigila: "Bandas transportadoras",
+          titulo: "Una cámara que recorre toda la banda",
+          texto: "Va por su riel a lo largo de la banda y encuentra el rodillo caliente antes de que se trabe.",
+          href: "/contacto?motivo=servicios&interes=Proyectos+de+C%C3%A1maras+T%C3%A9rmicas",
+          enlace: "Preguntar por este proyecto",
+          escena: <EscenaRiel />,
+        },
+      ]
+    : []),
   {
     id: "acusticos",
     icono: "acusticos",
@@ -100,7 +105,7 @@ const TECNOLOGIAS = [
       <EscenaSensores foto={{ src: "/images/servicios/sensores-vibracion/instalacion-sensor.webp", alt: "Técnica de DIAPSA instalando un sensor de vibración inalámbrico en un equipo de proceso" }} />
     ),
   },
-].filter((t) => MOSTRAR_RIEL || t.id !== "riel");
+];
 
 const Flecha = () => (
   <svg className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24" aria-hidden="true">
