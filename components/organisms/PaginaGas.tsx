@@ -66,6 +66,7 @@ export default function PaginaGas() {
       {/* Apertura: video de fondo con la cámara acústica en campo (Higgsfield, 2026-10-02) */}
       <section className="relative w-full overflow-hidden bg-[#00202f] pb-16 pt-36 text-white lg:min-h-[44rem] lg:pb-24 lg:pt-44">
         <VideoBucle
+          inmediato
           className="absolute inset-0 h-full w-full object-cover object-[70%_center]"
           src={`${hero.video.src}.mp4`}
           poster={`${hero.video.src}.jpg`}

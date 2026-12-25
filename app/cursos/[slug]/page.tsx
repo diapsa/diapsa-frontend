@@ -6,7 +6,7 @@ import DescargaRecurso from "@/components/organisms/DescargaRecurso";
 import type { Metadata } from "next";
 import CourseJsonLd from "@/components/molecules/CourseJsonLd";
 import { getCourseBySlug, getCourses } from "@/lib/api/courses";
-import { extraDe, seoDe } from "@/lib/cursos";
+import { extraDe, fechaConNivel, proximosGrupos, seoDe } from "@/lib/cursos";
 import { SITE_CONFIG } from "@/lib/constants";
 import { esNoEncontrado } from "@/lib/api/config";
 import { leadMagnetsDe } from "@/lib/lead-magnets";
@@ -106,6 +106,8 @@ export default async function CoursePage({
         : [];
     const relacionados = lista.filter((c) => c.slug !== course.slug && extraDe(c.slug)?.tecnica === tecnica);
 
+    const proximo = proximosGrupos(course.slug)[0];
+
     const breadcrumbItems = [
         { name: "Inicio", url: "/" },
         { name: "Cursos", url: "/cursos" },
@@ -128,7 +130,19 @@ export default async function CoursePage({
                     label: item.name,
                     link: item.url,
                 }))}
-            />
+            >
+                {/* La inscripción quedaba dos pantallas abajo (2026-12-24) */}
+                <div className="mt-5 flex flex-col items-center gap-3">
+                    {proximo && (
+                        <p className="text-sm font-bold text-white sm:text-base">
+                            <span className="text-secondary">Próximo grupo:</span> {fechaConNivel(proximo)}
+                        </p>
+                    )}
+                    <a href="#grupos" className="inline-flex rounded-xs bg-secondary px-6 py-3 font-bold text-primary transition-colors hover:bg-white">
+                        {proximo ? "Apartar mi lugar" : "Avisarme cuando haya fecha"}
+                    </a>
+                </div>
+            </PageHeader>
 
             <CursoDetalle curso={course} relacionados={relacionados} />
 

@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import Button from "@/components/atoms/Button";
 import Logo from "@/components/atoms/Logo";
 import NavLink from "@/components/atoms/NavLink";
 import MegaMenu, { type ColumnaMenu } from "./MegaMenu";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import services from '@/data/servicios.json'
 import menuCursos from '@/data/menu-cursos.json'
 
@@ -140,7 +141,33 @@ const columnasEmpresa: ColumnaMenu[] = [
 // El menú móvil sigue usando la lista plana.
 const empresaLinks = columnasEmpresa.flatMap((c) => c.items);
 
+// En la ficha de un equipo o de un curso, "Cotizar" baja a su propio formulario,
+// que ya sabe de qué se trata; en las demás lleva a Contacto (2026-12-24).
+function destinoCotizar(ruta: string) {
+    if (/^\/productos\/[^/]+\/[^/]+\/?$/.test(ruta)) return "#contacto";
+    if (/^\/cursos\/(?!clinicas-tecnicas|diplomado-)[^/]+\/?$/.test(ruta)) return "#grupos";
+    return "/contacto";
+}
+
+// Dentro de la misma página va un ancla normal: Link no vuelve a bajar si la
+// dirección ya trae el #destino.
+function EnlaceCotizar({ href, onClick, children }: { href: string; onClick: (e: MouseEvent<HTMLAnchorElement>) => void; children: ReactNode }) {
+    return href.startsWith("#") ? (
+        <a href={href} onClick={onClick}>{children}</a>
+    ) : (
+        <Link prefetch={false} href={href} onClick={onClick}>{children}</Link>
+    );
+}
+
 export default function NavBar() {
+    const cotizar = destinoCotizar(usePathname() ?? "");
+    // En una ficha que ya no existe (404) no hay formulario al cual bajar
+    const alCotizar = (e: MouseEvent<HTMLAnchorElement>) => {
+        setIsMobileMenuOpen(false);
+        if (!cotizar.startsWith("#") || document.querySelector(cotizar)) return;
+        e.preventDefault();
+        window.location.assign("/contacto");
+    };
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -183,11 +210,11 @@ export default function NavBar() {
                     <div className="flex items-center gap-4 sm:gap-6">
                         {/* Desktop CTA Button */}
                         <div className="hidden lg:block">
-                            <Link prefetch={false} href="/contacto">
+                            <EnlaceCotizar href={cotizar} onClick={alCotizar}>
                                 <Button variant="primary" ghost ghostVariant="auto">
                                     Cotizar
                                 </Button>
-                            </Link>
+                            </EnlaceCotizar>
                         </div>
 
                         {/* Social Media Links - Hidden on mobile */}
@@ -327,11 +354,11 @@ export default function NavBar() {
 
                             {/* Cotizar, siempre a la vista al final del panel */}
                             <div className="sticky bottom-0 -mx-4 mt-2 border-t border-white/10 bg-black px-4 py-3">
-                                <Link prefetch={false} href="/contacto" onClick={() => setIsMobileMenuOpen(false)}>
+                                <EnlaceCotizar href={cotizar} onClick={alCotizar}>
                                     <Button variant="primary" ghost ghostVariant="auto">
                                         Cotizar
                                     </Button>
-                                </Link>
+                                </EnlaceCotizar>
                             </div>
                         </nav>
                     </div>
