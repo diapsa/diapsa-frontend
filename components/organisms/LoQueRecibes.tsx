@@ -127,7 +127,8 @@ function VistaIdap() {
   );
 }
 
-export default function LoQueRecibes() {
+/** informe: a dónde lleva "Quiero ver un informe de ejemplo"; donde hay descarga, baja a ella. */
+export default function LoQueRecibes({ informe = "/contacto?motivo=servicios" }: { informe?: string }) {
   const [activo, setActivo] = useState(0);
   const [pausa, setPausa] = useState(false);
   const [escenaLista, setEscenaLista] = useState(false);
@@ -220,7 +221,7 @@ export default function LoQueRecibes() {
             })}
             <li className="mt-3 flex flex-wrap gap-3 pl-3 sm:pl-4">
               <Link
-                href="/contacto?motivo=servicios"
+                href={informe}
                 className="inline-flex items-center gap-2 rounded-xs bg-secondary px-6 py-3 font-bold text-primary shadow-md transition-colors hover:bg-white"
               >
                 Quiero ver un informe de ejemplo <Flecha />

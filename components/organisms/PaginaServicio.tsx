@@ -283,6 +283,31 @@ export default function PaginaServicio({ service, href }: { service: Servicio; h
                 <ServiceEntregable entregable={service.entregable} paso={paso()} />
             )}
 
+            {/* A media página, cuando ya vio lo que se entrega */}
+            {service.entregable && service.cta && (
+                <section className="w-full bg-secondary" aria-label="Cotizar">
+                    <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-6 py-6 sm:flex-row sm:items-center">
+                        <p className="text-xl font-extrabold leading-snug text-primary lg:text-2xl">¿Lo quieres para tu planta?</p>
+                        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+                            <a
+                                href="#contacto"
+                                className="inline-flex items-center justify-center rounded-xs bg-primary px-6 py-3 font-bold text-white transition-colors hover:bg-white hover:text-primary"
+                            >
+                                Solicitar propuesta
+                            </a>
+                            <a
+                                href={`https://wa.me/${SITE_CONFIG.contact.whatsapp}?text=${encodeURIComponent(service.cta.whatsappMessage)}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center justify-center rounded-xs border-2 border-primary px-6 py-2.5 font-bold text-primary transition-colors hover:bg-primary hover:text-white"
+                            >
+                                Cotizar por WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </section>
+            )}
+
             {/* Diferenciador de aceite: la misma máquina muestra tras
                 muestra, con la acción correctiva en medio. Va después del
                 entregable porque es lo que el informe permite ver con el
@@ -399,66 +424,31 @@ export default function PaginaServicio({ service, href }: { service: Servicio; h
                 </section>
             )}
 
+            {/* Un solo cierre: la pregunta del servicio con su formulario, justo
+                después del FAQ. Antes había una banda naranja con los mismos
+                botones y, en celular, dos pantallas y media de cursos antes del
+                formulario (2026-12-25). */}
+            <section id="contacto">
+                <ContactForm
+                    cierre={
+                        service.cta && {
+                            titulo: service.cta.title,
+                            texto: service.cta.text,
+                            datos: service.cta.datos,
+                            whatsapp: service.cta.whatsappMessage,
+                        }
+                    }
+                />
+            </section>
+
+            {/* Para quien no viene a cotizar: capacitarse o leer */}
+            <CursosTeaser />
+
             {/* Artículos del blog sobre el mismo tema. Ahí vive lo educativo
                 que esta página ya no carga: curva P-F, modos de falla,
                 severidad. Sirve al lector que todavía está aprendiendo y no
                 listo para cotizar. */}
             <GuiasRelacionadas articulos={articulosRelacionados} />
-
-            {/* Llamado a la acción específico del servicio. Va justo después
-                del FAQ porque la última pregunta ("¿cuánto cuesta?") deja al
-                lector a un paso de pedir cotización: WhatsApp para el que
-                escribe, ancla al formulario para el que prefiere correo. */}
-            {service.cta && (
-                <section className="w-full bg-secondary py-14 lg:py-20">
-                    <div className="max-w-4xl mx-auto px-6 text-center">
-                        <h2 className="text-3xl lg:text-[2.75rem] font-extrabold text-primary mb-4 leading-tight">
-                            {service.cta.title}
-                        </h2>
-                        <p className="text-primary/80 text-lg leading-relaxed max-w-2xl mx-auto mb-8 text-justify">
-                            {service.cta.text}
-                        </p>
-                        {/* Lo que el área de compras pregunta primero, en una
-                            línea y confirmado: sin sección aparte. */}
-                        {service.cta.datos && service.cta.datos.length > 0 && (
-                            <ul className="mb-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
-                                {service.cta.datos.map((dato) => (
-                                    <li key={dato} className="flex items-center gap-2 text-sm font-semibold text-primary">
-                                        <svg className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24" aria-hidden="true">
-                                            <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                                        </svg>
-                                        {dato}
-                                    </li>
-                                ))}
-                            </ul>
-                        )}
-                        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                            <a
-                                href={`https://wa.me/${SITE_CONFIG.contact.whatsapp}?text=${encodeURIComponent(service.cta.whatsappMessage)}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 bg-primary text-white font-bold px-8 py-3.5 rounded-xs hover:bg-white hover:text-primary transition-all duration-300 shadow-md"
-                            >
-                                Cotizar por WhatsApp
-                            </a>
-                            <a
-                                href="#contacto"
-                                className="inline-flex items-center gap-2 border-2 border-primary text-primary font-bold px-8 py-3 rounded-xs hover:bg-primary hover:text-white transition-all duration-300"
-                            >
-                                Prefiero el formulario
-                            </a>
-                        </div>
-                    </div>
-                </section>
-            )}
-
-
-            <CursosTeaser />
-
-            {/* <CoursesPromo /> */}
-            <section id="contacto">
-                <ContactForm />
-            </section>
         </main>
     );
 }

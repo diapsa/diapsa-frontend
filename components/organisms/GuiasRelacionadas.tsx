@@ -52,9 +52,9 @@ export default function GuiasRelacionadas({ articulos: todas }: { articulos: Art
           <p className="text-xs font-bold uppercase tracking-widest text-secondary">Para entender la técnica a fondo</p>
           <h2 className="mt-2 text-2xl font-extrabold leading-tight text-primary lg:text-3xl">Guías para tu equipo</h2>
         </div>
-        <ul className={`grid grid-cols-1 gap-6 ${articulos.length === 4 ? "md:grid-cols-2 lg:grid-cols-4" : articulos.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+        <ul className={`-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-3 md:mx-0 md:grid md:gap-6 md:overflow-visible md:px-0 md:pb-0 ${articulos.length === 4 ? "md:grid-cols-2 lg:grid-cols-4" : articulos.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
           {articulos.map((a) => (
-            <li key={a.slug}>
+            <li key={a.slug} className="w-[78vw] max-w-[20rem] shrink-0 snap-start md:w-auto md:max-w-none">
               <Link
                 href={`/blog/${a.slug}`}
                 className="group flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-sm ring-1 ring-primary/10 transition-shadow hover:shadow-lg"

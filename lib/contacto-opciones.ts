@@ -1,6 +1,7 @@
 import servicios from "@/data/servicios.json";
 import menuCursos from "@/data/menu-cursos.json";
 import clinicas from "@/data/clinicas-tecnicas.json";
+import { SERVICIO_POR_RUTA } from "@/lib/servicio-por-ruta";
 
 /**
  * Opciones del formulario de contacto por motivo (Emiliano, 2026-10-06).
@@ -88,19 +89,17 @@ export function enlaceContacto(motivo: Motivo, interes?: string) {
   return `/contacto?${p.toString()}`;
 }
 
-/** Etiqueta del menú de cada servicio por su ruta, para marcarlo solo. */
-const SERVICIO_POR_RUTA: Record<string, string> = Object.fromEntries(
-  (servicios as Entrada[]).flatMap((e) => (e.children ? e.children.map((c) => [c.href, c.label]) : [[e.href, e.label.replace("Conoce ", "")]])),
-);
-
 /**
  * Motivo e interés que se deducen de la página en que está el formulario:
  * en la página de un servicio, ese servicio; en productos, equipos. En las
- * demás, nada, y el visitante elige.
+ * demás, nada, y el visitante elige. En las portadas de monitoreo va también
+ * el grupo, para abrir de una vez en sus opciones.
  */
-export function interesDeRuta(pathname: string): { motivo: Motivo; interes?: string } | null {
+export function interesDeRuta(pathname: string): { motivo: Motivo; interes?: string; grupo?: string } | null {
   const ruta = pathname.replace(/\/$/, "");
   if (SERVICIO_POR_RUTA[ruta]) return { motivo: "servicios", interes: SERVICIO_POR_RUTA[ruta] };
+  if (ruta === condicion.href) return { motivo: "servicios", grupo: OPCIONES_SERVICIOS[0].titulo };
+  if (ruta === continuo.href) return { motivo: "servicios", grupo: OPCIONES_SERVICIOS[1].titulo };
   if (ruta.startsWith("/servicios/")) return { motivo: "servicios" };
   if (ruta.startsWith("/productos")) return { motivo: "equipos" };
   if (ruta.startsWith("/industrias/")) return { motivo: "servicios" };

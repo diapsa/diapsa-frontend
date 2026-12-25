@@ -1,24 +1,25 @@
 import Image from "next/image";
-import Link from "next/link";
-import CarruselBloque from "@/components/organisms/CarruselBloque";
+import InicioIndustrias from "@/components/organisms/InicioIndustrias";
+import ServiciosCondicion from "@/components/organisms/ServiciosCondicion";
 import DoloresMonitoreo from "@/components/organisms/DoloresMonitoreo";
 import GaleriaCampo from "@/components/organisms/GaleriaCampo";
 import LoQueRecibes from "@/components/organisms/LoQueRecibes";
 import DescargaRecurso from "@/components/organisms/DescargaRecurso";
 import { leadMagnetsDe } from "@/lib/lead-magnets";
 import galeria from "@/data/monitoreo-condicion-galeria.json";
-import { APARTADOS_CONDICION, TOTAL_CONDICION } from "@/lib/bloques-inicio";
+import { SERVICIOS_CONDICION } from "@/lib/bloques-inicio";
+import { EQUIPOS_CONDICION } from "@/lib/equipos-condicion";
 
 /**
  * PaginaMonitoreo
  * El cuerpo de /servicios/monitoreo-condicion.
  *
- * Por qué este orden: primero el problema en cuatro tarjetas cortas, para
- * que el visitante se reconozca, e inmediatamente los servicios que lo
- * resuelven, en un carrusel de tarjetas con foto con dos apartados que un
- * jefe de mantenimiento reconoce: lo mecánico y lo eléctrico. Antes había que bajar tres secciones
- * (la filosofía, la analogía médica) para encontrarlos. Después vienen las
- * fotos de campo, el método y lo que se gana.
+ * Por qué este orden (2026-12-25): quien llega busca un servicio, así que
+ * los diez van primero, a la vista y con un selector por equipo. Después el
+ * problema en corto, cómo trabajamos, las fotos de campo, lo que se recibe y
+ * las industrias. El formulario cierra la página (app/servicios/
+ * monitoreo-condicion/page.tsx) y los botones bajan a él, sin sacar a nadie
+ * a otra página.
  *
  * Sin porcentajes ni cifras de plantas: no había cómo sostenerlos.
  * Nombre y descripción corta salen del menú, para que la página y el
@@ -60,49 +61,6 @@ const PASOS = [
   },
 ];
 
-const GANANCIAS = [
-  { titulo: "Confiabilidad", texto: "Tus equipos críticos disponibles cuando la producción los necesita." },
-  { titulo: "Ahorro", texto: "Menos reparaciones de emergencia y refacciones compradas cuando hacen falta, no por si acaso." },
-  { titulo: "Planeación", texto: "Los paros de mantenimiento se agendan por condición real, en la ventana que tú eliges." },
-  { titulo: "Línea base", texto: "Cada equipo nuevo o reparado arranca con una medición de referencia para comparar después." },
-  { titulo: "Contención", texto: "Si en el recorrido encontramos algo que pone en riesgo la operación, te avisamos ahí mismo." },
-  { titulo: "Respaldo", texto: "Informes con evidencia y tendencias para justificar ante gerencia cada inversión en mantenimiento." },
-];
-
-// Un ícono de línea por ganancia, en el mismo trazo que el resto del sitio
-const ICONOS_GANANCIA: Record<string, React.ReactNode> = {
-  "Confiabilidad": (
-    <>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z" /><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4" />
-    </>
-  ),
-  "Ahorro": (
-    <>
-      <circle cx="12" cy="12" r="8.5" /><path strokeLinecap="round" strokeLinejoin="round" d="M14.8 9.2c-.5-.8-1.5-1.3-2.8-1.3-1.7 0-2.8.9-2.8 2.1 0 2.9 5.8 1.5 5.8 4.2 0 1.2-1.2 2.1-3 2.1-1.4 0-2.5-.6-3-1.5M12 6.5v1.4M12 16.1v1.4" />
-    </>
-  ),
-  "Planeación": (
-    <>
-      <rect x="3.5" y="5" width="17" height="15" rx="2" /><path strokeLinecap="round" strokeLinejoin="round" d="M3.5 10h17M8 3v4M16 3v4M8 14h3M8 17h6" />
-    </>
-  ),
-  "Línea base": (
-    <>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v16h16" /><path strokeLinecap="round" strokeLinejoin="round" strokeDasharray="2 2.5" d="M7 13h13" /><path strokeLinecap="round" strokeLinejoin="round" d="M7 16l3-5 3 3 3-6 3 2" />
-    </>
-  ),
-  "Contención": (
-    <>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M12 3.5L2.8 19.5h18.4L12 3.5z" /><path strokeLinecap="round" d="M12 10v4.5M12 17.2v.3" />
-    </>
-  ),
-  "Respaldo": (
-    <>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M7 3h7l5 5v13H7z" /><path strokeLinecap="round" strokeLinejoin="round" d="M14 3v5h5M10 17v-3M13 17v-5M16 17v-2" />
-    </>
-  ),
-};
-
 const SI = [
   {
     texto: "Tienes equipos críticos cuya falla detiene la producción.",
@@ -136,8 +94,11 @@ const NO = [
 export default function PaginaMonitoreo() {
   return (
     <>
-      {/* 1. El problema, en corto: que se reconozca antes de elegir */}
-      <section className="w-full bg-gray-50 py-14 lg:py-20">
+      {/* 1. Lo que viene a buscar: los diez servicios, por equipo */}
+      <ServiciosCondicion servicios={SERVICIOS_CONDICION} equipos={EQUIPOS_CONDICION} />
+
+      {/* 2. El problema, en corto */}
+      <section className="w-full bg-white py-12 lg:py-16">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto mb-10 max-w-3xl text-center">
             <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-secondary">
@@ -154,28 +115,7 @@ export default function PaginaMonitoreo() {
         </div>
       </section>
 
-      {/* 2. Servicios: lo que viene a buscar, en carrusel por frente */}
-      <section className="w-full bg-white py-14 lg:py-20">
-        <div className="mx-auto max-w-7xl px-6">
-          <CarruselBloque
-            etiqueta="Nuestros servicios"
-            titulo={<>{TOTAL_CONDICION} SERVICIOS, <span className="text-secondary">DOS FRENTES</span></>}
-            texto="Medimos la condición de tus equipos con ellos en operación y te decimos qué intervenir, cuándo y por qué. Elige por el tipo de equipo que te preocupa."
-            apartados={APARTADOS_CONDICION}
-            fondo="/images/servicios/diagnostico-integral/campo-bombas-vista-superior.webp"
-            href="/contacto?motivo=servicios"
-          />
-        </div>
-      </section>
-
-      {/* 3. Fotos de campo: la prueba de que medimos nosotros */}
-      <GaleriaCampo
-        sinPie
-        fotos={galeria}
-        texto="Nuestros analistas en planta con vibraciones, termografía, ultrasonido, aceite y calidad de energía. Mediciones reales, sin fotos de banco de imágenes."
-      />
-
-      {/* 4. Cómo trabajamos: las cinco D */}
+      {/* 3. Cómo trabajamos: las cinco D */}
       <section className="relative w-full overflow-hidden bg-primary py-14 lg:py-20">
         <div className="pointer-events-none absolute left-1/3 top-1/4 h-150 w-150 rounded-full bg-secondary/8 blur-3xl" />
         <div className="relative z-10 mx-auto max-w-7xl px-6">
@@ -190,11 +130,11 @@ export default function PaginaMonitoreo() {
               El mismo método para cualquier técnica y cualquier planta, en cinco pasos.
             </p>
           </div>
-          <ol className="relative grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          <ol className="relative -mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-3 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0">
             {/* La línea que une los cinco pasos */}
             <span className="pointer-events-none absolute left-[10%] right-[10%] top-5 hidden h-0.5 bg-gradient-to-r from-secondary/20 via-secondary to-secondary/20 lg:block" aria-hidden="true" />
             {PASOS.map((p, i) => (
-              <li key={p.nombre} className="group relative flex flex-col">
+              <li key={p.nombre} className="group relative flex w-[72vw] max-w-[17rem] shrink-0 snap-start flex-col lg:w-auto lg:max-w-none">
                 <span className="relative z-10 mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-sm font-black text-primary shadow-lg ring-4 ring-primary">
                   {String(i + 1).padStart(2, "0")}
                 </span>
@@ -204,13 +144,13 @@ export default function PaginaMonitoreo() {
                       src={p.foto}
                       alt={p.alt}
                       fill
-                      sizes="(min-width: 1024px) 20vw, (min-width: 640px) 50vw, 100vw"
+                      sizes="(min-width: 1024px) 20vw, 272px"
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/20 to-transparent" />
                     <h3 className="absolute bottom-3 left-4 text-lg font-bold text-white">{p.nombre}</h3>
                   </div>
-                  <p className="flex-1 p-5 text-justify text-sm leading-relaxed text-white/75">{p.texto}</p>
+                  <p className="flex-1 p-5 text-sm leading-relaxed text-white/75">{p.texto}</p>
                 </div>
               </li>
             ))}
@@ -218,51 +158,30 @@ export default function PaginaMonitoreo() {
         </div>
       </section>
 
-      {/* 5. Lo que gana tu operación y lo que recibes */}
-      <section className="w-full bg-white py-14 lg:py-20">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="mx-auto mb-10 max-w-3xl text-center">
-            <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-secondary">
-              Resultados
-            </span>
-            <h2 className="text-3xl font-extrabold text-primary lg:text-4xl">
-              LO QUE GANA <span className="text-secondary">TU OPERACIÓN</span>
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {GANANCIAS.map((g) => (
-              <div
-                key={g.titulo}
-                className="group flex gap-4 rounded-sm bg-gray-50 p-6 ring-1 ring-black/5 transition-all hover:-translate-y-1 hover:bg-white hover:shadow-xl"
-              >
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-secondary/15 text-secondary transition-colors group-hover:bg-secondary group-hover:text-primary">
-                  <svg className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={1.7} viewBox="0 0 24 24" aria-hidden="true">
-                    {ICONOS_GANANCIA[g.titulo]}
-                  </svg>
-                </span>
-                <div>
-                  <h3 className="mb-1 text-base font-extrabold uppercase tracking-wider text-primary">{g.titulo}</h3>
-                  <p className="text-justify text-sm leading-relaxed text-tertiary">{g.texto}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+      {/* 4. Fotos de campo: la prueba de que medimos nosotros */}
+      <GaleriaCampo
+        sinPie
+        fotos={galeria}
+        texto="Nuestros analistas en planta con vibraciones, termografía, ultrasonido, aceite y calidad de energía. Mediciones reales, sin fotos de banco de imágenes."
+      />
 
-        </div>
-      </section>
-
-      {/* 6. Lo que recibes */}
-      <LoQueRecibes />
+      {/* 5. Lo que recibes */}
+      <LoQueRecibes informe="#reporte-de-ejemplo" />
 
       {/* Un reporte de ejemplo, por correo (data/lead-magnets.json) */}
       {leadMagnetsDe("/servicios/monitoreo-condicion").map((r) => (
-        <DescargaRecurso key={r.slug} recurso={r} interes="Monitoreo de condición" />
+        <div key={r.slug} id="reporte-de-ejemplo" className="scroll-mt-24">
+          <DescargaRecurso recurso={r} interes="Monitoreo de condición" />
+        </div>
       ))}
 
+      {/* 6. En qué industrias */}
+      <InicioIndustrias />
+
       {/* 7. Para quién es */}
-      <section className="w-full bg-gray-50 py-14 lg:py-20">
+      <section className="w-full bg-gray-50 py-12 lg:py-16">
         <div className="mx-auto max-w-6xl px-6">
-          <div className="mx-auto mb-10 max-w-3xl text-center">
+          <div className="mx-auto mb-8 max-w-3xl text-center">
             <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-secondary">Para quién es</span>
             <h2 className="text-3xl font-extrabold text-primary lg:text-4xl">
               ¿ES PARA <span className="text-secondary">TU PLANTA?</span>
@@ -271,7 +190,7 @@ export default function PaginaMonitoreo() {
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {/* Sí */}
             <div className="flex flex-col overflow-hidden rounded-sm bg-white shadow-sm ring-1 ring-black/5">
-              <div className="relative h-44">
+              <div className="relative h-28 sm:h-32">
                 <Image
                   src="/images/servicios/diagnostico-integral/campo-ventilador-motor.webp"
                   alt="Motor y ventilador de proceso en operación, medidos por DIAPSA"
@@ -289,15 +208,15 @@ export default function PaginaMonitoreo() {
                   <h3 className="text-xl font-extrabold text-white">Es para ti si…</h3>
                 </div>
               </div>
-              <ul className="flex flex-1 flex-col gap-4 p-6">
+              <ul className="flex flex-1 flex-col gap-3 p-5">
                 {SI.map((s) => (
                   <li key={s.texto} className="flex items-center gap-4 text-sm leading-relaxed text-tertiary">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
                       <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden="true">
                         {s.icono}
                       </svg>
                     </span>
-                    <span className="text-justify">{s.texto}</span>
+                    <span>{s.texto}</span>
                   </li>
                 ))}
               </ul>
@@ -305,7 +224,7 @@ export default function PaginaMonitoreo() {
 
             {/* No */}
             <div className="flex flex-col overflow-hidden rounded-sm bg-white shadow-sm ring-1 ring-black/5">
-              <div className="relative h-44">
+              <div className="relative h-28 sm:h-32">
                 <Image
                   src="/images/servicios/diagnostico-integral/termograma-acoplamiento.webp"
                   alt="Termograma de un acoplamiento con una falla ya activa"
@@ -323,30 +242,30 @@ export default function PaginaMonitoreo() {
                   <h3 className="text-xl font-extrabold text-white">No es para ti si…</h3>
                 </div>
               </div>
-              <ul className="flex flex-col gap-4 p-6">
+              <ul className="flex flex-col gap-3 p-5">
                 {NO.map((s) => (
                   <li key={s.texto} className="flex items-center gap-4 text-sm leading-relaxed text-tertiary">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gray-100 text-primary/60">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gray-100 text-primary/60">
                       <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24" aria-hidden="true">
                         {s.icono}
                       </svg>
                     </span>
-                    <span className="text-justify">{s.texto}</span>
+                    <span>{s.texto}</span>
                   </li>
                 ))}
               </ul>
-              <div className="mx-6 mb-6 mt-auto flex flex-col gap-4 rounded-sm bg-primary p-5 text-white sm:flex-row sm:items-center">
+              <div className="mx-5 mb-5 mt-auto flex flex-col gap-4 rounded-sm bg-primary p-5 text-white sm:flex-row sm:items-center">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
                   <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" />
                   </svg>
                 </span>
-                <p className="flex-1 text-justify text-sm leading-relaxed text-white/85">
+                <p className="flex-1 text-sm leading-relaxed text-white/85">
                   <strong className="text-white">¿No estás seguro?</strong> Con una llamada corta sobre tu operación te decimos si el monitoreo es la herramienta correcta.
                 </p>
-                <Link href="/contacto?motivo=servicios" className="shrink-0 rounded-full bg-secondary px-5 py-2 text-center text-sm font-bold text-primary transition-colors hover:bg-white">
+                <a href="#contacto" className="shrink-0 rounded-full bg-secondary px-5 py-2 text-center text-sm font-bold text-primary transition-colors hover:bg-white">
                   Platiquemos
-                </Link>
+                </a>
               </div>
             </div>
           </div>
