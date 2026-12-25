@@ -5,10 +5,9 @@
 
 'use client';
 
-import { enlaceContacto } from "@/lib/contacto-opciones";
-import { useState } from 'react';
+import { nombreEquipo, whatsappEquipo } from "@/lib/cotizar-equipo";
+import { useState, type ReactNode } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import ProductCard from '@/components/molecules/ProductCard';
 import type { ProductDetail } from '@/types/product';
 import { getStorageUrl } from '@/lib/api/config';
@@ -16,9 +15,11 @@ import { formatStatusProduct } from '@/lib/utils/formatProductStatus';
 
 interface ProductDetailsProps {
   product: ProductDetail;
+  /** Las otras versiones del mismo equipo, entre la foto y las especificaciones. */
+  versiones?: ReactNode;
 }
 
-export default function ProductDetails({ product }: ProductDetailsProps) {
+export default function ProductDetails({ product, versiones }: ProductDetailsProps) {
   const [selectedImage, setSelectedImage] = useState(0);
   const [activeTab, setActiveTab] = useState<'specs' | 'docs' | 'related'>('specs');
 
@@ -126,10 +127,21 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
             <p className="text-sm font-bold text-primary uppercase tracking-wide mb-2">
               {product.model}
             </p>
-            <h1 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-3">
+            {/* El h1 de la página es el del encabezado */}
+            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-3">
               {product.name}
-            </h1>
+            </h2>
             <p className="text-lg text-gray-600">{product.short_description}</p>
+          </div>
+
+          {/* Cotizar, antes de los datos: en celular quedaba a más de dos pantallas (2026-12-24) */}
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <a href="#contacto" className="flex-1 rounded-xs bg-secondary px-6 py-3 text-center font-bold text-primary transition-colors hover:bg-primary hover:text-white">
+              Solicitar cotización
+            </a>
+            <a href={whatsappEquipo(nombreEquipo(product))} target="_blank" rel="noopener noreferrer" className="flex-1 rounded-xs border-2 border-primary px-6 py-3 text-center font-bold text-primary transition-colors hover:bg-primary hover:text-white">
+              Cotizar por WhatsApp
+            </a>
           </div>
 
           {/* Availability */}
@@ -166,37 +178,16 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
               </dl>
             </div>
           )}
-
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-3 pt-4">
-            <a
-              href="#contacto"
-              className="
-                flex-1 px-6 py-3 bg-primary text-white rounded-lg
-                font-semibold hover:bg-primary/90 transition-colors
-                text-center
-              "
-            >
-              Solicitar cotización
-            </a>
-            <Link
-              href={enlaceContacto("equipos", product.name)}
-              className="
-                flex-1 px-6 py-3 border-2 border-primary text-primary rounded-lg
-                font-semibold text-center hover:bg-primary/5 transition-colors
-              "
-            >
-              Contactar
-            </Link>
-          </div>
         </div>
       </div>
+
+      {versiones}
 
       {/* Tabs Section */}
       <div>
         {/* Tab Headers */}
         <div className="border-b border-gray-200">
-          <div className="flex gap-8" role="tablist" aria-label="Informacion del producto">
+          <div className="flex gap-8" role="tablist" aria-label="Información del producto">
             <button
               type="button"
               id="product-specs-tab"

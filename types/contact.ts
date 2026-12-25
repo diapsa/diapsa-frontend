@@ -146,12 +146,10 @@ export interface ContactFormProduct {
   utm_campaign?: string;
   website?: string; // Honeypot
   custom_fields: {
-    sector: string;
-    sector_otro?: string;
-    problem_to_resolve: string;
-    purchase_stage: string;
+    // Solo el puesto y los datos del equipo son obligatorios en el CMS
     job_title: string;
-    amount_product: string;
+    amount_product?: string;
+    problem_to_resolve?: string;
     product?: string;
     brand?: string;
     category?: string;

@@ -74,7 +74,7 @@ export default function CalendarioCursos({ grupos, cursos }: Props) {
                           <LugaresGrupo grupo={g} oscuro />
                         </div>
                         <Link
-                          href={`/cursos/${g.curso}#grupos`}
+                          href={`/cursos/${g.curso}?grupo=${g.inicio}#grupos`}
                           className={`col-span-2 inline-flex items-center justify-center rounded-xs px-5 py-2.5 text-sm font-bold transition-colors lg:col-span-1 ${
                             lleno ? "border-2 border-white/40 text-white hover:bg-white hover:text-primary" : "bg-secondary text-primary hover:bg-white"
                           }`}

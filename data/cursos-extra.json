@@ -84,6 +84,10 @@
       "tecnica": "vibraciones",
       "formato": "certificacion",
       "nivel": "Categorías I y II",
+      "seo": {
+        "titulo": "Curso de vibraciones: certificación Categoría I y II",
+        "descripcion": "Curso de vibraciones ISO 18436-2 para certificarte en Categoría I o II, con casos de motores, bombas y ventiladores."
+      },
       "aprenderas": [
         "A distinguir las fuerzas vibratorias propias de las anómalas",
         "Dónde y cómo medir en motores, bombas, turbinas, ventiladores, compresores y transmisiones",
@@ -208,6 +212,10 @@
     "ultrasonido-pasivo-curso-de-certificacion": {
       "tecnica": "ultrasonido",
       "formato": "certificacion",
+      "seo": {
+        "titulo": "Curso de ultrasonido: certificación Categoría I",
+        "descripcion": "Curso de ultrasonido industrial para certificarte en Categoría I: fugas, rodamientos y equipo eléctrico."
+      },
       "aprenderas": [
         "Los principios del sonido y del ultrasonido",
         "Cómo suenan arcos, efecto corona y arborescencias en equipo eléctrico",

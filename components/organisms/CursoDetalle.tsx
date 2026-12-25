@@ -303,10 +303,12 @@ export default function CursoDetalle({ curso, relacionados }: Props) {
           </div>
 
           {/* Inscripción, siempre a la vista */}
-          <aside id="grupos" className="order-first lg:order-none lg:sticky lg:top-28 lg:self-start">
-            <div className="overflow-hidden rounded-sm bg-white shadow-xl ring-1 ring-black/10">
+          {/* El ancla va en el contenedor y no en lo que se queda pegado: Next se salta los destinos con position sticky */}
+          <aside id="grupos" className="order-first scroll-mt-24 lg:order-none">
+            <div className="overflow-hidden rounded-sm bg-white shadow-xl ring-1 ring-black/10 lg:sticky lg:top-24">
+              {/* El cartel solo en pantallas altas: en laptop sacaba de la vista el botón de apartar (2026-12-24) */}
               {imagen && (
-                <div className="relative hidden aspect-[16/10] lg:block">
+                <div className="relative hidden aspect-[16/10] lg:[@media(min-height:60rem)]:block">
                   <Image src={imagen.src} alt={imagen.alt || curso.name} fill sizes="22rem" className="object-cover" />
                 </div>
               )}
