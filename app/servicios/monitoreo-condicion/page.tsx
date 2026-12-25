@@ -2,9 +2,15 @@ import type { Metadata } from "next";
 
 import JsonLd, { createBreadcrumbSchema } from "@/components/atoms/JsonLd";
 import ContactForm from "@/components/organisms/ContactForm";
-import HeroCondicion from "@/components/organisms/HeroCondicion";
-import PaginaMonitoreo from "@/components/organisms/PaginaMonitoreo";
 import MCFaq from "@/components/organisms/MCFaq";
+import Franjas from "@/components/organisms/condicion/Franjas";
+import MosaicoIndustrias from "@/components/organisms/condicion/MosaicoIndustrias";
+import Planta from "@/components/organisms/condicion/Planta";
+import Recibes from "@/components/organisms/condicion/Recibes";
+import Ruta from "@/components/organisms/condicion/Ruta";
+import { EQUIPOS_PLANTA, FRANJAS } from "@/lib/condicion/planta";
+import { SITE_CONFIG } from "@/lib/constants";
+import { leadMagnetsDe } from "@/lib/lead-magnets";
 
 const MIGAS = [
     { label: "Inicio", link: "/" },
@@ -64,8 +70,15 @@ export default function MonitoreoConditionPage() {
     return (
         <main>
             <JsonLd data={createBreadcrumbSchema(MIGAS.map(({ label, link }) => ({ name: label, url: link })))} />
-            <HeroCondicion migas={MIGAS} />
-            <PaginaMonitoreo />
+            <Planta
+                equipos={EQUIPOS_PLANTA}
+                migas={MIGAS}
+                whatsapp={{ numero: SITE_CONFIG.contact.whatsapp, servicio: "Monitoreo de Condición" }}
+            />
+            <Franjas servicios={FRANJAS} />
+            <Ruta />
+            <Recibes recurso={leadMagnetsDe("/servicios/monitoreo-condicion")[0] ?? null} />
+            <MosaicoIndustrias />
             <MCFaq />
             <section id="contacto">
                 <ContactForm
