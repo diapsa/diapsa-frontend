@@ -52,7 +52,7 @@ function Check() {
   );
 }
 
-export default function IntroBeneficios({ intro }: { intro: ServiceIntroBeneficios }) {
+export default function IntroBeneficios({ intro, servicio }: { intro: ServiceIntroBeneficios; servicio: string }) {
   return (
     <div className="space-y-12 lg:space-y-16">
       {/* Lo que ganas, junto a la foto de campo */}
@@ -111,7 +111,7 @@ export default function IntroBeneficios({ intro }: { intro: ServiceIntroBenefici
           <CarruselFotos
             fotos={intro.fotos}
             intervalo={3500}
-            etiqueta="Fotografías de analistas de DIAPSA midiendo con ultrasonido en campo"
+            etiqueta={`Imágenes del servicio: ${servicio}`}
             className="aspect-[4/3] rounded-2xl shadow-[0_30px_70px_-35px_rgba(13,26,56,0.45)] lg:aspect-auto"
           />
         )}

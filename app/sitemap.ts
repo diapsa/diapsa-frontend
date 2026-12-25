@@ -116,9 +116,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   // Páginas de servicios
+  // Las de monitoreo de condición se corrigieron todas en la misma fecha.
+  const REVISION_MONITOREO = new Date("2026-12-24T00:00:00Z");
   const servicePages: MetadataRoute.Sitemap = getServiceHrefs(serviciosData).map((href) => ({
     url: `${SITE_CONFIG.baseUrl}${href}`,
-    lastModified: ULTIMA_REVISION,
+    lastModified: href.startsWith("/servicios/monitoreo-condicion") ? REVISION_MONITOREO : ULTIMA_REVISION,
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
