@@ -927,7 +927,7 @@
             ]
           }
         ],
-        "nota": "En un tablero el patrón dice tanto como el nivel: el efecto corona suena parejo, el seguimiento suena irregular y el arco suena en estallidos. Un hallazgo aquí se atiende antes de que llegue a arco eléctrico.",
+        "nota": "En un tablero el patrón dice tanto como el nivel: el efecto corona suena como un zumbido parejo, el seguimiento o tracking suena irregular, con chasquidos, y el arco suena en estallidos. Un hallazgo aquí se atiende antes de que llegue a arco eléctrico.",
         "descargas": {
           "titulo": "Qué tipo de descarga es y qué tan grave",
           "texto": "El nivel dice que hay algo; el patrón dice qué es. Cada estallido se ordena según en qué punto de la onda eléctrica ocurrió, y esa figura es la huella del tipo de descarga. Este es el análisis de la misma señal de arriba.",
@@ -2578,8 +2578,8 @@
         {
           "titulo": "Lubricación por ultrasonido: engrasa cuando el rodamiento lo pide",
           "texto": "Con el detector puesto, cada disparo de grasa baja el nivel. Cuando deja de bajar, se detiene: ni de menos ni de más.",
-          "video": "/videos/ultrasonido/us-lubricacion",
-          "descripcion": "Lubricación guiada por ultrasonido: el nivel del rodamiento baja con cada disparo de grasa hasta su línea base"
+          "video": "/videos/ultrasonido/us-lubricacion-v2",
+          "descripcion": "Ejemplo con datos ilustrativos: el nivel del rodamiento baja de 34 a 20 decibeles con cada disparo de grasa, hasta su línea base"
         },
         {
           "titulo": "Detección de fugas de aire comprimido, ubicadas y ordenadas por tamaño",
@@ -2590,8 +2590,8 @@
         {
           "titulo": "Efecto corona y descargas parciales, con el tablero cerrado",
           "texto": "Por rejillas y juntas oímos el efecto corona y el arco incipiente sin abrir el tablero, antes de que llegue a falla.",
-          "video": "/videos/ultrasonido/us-electrico",
-          "descripcion": "Detector de ultrasonido recorriendo un tablero de media tensión cerrado: efecto corona en la sección 2 clasificado en precaución"
+          "video": "/videos/ultrasonido/us-electrico-v2",
+          "descripcion": "Ejemplo con datos ilustrativos: detector de ultrasonido recorriendo un tablero de media tensión cerrado. En la sección 2 se oye el zumbido parejo del efecto corona, a 26 decibeles, clasificado en precaución"
         }
       ],
       "listas": [
@@ -2672,7 +2672,7 @@
         "La grabación de lo que se oyó",
         "Historial y tendencias de cada equipo"
       ],
-      "video": "/videos/idap/idap-equipo",
+      "video": "/videos/idap/idap-equipo-v2",
       "descripcionVideo": "Ficha de un equipo en IDAP: gemelo digital, estado por componente y diagnóstico por disciplina",
       "enlace": "/servicios/idap"
     },

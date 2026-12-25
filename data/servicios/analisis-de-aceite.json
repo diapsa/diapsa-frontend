@@ -466,7 +466,7 @@
         "Tendencia de cada parámetro",
         "Diagnóstico junto con vibraciones y termografía"
       ],
-      "video": "/videos/idap/idap-equipo",
+      "video": "/videos/idap/idap-equipo-v2",
       "descripcionVideo": "Ficha de un equipo en IDAP: gemelo digital, estado por componente y diagnóstico por disciplina",
       "enlace": "/servicios/idap"
     }
@@ -509,8 +509,8 @@
         {
           "titulo": "Transformadores: gases disueltos",
           "texto": "Sobrecalentamiento, descargas parciales o arqueo liberan gases distintos en el aceite. La muestra se toma con jeringa y el equipo en carga.",
-          "video": "/videos/analisis-de-aceite/ace-dga",
-          "descripcion": "Gases disueltos de un transformador y su punto en el triángulo de Duval, en la zona de falla térmica"
+          "video": "/videos/analisis-de-aceite/ace-dga-v2",
+          "descripcion": "Ejemplo con datos ilustrativos: gases disueltos de un transformador, con metano y etileno arriba y acetileno en traza, y su punto en el triángulo de Duval, en la zona de falla térmica de 300 a 700 °C"
         }
       ],
       "listas": [

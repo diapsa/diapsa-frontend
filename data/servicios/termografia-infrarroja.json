@@ -615,7 +615,7 @@
         "Temperatura y diferencia contra la referencia",
         "Historial y tendencias de cada equipo"
       ],
-      "video": "/videos/idap/idap-equipo",
+      "video": "/videos/idap/idap-equipo-v2",
       "descripcionVideo": "Ficha de un equipo en IDAP: gemelo digital, estado por componente y diagnóstico por disciplina",
       "enlace": "/servicios/idap"
     }
@@ -630,8 +630,8 @@
         {
           "titulo": "Qué incluye el estudio termográfico",
           "texto": "Comparamos cada punto contra su fase vecina y la carga del momento, y lo calificamos con la tabla NETA. Luego volvemos a medir hasta que la temperatura regresa a lo normal.",
-          "video": "/videos/termografia/term-proceso",
-          "descripcion": "Los cinco pasos de una inspección termográfica: inspección, imagen térmica, diagnóstico con la tabla NETA, recomendación y seguimiento",
+          "video": "/videos/termografia/term-proceso-v2",
+          "descripcion": "Ejemplo con datos ilustrativos de los cinco pasos de una inspección termográfica: inspección, imagen térmica, diagnóstico con la tabla NETA, recomendación y seguimiento",
           "pasos": [
             "Inspección en operación y con carga",
             "Imagen térmica fase contra fase",
@@ -652,19 +652,19 @@
         {
           "titulo": "Termografía en tableros eléctricos",
           "texto": "Fase contra fase, con el tablero en operación: conexiones flojas, fusibles, barras, desbalance y sobrecarga.",
-          "video": "/videos/termografia/term-tableros",
-          "descripcion": "Termograma de un tablero con una fase más caliente que sus vecinas"
+          "video": "/videos/termografia/term-tableros-v2",
+          "descripcion": "Ejemplo con datos ilustrativos: termograma de un tablero con una fase más caliente que sus vecinas"
         },
         {
           "titulo": "Subestaciones y transformadores",
           "texto": "Conectores, boquillas, aisladores y cuchillas: lo que a simple vista no se ve, a distancia y sin libranza.",
-          "video": "/videos/termografia/term-subestacion",
+          "video": "/videos/termografia/term-subestacion-v2",
           "descripcion": "Foto visual y termograma de una subestación con un conector más caliente que su vecino"
         },
         {
           "titulo": "Motores, mecánica y procesos",
           "texto": "Rodamientos, acoplamientos, hornos, refractarios, aislamientos y trampas de vapor también avisan con calor.",
-          "video": "/videos/termografia/term-mecanico",
+          "video": "/videos/termografia/term-mecanico-v2",
           "descripcion": "Termograma de un equipo mecánico con una zona muy por encima del resto"
         }
       ],

@@ -239,7 +239,7 @@
     },
     {
       "question": "¿Qué es la curva P-F?",
-      "answer": "Es la forma de ver cómo avanza una falla en el tiempo: desde el punto P, cuando ya se puede detectar, hasta el punto F, cuando la máquina falla. Entre más temprano se detecta, más margen hay para planear. Cada técnica la ve en un punto distinto de esa curva."
+      "answer": "Es la forma de ver cómo avanza una falla en el tiempo: desde el punto P, cuando ya se puede detectar, hasta el punto F, cuando la máquina falla. Desde el primer aviso se programa el paro. Cada técnica la ve en un punto distinto de esa curva."
     },
     {
       "question": "¿Qué técnica detecta primero una falla de rodamiento?",
@@ -516,8 +516,8 @@
         {
           "titulo": "Cuatro técnicas, un diagnóstico por máquina",
           "texto": "Se eligen las máquinas que importan, se mide cada una con las técnicas que le aplican y un analista las cruza para decir la causa, la etapa y qué hacer primero.",
-          "video": "/videos/diagnostico-integral/int-proceso-v2",
-          "descripcion": "Los cinco pasos del diagnóstico integral: criticidad, ruta con aceite donde hay depósito, cruce de vibraciones, ultrasonido y termografía en el motor engrasado de un ventilador de torre, diagnóstico y lista única por prioridad",
+          "video": "/videos/diagnostico-integral/int-proceso-v3",
+          "descripcion": "Ejemplo con datos ilustrativos de los cinco pasos del diagnóstico integral: criticidad, ruta con aceite donde hay depósito, cruce de vibraciones, ultrasonido y termografía en el motor engrasado de un ventilador de torre, diagnóstico y lista única por prioridad",
           "pasos": [
             "Criticidad",
             "Ruta integrada",
@@ -538,13 +538,13 @@
         {
           "titulo": "Cada técnica la ve en un momento distinto",
           "texto": "Donde hay aceite, ahí se ve primero el desgaste; luego el ultrasonido, luego la vibración y al final el calor. En cuáles ya aparece dice qué tan avanzada va, para pedir la refacción y programar el paro con anticipación.",
-          "video": "/videos/diagnostico-integral/int-etapas",
-          "descripcion": "Curva P-F de un rodamiento con el punto en que lo detecta cada técnica: aceite, ultrasonido, vibraciones y termografía, antes de la falla funcional"
+          "video": "/videos/diagnostico-integral/int-etapas-v2",
+          "descripcion": "Ejemplo con datos ilustrativos: curva P-F de un rodamiento con el punto en que lo detecta cada técnica: aceite, si trabaja con aceite, ultrasonido, vibraciones y termografía, antes de la falla funcional"
         },
         {
           "titulo": "De cuatro reportes a una sola lista",
           "texto": "En lugar de cuatro reportes de cuatro proveedores que hay que conciliar, un diagnóstico por máquina y una lista ordenada por lo que hay que atender primero.",
-          "video": "/videos/diagnostico-integral/int-lista-v2",
+          "video": "/videos/diagnostico-integral/int-lista-v3",
           "descripcion": "Ejemplo con datos ilustrativos: cuatro reportes por técnica se integran en un informe y una lista de máquinas por prioridad, de atender ya a vigilar"
         }
       ],

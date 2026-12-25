@@ -148,7 +148,7 @@ export default function EtiquetasArco({ arco, paso }: Props) {
                 })}
               </ol>
               {resto.length > 0 && (
-                <p className="mt-3 rounded-sm bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800 ring-1 ring-amber-600/20">
+                <p className="relative z-20 mt-3 rounded-sm bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800 ring-1 ring-amber-600/20">
                   Y {resto.length} tableros más, todos con menos de {Math.ceil(restoMax * 10) / 10} cal/cm².
                 </p>
               )}

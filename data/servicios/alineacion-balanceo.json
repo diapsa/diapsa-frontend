@@ -248,7 +248,7 @@
     },
     {
       "src": "/images/servicios/alineacion-balanceo/pantalla-resultados.webp",
-      "alt": "Antes y después en la misma pantalla: el desfase baja hasta quedar en tolerancia."
+      "alt": "Lectura del equipo láser con el desfase angular y paralelo del acoplamiento, en vertical y en horizontal."
     },
     {
       "src": "/images/disciplinas/alineacion-balaceo.jpg",
@@ -386,7 +386,7 @@
       },
       {
         "src": "/images/servicios/alineacion-balanceo/pantalla-resultados.webp",
-        "alt": "Antes y después en la misma pantalla: el desfase baja hasta quedar en tolerancia."
+        "alt": "Lectura del equipo láser con el desfase angular y paralelo del acoplamiento, en vertical y en horizontal."
       },
       {
         "src": "/images/disciplinas/alineacion-balaceo.jpg",
@@ -405,7 +405,7 @@
         "Tolerancia aplicada y calzas colocadas",
         "Historial y tendencias de cada equipo"
       ],
-      "video": "/videos/idap/idap-equipo",
+      "video": "/videos/idap/idap-equipo-v2",
       "descripcionVideo": "Ficha de un equipo en IDAP: gemelo digital, estado por componente y diagnóstico por disciplina",
       "enlace": "/servicios/idap"
     }
@@ -420,8 +420,8 @@
         {
           "titulo": "Se mide, se corrige y se vuelve a medir",
           "texto": "Antes de tocar el equipo se mide la vibración y se confirma qué tiene. Se corrige en su base y se vuelve a medir: si no bajó, no está terminado.",
-          "video": "/videos/alineacion-balanceo/ali-proceso",
-          "descripcion": "Los cinco pasos de una alineación: medición inicial, diagnóstico en el espectro, corrección con láser, verificación y ficha de resultado",
+          "video": "/videos/alineacion-balanceo/ali-proceso-v2",
+          "descripcion": "Ejemplo con datos ilustrativos: los cinco pasos de una alineación, con medición inicial, diagnóstico en el espectro, corrección con láser de 0.38 a 0.03 mm en paralela, verificación y ficha de resultado",
           "pasos": [
             "Medición inicial",
             "Diagnóstico en el espectro",
@@ -442,8 +442,8 @@
         {
           "titulo": "Alineación láser de ejes",
           "texto": "Motor con bomba, ventilador, compresor o reductor: el láser dice cuánto calzar y mover en cada pata, sin desmontar el acople. Las cifras del cierre son un ejemplo.",
-          "video": "/videos/alineacion-balanceo/ali-laser",
-          "descripcion": "Fotos reales del equipo láser: cabezales en el acople, lectura inicial fuera de tolerancia y lectura final dentro de tolerancia. El resultado escrito al cierre es un ejemplo ilustrativo"
+          "video": "/videos/alineacion-balanceo/ali-laser-v2",
+          "descripcion": "Fotos reales del equipo láser: cabezales en el acople, pantalla fuera de tolerancia al inicio y dentro de tolerancia al final, sin las cifras de la lectura. El resultado del cierre, paralela de 0.38 a 0.03 mm, es un ejemplo ilustrativo"
         },
         {
           "titulo": "Alineación láser de poleas",
@@ -454,8 +454,8 @@
         {
           "titulo": "Balanceo dinámico en sitio",
           "texto": "En uno o dos planos, con el rotor en su propia chumacera y a su velocidad de trabajo, hasta el grado de balanceo que le corresponde.",
-          "video": "/videos/alineacion-balanceo/ali-balanceo",
-          "descripcion": "Diagrama polar de la vibración a 1X que se reduce de 6.2 a 0.9 mm/s con el peso de corrección"
+          "video": "/videos/alineacion-balanceo/ali-balanceo-v2",
+          "descripcion": "Ejemplo con datos ilustrativos: diagrama polar de la vibración a 1X que se reduce de 6.2 a 0.9 mm/s con el peso de corrección"
         }
       ],
       "listas": [

@@ -469,7 +469,7 @@
         "Hallazgos con su corrección",
         "Comparación antes y después"
       ],
-      "video": "/videos/idap/idap-equipo",
+      "video": "/videos/idap/idap-equipo-v2",
       "descripcionVideo": "Ficha de un equipo en IDAP: el estado de cada componente y su evaluación por técnica",
       "enlace": "/servicios/idap"
     }
@@ -484,7 +484,7 @@
         {
           "titulo": "Una semana con todo operando",
           "texto": "Se eligen los tableros, se conecta el analizador sin paro, se registra una semana completa y cada valor se compara contra su referencia para decir qué carga lo provoca.",
-          "video": "/videos/calidad-de-energia/cal-proceso-v2",
+          "video": "/videos/calidad-de-energia/cal-proceso-v3",
           "descripcion": "Los cinco pasos del estudio de calidad de la energía con datos de ejemplo: alcance, conexión segura, registro de siete días de distorsión de corriente, análisis contra referencia (0.90 de CFE y 0.97 del Código de Red en factor de potencia) y corrección",
           "pasos": [
             "Alcance",
@@ -506,8 +506,8 @@
         {
           "titulo": "Armónicos: el problema que no se ve",
           "texto": "Los variadores, UPS y fuentes electrónicas deforman la corriente. Esa distorsión calienta motores y transformadores, daña capacitores y dispara protecciones sin causa aparente.",
-          "video": "/videos/calidad-de-energia/cal-armonicos",
-          "descripcion": "Onda de corriente limpia contra una distorsionada por variadores, con su espectro de armónicos 5 y 7 y lo que provoca"
+          "video": "/videos/calidad-de-energia/cal-armonicos-v2",
+          "descripcion": "Ejemplo con datos ilustrativos: onda de corriente limpia contra una con 18.4 % de distorsión por variadores, cada armónico en porcentaje de la fundamental y lo que provoca"
         }
       ],
       "listas": [

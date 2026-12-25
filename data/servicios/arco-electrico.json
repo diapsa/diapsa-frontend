@@ -54,8 +54,8 @@
         "title": "Cómo lo hacemos",
         "content": "Levantamiento en campo del diagrama unifilar, los datos de placa y los ajustes de cada protección. Modelado del sistema en software de análisis de redes (SKM PowerTools) y simulación de fallas en cada barra para obtener la corriente de cortocircuito y la energía incidente. Con eso, las fronteras y el EPP en cal/cm² según NFPA 70E, y una etiqueta por tablero.",
         "foto": {
-          "src": "/images/servicios/estudios-electricos/campo-analista-tablero.webp",
-          "alt": "Analista con un equipo de medición frente a un tablero eléctrico abierto"
+          "src": "/images/servicios/termografia-infrarroja/campo-63.webp",
+          "alt": "Analista de DIAPSA con traje y capucha de protección contra arco eléctrico"
         }
       },
       {
@@ -495,7 +495,7 @@
         "Etiquetas descargables",
         "Historial de actualizaciones"
       ],
-      "video": "/videos/idap/idap-equipo",
+      "video": "/videos/idap/idap-equipo-v2",
       "descripcionVideo": "Ficha de un equipo en IDAP con el estado de cada componente y su diagnóstico por disciplina",
       "enlace": "/servicios/idap"
     }
@@ -510,7 +510,7 @@
         {
           "titulo": "Cinco pasos, una etiqueta por tablero",
           "texto": "Se levanta la instalación, se modela, se calcula la energía de cada tablero y se define la protección y las distancias que pide cada uno.",
-          "video": "/videos/arco-electrico/arc-proceso-v2",
+          "video": "/videos/arco-electrico/arc-proceso-v3",
           "descripcion": "Los cinco pasos del estudio de arco eléctrico con datos ilustrativos de 18 tableros: levantamiento, modelado, energía incidente por tablero, EPP de 8 cal/cm² y fronteras del interruptor principal, y su etiqueta",
           "pasos": [
             "Levantamiento",
@@ -532,7 +532,7 @@
         {
           "titulo": "Quién se acerca, y con qué",
           "texto": "Cada tablero tiene tres fronteras. El estudio dice a qué distancia empieza cada una y qué protección pide, para que nadie adivine. Aplica en interruptores principales, tableros, centros de control de motores, subestaciones y transformadores, en baja y media tensión.",
-          "video": "/videos/arco-electrico/arc-fronteras-v2",
+          "video": "/videos/arco-electrico/arc-fronteras-v3",
           "descripcion": "Ejemplo: una persona se acerca al interruptor principal y cruza la frontera de arco a 124 cm, donde se pide EPP de 8 cal/cm², la limitada a 100 cm y la restringida a 30 cm"
         }
       ],

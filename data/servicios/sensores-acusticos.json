@@ -336,8 +336,8 @@
         "Alertas con patrón, grabación y acción",
         "Junto a las pruebas y el aceite del equipo"
       ],
-      "video": "/videos/idap/idap-aviso",
-      "descripcionVideo": "Un aviso en IDAP: tendencia, diagnóstico y acción recomendada",
+      "video": "/videos/idap/idap-aviso-v2",
+      "descripcionVideo": "Un aviso en IDAP, con datos ilustrativos: tendencia al alza, estado del equipo y acción recomendada",
       "enlace": "/servicios/idap"
     }
   },

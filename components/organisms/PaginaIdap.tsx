@@ -302,8 +302,8 @@ export default function PaginaIdap() {
             texto="Cada medición se califica de Bueno a Alarma. Cuando un equipo empieza a empeorar, te avisamos antes de que detenga la línea."
           >
             <VideoIdap
-              nombre="idap-aviso"
-              descripcion="Gemelo digital de un motor-bomba con sensor en línea: la vibración cruza los límites, llega el aviso y queda programada la orden de trabajo antes del paro"
+              nombre="idap-aviso-v2"
+              descripcion="Ejemplo con datos ilustrativos: gemelo digital de un motor-bomba con sensor en línea, la vibración sube y cruza los límites, llega el aviso y se crea la orden para programar la reparación"
             />
           </Fila>
 
@@ -325,8 +325,8 @@ export default function PaginaIdap() {
             texto="Cada equipo con su gemelo digital y el estado de cada componente. Termografía, vibraciones, ultrasonido, aceite y análisis eléctrico se evalúan juntos y dan un solo diagnóstico."
           >
             <VideoIdap
-              nombre="idap-equipo"
-              descripcion="Ficha de un equipo en IDAP como gemelo digital: estado por componente y diagnóstico integral a partir de cinco disciplinas"
+              nombre="idap-equipo-v2"
+              descripcion="Ficha de un equipo en IDAP como gemelo digital: estado por componente y diagnóstico integral a partir de las disciplinas que le aplican, con datos ilustrativos"
             />
           </Fila>
 
