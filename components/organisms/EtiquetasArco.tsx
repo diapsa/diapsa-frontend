@@ -11,15 +11,14 @@ import type { ServiceArco, EtiquetaArco as Etiqueta } from "@/types/servicio";
  * medición: no hay foto de un hallazgo ni una gráfica de una señal. Lo que
  * hay es un número por tablero (calorías por centímetro cuadrado a la
  * distancia de trabajo) y una etiqueta que lo traduce en ropa y distancias.
- * Enseñar la etiqueta reconstruida, con sus renglones reales, dice mejor
- * que cualquier párrafo qué se recibe; y ponerla junto a la de un tablero
- * de bajo riesgo enseña que el estudio discrimina: no es "todo con traje",
- * es cada tablero con lo suyo.
+ * Enseñar la etiqueta dice mejor que cualquier párrafo qué se recibe.
+ * Lleva energía incidente con su distancia de trabajo y el EPP en cal/cm²,
+ * sin categoría: NFPA 70E 130.5(H) usa una u otra, no las dos.
  *
  * La lista de barras de abajo es la tabla del anexo convertida en barras
- * HTML, con la línea de 1.2 cal/cm² (por debajo, ropa normal ignífuga) y
- * los topes de cada categoría de EPP. Datos reales de un estudio, con la
- * planta omitida y los tableros nombrados por su función.
+ * HTML, con la línea de 1.2 cal/cm² (umbral de quemadura de segundo grado
+ * en piel) y la ropa que pide la etiqueta. `nivel` solo da el color. Datos
+ * ilustrativos, con los tableros nombrados por su función.
  */
 
 type Props = {
@@ -43,7 +42,7 @@ function EtiquetaArcoVista({ e, destacada }: { e: Etiqueta; destacada?: boolean 
   const filas: { valor: string; texto: string }[] = [
     { valor: `${e.energia} cal/cm²`, texto: `Energía incidente a ${e.distanciaTrabajo} cm` },
     { valor: `${e.fronteraArco} cm`, texto: "Frontera de arco" },
-    { valor: `Categoría ${e.nivel}`, texto: e.ropa },
+    { valor: `${e.epp} cal/cm²`, texto: e.ropa },
     { valor: e.tension, texto: "Riesgo de choque si se remueve la tapa" },
     { valor: `Clase ${e.guantes}`, texto: "Clase de guantes" },
     { valor: `${e.fronteraLimitada} cm`, texto: "Frontera limitada" },
@@ -149,7 +148,7 @@ export default function EtiquetasArco({ arco, paso }: Props) {
               </ol>
               {resto.length > 0 && (
                 <p className="mt-3 rounded-sm bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-600/20">
-                  Y {resto.length} tableros más, todos en categoría 1, con menos de {Math.ceil(restoMax * 10) / 10} cal/cm².
+                  Y {resto.length} tableros más, todos con menos de {Math.ceil(restoMax * 10) / 10} cal/cm².
                 </p>
               )}
             </div>
@@ -165,7 +164,7 @@ export default function EtiquetasArco({ arco, paso }: Props) {
             </div>
           </div>
 
-          {/* Dos etiquetas reales: la del tablero de más riesgo y una típica */}
+          {/* La etiqueta del tablero de más energía */}
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-secondary">{arco.etiquetasTitulo}</p>
             <p className="mt-1 text-sm text-tertiary">{arco.etiquetasTexto}</p>

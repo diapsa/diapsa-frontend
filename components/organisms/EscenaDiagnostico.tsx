@@ -5,8 +5,8 @@ import Image from "next/image";
 
 /**
  * EscenaDiagnostico
- * "Diagnóstico integral de maquinaria": el aceite ve el desgaste meses
- * antes, el ultrasonido lo oye, las vibraciones confirman la pieza, la
+ * "Diagnóstico integral de maquinaria": el aceite ve el desgaste
+ * primero, el ultrasonido lo oye, las vibraciones confirman la pieza, la
  * termografía dice que todavía no calienta y las cuatro se juntan en un
  * diagnóstico. Es la apertura de diagnóstico integral.
  *
@@ -95,7 +95,7 @@ export default function EscenaDiagnostico({ foto, pie }: Props) {
           className="escdiag overflow-hidden rounded-md shadow-xl ring-1 ring-black/10"
           style={{ width: "100%", aspectRatio: montada ? undefined : "4 / 3", background: "linear-gradient(180deg, #fbfcfd 0%, #eef1f4 100%)" }}
           role="img"
-          aria-label="Un motor acoplado a una bomba: la muestra de aceite trae hierro, el ultrasonido oye el rodamiento, las vibraciones confirman la pista externa, la termografía todavía no ve calor, y las cuatro lecturas se juntan en un diagnóstico con la refacción en mano."
+          aria-label="Un motor acoplado a una bomba: la muestra de aceite de la bomba trae hierro, el ultrasonido oye el rodamiento, las vibraciones confirman la pista externa, la termografía todavía no ve calor, y las cuatro lecturas se juntan en un diagnóstico con la refacción en mano."
         />
       </div>
       {pie && <figcaption className="mt-3 text-justify text-xs leading-relaxed text-tertiary/80">{pie}</figcaption>}

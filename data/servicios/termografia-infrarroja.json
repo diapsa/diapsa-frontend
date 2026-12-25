@@ -79,7 +79,7 @@
   },
   "comparador": {
     "titulo": "El problema no se ve. La cámara sí lo ve.",
-    "texto": "Los mismos aisladores, en la misma inspección. A simple vista no hay nada; en la imagen térmica el conector marcado está a 45 grados y sus vecinos siguen fríos.",
+    "texto": "Los mismos aisladores, en la misma inspección. A simple vista no hay nada; en la imagen térmica el conector marcado está cerca de 4 °C arriba de sus vecinos.",
     "visual": {
       "src": "/images/servicios/termografia-infrarroja/par-visual.jpg",
       "alt": "Aisladores y conectores de una subestación eléctrica vistos a simple vista"
@@ -167,7 +167,7 @@
             "p": "Fase B",
             "valor": 49.0,
             "ref": 45.3,
-            "color": "#d97706"
+            "color": "#ea580c"
           },
           {
             "p": "Fase C",
@@ -200,7 +200,7 @@
       },
       "hallazgo": {
         "titulo": "Conector de boquilla, fase B",
-        "texto": "3.7 °C arriba de sus vecinas con carga similar: posible conexión con alta resistencia.",
+        "texto": "Cerca de 4 °C arriba de sus vecinos con carga similar: probable conexión con alta resistencia. En la tabla, 3.7 se redondea a 4.",
         "punto": 3
       },
       "recomendacion": {
@@ -375,10 +375,6 @@
     {
       "src": "/images/servicios/termografia-infrarroja/campo-32.webp",
       "alt": "Termograma de un punto caliente en equipo eléctrico."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-34.webp",
-      "alt": "Termografía con cámara compacta en un tablero de distribución."
     },
     {
       "src": "/images/servicios/termografia-infrarroja/campo-37.webp",

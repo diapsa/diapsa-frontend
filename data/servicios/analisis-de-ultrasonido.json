@@ -361,57 +361,7 @@
             ]
           }
         ],
-        "nota": "Los umbrales se cuentan sobre la línea base de cada punto, que aquí es de 20 decibeles: 8 decibeles encima indican falta de lubricación, 16 daño incipiente y 35 daño avanzado.",
-        "estimado": {
-          "titulo": "Lo que cuesta ese rodamiento",
-          "texto": "El motor de bomba del ejemplo, el que salió en 62 decibeles. Con el hallazgo en mano se cambia el rodamiento en la siguiente ventana; sin él, el rodamiento se traba en operación y se lleva por delante el eje, el alojamiento y las horas que la bomba deja de trabajar.",
-          "unidad": "por equipo",
-          "escenarios": [
-            {
-              "etiqueta": "Cambio en ventana programada",
-              "partidas": [
-                {
-                  "texto": "Juego de rodamientos y sellos",
-                  "monto": 140
-                },
-                {
-                  "texto": "Mano de obra en ventana, dos técnicos",
-                  "monto": 220
-                },
-                {
-                  "texto": "Alineación y balanceo posteriores",
-                  "monto": 180
-                }
-              ]
-            },
-            {
-              "etiqueta": "Si se traba en operación",
-              "partidas": [
-                {
-                  "texto": "Juego de rodamientos y sellos",
-                  "monto": 140
-                },
-                {
-                  "texto": "Eje y alojamiento dañados",
-                  "monto": 850
-                },
-                {
-                  "texto": "Rebobinado o motor de reemplazo",
-                  "monto": 1600
-                },
-                {
-                  "texto": "Mano de obra de emergencia y flete urgente",
-                  "monto": 700
-                },
-                {
-                  "texto": "Ocho horas con la bomba detenida",
-                  "monto": 12000
-                }
-              ]
-            }
-          ],
-          "supuesto": "Motor de bomba de 50 caballos, producción valuada en 1,500 dólares por hora detenida y ocho horas entre la falla y el arranque. La hora de paro es el renglón que manda: si en tu planta vale distinto, el número cambia y la conclusión no. Ejemplo ilustrativo, no cifras de un cliente en particular."
-        }
+        "nota": "Los umbrales se cuentan sobre la línea base de cada punto, que aquí es de 20 decibeles: 8 decibeles encima indican falta de lubricación, 16 daño incipiente y 35 daño avanzado."
       },
       {
         "id": "aire",
@@ -694,7 +644,7 @@
             ]
           }
         ],
-        "nota": "Una fuga se califica por su nivel y por el gasto estimado que representa. El informe las lista una por una, con su ubicación y su prioridad de reparación."
+        "nota": "Una fuga se califica por su nivel. El informe las lista una por una, con su ubicación y su prioridad de reparación."
       },
       {
         "id": "electrico",
@@ -2242,52 +2192,6 @@
           "gravedadTexto": "Riesgo alto",
           "lectura": "Dos racimos, uno en cada semiciclo y los dos en la parte creciente de la onda, con amplitudes parecidas. Esa simetría es la firma de una descarga superficial: la corriente está caminando sobre el aislamiento en lugar de atravesarlo. Con 68 por ciento de humedad el fenómeno se acelera.",
           "nota": "Ejemplo ilustrativo del análisis que acompaña a un hallazgo eléctrico. El patrón reproduce la firma característica de una descarga superficial; no corresponde a la medición de un cliente en particular."
-        },
-        "estimado": {
-          "titulo": "Lo que cuesta esa celda",
-          "texto": "La misma celda de 13.8 kilovoltios del análisis de arriba, con la descarga superficial ya clasificada. Atendida en ventana es limpieza y aislamiento; llevada a la falla es una celda que se pierde y un alimentador abajo hasta reponerla.",
-          "unidad": "por celda",
-          "escenarios": [
-            {
-              "etiqueta": "Intervención en ventana programada",
-              "partidas": [
-                {
-                  "texto": "Limpieza y reemplazo de aislamiento",
-                  "monto": 900
-                },
-                {
-                  "texto": "Mano de obra especializada y maniobras",
-                  "monto": 1300
-                },
-                {
-                  "texto": "Pruebas eléctricas de comprobación",
-                  "monto": 400
-                }
-              ]
-            },
-            {
-              "etiqueta": "Si la descarga llega a arco",
-              "partidas": [
-                {
-                  "texto": "Reconstrucción o reemplazo de la celda",
-                  "monto": 18000
-                },
-                {
-                  "texto": "Mano de obra de emergencia y maniobras",
-                  "monto": 4200
-                },
-                {
-                  "texto": "Reposición de protecciones y peritaje",
-                  "monto": 1800
-                },
-                {
-                  "texto": "Dieciséis horas sin ese alimentador",
-                  "monto": 24000
-                }
-              ]
-            }
-          ],
-          "supuesto": "Celda de media tensión que alimenta un tablero de proceso, con dieciséis horas entre la falla y el restablecimiento y producción valuada en 1,500 dólares por hora. La cuenta deja fuera lo que no tiene precio: un arco en una celda con alguien enfrente es un accidente grave, y esa es la razón de fondo para atenderlo antes. Ejemplo ilustrativo, no cifras de un cliente en particular."
         }
       }
     ],
@@ -2318,6 +2222,10 @@
       "texto": "El punto con hallazgo se vuelve a medir hasta regresar a su línea base."
     }
   ],
+  "flujoEncabezado": {
+    "titulo": "Del dato a la decisión",
+    "texto": "Medimos con el equipo en marcha, comparamos contra su línea base y te decimos qué hacer y cuándo."
+  },
   "entregable": {
     "etiqueta": "Qué recibes",
     "titulo": "Esto es lo que recibes",
@@ -2341,28 +2249,28 @@
       "equipo": "Motor de bomba de alimentación B",
       "subtitulo": "Ruta mensual · 28/09/2026 · analista Nivel II",
       "estado": {
-        "texto": "Alarma",
-        "color": "#dc2626",
+        "texto": "Precaución",
+        "color": "#ea580c",
         "punto": 1
       },
       "lecturas": {
         "titulo": "Lecturas por punto · dB",
         "unidad": "dB",
         "max": 60,
-        "nota": "La marca es la línea base de cada punto.",
+        "nota": "La marca es la línea base, 15 dB en los tres puntos. Diferencias: +32, +14 y +3 dB.",
         "punto": 0,
         "filas": [
           {
             "p": "1H · lado acople",
             "valor": 47,
             "ref": 15,
-            "color": "#dc2626"
+            "color": "#ea580c"
           },
           {
             "p": "2H · lado libre",
             "valor": 29,
             "ref": 15,
-            "color": "#d97706"
+            "color": "#ca8a04"
           },
           {
             "p": "3H · bomba",
@@ -2378,35 +2286,35 @@
         "niveles": [
           {
             "t": "Bueno",
-            "r": "15 a 23",
+            "r": "menos de 8",
             "c": "#16a34a"
           },
           {
             "t": "Observación",
-            "r": "24 a 31",
+            "r": "8 a 15",
             "c": "#ca8a04"
           },
           {
             "t": "Precaución",
-            "r": "32 a 39",
+            "r": "16 a 34",
             "c": "#ea580c"
           },
           {
             "t": "Alarma",
-            "r": "más de 39",
+            "r": "35 o más",
             "c": "#dc2626"
           }
         ]
       },
       "hallazgo": {
         "titulo": "Rodamiento lado acople",
-        "texto": "Daño incipiente por falta de lubricación; impactos periódicos al escucharlo.",
+        "texto": "32 dB sobre su línea base e impactos periódicos al escucharlo: el rodamiento ya tiene daño.",
         "punto": 3
       },
       "recomendacion": {
-        "titulo": "Lubricar y volver a medir en 7 días",
+        "titulo": "Confirmar con vibraciones y programar el cambio",
         "urgencia": "esta semana",
-        "texto": "Si no baja, cambiar el rodamiento.",
+        "texto": "La grasa sola ya no lo corrige.",
         "punto": 4
       }
     }
@@ -2423,7 +2331,7 @@
     },
     {
       "question": "¿Cómo se sabe si un rodamiento está mal?",
-      "answer": "Contra su línea base: 8 dB más indica falta de lubricación; de 12 a 16, daño incipiente; más de 35, daño avanzado. El analista además lo escucha."
+      "answer": "Contra su línea base: cerca de 8 dB más indica falta de lubricación; desde 16, daño inicial; desde 35, daño avanzado. El analista además lo escucha."
     },
     {
       "question": "¿Se puede hacer con la planta operando?",
@@ -2645,27 +2553,6 @@
   },
   "videos": [
     {
-      "lugar": "flujo",
-      "etiqueta": "Cómo trabajamos",
-      "titulo": "Del dato a la decisión",
-      "fondo": "blanco",
-      "bloques": [
-        {
-          "titulo": "De la medición a la recomendación, en cinco pasos",
-          "texto": "Medimos con el equipo en marcha, comparamos contra su línea base y te decimos qué hacer y cuándo. Luego volvemos a medir hasta que el punto regresa a su nivel.",
-          "video": "/videos/ultrasonido/us-proceso",
-          "descripcion": "Los cinco pasos del análisis de ultrasonido: medición, escucha y nivel, diagnóstico, recomendación y seguimiento de un rodamiento",
-          "pasos": [
-            "Medición en campo",
-            "Escucha y nivel contra la línea base",
-            "Diagnóstico: componente, causa y severidad",
-            "Recomendación con su urgencia",
-            "Seguimiento hasta la línea base"
-          ]
-        }
-      ]
-    },
-    {
       "lugar": "cobertura",
       "etiqueta": "Dónde aplica",
       "titulo": "¿Dónde aplica y qué detecta?",
@@ -2676,12 +2563,6 @@
           "texto": "Con el detector puesto, cada disparo de grasa baja el nivel. Cuando deja de bajar, se detiene: ni de menos ni de más.",
           "video": "/videos/ultrasonido/us-lubricacion",
           "descripcion": "Lubricación guiada por ultrasonido: el nivel del rodamiento baja con cada disparo de grasa hasta su línea base"
-        },
-        {
-          "titulo": "Detección de fugas de aire comprimido, cada una con su costo",
-          "texto": "Recorremos la red y marcamos cada fuga con su nivel y lo que cuesta al año, para que repares primero las que más pesan.",
-          "video": "/videos/ultrasonido/us-fugas",
-          "descripcion": "Recorrido por una red de aire comprimido: cinco fugas ubicadas con su nivel y su costo anual"
         },
         {
           "titulo": "Efecto corona y descargas parciales, con el tablero cerrado",
@@ -2722,7 +2603,7 @@
           ]
         }
       ],
-      "texto": "Lubricación por ultrasonido, detección de fugas de aire comprimido e inspección eléctrica de tableros y subestaciones."
+      "texto": "Lubricación por ultrasonido, detección de fugas de aire comprimido, ubicadas y ordenadas por tamaño, e inspección eléctrica de tableros y subestaciones."
     }
   ],
   "seoTitle": "Análisis de ultrasonido industrial predictivo",
@@ -2741,7 +2622,7 @@
       {
         "icono": "aire",
         "titulo": "Aire que deja de escaparse",
-        "texto": "Cada fuga ubicada y con su costo, para repararla por prioridad."
+        "texto": "Cada fuga ubicada y ordenada por tamaño, para repararla por prioridad."
       },
       {
         "icono": "rayo",

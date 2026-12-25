@@ -14,6 +14,9 @@ import type { ServiceEscena360 } from "@/types/servicio";
  * compacta; al cerrar, los cuatro hilos convergen en el rodamiento y
  * aparece el diagnóstico integrado. Bucle de catorce segundos.
  *
+ * El motor del sitio va engrasado, así que su JSON trae solo tres técnicas
+ * y la escena omite el aceite.
+ *
  * Historia. El flyer comercial explica el integral como un "360": la
  * máquina al centro y las disciplinas alrededor. La primera versión fue
  * HTML con fotos en círculo; la segunda, una órbita 3D con esferas sobre
@@ -109,7 +112,7 @@ export default function Escena360({ escena }: Props) {
         ref={marco}
         className="escint mx-auto rounded-sm shadow-xl ring-1 ring-black/10"
         role="img"
-        aria-label={`${escena.centro.nombre}. Cuatro técnicas miden el mismo rodamiento: ${escena.satelites
+        aria-label={`${escena.centro.nombre}. ${escena.satelites.length === 3 ? "Tres" : "Cuatro"} técnicas miden el mismo rodamiento: ${escena.satelites
           .map((s) => `${s.nombre}, ${s.valor}${s.detalle ? ` ${s.detalle}` : ""}, ${s.estado}`)
           .join("; ")}. ${escena.resultado.titulo}, ${escena.resultado.coinciden}: ${escena.resultado.texto}`}
       >

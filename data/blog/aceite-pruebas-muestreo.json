@@ -9,7 +9,7 @@
     "descripcion": "Qué pruebas incluye un análisis de aceite industrial, cómo tomar la muestra correctamente y cada cuánto muestrear. Guía práctica para mantenimiento."
   },
   "bloques": [
-    ["p", "El análisis de aceite es de las técnicas predictivas más baratas y de las que avisan más temprano. Antes de que un rodamiento o un engrane vibre o se caliente, ya está soltando partículas de metal al aceite. El truco está en saber qué pruebas pedir, tomar bien la muestra y leer el resultado contra el equipo y contra la muestra anterior."],
+    ["p", "El análisis de aceite es de las técnicas predictivas que avisan más temprano. Antes de que un rodamiento o un engrane vibre o se caliente, ya está soltando partículas de metal al aceite. El truco está en saber qué pruebas pedir, tomar bien la muestra y leer el resultado contra el equipo y contra la muestra anterior."],
 
     ["h2", "Las pruebas y qué dice cada una"],
     ["h3", "Espectrometría de metales"],

@@ -23,8 +23,8 @@ import type { ServiceHojaIntegral } from "@/types/servicio";
  * condición y las tarjetas de hallazgos: repetían lo mismo con otras
  * palabras. Queda un diagnóstico de dos líneas y la acción con su prioridad.
  *
- * Datos reales de una hoja de agosto de 2026, con la planta y la clave del
- * equipo omitidas. `bloques` (las lecturas por disciplina) queda en el
+ * Datos reales de una hoja, con la planta, la clave del equipo y la fecha
+ * omitidas. `bloques` (las lecturas por disciplina) queda en el
  * tipo por si algún día se quiere la versión larga; aquí no se pinta.
  */
 

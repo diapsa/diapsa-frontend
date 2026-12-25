@@ -130,14 +130,14 @@ const POR_SERVICIO: Record<string, OfertaGuia> = {
   "/servicios/monitoreo-condicion/arco-electrico": {
     etiqueta: "Cumplimiento NOM-029",
     titulo: "¿Tus tableros ya tienen su etiqueta de arco?",
-    texto: "Calculamos la energía incidente de cada tablero y entregamos las etiquetas y el EPP que pide la NOM-029-STPS.",
+    texto: "Calculamos la energía incidente de cada tablero y entregamos su etiqueta con el equipo de protección que corresponde.",
     whatsapp: "Hola, leí una guía de arco eléctrico. Quiero el estudio de arco eléctrico para mis tableros.",
     interes: "Estudios de Arco Eléctrico",
   },
   "/servicios/monitoreo-condicion/calidad-de-energia": {
     etiqueta: "Código de Red",
-    titulo: "¿Te está cobrando CFE por factor de potencia o armónicos?",
-    texto: "Medimos la calidad de la energía en tu acometida y te decimos qué corregir para cumplir el Código de Red y dejar de pagar penalizaciones.",
+    titulo: "¿CFE te está cobrando por bajo factor de potencia?",
+    texto: "Medimos la calidad de la energía en tu acometida y te decimos cómo estás frente al Código de Red y al 0.90 de CFE, y qué corregir.",
     whatsapp: "Hola, leí una guía de calidad de energía. Quiero un estudio de calidad de energía para mi planta.",
     interes: "Análisis de Calidad de Energía",
   },

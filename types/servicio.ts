@@ -195,8 +195,9 @@ export interface ZonaSemaforo {
 export interface ServiceEscena360 {
   centro: { nombre: string; foto: string; alt: string };
   /** Cuatro técnicas, en el orden en que se encienden. `clave` es la del semáforo. */
-  /** Cuatro técnicas, en el orden en que se activan: aceite, ultrasonido,
-      vibraciones, termografía. `nombre` es el título del panel. */
+  /** Las técnicas, en el orden en que se activan: aceite, ultrasonido,
+      vibraciones, termografía. `nombre` es el título del panel. Con tres, la
+      escena omite el aceite (máquina engrasada, sin depósito). */
   satelites: { nombre: string; valor: string; detalle?: string; estado: string; clave: string }[];
   resultado: { titulo: string; coinciden: string; texto: string };
   pie: string;
@@ -215,6 +216,8 @@ export interface ServicePorQue {
   /** Las tres preguntas que contesta una muestra, sin valores de
       laboratorio, y qué se hace si cada una sale mal. */
   preguntas: { pregunta: string; texto: string; siSaleMal?: string }[];
+  /** Rótulo que va antes de `siSaleMal`; por omisión "Si sale mal". */
+  rotuloSiSaleMal?: string;
   /** Sello destacado bajo la escena, ej. quién instala y analiza. */
   destacado?: { titulo: string; texto: string; insignia?: string };
   /** Cómo se toma la muestra, en fotos reales con una línea cada una. */
@@ -324,9 +327,11 @@ export interface EstimadoFalla {
   titulo: string;
   texto?: string;
   /** Qué se está costeando, ej. "por equipo". Va en la línea de la diferencia. */
-  unidad: string;
-  /** Dos escenarios, el mismo hallazgo atendido a tiempo y llevado a la falla. */
-  escenarios: { etiqueta: string; partidas: { texto: string; monto: number }[] }[];
+  unidad?: string;
+  /** Dos escenarios, el mismo hallazgo atendido a tiempo y llevado a la falla,
+      en ese orden. Sin `monto` en las partidas se comparan sin dinero, y
+      `cierre` dice cómo queda el equipo, ej. "Equipo en marcha". */
+  escenarios: { etiqueta: string; partidas: { texto: string; monto?: number }[]; cierre?: string }[];
   /** Cómo se nombra el escenario caro en la línea de cierre, ej. "dejar que
       falle". Si falta, se usa esa misma. */
   frase?: string;
@@ -361,6 +366,8 @@ export interface GrupoSonoro {
 }
 
 export interface ServiceMapaPuntos {
+  /** Aviso visible en el encabezado de la muestra, ej. "Ejemplo con datos ilustrativos". */
+  aviso?: string;
   etiqueta: string;
   titulo: string;
   texto: string;
@@ -392,7 +399,8 @@ export interface EtiquetaArco {
   energia: string;
   distanciaTrabajo: string;
   fronteraArco: string;
-  nivel: string;
+  /** Capacidad mínima de la ropa, en cal/cm². Sin categoría: NFPA 70E usa una u otra. */
+  epp: string;
   ropa: string;
   guantes: string;
   fronteraLimitada: string;
@@ -704,7 +712,8 @@ export interface ServiceIntroBeneficios {
   beneficiosTitulo?: string;
   beneficios: { icono: "paro" | "gota" | "aire" | "rayo" | "fuego" | "documento" | "engrane" | "calendario"; titulo: string; texto: string; /** Paso de la ilustración animada (0 a 3) en el que esta tarjeta se ilumina. */ paso?: 0 | 1 | 2 | 3 }[];
   modalidades?: { titulo: string; texto: string; enlace?: string }[];
-  fotos: { src: string; alt: string }[];
+  /** `rotulo`: aviso corto sobre la foto, ej. "Imagen ilustrativa". */
+  fotos: { src: string; alt: string; rotulo?: string }[];
   /** En lugar del carrusel de fotos, una ilustración animada propia del servicio. */
   ilustracion?: "alarma-a-correccion";
   idap: { titulo: string; texto: string; puntos: string[]; video: string; descripcionVideo: string; enlace: string };
