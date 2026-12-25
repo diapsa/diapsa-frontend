@@ -165,9 +165,10 @@ export default function Planta({ equipos, migas, whatsapp }: Props) {
       pedida = true;
       if (webglPorSoftware()) return;
       Promise.all([import("three"), import("@/lib/condicion/escena-planta")])
-        .then(([THREE, { montarPlanta }]) => {
+        .then(async ([THREE, { montarPlanta }]) => {
           if (cancelado) return;
-          const api = montarPlanta(THREE, cont, {
+          const api = (await montarPlanta(THREE, cont, {
+            cancelada: () => cancelado,
             marcos: { general: general.current, cerca: cerca.current },
             pines: pines.current,
             rotulo: rotulo.current,
@@ -175,7 +176,9 @@ export default function Planta({ equipos, migas, whatsapp }: Props) {
             alElegir: (id: string) => elegir(id),
             alPasar: (id: string | null) => setSobre(id),
             alGirar: () => setGirada(true),
-          }) as Escena;
+          })) as Escena | null;
+          if (!api) return;
+          if (cancelado) return api.limpiar();
           escena.current = api;
           if (estado.current) api.elegir(estado.current.id, estado.current.tec);
           if (process.env.NODE_ENV !== "production") (window as unknown as { __planta?: Escena }).__planta = api;
