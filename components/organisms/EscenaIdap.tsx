@@ -56,6 +56,7 @@ const CSS = `.idap-wrap{container-type:inline-size;width:100%;max-width:1024px;m
 .idap .badge{font-size:.6875em;font-weight:600;padding:.35em .7em;border-radius:999px;border:1px solid var(--line);color:var(--mut);white-space:nowrap;line-height:1}
 .idap .badge.r{color:var(--r);border-color:rgba(239,68,68,.35);background:rgba(239,68,68,.1)}
 .idap .badge.y{color:var(--y);border-color:rgba(250,204,21,.35);background:rgba(250,204,21,.1)}
+.idap .badge.o{color:var(--or);border-color:rgba(249,115,22,.35);background:rgba(249,115,22,.1)}
 .idap .badge.g{color:var(--g);border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.1)}
 .idap .toast{position:absolute;top:1em;left:50%;transform:translate(-50%,-160%);opacity:0;display:flex;align-items:center;gap:.5em;
   background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.5em .9em;font-size:.75em;color:var(--mut);
@@ -118,6 +119,8 @@ const CSS = `.idap-wrap{container-type:inline-size;width:100%;max-width:1024px;m
 .idap .tile.on.g .val, .idap .tile.on.g .k{color:var(--g)}
 .idap .tile.on.y{background:rgba(250,204,21,.14);border-color:rgba(250,204,21,.5)}
 .idap .tile.on.y .val, .idap .tile.on.y .k{color:var(--y)}
+.idap .tile.on.o{background:rgba(249,115,22,.14);border-color:rgba(249,115,22,.5)}
+.idap .tile.on.o .val, .idap .tile.on.o .k{color:var(--or)}
 .idap .tile.on.r{background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.5)}
 .idap .tile.on.r .val, .idap .tile.on.r .k{color:var(--r)}
 .idap .tile.on.pink .val{color:#f87171}
@@ -229,11 +232,11 @@ const CSS = `.idap-wrap{container-type:inline-size;width:100%;max-width:1024px;m
 .idap .mticks span{position:absolute;right:0;transform:translateY(50%)}
 .idap .mbar{position:relative;width:1.4em;border-radius:.4em;overflow:visible;display:flex;flex-direction:column-reverse}
 .idap .mbar .b{display:block;width:100%}
-.idap .mbar .b.g{height:22.9%;background:var(--g);border-radius:0 0 .4em .4em}
-.idap .mbar .b.y{height:22.8%;background:var(--y)}
-.idap .mbar .b.o{height:22.9%;background:var(--or)}
-.idap .mbar .b.r{height:31.4%;background:var(--r);border-radius:.4em .4em 0 0}
-.idap .needle{position:absolute;left:-.3em;right:-.3em;bottom:91.4%;height:2px;background:#fff;box-shadow:0 0 .3em rgba(0,0,0,.8)}
+.idap .mbar .b.g{height:17.8%;background:var(--g);border-radius:0 0 .4em .4em}
+.idap .mbar .b.y{height:17.8%;background:var(--y)}
+.idap .mbar .b.o{height:42.2%;background:var(--or)}
+.idap .mbar .b.r{height:22.2%;background:var(--r);border-radius:.4em .4em 0 0}
+.idap .needle{position:absolute;left:-.3em;right:-.3em;bottom:71.1%;height:2px;background:#fff;box-shadow:0 0 .3em rgba(0,0,0,.8)}
 .idap .needle span{position:absolute;left:calc(100% + .5em);top:50%;transform:translateY(-50%);font-size:.7em;font-weight:600;white-space:nowrap}
 .idap .umeter{align-items:stretch}
 .idap .sev{position:relative;padding-top:1.7em}
@@ -243,7 +246,7 @@ const CSS = `.idap-wrap{container-type:inline-size;width:100%;max-width:1024px;m
 .idap .segs span:nth-child(2){background:var(--y)}
 .idap .segs span:nth-child(3){background:var(--or)}
 .idap .segs span:nth-child(4){background:var(--r);color:#fff}
-.idap .smark{position:absolute;top:0;left:87%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:.625em;font-weight:600}
+.idap .smark{position:absolute;top:0;left:71%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:.625em;font-weight:600}
 .idap .smark i{width:0;height:0;border-left:.5em solid transparent;border-right:.5em solid transparent;border-top:.6em solid #fff;margin-top:.15em}
 .idap .pane[data-pane=us].show .uread .tile{animation:fadeUp .35s both;animation-delay:calc(.2s + var(--i)*.15s)}
 .idap .pane[data-pane=us].show .uind .row{animation:fadeUp .35s both;animation-delay:calc(.5s + var(--i)*.1s)}
@@ -263,7 +266,7 @@ const CSS = `.idap-wrap{container-type:inline-size;width:100%;max-width:1024px;m
 .idap .reco{transform:translateY(40%)}
 .idap .tabs{gap:1em;overflow-x:auto;overflow-y:hidden;padding-bottom:1px}}`;
 
-const MARCADO = `<div class="idap" id="idap" role="img" aria-label="Inspección integral del equipo Motor en IDAP: termografía en alarma, vibraciones en precaución, ultrasonido en alarma, aceite en observación y análisis eléctrico en buen estado. Recomendación: programar cambio de rodamiento del lado de carga en la próxima ventana de producción.">
+const MARCADO = `<div class="idap" id="idap" role="img" aria-label="Inspección integral del equipo Motor en IDAP: termografía en alarma, vibraciones en precaución, ultrasonido en precaución, aceite en observación y análisis eléctrico en buen estado. Recomendación: programar cambio de rodamiento del lado de carga en la próxima ventana de producción.">
 
   <div class="toast" id="toast" aria-hidden="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"></path><path d="M3 21v-5h5"></path><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"></path><path d="M21 3v5h-5"></path></svg>
@@ -308,7 +311,7 @@ const MARCADO = `<div class="idap" id="idap" role="img" aria-label="Inspección 
         <span class="v"><span class="sk"></span><span class="n"><b data-count="2" data-dec="0">0</b> puntos medidos</span></span>
         <span class="s"><span class="sk"></span><span class="n"><b data-count="47" data-dec="0">0</b> dB</span></span>
       </div>
-      <div class="st"><span class="sk"></span><span class="badge r">Alarma</span></div>
+      <div class="st"><span class="sk"></span><span class="badge y">Precaución</span></div>
     </div>
     <div class="card" data-tab="oil" tabindex="0">
       <div class="lab">Aceite
@@ -475,29 +478,29 @@ const MARCADO = `<div class="idap" id="idap" role="img" aria-label="Inspección 
           </div>
         </div>
         <div class="blk uread">
-          <div class="tile on r" style="--i:0"><span class="k">PUNTO 1</span><span class="val">47<small>dB</small></span><div class="bar"><i style="width:100%"></i></div><span class="ref">Referencia 23 dB</span></div>
-          <div class="tile on r" style="--i:1"><span class="k">PUNTO 2</span><span class="val">47<small>dB</small></span><div class="bar"><i style="width:100%"></i></div><span class="ref">Referencia 23 dB</span></div>
+          <div class="tile on o" style="--i:0"><span class="k">PUNTO 1</span><span class="val">47<small>dB</small></span><div class="bar"><i style="width:100%;background:var(--or)"></i></div><span class="ref">Referencia 23 dB</span></div>
+          <div class="tile on o" style="--i:1"><span class="k">PUNTO 2</span><span class="val">47<small>dB</small></span><div class="bar"><i style="width:100%;background:var(--or)"></i></div><span class="ref">Referencia 23 dB</span></div>
         </div>
         <div class="blk uind">
           <h3>Indicadores principales</h3>
           <div class="rows">
-            <div class="row" style="--i:0"><span>Nivel máximo</span><b><span class="red">47.0 dB</span><span class="ref">Ref. ≤ 23 dB</span></b></div>
+            <div class="row" style="--i:0"><span>Nivel máximo</span><b><span style="color:var(--or)">47.0 dB</span><span class="ref">Ref. &lt; 23 dB</span></b></div>
             <div class="row" style="--i:1"><span>Línea base del componente</span><b>15 dB</b></div>
             <div class="row" style="--i:2"><span>Puntos medidos</span><b>2</b></div>
-            <div class="row" style="--i:3"><span>Estado</span><b><span class="red">Alarma</span><span class="badge r">Alarma</span></b></div>
+            <div class="row" style="--i:3"><span>Estado</span><b><span class="badge o">Precaución</span></b></div>
           </div>
         </div>
         <div class="blk umeter">
           <h3>Nivel</h3>
           <div class="meter">
-            <div class="mticks"><span style="bottom:68.6%">39</span><span style="bottom:45.7%">31</span><span style="bottom:22.9%">23</span><span style="bottom:0">15</span></div>
+            <div class="mticks"><span style="bottom:77.8%">50</span><span style="bottom:35.6%">31</span><span style="bottom:17.8%">23</span><span style="bottom:0">15</span></div>
             <div class="mbar"><i class="b g"></i><i class="b y"></i><i class="b o"></i><i class="b r"></i><div class="needle"><span>47 dB</span></div></div>
           </div>
         </div>
         <div class="blk usev">
           <h3>Criterios de severidad</h3>
           <div class="sev">
-            <div class="segs"><span>Bueno, 15 a 23</span><span>Observación, 24 a 31</span><span>Precaución, 32 a 39</span><span>Alarma, mayor a 39</span></div>
+            <div class="segs"><span>Bueno, 15 a 22</span><span>Observación, 23 a 30</span><span>Precaución, 31 a 49</span><span>Alarma, 50 o más</span></div>
             <div class="smark"><span>47 dB</span><i></i></div>
           </div>
         </div>

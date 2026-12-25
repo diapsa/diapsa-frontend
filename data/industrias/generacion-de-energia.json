@@ -20,7 +20,7 @@
   "hero": {
     "etiqueta": "Industria / Generación de energía",
     "titulo": "Tu central no se detiene. Su mantenimiento tampoco debería.",
-    "texto": "De la turbina a la subestación, pasando por bombas, torres de enfriamiento y el sistema de gas, combinamos rutas predictivas, monitoreo en línea e IDAP para ver las fallas meses antes de que saquen una unidad.",
+    "texto": "De la turbina a la subestación, pasando por bombas, torres de enfriamiento y el sistema de gas, combinamos rutas predictivas, monitoreo en línea e IDAP para ver las fallas antes de que saquen una unidad.",
     "foto": {
       "src": "/images/industrias/energia-hero.webp",
       "alt": "Central de ciclo combinado iluminada al anochecer, con sus chimeneas y la subestación"
@@ -264,7 +264,7 @@
       },
       {
         "titulo": "Cumplimiento",
-        "texto": "NOM-029, NOM-022 y Código de Red, con su evidencia.",
+        "texto": "Sustento técnico para NOM-029, NOM-022 y Código de Red.",
         "href": "/servicios/monitoreo-condicion/arco-electrico"
       }
     ]

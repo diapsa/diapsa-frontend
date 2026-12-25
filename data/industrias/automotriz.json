@@ -159,8 +159,8 @@
     {
       "id": "electrico",
       "nombre": "Tableros y subestación",
-      "titulo": "Evita el paro eléctrico y cumple la norma.",
-      "texto": "Centros de control de motores, variadores, transformadores y tableros de distribución. Un punto caliente saca una línea completa, y la NOM-029 y la NOM-022 piden evidencia del estado de la instalación eléctrica.",
+      "titulo": "Evita el paro eléctrico y ten tus registros al día.",
+      "texto": "Centros de control de motores, variadores, transformadores y tableros de distribución. Un punto caliente saca una línea completa. Además, la NOM-029 pide registros del mantenimiento y la NOM-022, donde aplica, medir las tierras.",
       "foto": {
         "src": "/images/servicios/termografia-infrarroja/campo-15.webp",
         "alt": "Analista de DIAPSA inspeccionando un tablero eléctrico con termografía"
@@ -268,7 +268,7 @@
       },
       {
         "titulo": "Cumplimiento",
-        "texto": "NOM-029, NOM-022 y Código de Red, con su evidencia.",
+        "texto": "Sustento técnico para NOM-029, NOM-022 y Código de Red.",
         "href": "/servicios/monitoreo-condicion/arco-electrico"
       }
     ]

@@ -18,7 +18,7 @@ const URL = "/servicios/deteccion-gas/guia-ppciem";
 const TITULO = "Qué exige la ASEA en el PPCIEM y cómo cumplirlo, trimestre por trimestre";
 const DESCRIPCION =
   "Guía del PPCIEM de la ASEA: quién debe tenerlo, qué pide punto por punto, cómo funciona el programa LDAR trimestral y qué evidencia revisa la ASEA.";
-const OG_IMAGE = "/images/og-images/og-images-gas.jpg";
+const OG_IMAGE = "/images/og-images/og-image-gas.jpg";
 
 export const metadata: Metadata = {
   title: "PPCIEM de la ASEA: qué exige y cómo cumplirlo",

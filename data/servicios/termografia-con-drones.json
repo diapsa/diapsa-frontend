@@ -29,7 +29,7 @@
   "seoDescription": "Termografía aérea con dron para parques solares, líneas eléctricas, subestaciones, techos y chimeneas. Análisis por termógrafos certificados. Cotiza.",
   "content": {
     "title": "Lo que está en altura también se calienta antes de fallar",
-    "subtitle": "Volamos la cámara térmica hasta donde no llega una persona sin andamio, grúa o libranza, y un termógrafo certificado te dice qué atender y con qué urgencia.",
+    "subtitle": "El dron lleva la cámara térmica hasta donde no llega una persona sin andamio, grúa o libranza, y un termógrafo certificado te dice qué atender y con qué urgencia.",
     "image": "/images/servicios/termografia-con-drones/dron-parque-solar.webp",
     "items": [
       {
@@ -38,7 +38,7 @@
         "content": "Parques solares y eólicos, líneas de transmisión y distribución, subestaciones, torres de enfriamiento, techos industriales, chimeneas, tanques y estructuras altas. Todo lo que es grande, está lejos o está en altura.",
         "foto": {
           "src": "/images/servicios/termografia-con-drones/dron-parque-solar.webp",
-          "alt": "Dron de inspección con cámara térmica sobrevolando un parque solar"
+          "alt": "Ilustración de un dron con cámara térmica sobre un parque solar"
         }
       },
       {
@@ -47,7 +47,7 @@
         "content": "Cubres en horas lo que a pie tomaría días, sin poner a nadie en altura y sin detener la operación. Cada hallazgo queda ubicado para que la cuadrilla llegue directo.",
         "foto": {
           "src": "/images/servicios/termografia-con-drones/termograma-paneles.webp",
-          "alt": "Imagen térmica aérea de paneles solares con celdas más calientes que el resto"
+          "alt": "Ilustración de un termograma aéreo de paneles solares con celdas más calientes que el resto"
         }
       },
       {
@@ -56,7 +56,7 @@
         "content": "El dron cubre lo grande y lo alto; lo que necesita detalle, como un tablero o un transformador de cerca, se completa con la ruta de termografía a pie en la misma visita.",
         "foto": {
           "src": "/images/servicios/termografia-con-drones/termograma-techo.webp",
-          "alt": "Imagen térmica aérea del techo de una nave industrial con zonas de humedad"
+          "alt": "Ilustración de un termograma aéreo del techo de una nave industrial con zonas de humedad"
         }
       },
       {
@@ -74,7 +74,7 @@
   },
   "fotoPuntos": {
     "src": "/images/servicios/termografia-con-drones/dron-linea.webp",
-    "alt": "Dron de inspección junto a los aisladores de una torre de transmisión"
+    "alt": "Ilustración de un dron junto a los aisladores de una torre de transmisión"
   },
   "diagramas": [
     "flujo-servicio"
@@ -113,9 +113,9 @@
       "Acción recomendada y con qué urgencia"
     ],
     "muestra": {
-      "titulo": "Informe de termografía aérea",
+      "titulo": "Termografía aérea · ejemplo",
       "equipo": "Parque solar · Bloque B, fila 7",
-      "subtitulo": "Vuelo con irradiancia estable · planta generando · ejemplo con datos ilustrativos",
+      "subtitulo": "Ejemplo con datos ilustrativos · vuelo con irradiancia estable · planta generando",
       "estado": {
         "texto": "Severidad alta",
         "color": "#dc2626",
@@ -125,8 +125,9 @@
         "titulo": "Imagen térmica y foto visual",
         "termica": "/images/servicios/termografia-con-drones/termograma-paneles.webp",
         "visual": "/images/servicios/termografia-con-drones/paneles-visual.webp",
-        "altTermica": "Termograma aéreo de filas de paneles con una franja caliente en un módulo",
-        "altVisual": "Foto aérea de las mismas filas de paneles",
+        "altTermica": "Ilustración de un termograma aéreo con una franja caliente en un módulo solar",
+        "altVisual": "Ilustración de las mismas filas de paneles vistas desde el aire",
+        "rotulo": "Imagen ilustrativa",
         "punto": 0
       },
       "lecturas": {
@@ -308,31 +309,38 @@
     "fotos": [
       {
         "src": "/images/servicios/termografia-con-drones/dron-parque-solar.webp",
-        "alt": "Dron con cámara térmica sobre un parque solar."
+        "alt": "Ilustración de un dron con cámara térmica sobre un parque solar.",
+        "rotulo": "Imagen ilustrativa"
       },
       {
         "src": "/images/servicios/termografia-con-drones/dron-linea.webp",
-        "alt": "Dron junto a una torre de transmisión."
+        "alt": "Ilustración de un dron junto a una torre de transmisión.",
+        "rotulo": "Imagen ilustrativa"
       },
       {
         "src": "/images/servicios/termografia-con-drones/termograma-paneles.webp",
-        "alt": "Termograma aéreo de paneles solares."
+        "alt": "Ilustración de un termograma aéreo de paneles solares.",
+        "rotulo": "Imagen ilustrativa"
       },
       {
         "src": "/images/servicios/termografia-con-drones/termograma-torre.webp",
-        "alt": "Termograma aéreo de una torre de alta tensión con la grapa de una fase caliente."
+        "alt": "Ilustración de un termograma aéreo de una torre de alta tensión con la grapa de una fase caliente.",
+        "rotulo": "Imagen ilustrativa"
       },
       {
         "src": "/images/servicios/termografia-con-drones/dron-distribucion.webp",
-        "alt": "Dron con cámara térmica junto a un poste de una línea de distribución con su transformador."
+        "alt": "Ilustración de un dron con cámara térmica junto a un poste de distribución con su transformador.",
+        "rotulo": "Imagen ilustrativa"
       },
       {
         "src": "/images/servicios/termografia-con-drones/dron-parque-eolico.webp",
-        "alt": "Dron con cámara térmica junto a la góndola de un aerogenerador."
+        "alt": "Ilustración de un dron con cámara térmica junto a la góndola de un aerogenerador.",
+        "rotulo": "Imagen ilustrativa"
       },
       {
         "src": "/images/servicios/termografia-con-drones/termograma-torre-enfriamiento.webp",
-        "alt": "Termograma aéreo de una torre de enfriamiento con una celda de distribución irregular."
+        "alt": "Ilustración de un termograma aéreo de una torre de enfriamiento con una celda de distribución irregular.",
+        "rotulo": "Imagen ilustrativa"
       }
     ],
     "idap": {
@@ -343,14 +351,14 @@
         "Ubicación y severidad",
         "Historial de cada inspección"
       ],
-      "video": "/videos/idap/idap-equipo",
+      "video": "/videos/idap/idap-equipo-v2",
       "descripcionVideo": "Ficha de un equipo en IDAP: gemelo digital, estado por componente y diagnóstico por disciplina",
       "enlace": "/servicios/idap"
     },
     "reporteLinea": {
       "etiqueta": "Líneas de alta tensión",
       "titulo": "Así se ve el informe de una línea de transmisión, kilómetro por kilómetro",
-      "texto": "Volamos la línea en carga, torre por torre, y cada hallazgo queda en su kilómetro y en su torre, con su termograma, su severidad y qué hacer, para que la cuadrilla llegue directo al punto y aproveche cada libranza.",
+      "texto": "La línea se inspecciona en carga, torre por torre, y cada hallazgo queda en su kilómetro y en su torre, con su termograma, su severidad y qué hacer, para que la cuadrilla llegue directo al punto y aproveche cada libranza.",
       "puntos": [
         "Trazo de la línea con cada hallazgo",
         "Kilómetro y número de torre",
@@ -371,13 +379,14 @@
       "lugar": "flujo",
       "etiqueta": "Cómo trabajamos",
       "titulo": "Del dato a la decisión",
+      "texto": "Video de ejemplo con datos e imágenes ilustrativos.",
       "fondo": "blanco",
       "bloques": [
         {
           "titulo": "Del vuelo al informe",
-          "texto": "Planeamos la ruta contigo, volamos con la cámara térmica, un termógrafo certificado descarta reflejos y sombras, y cada falla queda ubicada por bloque y fila. En el siguiente vuelo revisamos que se haya corregido.",
-          "video": "/videos/termografia-con-drones/dron-proceso",
-          "descripcion": "Los cinco pasos de una inspección termográfica con dron en un parque solar: plan de vuelo, vuelo térmico, análisis, diagnóstico ubicado y seguimiento",
+          "texto": "La ruta se planea contigo, el dron recorre el sitio con la cámara térmica, un termógrafo certificado descarta reflejos y sombras, y cada falla queda ubicada por bloque y fila. En el siguiente vuelo se revisa que se haya corregido.",
+          "video": "/videos/termografia-con-drones/dron-proceso-v2",
+          "descripcion": "Ejemplo con datos ilustrativos de los cinco pasos de una inspección termográfica con dron en un parque solar: plan de vuelo, vuelo térmico, análisis, diagnóstico ubicado y seguimiento",
           "pasos": [
             "Plan de vuelo con las reglas del sitio",
             "Vuelo térmico en operación",

@@ -21,6 +21,17 @@ export default function JsonLd({ data }: JsonLdProps) {
 // Los mismos países que enseña el mapa de la portada.
 const PAISES = ["México", ...presencia.internacional].map((name) => ({ "@type": "Country", name }));
 
+// El mismo domicilio del encabezado, el pie y el aviso de privacidad. Sin
+// coordenadas: las que había apuntaban a la Ciudad de México.
+const DOMICILIO = {
+  "@type": "PostalAddress",
+  streetAddress: "C. Alfalfa 128, Las Praderas",
+  addressLocality: "Saltillo",
+  addressRegion: "Coahuila",
+  postalCode: "25295",
+  addressCountry: "MX",
+};
+
 // Esquemas predefinidos para reutilizar
 
 export const organizationSchema = {
@@ -34,10 +45,7 @@ export const organizationSchema = {
     "Empresa líder en mantenimiento predictivo industrial, monitoreo de condición y servicios de mantenimiento para México y Latinoamérica.",
   foundingDate: "2002",
   areaServed: PAISES,
-  address: {
-    "@type": "PostalAddress",
-    addressCountry: "MX",
-  },
+  address: DOMICILIO,
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer service",
@@ -46,9 +54,8 @@ export const organizationSchema = {
     availableLanguage: ["Spanish"],
   },
   sameAs: [
-    "https://www.facebook.com/grupodiapsa",
+    "https://www.facebook.com/diapsa/",
     "https://www.linkedin.com/company/grupodiapsa",
-    "https://www.youtube.com/@grupodiapsa",
   ],
   knowsAbout: [
     "Mantenimiento Predictivo",
@@ -73,15 +80,7 @@ export const localBusinessSchema = {
   description:
     "Servicios de mantenimiento predictivo industrial, monitoreo de condición, termografía, vibraciones, ultrasonido y estudios eléctricos para México y Latinoamérica.",
   priceRange: "$$",
-  address: {
-    "@type": "PostalAddress",
-    addressCountry: "MX",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: 19.4326,
-    longitude: -99.1332,
-  },
+  address: DOMICILIO,
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],

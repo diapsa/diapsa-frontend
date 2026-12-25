@@ -76,7 +76,7 @@ export default function ReporteLinea() {
           <p className="text-[10px] font-bold uppercase tracking-widest text-secondary">Informe de termografía aérea</p>
           <p className="text-sm font-extrabold">Línea de transmisión de alta tensión · {KM} km · {TORRES} torres</p>
         </div>
-        <p className="text-[11px] text-white/70">Vuelo con la línea en carga</p>
+        <p className="text-xs font-semibold text-white">Ejemplo con datos ilustrativos</p>
       </div>
 
       <div className="p-4">
@@ -86,7 +86,8 @@ export default function ReporteLinea() {
 
       <div className="grid grid-cols-1 gap-4 px-4 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg">
-          <Image src="/images/servicios/termografia-con-drones/termograma-torre.webp" alt="Termograma aéreo de una torre de alta tensión con la grapa de una fase caliente" fill sizes="(max-width: 640px) 100vw, 260px" className="object-cover" />
+          <Image src="/images/servicios/termografia-con-drones/termograma-torre.webp" alt="Ilustración de un termograma aéreo de una torre de alta tensión con la grapa de una fase caliente" fill sizes="(max-width: 640px) 100vw, 260px" className="object-cover" />
+          <span className="absolute left-2 top-2 rounded bg-black/60 px-2 py-0.5 text-[11px] font-semibold text-white">Imagen ilustrativa</span>
           <span className="absolute bottom-2 left-2 rounded bg-black/60 px-2 py-0.5 text-[10px] font-bold text-white">Km 18.4 · torre 43</span>
         </div>
         <ul className="grid grid-cols-3 content-start gap-2">
@@ -115,7 +116,6 @@ export default function ReporteLinea() {
             </li>
           ))}
         </ul>
-        <p className="mt-2 text-[10px] text-tertiary">Ejemplo con datos ilustrativos.</p>
       </div>
     </div>
   );

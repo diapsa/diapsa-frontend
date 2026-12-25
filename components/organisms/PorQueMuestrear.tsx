@@ -131,7 +131,7 @@ export default function PorQueMuestrear({ porQue }: Props) {
                 {p.siSaleMal && (
                 <p className="mt-2 text-justify text-sm leading-relaxed text-primary">
                   <span className="mr-2 text-[11px] font-bold uppercase tracking-wider text-secondary">
-                    Si sale mal
+                    {porQue.rotuloSiSaleMal ?? "Si sale mal"}
                   </span>
                   {p.siSaleMal}
                 </p>

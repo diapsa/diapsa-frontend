@@ -23,7 +23,7 @@ const FOTOS: Record<string, string> = {
   "termografia-infrarroja": "/images/servicios/termografia-infrarroja/termograma-subestacion.jpg",
   // Faltaba, y la tarjeta salía en blanco en la portada (2026-12-18).
   "termografia-con-drones": "/images/servicios/termografia-con-drones/dron-parque-solar.webp",
-  "calidad-de-energia": "/images/servicios/estudios-electricos/campo-analista-tablero.webp",
+  "calidad-de-energia": "/images/servicios/estudios-electricos/campo-transformador-seco.webp",
   "diagnostico-de-maquinaria": "/images/servicios/medicion-bomba-planta.webp",
   "analisis-de-ultrasonido": "/images/servicios/analisis-de-ultrasonido/acustica-en-planta.webp",
   "analisis-de-aceite": "/images/servicios/analisis-de-aceite/muestreo-motor-azul.webp",
@@ -40,15 +40,23 @@ const FOTOS: Record<string, string> = {
   "diagnostico-situacional": "/images/diagnostico-situacional/levantamiento-campo-tarjeta.webp",
 };
 
+// Tarjetas cuya imagen es generada, no una foto nuestra: llevan su propio alt
+// y el rótulo "Imagen ilustrativa".
+const ILUSTRADAS: Record<string, string> = {
+  "termografia-con-drones": "Ilustración de un dron con cámara térmica sobre un parque solar",
+};
+
 const slugDe = (href: string) => href.split("/").filter(Boolean).pop() ?? href;
 
 function tarjeta(e: EntradaMenu): TarjetaBloque {
   const foto = FOTOS[slugDe(e.href)];
+  const ilustracion = ILUSTRADAS[slugDe(e.href)];
   return {
     titulo: e.label,
     texto: e.descripcion,
     href: e.href,
-    imagen: foto ? { src: foto, alt: `${e.label}: trabajo de DIAPSA en campo` } : undefined,
+    imagen: foto ? { src: foto, alt: ilustracion ?? `${e.label}: trabajo de DIAPSA en campo` } : undefined,
+    rotulo: ilustracion ? "Imagen ilustrativa" : undefined,
   };
 }
 
@@ -60,8 +68,8 @@ const porSlug = (slug: string) => hijosCondicion.find((s) => slugDe(s.href) === 
 const INFO: Record<string, { descripcion: string; puntos: string[] }> = {
   condicion: {
     descripcion:
-      "Rutas periódicas en las que nuestros analistas miden tus equipos con ellos en operación. Nueve técnicas para maquinaria rotativa y sistemas eléctricos, y cada hallazgo llega con su severidad y la recomendación de qué hacer.",
-    puntos: ["Sin detener la producción", "Informe por ruta e historial en IDAP", "Analistas certificados Categoría 3"],
+      `Rutas periódicas en las que nuestros analistas miden tus equipos con ellos en operación. Son ${hijosCondicion.length} servicios para maquinaria rotativa y sistemas eléctricos, y cada hallazgo llega con su severidad y la recomendación de qué hacer.`,
+    puntos: ["Medición sin detener la producción", "Informe por ruta e historial en IDAP", "Analistas certificados Categoría 3"],
   },
   continuo: {
     descripcion:
@@ -124,9 +132,12 @@ export const APARTADOS_CONDICION: ApartadoBloque[] = [
     id: "electricos",
     nombre: "Sistemas eléctricos",
     icono: "electricos",
-    tarjetas: ["termografia-infrarroja", "calidad-de-energia", "tierras-fisicas", "arco-electrico"].map((s) => tarjeta(porSlug(s))),
+    tarjetas: ["termografia-infrarroja", "termografia-con-drones", "calidad-de-energia", "tierras-fisicas", "arco-electrico"].map((s) => tarjeta(porSlug(s))),
   },
 ];
+
+/** Cuántos servicios hay en los dos frentes: se cuenta, no se escribe a mano. */
+export const TOTAL_CONDICION = APARTADOS_CONDICION.reduce((n, a) => n + a.tarjetas.length, 0);
 
 /** El bloque de servicios de la portada. */
 export const APARTADOS_SERVICIOS: ApartadoBloque[] = [

@@ -94,7 +94,7 @@ export default function EscenaCalidad({ foto, pie }: Props) {
           className="esccal overflow-hidden rounded-md shadow-xl ring-1 ring-black/10"
           style={{ width: "100%", aspectRatio: montada ? undefined : "4 / 3", background: "linear-gradient(180deg, #fbfcfd 0%, #eef1f4 100%)" }}
           role="img"
-          aria-label="Un analizador de calidad de energía se conecta al tablero general sin detener la planta, registra una semana, encuentra armónicos por variadores sin filtro y un factor de potencia bajo, y con el filtro y el banco de capacitores desintonizado la energía queda dentro de norma."
+          aria-label="Un analizador de calidad de energía se conecta al tablero general sin detener la planta, registra una semana, encuentra armónicos por variadores sin filtro y un factor de potencia bajo, y con el filtro y el banco de capacitores desintonizado baja la distorsión y sube el factor de potencia."
         />
       </div>
       {pie && <figcaption className="mt-3 text-justify text-xs leading-relaxed text-tertiary/80">{pie}</figcaption>}

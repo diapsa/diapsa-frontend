@@ -101,7 +101,7 @@
     "muestra": {
       "titulo": "Informe de vibraciones",
       "equipo": "Motor-bomba de agua de enfriamiento B",
-      "subtitulo": "Ruta mensual · 28/09/2026 · analista Categoría III",
+      "subtitulo": "Ejemplo con datos ilustrativos",
       "estado": {
         "texto": "Precaución",
         "color": "#ca8a04",
@@ -237,7 +237,7 @@
       "alt": "Analista de DIAPSA con el colector de vibraciones en mano, leyendo el espectro en campo."
     },
     {
-      "src": "/images/gallery/campo/vibracion-motor-bomba-azul.webp",
+      "src": "/images/gallery/campo/vibracion-motor-bomba-ruta.webp",
       "alt": "Medición en el motor de una bomba de proceso, con el equipo en operación."
     },
     {
@@ -402,7 +402,7 @@
       {
         "icono": "paro",
         "titulo": "Menos paros no programados",
-        "texto": "La falla se detecta semanas antes de que detenga la línea."
+        "texto": "La falla se detecta cuando empieza, antes de que detenga la línea."
       },
       {
         "icono": "engrane",
@@ -437,7 +437,7 @@
         "alt": "Analista de DIAPSA con el colector de vibraciones en mano, leyendo el espectro en campo."
       },
       {
-        "src": "/images/gallery/campo/vibracion-motor-bomba-azul.webp",
+        "src": "/images/gallery/campo/vibracion-motor-bomba-ruta.webp",
         "alt": "Medición en el motor de una bomba de proceso, con el equipo en operación."
       },
       {
@@ -465,7 +465,7 @@
         "Nivel contra el rango ISO que le corresponde",
         "Historial y tendencias de cada equipo"
       ],
-      "video": "/videos/idap/idap-equipo",
+      "video": "/videos/idap/idap-equipo-v2",
       "descripcionVideo": "Ficha de un equipo en IDAP: gemelo digital, estado por componente y diagnóstico por disciplina",
       "enlace": "/servicios/idap"
     }
@@ -480,8 +480,8 @@
         {
           "titulo": "De la medición a la recomendación",
           "texto": "Medimos cada rodamiento con el equipo en operación, el analista lee el espectro y compara el nivel con la ISO. Luego volvemos a medir hasta que el equipo regresa a su zona sana.",
-          "video": "/videos/vibraciones/vib-proceso",
-          "descripcion": "Los cinco pasos del análisis de vibraciones: medición, espectro, diagnóstico con la ISO 10816-3, recomendación y seguimiento",
+          "video": "/videos/vibraciones/vib-proceso-v2",
+          "descripcion": "Ejemplo con datos ilustrativos de los cinco pasos del análisis de vibraciones: medición, espectro, diagnóstico con la ISO 10816-3, recomendación y seguimiento",
           "pasos": [
             "Medición en campo, punto por punto",
             "Espectro y forma de onda",
@@ -502,20 +502,20 @@
         {
           "titulo": "Desbalance: un pico a 1X",
           "texto": "La vibración domina a la velocidad de giro y es mayor en radial. Se corrige con balanceo en sitio.",
-          "video": "/videos/vibraciones/vib-desbalance",
-          "descripcion": "Espectro con un pico dominante a 1X en un motor-bomba con desbalance"
+          "video": "/videos/vibraciones/vib-desbalance-v2",
+          "descripcion": "Ejemplo con datos ilustrativos: espectro con un pico dominante a 1X en un motor-bomba con desbalance"
         },
         {
           "titulo": "Desalineación: 1X y 2X en axial",
           "texto": "Picos a 1X y 2X con la vibración axial alta junto al acoplamiento. Se corrige con alineación láser.",
-          "video": "/videos/vibraciones/vib-desalineacion",
-          "descripcion": "Espectro con picos a 1X y 2X en un motor-bomba desalineado"
+          "video": "/videos/vibraciones/vib-desalineacion-v2",
+          "descripcion": "Ejemplo con datos ilustrativos: espectro con picos a 1X y 2X en un motor-bomba desalineado"
         },
         {
           "titulo": "Rodamientos: picos que no siguen al giro",
-          "texto": "La frecuencia de falla del rodamiento y sus armónicos aparecen semanas antes de que se caliente o haga ruido.",
-          "video": "/videos/vibraciones/vib-rodamientos",
-          "descripcion": "Espectro con la frecuencia de falla de pista externa y sus armónicos en un motor"
+          "texto": "La frecuencia de falla del rodamiento y sus armónicos aparecen antes de que se caliente o haga ruido.",
+          "video": "/videos/vibraciones/vib-rodamientos-v2",
+          "descripcion": "Ejemplo con datos ilustrativos: espectro con la frecuencia de falla de pista externa y sus armónicos en un motor"
         }
       ],
       "listas": [

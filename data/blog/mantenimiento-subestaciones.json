@@ -34,10 +34,10 @@
     ["h3", "Gases en el aceite"],
     ["p", "Una muestra del aceite del transformador, tomada con el equipo en servicio, dice si hay una falla interna. En los transformadores críticos se puede medir en línea, cada hora."],
     ["h3", "Tierras físicas"],
-    ["p", "La red de tierras y los pararrayos se miden para asegurar que protegen al personal y al equipo, como pide la NOM-022-STPS-2015."],
+    ["p", "La red de tierras y los pararrayos se miden para asegurar que protegen al personal y al equipo, como pide la NOM-022-STPS-2015 donde aplica."],
 
     ["h2", "Qué pide la norma"],
-    ["p", "La NOM-029-STPS-2011 pide un programa de mantenimiento de las instalaciones eléctricas, procedimientos de seguridad y la identificación del riesgo de arco eléctrico. La NOM-022-STPS-2015 pide medir y registrar las tierras físicas y los pararrayos. Y la NFPA 70B, desde su edición 2023, pide un programa de mantenimiento eléctrico documentado, con inspecciones y pruebas según la condición de cada equipo. En los tres casos, lo que se revisa debe quedar registrado."],
+    ["p", "La NOM-029-STPS-2011 pide un plan de trabajo con los riesgos de cada actividad de mantenimiento, procedimientos de seguridad y registros de los resultados. La NOM-022-STPS-2015, donde aplica, pide medir y registrar las tierras físicas y los pararrayos. Y la NFPA 70B, desde su edición 2023, pide un programa de mantenimiento eléctrico documentado, con inspecciones y pruebas según la condición de cada equipo. En los tres casos, lo que se hace debe quedar registrado."],
 
     ["h2", "Cómo priorizar"],
     ["numerada", [

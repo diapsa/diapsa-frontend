@@ -7,14 +7,14 @@ import LoQueRecibes from "@/components/organisms/LoQueRecibes";
 import DescargaRecurso from "@/components/organisms/DescargaRecurso";
 import { leadMagnetsDe } from "@/lib/lead-magnets";
 import galeria from "@/data/monitoreo-condicion-galeria.json";
-import { APARTADOS_CONDICION } from "@/lib/bloques-inicio";
+import { APARTADOS_CONDICION, TOTAL_CONDICION } from "@/lib/bloques-inicio";
 
 /**
  * PaginaMonitoreo
  * El cuerpo de /servicios/monitoreo-condicion.
  *
  * Por qué este orden: primero el problema en cuatro tarjetas cortas, para
- * que el visitante se reconozca, e inmediatamente los nueve servicios que lo
+ * que el visitante se reconozca, e inmediatamente los servicios que lo
  * resuelven, en un carrusel de tarjetas con foto con dos apartados que un
  * jefe de mantenimiento reconoce: lo mecánico y lo eléctrico. Antes había que bajar tres secciones
  * (la filosofía, la analogía médica) para encontrarlos. Después vienen las
@@ -159,7 +159,7 @@ export default function PaginaMonitoreo() {
         <div className="mx-auto max-w-7xl px-6">
           <CarruselBloque
             etiqueta="Nuestros servicios"
-            titulo={<>NUEVE SERVICIOS, <span className="text-secondary">DOS FRENTES</span></>}
+            titulo={<>{TOTAL_CONDICION} SERVICIOS, <span className="text-secondary">DOS FRENTES</span></>}
             texto="Medimos la condición de tus equipos con ellos en operación y te decimos qué intervenir, cuándo y por qué. Elige por el tipo de equipo que te preocupa."
             apartados={APARTADOS_CONDICION}
             fondo="/images/servicios/diagnostico-integral/campo-bombas-vista-superior.webp"

@@ -55,7 +55,7 @@
       "id": "rotativos",
       "nombre": "Bombas y compresores de proceso",
       "titulo": "Vigila los equipos sin respaldo.",
-      "texto": "Bombas de carga, compresores de gas de proceso, sopladores y turbinas de accionamiento. Muchos no tienen equipo de relevo, así que su falla es un paro de planta. La vibración, el aceite y la alineación cuentan su estado con semanas de anticipación.",
+      "texto": "Bombas de carga, compresores de gas de proceso, sopladores y turbinas de accionamiento. Muchos no tienen equipo de relevo, así que su falla es un paro de planta. La vibración, el aceite y la alineación cuentan su estado con tiempo para planear.",
       "foto": {
         "src": "/images/servicios/analisis-de-ultrasonido/campo-bomba-alimentacion.webp",
         "alt": "Analista de DIAPSA midiendo una bomba de alimentación"
@@ -264,7 +264,7 @@
       },
       {
         "titulo": "Cumplimiento",
-        "texto": "NOM-029, NOM-022 y Código de Red, con su evidencia.",
+        "texto": "Sustento técnico para NOM-029, NOM-022 y Código de Red.",
         "href": "/servicios/monitoreo-condicion/arco-electrico"
       }
     ]

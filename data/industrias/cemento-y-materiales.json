@@ -20,7 +20,7 @@
   "hero": {
     "etiqueta": "Industria / Cemento y materiales",
     "titulo": "Molinos, hornos y trituradoras. Nada aquí se detiene barato.",
-    "texto": "Los equipos de una cementera son grandes, pesados y trabajan con polvo y carga de impacto. Combinamos rutas predictivas, análisis de aceite, monitoreo en línea e IDAP para que la falla del reductor o del rodamiento se encuentre con semanas de anticipación.",
+    "texto": "Los equipos de una cementera son grandes, pesados y trabajan con polvo y carga de impacto. Combinamos rutas predictivas, análisis de aceite, monitoreo en línea e IDAP para que la falla del reductor o del rodamiento se encuentre a tiempo para planear.",
     "foto": {
       "src": "/images/industrias/cemento-y-materiales-hero.webp",
       "alt": "Planta de cemento con torre de precalentamiento, horno rotatorio y silos"
@@ -160,7 +160,7 @@
       "id": "electrico",
       "nombre": "Subestación y centros de control",
       "titulo": "Mantén la energía de la planta en orden.",
-      "texto": "Transformadores, celdas de media tensión, centros de control de motores y variadores de gran potencia. Un punto caliente o una descarga saca la planta completa, y la NOM-029, la NOM-022 y el Código de Red piden evidencia.",
+      "texto": "Transformadores, celdas de media tensión, centros de control de motores y variadores de gran potencia. Un punto caliente o una descarga saca la planta completa. Además, la NOM-029 pide registros del mantenimiento; la NOM-022, donde aplica, medir las tierras, y el Código de Red, factor de potencia y armónicos dentro de límites.",
       "foto": {
         "src": "/images/servicios/termografia-infrarroja/campo-65.webp",
         "alt": "Analista de DIAPSA inspeccionando un tablero eléctrico con termografía"
@@ -268,7 +268,7 @@
       },
       {
         "titulo": "Cumplimiento",
-        "texto": "NOM-029, NOM-022 y Código de Red, con su evidencia.",
+        "texto": "Sustento técnico para NOM-029, NOM-022 y Código de Red.",
         "href": "/servicios/monitoreo-condicion/arco-electrico"
       }
     ]

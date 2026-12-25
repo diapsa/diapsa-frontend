@@ -260,7 +260,7 @@
       },
       {
         "titulo": "Cumplimiento",
-        "texto": "NOM-029, NOM-022 y Código de Red, con su evidencia.",
+        "texto": "Sustento técnico para NOM-029, NOM-022 y Código de Red.",
         "href": "/servicios/monitoreo-condicion/arco-electrico"
       }
     ]
@@ -273,7 +273,7 @@
   "faq": [
     {
       "question": "¿Por qué un centro de datos necesita mantenimiento predictivo?",
-      "answer": "Porque opera con una disponibilidad de 99.9 % o más, que deja menos de nueve horas de caída en todo el año. Con ese margen no se puede esperar a que un equipo falle: hay que ver la falla en la cadena de energía y enfriamiento semanas antes y corregirla en una ventana planeada."
+      "answer": "Porque opera con una disponibilidad de 99.9 % o más, que deja menos de nueve horas de caída en todo el año. Con ese margen no se puede esperar a que un equipo falle: hay que ver la falla en la cadena de energía y enfriamiento antes de que tire la carga y corregirla en una ventana planeada."
     },
     {
       "question": "¿Las inspecciones afectan la operación?",

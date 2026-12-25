@@ -55,6 +55,6 @@
     ["h3", "¿El ruido de la planta no tapa las fugas?"],
     ["p", "El ruido de la planta está casi todo en frecuencias que sí oímos. El detector trabaja en ultrasonido y deja ese ruido fuera, por eso encuentra fugas que a oído serían imposibles."],
 
-    ["nota", "¿Quieres saber cuánto aire se te está escapando? Recorremos tu red con ultrasonido y te entregamos cada fuga ubicada, con su nivel y su costo aproximado, para que las repares en orden. Conoce nuestro [análisis de ultrasonido](/servicios/monitoreo-condicion/analisis-de-ultrasonido)."]
+    ["nota", "¿Quieres saber cuánto aire se te está escapando? Recorremos tu red con ultrasonido y te entregamos cada fuga ubicada y ordenada por tamaño, para que las repares en orden. Conoce nuestro [análisis de ultrasonido](/servicios/monitoreo-condicion/analisis-de-ultrasonido)."]
   ]
 }

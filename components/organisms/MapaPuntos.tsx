@@ -11,8 +11,7 @@ import type { ServiceMapaPuntos } from "@/types/servicio";
  * muestras. Tierras no tiene una imagen que impresione: es un número por
  * punto contra un límite. Lo que sí impresiona es ver la planta completa de
  * un golpe, con sus zonas y sus veinticinco puntos, y encontrar el rojo en
- * dos segundos. Eso es lo que el jefe de mantenimiento quiere del reporte y
- * lo que la STPS pregunta primero.
+ * dos segundos. Eso es lo que el jefe de mantenimiento quiere del reporte.
  *
  * Por qué un plano y no una rejilla. La primera versión eran veinticinco
  * cuadros en fila. Se leía como una tabla de colores, no como una planta.
@@ -63,6 +62,11 @@ export default function MapaPuntos({ mapa, paso }: Props) {
         </div>
 
         <div className="rounded-sm bg-gray-50 p-5 ring-1 ring-black/5 lg:p-8">
+          {mapa.aviso && (
+            <p className="mb-5 inline-block rounded-full bg-white px-3 py-1 text-xs font-bold text-primary ring-1 ring-primary/20">
+              {mapa.aviso}
+            </p>
+          )}
           {/* Las cifras que resumen la ruta, derivadas de los puntos */}
           <div className="flex flex-wrap items-baseline gap-x-8 gap-y-3">
             <p>

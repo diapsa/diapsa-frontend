@@ -20,7 +20,7 @@ type Modo = "sin" | "con";
 type Limpieza = (() => void) & { modo?: (m: Modo) => void };
 
 const ETIQUETAS: Record<Modo, string> = {
-  sin: "Planta sin predictivo: un motor empieza a fallar sin que nadie lo vea, la línea se para y llega el correctivo de emergencia. Con predictivo, la misma falla se detecta semanas antes.",
+  sin: "Planta sin predictivo: un motor empieza a fallar sin que nadie lo vea, la línea se para y llega el correctivo de emergencia. Con predictivo, la misma falla se detecta antes del paro.",
   con: "Planta con cientos de activos: dos técnicos no terminan la ruta, SAP, SCADA, el CMMS y Excel acumulan datos sin decisión y un equipo se pone en rojo sin que nadie lo note. El analista de DIAPSA recorre toda la ruta y deja tres hallazgos priorizados en IDAP.",
 };
 

@@ -22,13 +22,13 @@
   ],
   "header": {
     "title": "Estudios de Arco Eléctrico",
-    "subtitle": "Estudio de arco eléctrico conforme a NOM-029-STPS-2011: cumple con la STPS, evita multas y acredita tus auditorías",
+    "subtitle": "Energía incidente, fronteras y EPP de cada tablero, con su etiqueta: el sustento técnico para la NOM-029-STPS-2011",
     "backgroundImage": "/images/fondo-hero.webp"
   },
-  "seoDescription": "Estudio de arco eléctrico con IEEE 1584 para cumplir la NOM-029-STPS: energía incidente, EPP y etiqueta por tablero. Evita multas de la STPS.",
+  "seoDescription": "Estudio de arco eléctrico con IEEE 1584 y NFPA 70E: energía incidente, fronteras, EPP y etiqueta por tablero. Sustento técnico para la NOM-029-STPS.",
   "content": {
-    "title": "Cumplir con la norma, y saber con qué se abre cada tablero",
-    "subtitle": "La razón principal es el cumplimiento normativo: la NOM-029-STPS-2011 pide un análisis de riesgo y el equipo de protección adecuado antes de trabajar con equipo energizado. El estudio es lo que evita multas en una inspección de la STPS y lo que acredita auditorías de aseguradoras, corporativos y clientes. Y además le dice a cada persona cuánta energía liberaría un arco en cada tablero y con qué ropa puede abrirlo.",
+    "title": "Saber con qué se abre cada tablero, y poder demostrarlo",
+    "subtitle": "La NOM-029-STPS-2011 pide determinar los riesgos y dar el equipo de protección adecuado para el mantenimiento eléctrico, pero no dice cómo calcular un arco. El estudio lo calcula: cuánta energía liberaría en cada tablero, desde qué distancia hay que protegerse y con qué ropa. Te da el sustento técnico; los procedimientos y la capacitación los completa tu centro de trabajo.",
     "image": "/images/servicios/analisis-de-aceite/dga-gabinete.webp",
     "items": [
       {
@@ -37,31 +37,31 @@
         "content": "Interruptores principales, tableros de distribución, centros de control de motores, subestaciones y transformadores: todo punto donde alguien opera, mide o da mantenimiento con el equipo energizado. Aplica en baja y media tensión, y es el complemento del estudio de cortocircuito y coordinación de protecciones.",
         "foto": {
           "src": "/images/servicios/subestacion-inspeccion.webp",
-          "alt": "Subestación eléctrica industrial durante una inspección"
+          "alt": "Inspección termográfica en una subestación eléctrica"
         }
       },
       {
         "id": "beneficios",
         "title": "Qué ganas",
-        "content": "Saber en qué tableros el riesgo es bajo y en cuáles no. En una planta de 18 barras, 16 salieron en categoría 1 y solo 2, el interruptor principal y el secundario del transformador principal, en categoría 2 con casi 6 cal/cm². Sin el estudio, o todos trabajan con el traje pesado o nadie lo trae donde sí hace falta. Con él, cada tablero lleva su etiqueta.",
+        "content": "Saber en qué tableros el riesgo es bajo y en cuáles no. En un ejemplo de 18 tableros, 16 quedan por debajo de 1.2 cal/cm² y solo 2, el interruptor principal y el secundario del transformador principal, llegan a casi 6 cal/cm². Sin el estudio, o todos trabajan con el traje pesado o nadie lo trae donde sí hace falta. Con él, cada tablero lleva su etiqueta.",
         "foto": {
           "src": "/images/servicios/analisis-de-aceite/dga-gabinete.webp",
-          "alt": "Analista con traje contra arco eléctrico frente a un gabinete energizado"
+          "alt": "Analista con traje contra arco eléctrico frente al gabinete de un transformador"
         }
       },
       {
         "id": "como",
         "title": "Cómo lo hacemos",
-        "content": "Levantamiento en campo del diagrama unifilar, los datos de placa y los ajustes de cada protección. Modelado del sistema en software de análisis de redes (SKM PowerTools) y simulación de fallas en cada barra para obtener la corriente de cortocircuito y la energía incidente. Con eso, la categoría de EPP y las fronteras según NFPA 70E, y una etiqueta por tablero.",
+        "content": "Levantamiento en campo del diagrama unifilar, los datos de placa y los ajustes de cada protección. Modelado del sistema en software de análisis de redes (SKM PowerTools) y simulación de fallas en cada barra para obtener la corriente de cortocircuito y la energía incidente. Con eso, las fronteras y el EPP en cal/cm² según NFPA 70E, y una etiqueta por tablero.",
         "foto": {
-          "src": "/images/servicios/tierras-fisicas/continuidad-tablero.webp",
-          "alt": "Ingeniero de DIAPSA levantando datos en un centro de control de motores"
+          "src": "/images/servicios/termografia-infrarroja/campo-63.webp",
+          "alt": "Analista de DIAPSA con traje y capucha de protección contra arco eléctrico"
         }
       },
       {
         "id": "plataforma-idap",
         "title": "Tus datos viven en IDAP",
-        "content": "Cada tablero queda con su energía incidente, su categoría y su etiqueta. Cuando cambie una protección o se agregue carga, se sabe qué barras hay que recalcular en lugar de rehacer el estudio completo.",
+        "content": "Cada tablero queda con su energía incidente, sus fronteras y su etiqueta. Cuando cambie una protección o se agregue carga, se sabe qué barras hay que recalcular en lugar de rehacer el estudio completo.",
         "foto": {
           "src": "/images/idap/mockup.png",
           "alt": "Pantallas de IDAP con el historial de un equipo",
@@ -89,7 +89,7 @@
   "arco": {
     "etiqueta": "Lo que produce el estudio",
     "titulo": "Cada tablero, con su riesgo y su etiqueta",
-    "texto": "Un estudio real de 18 tableros: solo dos piden categoría 2. Y así se ve la etiqueta del de más riesgo.",
+    "texto": "Ejemplo con datos ilustrativos: de 18 tableros, solo dos pasan de 1.2 cal/cm². Así se ve la etiqueta del de más energía.",
     "barrasTitulo": "Energía incidente por tablero",
     "barrasTexto": "El peor caso de cada tablero, en cal/cm².",
     "barras": [
@@ -206,29 +206,25 @@
     "umbrales": [
       {
         "valor": 1.2,
-        "texto": "1.2 · ropa normal"
-      },
-      {
-        "valor": 4,
-        "texto": "4 · tope cat. 1"
+        "texto": "1.2 · quemadura"
       },
       {
         "valor": 8,
-        "texto": "8 · tope cat. 2"
+        "texto": "8 · EPP"
       }
     ],
     "leyenda": [
       {
         "nivel": "1",
-        "texto": "Categoría 1: ropa ignífuga de 4 cal/cm²"
+        "texto": "Menos de 1.2 cal/cm²: por debajo del umbral de quemadura en piel"
       },
       {
         "nivel": "2",
-        "texto": "Categoría 2: ropa ignífuga de 8 cal/cm²"
+        "texto": "Más de 1.2 cal/cm²: pide ropa contra arco, aquí de 8 cal/cm²"
       }
     ],
     "etiquetasTitulo": "La etiqueta que se pega en el tablero",
-    "etiquetasTexto": "La del interruptor principal, con los mismos renglones que la real.",
+    "etiquetasTexto": "La del interruptor principal: energía, distancias y protección.",
     "etiquetas": [
       {
         "equipo": "Interruptor principal",
@@ -236,26 +232,14 @@
         "energia": "5.88",
         "distanciaTrabajo": "46",
         "fronteraArco": "124",
-        "nivel": "2",
-        "ropa": "Camisa y pantalón ignífugos o ropa completa de 8 cal/cm²",
-        "guantes": "00",
-        "fronteraLimitada": "100",
-        "fronteraRestringida": "30"
-      },
-      {
-        "equipo": "CCM de planta 1",
-        "tension": "480 V",
-        "energia": "0.38",
-        "distanciaTrabajo": "46",
-        "fronteraArco": "22",
-        "nivel": "1",
-        "ropa": "Camisa y pantalón ignífugos o ropa completa de 4 cal/cm²",
+        "epp": "8",
+        "ropa": "EPP mínimo: camisa y pantalón resistentes al arco, o ropa completa",
         "guantes": "00",
         "fronteraLimitada": "100",
         "fronteraRestringida": "30"
       }
     ],
-    "nota": "Estudio real de 2024 en una planta de proceso, con la planta y los nombres de los tableros omitidos; cada barra se nombra por su función. Corriente de cortocircuito trifásica de 18 kA. Cálculo conforme a IEEE 1584 y categorías de EPP conforme a NFPA 70E.",
+    "nota": "Ejemplo con datos ilustrativos; cada tablero se nombra por su función. La energía se calcula conforme a IEEE 1584; las fronteras, el EPP y la etiqueta siguen NFPA 70E.",
     "maxBarras": 4,
     "unaEtiqueta": true
   },
@@ -278,7 +262,7 @@
     },
     {
       "titulo": "EPP y fronteras",
-      "texto": "Cada valor se convierte en categoría de equipo de protección y en fronteras de arco, limitada y restringida, conforme a NFPA 70E."
+      "texto": "Con cada valor se define la ropa de protección, en cal/cm², y las fronteras de arco, limitada y restringida, conforme a NFPA 70E."
     },
     {
       "titulo": "Etiquetas e informe",
@@ -292,16 +276,16 @@
     "contenido": [
       "Resumen del estudio",
       "Energía incidente de cada tablero",
-      "Las categorías de EPP",
+      "La protección según la energía",
       "Lo que más riesgo tiene",
       "Cómo bajar el riesgo"
     ],
     "muestra": {
       "titulo": "Estudio de arco eléctrico",
-      "equipo": "18 tableros · planta de proceso",
-      "subtitulo": "IEEE 1584 · NFPA 70E · NOM-029-STPS-2011",
+      "equipo": "18 tableros · datos ilustrativos",
+      "subtitulo": "IEEE 1584 · NFPA 70E",
       "estado": {
-        "texto": "2 en categoría 2",
+        "texto": "2 arriba de 1.2 cal/cm²",
         "color": "#ea580c",
         "punto": 0
       },
@@ -309,70 +293,65 @@
         "titulo": "Energía incidente · cal/cm²",
         "unidad": "",
         "max": 8.5,
-        "nota": "La marca es el tope de la categoría 1: 4 cal/cm².",
+        "nota": "La marca es 1.2 cal/cm², el umbral de quemadura de segundo grado en piel.",
         "punto": 1,
         "filas": [
           {
             "p": "Interruptor principal",
             "valor": 5.88,
-            "ref": 4,
+            "ref": 1.2,
             "color": "#ea580c"
           },
           {
-            "p": "Secundario del transformador",
+            "p": "Secundario del transformador principal",
             "valor": 5.72,
-            "ref": 4,
+            "ref": 1.2,
             "color": "#ea580c"
           },
           {
-            "p": "Interruptor de proceso",
+            "p": "Interruptor de área de proceso",
             "valor": 0.72,
-            "ref": 4,
+            "ref": 1.2,
             "color": "#ca8a04"
           },
           {
             "p": "CCM de planta 1",
             "valor": 0.38,
-            "ref": 4,
+            "ref": 1.2,
             "color": "#ca8a04"
           }
         ]
       },
       "escala": {
-        "titulo": "Categorías de EPP · NFPA 70E",
+        "titulo": "Ropa contra arco según la energía · cal/cm²",
         "punto": 2,
         "niveles": [
           {
-            "t": "Cat. 1",
-            "r": "4 cal/cm²",
+            "t": "Menos de 1.2",
+            "r": "16 tableros",
             "c": "#ca8a04"
           },
           {
-            "t": "Cat. 2",
-            "r": "8 cal/cm²",
+            "t": "De 1.2 a 8",
+            "r": "2 tableros · ropa de 8",
             "c": "#ea580c"
           },
           {
-            "t": "Cat. 3",
-            "r": "25 cal/cm²",
+            "t": "Más de 8",
+            "r": "ninguno",
             "c": "#dc2626"
-          },
-          {
-            "t": "Cat. 4",
-            "r": "40 cal/cm²",
-            "c": "#7f1d1d"
           }
         ]
       },
       "hallazgo": {
         "titulo": "Interruptor principal: 5.88 cal/cm²",
-        "texto": "Categoría 2, frontera de arco a 124 cm. Junto con el secundario del transformador, son los únicos dos tableros que piden ropa de 8 cal/cm².",
+        "texto": "Frontera de arco a 124 cm. Junto con el secundario del transformador, son los únicos dos tableros que piden ropa de 8 cal/cm².",
         "punto": 3
       },
       "recomendacion": {
         "titulo": "Revisar el ajuste de la protección del principal",
         "urgencia": "próximo paro",
-        "texto": "Un disparo más rápido puede bajarlo a categoría 1. Mientras, EPP de 8 cal/cm² para abrirlo energizado.",
+        "texto": "Un disparo más rápido puede bajar la energía. Mientras, trabajarlo desenergizado o con EPP de 8 cal/cm².",
         "punto": 4
       }
     }
@@ -381,15 +360,15 @@
   "faq": [
     {
       "question": "¿Para qué sirve el estudio de arco eléctrico?",
-      "answer": "Ante todo, para cumplir con la NOM-029-STPS-2011, que pide un análisis de riesgo antes de trabajar con equipo energizado. Tener el estudio evita multas en una inspección de la STPS y es la evidencia que piden las aseguradoras y las auditorías. Además le dice a tu personal con qué protección puede abrir cada tablero."
+      "answer": "Para saber cuánta energía liberaría un arco en cada tablero y con qué protección puede abrirlo tu personal. Con eso sustentas el análisis de riesgos y la elección del equipo de protección que pide la NOM-029-STPS-2011, y tienes evidencia técnica para tus auditorías. Los procedimientos y la capacitación los completa tu centro de trabajo."
     },
     {
       "question": "¿Qué es la energía incidente y por qué se mide en cal/cm²?",
-      "answer": "Es la energía térmica que recibiría una persona parada a la distancia de trabajo si ocurriera un arco en ese tablero. Se expresa en calorías por centímetro cuadrado porque así se clasifica la ropa de protección: una prenda de 8 cal/cm² aguanta un arco de hasta 8 cal/cm² sin que la piel debajo sufra una quemadura de segundo grado. Por arriba de 1.2 cal/cm² la ropa normal se enciende."
+      "answer": "Es la energía térmica que recibiría una persona parada a la distancia de trabajo si ocurriera un arco en ese tablero. Se expresa en calorías por centímetro cuadrado porque así se clasifica la ropa contra arco: se elige una con capacidad igual o mayor a la energía calculada. A partir de 1.2 cal/cm² la piel descubierta puede sufrir una quemadura de segundo grado curable; por eso ese valor marca la frontera de arco."
     },
     {
       "question": "¿Qué normas aplican en México?",
-      "answer": "La NOM-029-STPS-2011 obliga a hacer un análisis de riesgo y a dotar de equipo de protección al personal que trabaja con equipo energizado. El cálculo de energía incidente se hace conforme a IEEE 1584 y las categorías de EPP y fronteras conforme a NFPA 70E, que es la referencia que usan las aseguradoras y los auditores corporativos."
+      "answer": "La NOM-029-STPS-2011 pide determinar los riesgos, dar equipo de protección al personal, señalizar y que cada equipo tenga a la vista sus características eléctricas y la distancia de seguridad. No menciona la energía incidente ni las cal/cm²: el cálculo se hace conforme a IEEE 1584, y el EPP, las fronteras y la etiqueta conforme a NFPA 70E."
     },
     {
       "question": "¿Qué necesito tener para hacer el estudio?",
@@ -400,8 +379,8 @@
       "answer": "No. El levantamiento se hace con la planta operando: se leen placas, ajustes y configuración. El cálculo se hace en software. Solo se abre equipo energizado cuando hace falta confirmar un dato, y se hace con el EPP que corresponde."
     },
     {
-      "question": "¿Qué se hace con un tablero que sale en categoría alta?",
-      "answer": "Primero se revisa si la protección puede ajustarse para disparar más rápido, porque la energía depende del tiempo de arco; muchas veces con eso baja una categoría. Si no, se define que ese tablero no se interviene energizado, o se instalan medidas como interruptores con modo de mantenimiento. El informe lo dice tablero por tablero."
+      "question": "¿Qué se hace con un tablero que sale con mucha energía?",
+      "answer": "Primero se revisa si la protección puede ajustarse para disparar más rápido, porque la energía depende del tiempo de arco. Si no, se define que ese tablero no se interviene energizado, o se instalan medidas como interruptores con modo de mantenimiento. El informe lo dice tablero por tablero."
     },
     {
       "question": "¿Cada cuánto se actualiza?",
@@ -419,66 +398,60 @@
   "galeria": [
     {
       "src": "/images/servicios/termografia-infrarroja/campo-63.webp",
-      "alt": "Analista de DIAPSA con traje de protección contra arco eléctrico, listo para trabajar frente a equipo energizado."
+      "alt": "Analista de DIAPSA con traje y capucha de protección contra arco eléctrico durante una inspección."
     },
     {
       "src": "/images/servicios/termografia-infrarroja/campo-05.webp",
-      "alt": "Careta y traje de protección contra arco: el equipo que el estudio define para cada tablero."
+      "alt": "Capucha de protección contra arco de 40 cal/cm² en una inspección termográfica de tableros."
     },
     {
       "src": "/images/servicios/analisis-de-aceite/dga-gabinete.webp",
-      "alt": "Intervención en un gabinete energizado con traje contra arco eléctrico."
+      "alt": "Trabajo en el gabinete de un transformador con traje contra arco eléctrico."
     },
     {
       "src": "/images/servicios/analisis-de-aceite/dga-transformador.webp",
-      "alt": "Trabajo en las boquillas de un transformador con el EPP de su categoría."
+      "alt": "Toma de muestra de aceite en un transformador, con traje y capucha contra arco eléctrico."
     },
     {
       "src": "/images/servicios/subestacion-inspeccion.webp",
-      "alt": "Subestación eléctrica industrial durante el levantamiento."
-    },
-    {
-      "src": "/images/servicios/tierras-fisicas/continuidad-tablero.webp",
-      "alt": "Levantamiento de datos en un centro de control de motores."
+      "alt": "Inspección termográfica en una subestación eléctrica."
     }
   ],
   "cobertura": {
     "etiqueta": "Por qué aplica",
     "titulo": "¿Por qué aplica?",
     "norma": {
-      "etiqueta": "Obligatorio por norma",
-      "titulo": "La NOM-029-STPS-2011 lo exige para trabajar con equipo energizado",
-      "texto": "Antes de abrir un tablero energizado hay que saber cuánta energía liberaría un arco y con qué protección se puede trabajar. Es lo que revisa un inspector de la STPS y lo que piden las aseguradoras y los auditores corporativos.",
+      "etiqueta": "Lo que pide la NOM-029",
+      "titulo": "La NOM-029-STPS-2011 pide conocer el riesgo antes de trabajar en la instalación eléctrica",
+      "texto": "La norma pide determinar los riesgos, dar el equipo de protección adecuado y señalizar. No dice cómo calcular la energía de un arco: eso se hace con IEEE 1584 y NFPA 70E.",
       "obligaciones": [
-        "Análisis de riesgo antes de trabajar con equipo energizado",
-        "Equipo de protección personal según la energía incidente",
-        "Señalización de cada tablero con su riesgo",
-        "Distancias de trabajo seguras alrededor del equipo"
+        "Diagrama unifilar actualizado",
+        "Riesgos determinados para cada trabajo",
+        "Equipo de protección según el riesgo",
+        "Datos eléctricos y distancia de seguridad en placa o etiqueta",
+        "Señales de seguridad donde haya peligro",
+        "Procedimientos, autorización y capacitación"
       ],
-      "nota": "El estudio entrega el análisis, la categoría de protección y la etiqueta de cada tablero conforme a IEEE 1584 y NFPA 70E. Los procedimientos de trabajo y la capacitación los completa el centro de trabajo."
+      "nota": "El estudio entrega la energía incidente, las fronteras, el EPP y la etiqueta de cada tablero conforme a IEEE 1584 y NFPA 70E. Los procedimientos de trabajo y la capacitación los completa el centro de trabajo."
     }
-  },
-  "flujoEncabezado": {
-    "titulo": "Del diagrama unifilar a la etiqueta, en cinco pasos",
-    "texto": "No vendemos un cálculo: vendemos que cada persona sepa con qué puede abrir cada tablero, y poder demostrarlo. Así se hace el estudio."
   },
   "seoTitle": "Estudio de arco eléctrico NOM-029 y NFPA 70E",
   "introBeneficios": {
     "beneficios": [
       {
         "icono": "paro",
-        "titulo": "Evita multas de la STPS",
-        "texto": "El análisis de riesgo que pide la NOM-029."
+        "titulo": "Sustento para la NOM-029",
+        "texto": "La energía de cada tablero para tu análisis de riesgos."
       },
       {
         "icono": "documento",
-        "titulo": "Acredita tus auditorías",
-        "texto": "Aseguradoras, corporativos y clientes."
+        "titulo": "Evidencia para tus auditorías",
+        "texto": "El informe con la tabla completa de tus tableros."
       },
       {
         "icono": "fuego",
         "titulo": "Cada tablero con su riesgo",
-        "texto": "Energía incidente y categoría de EPP."
+        "texto": "Energía incidente, fronteras y EPP."
       },
       {
         "icono": "rayo",
@@ -499,35 +472,31 @@
     "fotos": [
       {
         "src": "/images/servicios/termografia-infrarroja/campo-05.webp",
-        "alt": "Analista de DIAPSA con traje de protección contra arco eléctrico de 40 cal/cm²"
-      },
-      {
-        "src": "/images/servicios/estudios-electricos/campo-analista-tablero.webp",
-        "alt": "Levantamiento de datos en un tablero eléctrico"
+        "alt": "Analista de DIAPSA con capucha de protección contra arco eléctrico de 40 cal/cm²"
       },
       {
         "src": "/images/servicios/analisis-de-aceite/dga-gabinete.webp",
-        "alt": "Intervención en un gabinete energizado con traje contra arco eléctrico"
+        "alt": "Trabajo en el gabinete de un transformador con traje contra arco eléctrico"
       },
       {
         "src": "/images/servicios/termografia-infrarroja/campo-63.webp",
-        "alt": "Analista con traje de protección contra arco listo para trabajar frente a equipo energizado"
+        "alt": "Analista con traje y capucha de protección contra arco eléctrico durante una inspección"
       },
       {
         "src": "/images/servicios/subestacion-inspeccion.webp",
-        "alt": "Subestación eléctrica industrial durante el levantamiento"
+        "alt": "Inspección termográfica en una subestación eléctrica"
       }
     ],
     "idap": {
       "titulo": "Tus datos viven en IDAP",
-      "texto": "Cada tablero con su energía incidente, su categoría y su etiqueta, junto con las demás inspecciones eléctricas del mismo equipo.",
+      "texto": "Cada tablero con su energía incidente, sus fronteras y su etiqueta, junto con las demás inspecciones eléctricas del mismo equipo.",
       "puntos": [
-        "Energía y categoría de cada tablero",
+        "Energía y protección de cada tablero",
         "Etiquetas descargables",
         "Historial de actualizaciones"
       ],
-      "video": "/videos/idap/idap-informe",
-      "descripcionVideo": "Informe de una inspección en IDAP",
+      "video": "/videos/idap/idap-equipo-v2",
+      "descripcionVideo": "Ficha de un equipo en IDAP con el estado de cada componente y su diagnóstico por disciplina",
       "enlace": "/servicios/idap"
     }
   },
@@ -540,9 +509,9 @@
       "bloques": [
         {
           "titulo": "Cinco pasos, una etiqueta por tablero",
-          "texto": "Se levanta la instalación, se modela, se calcula la energía de cada tablero y se traduce a la protección y las distancias que pide cada uno.",
-          "video": "/videos/arco-electrico/arc-proceso",
-          "descripcion": "Los cinco pasos del estudio de arco eléctrico con los datos de un estudio real de 18 tableros: modelado, energía incidente por tablero, categoría 2 del interruptor principal, fronteras y etiqueta",
+          "texto": "Se levanta la instalación, se modela, se calcula la energía de cada tablero y se define la protección y las distancias que pide cada uno.",
+          "video": "/videos/arco-electrico/arc-proceso-v3",
+          "descripcion": "Los cinco pasos del estudio de arco eléctrico con datos ilustrativos de 18 tableros: levantamiento, modelado, energía incidente por tablero, EPP de 8 cal/cm² y fronteras del interruptor principal, y su etiqueta",
           "pasos": [
             "Levantamiento",
             "Modelado",
@@ -556,42 +525,36 @@
     {
       "lugar": "cobertura",
       "etiqueta": "Por qué importa",
-      "titulo": "Evita multas y acredita auditorías",
-      "texto": "El estudio es la evidencia de que tu planta cumple con la NOM-029-STPS-2011, y es lo que te van a pedir.",
+      "titulo": "Lo que pide la norma, y cómo lo calculamos",
+      "texto": "El estudio te da el sustento técnico; los procedimientos y la capacitación los completa tu centro de trabajo.",
       "fondo": "gris",
       "bloques": [
         {
-          "titulo": "Inspección de la STPS y auditorías",
-          "texto": "El inspector revisa el análisis de riesgo, el EPP según la energía de cada tablero, las etiquetas y las fronteras. Con el estudio al día, la revisión queda cubierta y las auditorías también.",
-          "video": "/videos/arco-electrico/arc-cumplimiento",
-          "descripcion": "Lo que revisa un inspector de la STPS sobre arco eléctrico, la diferencia entre tener el estudio y no tenerlo, y las auditorías acreditadas"
-        },
-        {
           "titulo": "Quién se acerca, y con qué",
-          "texto": "Cada tablero tiene tres fronteras. El estudio dice a qué distancia empieza cada una y qué protección pide, para que nadie adivine.",
-          "video": "/videos/arco-electrico/arc-fronteras",
-          "descripcion": "Una persona se acerca al interruptor principal y cruza la frontera de arco a 124 cm, la limitada a 100 cm y la restringida a 30 cm"
+          "texto": "Cada tablero tiene tres fronteras. El estudio dice a qué distancia empieza cada una y qué protección pide, para que nadie adivine. Aplica en interruptores principales, tableros, centros de control de motores, subestaciones y transformadores, en baja y media tensión.",
+          "video": "/videos/arco-electrico/arc-fronteras-v3",
+          "descripcion": "Ejemplo: una persona se acerca al interruptor principal y cruza la frontera de arco a 124 cm, donde se pide EPP de 8 cal/cm², la limitada a 100 cm y la restringida a 30 cm"
         }
       ],
       "listas": [
         {
           "titulo": "Lo que pide la NOM-029-STPS-2011",
           "items": [
-            "Análisis de riesgo antes de trabajar con equipo energizado",
-            "Equipo de protección personal según la energía incidente",
-            "Señalización de cada tablero con su riesgo",
-            "Distancias de trabajo seguras alrededor del equipo"
+            "Diagrama unifilar actualizado",
+            "Riesgos determinados para cada trabajo",
+            "Equipo de protección según el riesgo",
+            "Datos eléctricos y distancia de seguridad en placa o etiqueta",
+            "Señales de seguridad donde haya peligro",
+            "Procedimientos, autorización y capacitación"
           ]
         },
         {
-          "titulo": "Dónde aplica",
+          "titulo": "Cómo lo calculamos",
           "items": [
-            "Interruptores principales",
-            "Tableros de distribución",
-            "Centros de control de motores",
-            "Subestaciones",
-            "Transformadores",
-            "Baja y media tensión"
+            "Energía incidente por tablero: IEEE 1584",
+            "EPP en cal/cm²: NFPA 70E",
+            "Fronteras de arco, limitada y restringida: NFPA 70E",
+            "Etiqueta por tablero: NFPA 70E"
           ]
         }
       ]
@@ -601,7 +564,7 @@
     "href": "/servicios/monitoreo-condicion/tierras-fisicas",
     "etiqueta": "Se contrata junto con",
     "titulo": "Estudio de Tierras Físicas",
-    "texto": "El estudio de arco eléctrico dice cuánta energía libera una falla; el de tierras físicas, que la corriente de una falla tenga por dónde irse. Los dos los pide la STPS y se hacen en la misma visita.",
+    "texto": "El estudio de arco eléctrico dice cuánta energía libera una falla; el de tierras físicas, que la corriente de una falla tenga por dónde irse. Se complementan y se pueden programar juntos.",
     "enlace": "Ver tierras físicas"
   }
 }

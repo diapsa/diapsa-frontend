@@ -43,7 +43,7 @@
       {
         "id": "beneficios",
         "title": "Qué ganas",
-        "content": "Encontrar barato lo que si esperas sale caro. En una ruta de 25 equipos rotativos de una central de ciclo combinado, 20 salieron con alguna acción requerida y solo 3 limpios; y la mayoría de esos hallazgos era contaminación, que se corrige filtrando el sistema, no cambiando el equipo. Eso es lo que compra el análisis: llegar cuando todavía se arregla con un filtro.",
+        "content": "Encontrar temprano lo que todavía se corrige fácil. Muchas veces el hallazgo es contaminación, que se corrige filtrando el sistema, no cambiando el equipo. Eso es lo que compra el análisis: llegar cuando todavía se arregla con un filtro.",
         "grafico": "paros",
         "foto": {
           "src": "/images/servicios/medicion-bomba-planta.webp",
@@ -100,7 +100,7 @@
   "entregable": {
     "etiqueta": "Qué recibes",
     "titulo": "Esto es lo que recibes",
-    "descripcion": "Una hoja por equipo, y esta es una de ellas tal como llega: el equipo y su condición en un color, lo que escribió el especialista y qué hacer, y el historial de todas sus muestras para ver si mejora o empeora.",
+    "descripcion": "Una hoja por equipo, y así se ve: el equipo y su condición en un color, lo que escribió el especialista y qué hacer, y el historial de todas sus muestras para ver si mejora o empeora.",
     "contenido": [
       "Una hoja por equipo, con su condición en semáforo",
       "Diagnóstico y recomendaciones escritos por el especialista",
@@ -110,7 +110,7 @@
     "hoja": {
       "etiqueta": "Informe técnico de análisis de aceite",
       "titulo": "Compresor de gas · Sistema de lubricación",
-      "subtitulo": "Análisis de equipos críticos · junio de 2026",
+      "subtitulo": "Análisis de equipos críticos",
       "datos": [
         {
           "etiqueta": "Equipo",
@@ -122,7 +122,7 @@
         },
         {
           "etiqueta": "Muestra",
-          "valor": "8 de junio de 2026"
+          "valor": "Muestra 6"
         }
       ],
       "condicion": {
@@ -136,12 +136,12 @@
         "Revisar respiraderos y sellos, por donde entra el agua."
       ],
       "fechas": [
-        "dic 24",
-        "feb 25",
-        "jun 25",
-        "oct 25",
-        "feb 26",
-        "jun 26"
+        "Muestra 1",
+        "Muestra 2",
+        "Muestra 3",
+        "Muestra 4",
+        "Muestra 5",
+        "Muestra 6"
       ],
       "resultados": [
         {
@@ -170,48 +170,48 @@
           "alt": "Extracción del aceite con el equipo en operación"
         }
       ],
-      "nota": "Hoja real de un informe de junio de 2026, con la planta y el número de equipo omitidos."
+      "nota": "Hoja real de un informe, con la planta, el número de equipo y las fechas omitidos. Fotos ilustrativas de la toma."
     }
   },
   "certificacion": "Laboratorio acreditado ISO/IEC 17025 · Analista certificado ICML MLA III",
   "tendencia": {
     "titulo": "La misma chumacera, seis muestras, y lo que pasó al intervenir",
-    "texto": "Una muestra suelta dice poco; el programa vale por la serie. Esta es real: el conteo de partículas subió durante un año hasta la alarma, se intervino, y las tres muestras siguientes confirman que bajó y se mantuvo. Sin la serie, la alarma habría sido una sorpresa y la mejora, una suposición.",
+    "texto": "Una muestra suelta dice poco; el programa vale por la serie. Esta es real: el conteo de partículas subió muestra tras muestra hasta la alarma, se intervino, y las tres muestras siguientes confirman que bajó y se mantuvo. Sin la serie, la alarma habría sido una sorpresa y la mejora, una suposición.",
     "equipo": "Chumacera de bomba de proceso · aceite ISO 100",
     "medida": "Partículas mayores a 4 micras por mililitro",
     "muestras": [
       {
-        "fecha": "dic 24",
+        "fecha": "Muestra 1",
         "valor": 1118,
         "codigo": "17/14/9",
         "clave": "bueno"
       },
       {
-        "fecha": "feb 25",
+        "fecha": "Muestra 2",
         "valor": 7371,
         "codigo": "20/18/14",
         "clave": "precaucion"
       },
       {
-        "fecha": "jun 25",
+        "fecha": "Muestra 3",
         "valor": 27288,
         "codigo": "22/20/13",
         "clave": "alarma"
       },
       {
-        "fecha": "oct 25",
+        "fecha": "Muestra 4",
         "valor": 4112,
         "codigo": "19/16/11",
         "clave": "observacion"
       },
       {
-        "fecha": "feb 26",
+        "fecha": "Muestra 5",
         "valor": 3151,
         "codigo": "19/17/14",
         "clave": "observacion"
       },
       {
-        "fecha": "jun 26",
+        "fecha": "Muestra 6",
         "valor": 2877,
         "codigo": "19/17/14",
         "clave": "observacion"
@@ -221,53 +221,43 @@
       "indice": 3,
       "texto": "Acción correctiva"
     },
-    "nota": "Historial real de una chumacera, con la planta y el equipo omitidos. Los valores y los códigos ISO 4406 son los que reportó el laboratorio en cada muestra; el color de cada barra es el estado con que la calificó. Entre la tercera y la cuarta muestra el equipo pasó de alarma a observación.",
+    "nota": "Historial real de una chumacera, con la planta, el equipo y las fechas omitidos. Los valores y los códigos ISO 4406 son los que reportó el laboratorio en cada muestra; el color de cada barra es el estado con que la calificó. Entre la tercera y la cuarta muestra el equipo pasó de alarma a observación.",
     "estimado": {
-      "titulo": "Lo que se evitó en esa chumacera",
-      "texto": "La serie de arriba prueba que la suciedad bajó. Esto es lo que eso significó en dinero. La muestra en alarma se atendió con un filtrado en sitio; si se hubiera dejado correr, la chumacera trabaja con abrasivo dentro hasta que se raya el eje.",
-      "unidad": "en ese equipo",
-      "frase": "dejar que llegara a la falla",
+      "titulo": "El mismo hallazgo, dos caminos",
+      "texto": "La muestra en alarma se atendió filtrando el aceite en sitio. Si se deja correr, la chumacera trabaja con abrasivo dentro y puede rayar el eje.",
       "escenarios": [
         {
           "etiqueta": "Atendido con el hallazgo en mano",
           "partidas": [
             {
-              "texto": "Filtrado del aceite en sitio",
-              "monto": 450
+              "texto": "Filtrado o cambio del aceite"
             },
             {
-              "texto": "Muestra y análisis de laboratorio",
-              "monto": 180
+              "texto": "Cambio del filtro"
             },
             {
-              "texto": "Mano de obra en ventana programada",
-              "monto": 220
+              "texto": "Muestra para confirmar que bajó"
             }
-          ]
+          ],
+          "cierre": "Equipo en marcha"
         },
         {
-          "etiqueta": "Si se hubiera dejado correr",
+          "etiqueta": "Si se deja correr",
           "partidas": [
             {
-              "texto": "Juego de chumaceras y sellos",
-              "monto": 1900
+              "texto": "Cambio de la chumacera y los sellos"
             },
             {
-              "texto": "Rectificado o cambio del eje",
-              "monto": 1100
+              "texto": "Rectificado o cambio del eje"
             },
             {
-              "texto": "Mano de obra de emergencia y flete urgente",
-              "monto": 800
-            },
-            {
-              "texto": "Doce horas con la bomba de proceso detenida",
-              "monto": 18000
+              "texto": "Trabajo de emergencia"
             }
-          ]
+          ],
+          "cierre": "Equipo parado"
         }
       ],
-      "supuesto": "Bomba de proceso con producción valuada en 1,500 dólares por hora detenida y doce horas entre la falla y el arranque. La hora de paro es el renglón que manda: si en tu planta vale distinto, el número cambia y la conclusión no. Ejemplo ilustrativo sobre un historial real de muestras."
+      "supuesto": "Comparación ilustrativa. Lo que haga falta en cada caso depende del equipo y de lo que diga la muestra."
     }
   },
   "mostrarClientes": true,
@@ -476,7 +466,7 @@
         "Tendencia de cada parámetro",
         "Diagnóstico junto con vibraciones y termografía"
       ],
-      "video": "/videos/idap/idap-equipo",
+      "video": "/videos/idap/idap-equipo-v2",
       "descripcionVideo": "Ficha de un equipo en IDAP: gemelo digital, estado por componente y diagnóstico por disciplina",
       "enlace": "/servicios/idap"
     }
@@ -491,8 +481,8 @@
         {
           "titulo": "Qué incluye el programa de análisis de aceite",
           "texto": "Una muestra bien tomada, un laboratorio acreditado y un analista que lee los números contra el equipo y contra la muestra anterior.",
-          "video": "/videos/analisis-de-aceite/ace-proceso",
-          "descripcion": "Los cinco pasos del análisis de aceite: muestreo, resultados de laboratorio, interpretación, recomendación y la tendencia real de una chumacera",
+          "video": "/videos/analisis-de-aceite/ace-proceso-v2",
+          "descripcion": "Los cinco pasos del análisis de aceite: muestreo, resultados de laboratorio con datos ilustrativos, interpretación, recomendación y el historial real de una chumacera en seis muestras",
           "pasos": [
             "Muestreo en planta",
             "Laboratorio acreditado",
@@ -519,8 +509,8 @@
         {
           "titulo": "Transformadores: gases disueltos",
           "texto": "Sobrecalentamiento, descargas parciales o arqueo liberan gases distintos en el aceite. La muestra se toma con jeringa y el equipo en carga.",
-          "video": "/videos/analisis-de-aceite/ace-dga",
-          "descripcion": "Gases disueltos de un transformador y su punto en el triángulo de Duval, en la zona de falla térmica"
+          "video": "/videos/analisis-de-aceite/ace-dga-v2",
+          "descripcion": "Ejemplo con datos ilustrativos: gases disueltos de un transformador, con metano y etileno arriba y acetileno en traza, y su punto en el triángulo de Duval, en la zona de falla térmica de 300 a 700 °C"
         }
       ],
       "listas": [

@@ -243,11 +243,6 @@ export default function Footer() {
               >
                 Aviso de Privacidad
               </NavLink>
-              <NavLink
-                href="/terminos"
-              >
-                Términos y Condiciones
-              </NavLink>
               {/* Solo mientras el sitio use imágenes de terceros */}
               {creditos.length > 0 && (
                 <NavLink href="/creditos">Créditos de imágenes</NavLink>

@@ -123,6 +123,9 @@ export default function InformeMuestra({ puntos, hoja }: Props) {
                 {[hoja.imagen.termica, hoja.imagen.visual].map((src, k) => (
                   <div key={src} className="relative aspect-[4/3] overflow-hidden rounded-md bg-gray-100">
                     <Image src={src} alt={k === 0 ? hoja.imagen!.altTermica : hoja.imagen!.altVisual} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
+                    {hoja.imagen!.rotulo && (
+                      <span className="absolute left-3 top-3 rounded bg-black/60 px-2 py-0.5 text-[11px] font-semibold text-white">{hoja.imagen!.rotulo}</span>
+                    )}
                   </div>
                 ))}
               </div>
