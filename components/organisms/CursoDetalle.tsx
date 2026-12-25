@@ -59,7 +59,7 @@ const MEDIOS_POR_CURSO: Record<string, string> = {
 MEDIOS.alineacion = {
   video: "/videos/alineacion-balanceo/ali-proceso-v2",
   titulo: "Así se alinea un equipo en sitio",
-  texto: "Lo que vas a aprender a hacer: medir la desalineación con equipo láser, corregirla dentro de tolerancia y balancear el rotor sin desmontarlo, con la máquina en su base.",
+  texto: "Lo que vas a aprender a hacer: medir la desalineación con equipo láser y corregirla dentro de tolerancia. En el curso también se balancea el rotor sin desmontarlo.",
   descripcion: "Ejemplo con datos ilustrativos: los cinco pasos de una alineación láser en sitio, de la medición inicial a la ficha de resultado",
   servicio: "/servicios/monitoreo-condicion/alineacion-balanceo",
 };

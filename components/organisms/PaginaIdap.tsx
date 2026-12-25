@@ -298,8 +298,8 @@ export default function PaginaIdap() {
           <Fila
             invertir
             icono="alerta"
-            titulo="Sabes qué equipo va a fallar antes del paro"
-            texto="Cada medición se califica de Bueno a Alarma. Cuando un equipo empieza a empeorar, te avisamos antes de que detenga la línea."
+            titulo="Sabes qué equipo empieza a empeorar"
+            texto="Cada medición se califica de Bueno a Alarma. Cuando uno sube de nivel, te avisamos para que programes la reparación."
           >
             <VideoIdap
               nombre="idap-aviso-v2"
