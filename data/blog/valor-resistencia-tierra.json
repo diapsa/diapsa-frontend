@@ -6,7 +6,7 @@
   "fecha": "2026-09-30T23:59:10.000000Z",
   "seo": {
     "titulo": "Valor de resistencia de tierra física: cuántos ohms debe medir",
-    "descripcion": "Valor de resistencia de tierra física: 0 a 25 ohms la red y hasta 10 los pararrayos, según la NOM-022-STPS-2015. Por qué sale alta y cómo se corrige."
+    "descripcion": "Valor de resistencia de tierra física: hasta 25 ohms la red y hasta 10 los pararrayos, según la NOM-022-STPS-2015. Por qué sale alta y cómo se corrige."
   },
   "bloques": [
     [
@@ -20,8 +20,8 @@
     [
       "lista",
       [
-        "Red de puesta a tierra general: de 0 a 25 ohms, según la NOM-022-STPS-2015.",
-        "Sistema de pararrayos: no mayor a 10 ohms, según la misma norma.",
+        "Red de puesta a tierra: no mayor a 25 ohms, según la NOM-022-STPS-2015.",
+        "Electrodos del sistema de pararrayos: no mayor a 10 ohms, según la misma norma.",
         "Un electrodo de varilla solo: si mide más de 25 ohms, la NOM-001-SEDE pide complementarlo con otro electrodo."
       ]
     ],
@@ -83,7 +83,7 @@
     ],
     [
       "p",
-      "Sí. En temporada de lluvias la tierra suele medir más bajo que en secas. Por eso conviene medir siempre en condiciones parecidas y anotar la fecha."
+      "Sí. En temporada de lluvias la tierra suele medir más bajo que en secas. Por eso la NOM-022-STPS-2015 pide medir cuando la humedad del terreno es más desfavorable, y conviene anotar la fecha."
     ],
     [
       "h3",

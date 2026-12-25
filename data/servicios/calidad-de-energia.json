@@ -22,27 +22,27 @@
   ],
   "header": {
     "title": "Análisis de Calidad de Energía",
-    "subtitle": "Estudio de calidad de la energía conforme al Código de Red: cumple con la CRE, evita cargos en tu recibo y acredita tus auditorías",
+    "subtitle": "Medimos tu energía contra el Código de Red, hoy a cargo de la CNE, y contra lo que cobra CFE: evidencia y qué corregir",
     "backgroundImage": "/images/fondo-hero.webp"
   },
   "content": {
-    "title": "Cumplir el Código de Red, y saber qué le pasa a tu energía",
-    "subtitle": "La razón principal es el cumplimiento: el Código de Red obliga a las plantas conectadas en media y alta tensión a mantener la calidad de la energía dentro de límites, y la CRE puede verificarlo. El estudio es la evidencia que te protege de una sanción y de las auditorías, y además explica los armónicos, el bajo factor de potencia y las caídas de tensión que calientan motores, disparan protecciones y se cobran en el recibo.",
-    "image": "/images/servicios/estudios-electricos/campo-analista-tablero.webp",
+    "title": "Cómo estás frente al Código de Red, y qué le pasa a tu energía",
+    "subtitle": "La razón principal es el cumplimiento: el Código de Red, expedido por la CRE y hoy a cargo de la CNE, pone requisitos a las plantas conectadas en media y alta tensión. El estudio te da la evidencia medida y te dice qué corregir, y además explica los armónicos, el bajo factor de potencia y las caídas de tensión que calientan motores, disparan protecciones o se cobran en el recibo.",
+    "image": "/images/servicios/estudios-electricos/campo-transformador-seco.webp",
     "items": [
       {
         "id": "aplicaciones",
         "title": "Dónde se aplica",
         "content": "En tableros generales, subestaciones, centros de control de motores y circuitos con variadores, UPS o bancos de capacitores. Antes de ampliar la planta o conectar cargas nuevas, y cuando hay disparos, calentamientos o penalizaciones sin explicación.",
         "foto": {
-          "src": "/images/servicios/estudios-electricos/campo-analista-tablero.webp",
-          "alt": "Analista de DIAPSA conectando el analizador de calidad de energía en un tablero energizado"
+          "src": "/images/servicios/estudios-electricos/campo-transformador-seco.webp",
+          "alt": "Analista de DIAPSA con guantes revisando un transformador seco"
         }
       },
       {
         "id": "beneficios",
         "title": "Qué ganas",
-        "content": "Saber por qué se calientan los motores o se disparan las protecciones, y dejar de pagar la penalización por bajo factor de potencia. El estudio señala la carga que mete armónicos o baja el factor de potencia, y cómo corregirla.",
+        "content": "Saber por qué se calientan los motores o se disparan las protecciones, y qué corregir cuando CFE te cobra por bajo factor de potencia. El estudio señala la carga que mete armónicos o baja el factor de potencia, y cómo corregirla.",
         "foto": {
           "src": "/images/servicios/estudios-electricos/campo-medicion-alimentador.webp",
           "alt": "Medición de corriente en un alimentador, dentro del tablero"
@@ -51,7 +51,7 @@
       {
         "id": "como",
         "title": "Cómo lo hacemos",
-        "content": "Con la planta operando y el equipo de protección puesto. El analizador registra tensión, corriente, armónicos y eventos durante una semana, para cubrir un ciclo completo de producción, con instrumentos calibrados ante laboratorio acreditado por la EMA. Cada valor se compara contra IEEE 519 y contra lo que pide tu tarifa.",
+        "content": "Con la planta operando y el equipo de protección puesto. El analizador registra tensión, corriente, armónicos y eventos durante una semana, para cubrir un ciclo completo de producción, con instrumentos calibrados ante laboratorio acreditado por la EMA. Cada valor se compara contra el Código de Red, IEEE 519 y tu tarifa.",
         "foto": {
           "src": "/images/servicios/estudios-electricos/campo-tablero-transductores.webp",
           "alt": "Transductores de corriente flexibles en las tres fases de un interruptor principal"
@@ -70,7 +70,7 @@
       }
     ]
   },
-  "seoDescription": "Estudio de calidad de energía para cumplir el Código de Red y evitar el cargo de CFE por bajo factor de potencia, con armónicos contra IEEE 519.",
+  "seoDescription": "Estudio de calidad de energía contra el Código de Red, el 0.90 de CFE e IEEE 519: factor de potencia, armónicos y desbalance, y qué corregir.",
   "tecnicas": {
     "etiqueta": "Qué medimos",
     "titulo": "Una semana de registro, con todo operando",
@@ -99,11 +99,11 @@
             },
             {
               "k": "Factor de potencia",
-              "v": "0.86 (mín. 0.90)"
+              "v": "0.86 (CFE: 0.90)"
             },
             {
               "k": "Distorsión de tensión",
-              "v": "3.4 % (ref. 5 %)"
+              "v": "3.4 % (ref. 8 %)"
             },
             {
               "k": "Desbalance de tensión",
@@ -129,15 +129,15 @@
       },
       {
         "nombre": "Factor de potencia",
-        "texto": "Cuánta de la energía que pagas no hace trabajo útil, y a qué horas cae.",
-        "resumen": "Cuánta de la energía que pagas no hace trabajo útil, y a qué horas cae.",
+        "texto": "Qué parte de la energía que circula no hace trabajo útil, y a qué horas.",
+        "resumen": "Qué parte de la energía que circula no hace trabajo útil, y a qué horas.",
         "mide": [
           "Factor de potencia",
           "Potencia reactiva",
           "Demanda"
         ],
         "grafico": "fp",
-        "efecto": "Un cargo en el recibo cada mes que baja de 0.90, y el incumplimiento del Código de Red.",
+        "efecto": "Un cargo de CFE cada mes que baja de 0.90 y, si te aplica, quedar abajo del 0.97 del Código de Red.",
         "correccion": "Un banco de capacitores del tamaño correcto, desintonizado si hay armónicos."
       },
       {
@@ -166,7 +166,7 @@
         "correccion": "Cruzar cada evento con lo que pasaba en la planta y corregir el origen."
       }
     ],
-    "nota": "Los hallazgos de las tarjetas son ejemplos simulados para mostrar la forma del reporte, no casos de un cliente. Las pruebas y sus criterios siguen IEEE 43, IEEE 62, IEEE C57 y las tablas de aceptación de NETA.",
+    "nota": "Los hallazgos de las tarjetas son ejemplos simulados para mostrar la forma del reporte, no casos de un cliente. Las referencias son IEEE 519 para armónicos e IEEE 1159 para los eventos de tensión.",
     "segundoGrupo": "Lo que se busca en el registro, y por qué importa"
   },
   "certificacion": "Código de Red · IEEE 519 · Instrumentos calibrados ante laboratorio acreditado por la EMA",
@@ -188,7 +188,7 @@
     },
     {
       "titulo": "Análisis",
-      "texto": "Cada parámetro contra IEEE 519 y contra tu tarifa, y cada evento cruzado con lo que pasaba en la planta."
+      "texto": "Cada parámetro contra el Código de Red, IEEE 519 y tu tarifa, y cada evento cruzado con lo que pasaba en la planta."
     },
     {
       "titulo": "Reporte y corrección",
@@ -209,7 +209,7 @@
     "muestra": {
       "titulo": "Calidad de la energía",
       "equipo": "Tablero general 480 V",
-      "subtitulo": "Registro de 7 días · IEEE 519 · Código de Red",
+      "subtitulo": "Ejemplo con datos ilustrativos · registro de 7 días · IEEE 519 · Código de Red",
       "estado": {
         "texto": "Precaución",
         "color": "#ca8a04",
@@ -231,7 +231,7 @@
           {
             "p": "Distorsión de tensión",
             "valor": 3.4,
-            "ref": 5,
+            "ref": 8,
             "color": "#16a34a"
           },
           {
@@ -253,11 +253,11 @@
           },
           {
             "t": "0.90",
-            "r": "mínimo de CFE",
+            "r": "sin cargo de CFE",
             "c": "#ca8a04"
           },
           {
-            "t": "0.95",
+            "t": "0.97",
             "r": "Código de Red",
             "c": "#16a34a"
           }
@@ -265,7 +265,7 @@
       },
       "hallazgo": {
         "titulo": "Armónicos por variadores sin filtro",
-        "texto": "Y un factor de potencia de 0.86 que se cobra en el recibo y queda fuera del Código de Red.",
+        "texto": "Y un factor de potencia de 0.86 que se cobra en el recibo y queda abajo de lo que pide el Código de Red.",
         "punto": 3
       },
       "recomendacion": {
@@ -280,7 +280,7 @@
   "faq": [
     {
       "question": "¿Para qué sirve el estudio de calidad de la energía?",
-      "answer": "Ante todo, para cumplir el Código de Red, que obliga a las plantas en media y alta tensión a mantener la calidad de la energía dentro de límites. El estudio es la evidencia ante la CRE y las auditorías, baja el cargo por factor de potencia en el recibo de CFE y explica disparos y calentamientos sin causa aparente."
+      "answer": "Ante todo, para saber cómo está tu planta frente al Código de Red, que aplica en media y alta tensión. El estudio es evidencia medida para la CNE y las auditorías, dice qué corregir si CFE te cobra por factor de potencia y explica disparos y calentamientos sin causa aparente."
     },
     {
       "question": "¿Hay que parar la planta?",
@@ -296,7 +296,7 @@
     },
     {
       "question": "¿Por qué me cobran por factor de potencia?",
-      "answer": "Porque la tarifa exige un factor de potencia de al menos 0.90. Por debajo se aplica un cargo en el recibo, y por arriba una bonificación. El estudio dice cuánto baja, a qué horas y qué banco de capacitores lo corrige."
+      "answer": "Porque CFE toma 0.90 como referencia. Por debajo aplica un cargo en el recibo, y por arriba una bonificación. Es aparte del mínimo del Código de Red. El estudio dice cuánto baja, a qué horas y qué banco de capacitores lo corrige."
     },
     {
       "question": "¿Por qué no basta con poner capacitores?",
@@ -304,11 +304,11 @@
     },
     {
       "question": "¿El Código de Red aplica a mi planta?",
-      "answer": "Si tu planta está conectada a la red en media o alta tensión, sí: es un centro de carga y debe cumplir los requisitos de calidad de la energía del Código de Red, entre ellos un factor de potencia de al menos 0.95. El estudio mide cada requisito y te dice qué corregir."
+      "answer": "Si está conectada en media o alta tensión, sí, pero no a todas les pide lo mismo. En alta tensión, y en media con 1 MW o más contratados, pide un factor de potencia de al menos 0.97 (0.95 hasta el 8 de abril de 2026) y límites de armónicos y desbalance. En media tensión con menos de 1 MW, de estos solo aplica el desbalance."
     },
     {
       "question": "¿Qué normas aplican?",
-      "answer": "El Código de Red de la CRE, que fija los requisitos de calidad de la energía para los centros de carga en media y alta tensión. Como referencia técnica, IEEE 519 para armónicos e IEEE 1159 para clasificar los eventos de tensión. El factor de potencia se compara además contra lo que pide tu tarifa."
+      "answer": "El Código de Red, expedido por la CRE y hoy a cargo de la CNE, que fija los requisitos para los centros de carga en media y alta tensión. Como referencia técnica, IEEE 519 para armónicos e IEEE 1159 para clasificar los eventos de tensión. El factor de potencia se compara además contra lo que pide tu tarifa."
     },
     {
       "question": "¿Qué es el THD?",
@@ -321,16 +321,12 @@
   ],
   "galeria": [
     {
-      "src": "/images/servicios/estudios-electricos/campo-analista-tablero.webp",
-      "alt": "Analista de DIAPSA conectando el analizador en un tablero de distribución energizado."
-    },
-    {
       "src": "/images/servicios/estudios-electricos/campo-forma-de-onda.webp",
       "alt": "Forma de onda de corriente en el analizador, medida directamente en el interruptor."
     },
     {
       "src": "/images/servicios/estudios-electricos/campo-armonicos-pantalla.webp",
-      "alt": "Lectura de armónicos por fase: el dato que explica calentamientos y disparos sin causa aparente."
+      "alt": "Lectura de armónicos en el neutro, en la pantalla del analizador."
     },
     {
       "src": "/images/servicios/estudios-electricos/campo-tablero-transductores.webp",
@@ -361,15 +357,15 @@
     "titulo": "¿Dónde aplica y qué detecta?",
     "norma": {
       "etiqueta": "Obligatorio por norma",
-      "titulo": "El Código de Red lo exige a las plantas conectadas en media y alta tensión",
-      "texto": "El Código de Red de la Comisión Reguladora de Energía obliga a los centros de carga conectados en media y alta tensión a mantener la calidad de la energía dentro de límites. La CRE puede verificarlo y sancionar su incumplimiento, y el estudio es la forma de demostrar que tu planta cumple.",
+      "titulo": "El Código de Red aplica a las plantas conectadas en media y alta tensión",
+      "texto": "Lo expidió la Comisión Reguladora de Energía y hoy está a cargo de la Comisión Nacional de Energía (CNE), que puede verificarlo y sancionar. Estos requisitos son para alta tensión y para media con 1 MW o más contratados; abajo de 1 MW, de estos solo aplica el desbalance.",
       "obligaciones": [
-        "Factor de potencia de al menos 0.95",
-        "Armónicos dentro de los límites permitidos",
-        "Desbalance de tensión y corriente controlado",
-        "Fluctuaciones y variaciones de tensión dentro de rango"
+        "Factor de potencia de al menos 0.97",
+        "Armónicos de corriente dentro de límites",
+        "Desbalance de tensión y corriente dentro de límites",
+        "Fluctuaciones de tensión dentro de límites"
       ],
-      "nota": "El estudio mide cada requisito en el punto de conexión y en tus tableros, y dice qué corregir para cumplir."
+      "nota": "El estudio mide factor de potencia, armónicos y desbalance, y dice qué corregir."
     },
     "equiposTitulo": "Equipos",
     "equipos": [
@@ -418,13 +414,13 @@
     "beneficios": [
       {
         "icono": "documento",
-        "titulo": "Cumple el Código de Red",
-        "texto": "Evidencia medida para la CRE y tus auditorías."
+        "titulo": "Evidencia para el Código de Red",
+        "texto": "Mediciones para la CNE y tus auditorías."
       },
       {
         "icono": "paro",
-        "titulo": "Adiós al cargo en el recibo",
-        "texto": "Factor de potencia arriba de 0.90 con CFE."
+        "titulo": "El cargo de CFE, explicado",
+        "texto": "Qué corregir si tu factor de potencia baja de 0.90."
       },
       {
         "icono": "rayo",
@@ -440,7 +436,7 @@
     "modalidades": [
       {
         "titulo": "Diagnóstico de cumplimiento",
-        "texto": "Cada requisito del Código de Red, medido en tu planta."
+        "texto": "Factor de potencia, armónicos y desbalance, medidos en tu planta."
       },
       {
         "titulo": "Cuando algo falla",
@@ -449,16 +445,12 @@
     ],
     "fotos": [
       {
-        "src": "/images/servicios/estudios-electricos/campo-analista-tablero.webp",
-        "alt": "Analista de DIAPSA conectando el analizador en un tablero de distribución energizado."
-      },
-      {
         "src": "/images/servicios/estudios-electricos/campo-tablero-transductores.webp",
         "alt": "Transductores de corriente flexibles en las tres fases de un interruptor principal"
       },
       {
         "src": "/images/servicios/estudios-electricos/campo-armonicos-pantalla.webp",
-        "alt": "Lectura de armónicos por fase en el analizador"
+        "alt": "Lectura de armónicos en el neutro, en el analizador"
       },
       {
         "src": "/images/servicios/estudios-electricos/campo-forma-de-onda.webp",
@@ -477,8 +469,8 @@
         "Hallazgos con su corrección",
         "Comparación antes y después"
       ],
-      "video": "/videos/idap/idap-informe",
-      "descripcionVideo": "Informe de una inspección en IDAP",
+      "video": "/videos/idap/idap-equipo-v2",
+      "descripcionVideo": "Ficha de un equipo en IDAP: el estado de cada componente y su evaluación por técnica",
       "enlace": "/servicios/idap"
     }
   },
@@ -492,8 +484,8 @@
         {
           "titulo": "Una semana con todo operando",
           "texto": "Se eligen los tableros, se conecta el analizador sin paro, se registra una semana completa y cada valor se compara contra su referencia para decir qué carga lo provoca.",
-          "video": "/videos/calidad-de-energia/cal-proceso",
-          "descripcion": "Los cinco pasos del estudio de calidad de la energía: alcance, conexión segura, registro de siete días de distorsión de corriente, análisis contra referencia y corrección",
+          "video": "/videos/calidad-de-energia/cal-proceso-v3",
+          "descripcion": "Los cinco pasos del estudio de calidad de la energía con datos de ejemplo: alcance, conexión segura, registro de siete días de distorsión de corriente, análisis contra referencia (0.90 de CFE y 0.97 del Código de Red en factor de potencia) y corrección",
           "pasos": [
             "Alcance",
             "Conexión segura",
@@ -507,31 +499,25 @@
     {
       "lugar": "cobertura",
       "etiqueta": "Por qué importa",
-      "titulo": "Evita sanciones, cargos y acredita auditorías",
-      "texto": "El estudio es la evidencia de que tu planta cumple el Código de Red, y lo que baja el cargo por factor de potencia en tu recibo.",
+      "titulo": "Código de Red y recibo de CFE",
+      "texto": "Son dos cosas distintas. CFE cobra un cargo abajo de 0.90 de factor de potencia y bonifica arriba. El Código de Red pide 0.97 desde abril de 2026, en alta tensión y en media con 1 MW o más contratados.",
       "fondo": "gris",
       "bloques": [
         {
-          "titulo": "Código de Red y recibo de CFE",
-          "texto": "El Código de Red pide factor de potencia de al menos 0.95, armónicos y desbalance dentro de límites. Y CFE cobra un cargo cuando el factor de potencia baja de 0.90, y bonifica cuando lo supera.",
-          "video": "/videos/calidad-de-energia/cal-cumplimiento",
-          "descripcion": "Los requisitos del Código de Red para centros de carga, la diferencia entre cumplir y no tener evidencia, y el cargo o la bonificación por factor de potencia en el recibo de CFE"
-        },
-        {
           "titulo": "Armónicos: el problema que no se ve",
           "texto": "Los variadores, UPS y fuentes electrónicas deforman la corriente. Esa distorsión calienta motores y transformadores, daña capacitores y dispara protecciones sin causa aparente.",
-          "video": "/videos/calidad-de-energia/cal-armonicos",
-          "descripcion": "Onda de corriente limpia contra una distorsionada por variadores, con su espectro de armónicos 5 y 7 y lo que provoca"
+          "video": "/videos/calidad-de-energia/cal-armonicos-v2",
+          "descripcion": "Ejemplo con datos ilustrativos: onda de corriente limpia contra una con 18.4 % de distorsión por variadores, cada armónico en porcentaje de la fundamental y lo que provoca"
         }
       ],
       "listas": [
         {
-          "titulo": "Lo que pide el Código de Red",
+          "titulo": "Código de Red: alta tensión, o media con 1 MW o más",
           "items": [
-            "Factor de potencia de al menos 0.95",
-            "Armónicos dentro de los límites permitidos",
-            "Desbalance de tensión y corriente controlado",
-            "Fluctuaciones y variaciones de tensión dentro de rango"
+            "Factor de potencia de al menos 0.97",
+            "Armónicos de corriente dentro de límites",
+            "Desbalance de tensión y corriente dentro de límites",
+            "Fluctuaciones de tensión dentro de límites"
           ]
         },
         {
@@ -552,7 +538,7 @@
     "href": "/servicios/monitoreo-condicion/arco-electrico",
     "etiqueta": "Se contrata junto con",
     "titulo": "Estudio de Arco Eléctrico",
-    "texto": "Con el analizador ya en los tableros y el diagrama unifilar revisado, el estudio de arco eléctrico sale en la misma visita: la energía de cada tablero, la protección que pide y la etiqueta para cumplir la NOM-029-STPS.",
+    "texto": "El diagrama unifilar y el acceso a los tableros sirven para los dos estudios. El de arco eléctrico calcula la energía incidente de cada tablero, la protección que pide y su etiqueta.",
     "enlace": "Ver arco eléctrico"
   }
 }

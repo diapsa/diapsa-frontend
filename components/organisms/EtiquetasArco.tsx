@@ -11,15 +11,14 @@ import type { ServiceArco, EtiquetaArco as Etiqueta } from "@/types/servicio";
  * medición: no hay foto de un hallazgo ni una gráfica de una señal. Lo que
  * hay es un número por tablero (calorías por centímetro cuadrado a la
  * distancia de trabajo) y una etiqueta que lo traduce en ropa y distancias.
- * Enseñar la etiqueta reconstruida, con sus renglones reales, dice mejor
- * que cualquier párrafo qué se recibe; y ponerla junto a la de un tablero
- * de bajo riesgo enseña que el estudio discrimina: no es "todo con traje",
- * es cada tablero con lo suyo.
+ * Enseñar la etiqueta dice mejor que cualquier párrafo qué se recibe.
+ * Lleva energía incidente con su distancia de trabajo y el EPP en cal/cm²,
+ * sin categoría: NFPA 70E 130.5(H) usa una u otra, no las dos.
  *
  * La lista de barras de abajo es la tabla del anexo convertida en barras
- * HTML, con la línea de 1.2 cal/cm² (por debajo, ropa normal ignífuga) y
- * los topes de cada categoría de EPP. Datos reales de un estudio, con la
- * planta omitida y los tableros nombrados por su función.
+ * HTML, con la línea de 1.2 cal/cm² (umbral de quemadura de segundo grado
+ * en piel) y la ropa que pide la etiqueta. `nivel` solo da el color. Datos
+ * ilustrativos, con los tableros nombrados por su función.
  */
 
 type Props = {
@@ -27,11 +26,12 @@ type Props = {
   paso?: string;
 };
 
-const NIVEL: Record<string, { barra: string; chip: string }> = {
-  "1": { barra: "bg-emerald-500", chip: "bg-emerald-50 text-emerald-700 ring-emerald-600/20" },
-  "2": { barra: "bg-amber-500", chip: "bg-amber-50 text-amber-700 ring-amber-600/20" },
-  "3": { barra: "bg-orange-600", chip: "bg-orange-50 text-orange-700 ring-orange-600/20" },
-  "4": { barra: "bg-red-600", chip: "bg-red-50 text-red-700 ring-red-600/20" },
+// Los mismos colores que el informe de muestra y el video de la página:
+// amarillo por debajo de 1.2 cal/cm², naranja de 1.2 a 8 y rojo arriba de 8.
+const NIVEL: Record<string, { barra: string }> = {
+  "1": { barra: "bg-[#ca8a04]" },
+  "2": { barra: "bg-[#ea580c]" },
+  "3": { barra: "bg-[#dc2626]" },
 };
 
 function nivelDe(n: string) {
@@ -43,7 +43,7 @@ function EtiquetaArcoVista({ e, destacada }: { e: Etiqueta; destacada?: boolean 
   const filas: { valor: string; texto: string }[] = [
     { valor: `${e.energia} cal/cm²`, texto: `Energía incidente a ${e.distanciaTrabajo} cm` },
     { valor: `${e.fronteraArco} cm`, texto: "Frontera de arco" },
-    { valor: `Categoría ${e.nivel}`, texto: e.ropa },
+    { valor: `${e.epp} cal/cm²`, texto: e.ropa },
     { valor: e.tension, texto: "Riesgo de choque si se remueve la tapa" },
     { valor: `Clase ${e.guantes}`, texto: "Clase de guantes" },
     { valor: `${e.fronteraLimitada} cm`, texto: "Frontera limitada" },
@@ -132,7 +132,7 @@ export default function EtiquetasArco({ arco, paso }: Props) {
                   const n = nivelDe(b.nivel);
                   return (
                     <li key={b.nombre} className="grid grid-cols-[var(--col)_1fr_var(--val)] items-center gap-x-0 text-xs">
-                      <span className="truncate pr-3 text-primary" title={b.nombre}>
+                      <span className="pr-3 leading-tight text-primary">
                         {b.nombre}
                         <span className="ml-1 text-tertiary/70">{b.tension}</span>
                       </span>
@@ -148,8 +148,8 @@ export default function EtiquetasArco({ arco, paso }: Props) {
                 })}
               </ol>
               {resto.length > 0 && (
-                <p className="mt-3 rounded-sm bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-600/20">
-                  Y {resto.length} tableros más, todos en categoría 1, con menos de {Math.ceil(restoMax * 10) / 10} cal/cm².
+                <p className="relative z-20 mt-3 rounded-sm bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800 ring-1 ring-amber-600/20">
+                  Y {resto.length} tableros más, todos con menos de {Math.ceil(restoMax * 10) / 10} cal/cm².
                 </p>
               )}
             </div>
@@ -165,7 +165,7 @@ export default function EtiquetasArco({ arco, paso }: Props) {
             </div>
           </div>
 
-          {/* Dos etiquetas reales: la del tablero de más riesgo y una típica */}
+          {/* La etiqueta del tablero de más energía */}
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-secondary">{arco.etiquetasTitulo}</p>
             <p className="mt-1 text-sm text-tertiary">{arco.etiquetasTexto}</p>

@@ -38,7 +38,7 @@
     ["h3", "¿Hay otras técnicas predictivas?"],
     ["p", "Sí: análisis de circuitos de motor, pruebas eléctricas, medición de espesores, calidad de energía y otras. Las cuatro de esta guía son las más usadas en equipo rotativo."],
     ["h3", "¿Combinar técnicas sale más caro?"],
-    ["p", "Si se miden en la misma visita y las cruza el mismo analista, suele salir más barato por equipo que contratarlas por separado, y se recibe un diagnóstico en lugar de cuatro reportes."],
+    ["p", "Depende de cuántos equipos sean y de cada cuánto se midan. Lo que sí cambia es el resultado: si las cruza el mismo analista, se recibe un diagnóstico en lugar de cuatro reportes."],
     ["h3", "¿En qué orden detectan una falla?"],
     ["p", "Normalmente aceite, ultrasonido, vibraciones y termografía. Lo explicamos en la guía de la [curva P-F](/blog/curva-p-f-en-mantenimiento-predictivo-que-es-y-como-usarla)."],
 

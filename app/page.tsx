@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Hero from "@/components/organisms/Hero";
 import InicioIndustrias from "@/components/organisms/InicioIndustrias";
 import InicioBloques from "@/components/organisms/InicioBloques";
@@ -172,22 +171,6 @@ export default async function Home() {
 
       <section id="contacto">
         <ContactForm />
-      </section>
-
-      {/* Cobertura regional, en corto. El enlace a análisis de vibraciones
-          no es decorativo: es la consulta sin marca que más nos busca en
-          Google y la home es la página con más autoridad del sitio. */}
-      <section className="bg-gray-50 px-6 py-10">
-        <p className="mx-auto max-w-4xl text-justify text-sm leading-relaxed text-tertiary sm:text-center">
-          Grupo DIAPSA brinda servicios de mantenimiento industrial, monitoreo de condición,{" "}
-          <Link
-            href="/servicios/monitoreo-condicion/vibraciones-mecanicas"
-            className="font-semibold text-primary underline decoration-secondary decoration-2 underline-offset-4 transition-colors hover:text-secondary"
-          >
-            análisis de vibraciones
-          </Link>
-          , diagnóstico de maquinaria y confiabilidad de activos a plantas en México y Latinoamérica.
-        </p>
       </section>
     </main>
   );

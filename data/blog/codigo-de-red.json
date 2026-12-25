@@ -1,44 +1,44 @@
 {
   "slug": "codigo-de-red-que-pide-a-los-centros-de-carga",
   "titulo": "Código de Red: qué pide a los centros de carga y cómo demostrar que cumples",
-  "extracto": "Qué es el Código de Red de la CRE, a qué plantas aplica, qué requisitos de calidad de la energía pide a los centros de carga y cómo se demuestra el cumplimiento.",
+  "extracto": "Qué es el Código de Red, a qué plantas aplica, qué requisitos de calidad de la energía pide a los centros de carga y cómo se demuestra el cumplimiento.",
   "portada": "/images/blog/torres-transmision.webp",
   "fecha": "2026-09-30T23:59:57.000000Z",
   "seo": {
     "titulo": "Código de Red: qué pide a los centros de carga",
-    "descripcion": "Qué es el Código de Red de la CRE, a quién aplica, qué pide en factor de potencia, armónicos y tensión, y cómo demostrar el cumplimiento."
+    "descripcion": "Qué es el Código de Red, a quién aplica, qué pide en factor de potencia, armónicos y tensión, y cómo demostrar el cumplimiento."
   },
   "bloques": [
-    ["p", "Durante años, la calidad de la energía dentro de una planta era un tema técnico que solo preocupaba cuando algo fallaba. Con el Código de Red eso cambió: ahora es una obligación regulatoria para muchas plantas, y la Comisión Reguladora de Energía puede verificarla. Aquí te contamos qué pide y cómo se demuestra, en palabras sencillas."],
+    ["p", "Durante años, la calidad de la energía dentro de una planta era un tema técnico que solo preocupaba cuando algo fallaba. Con el Código de Red eso cambió: ahora es una obligación regulatoria para muchas plantas, y la autoridad puede verificarla. Aquí te contamos qué pide y cómo se demuestra, en palabras sencillas."],
 
     ["h2", "Qué es el Código de Red"],
-    ["p", "Es el conjunto de reglas que emitió la CRE para que el sistema eléctrico nacional opere con seguridad y calidad. Una parte está dirigida a los centros de carga, es decir, a los usuarios que consumen energía, como las plantas industriales. La versión vigente se conoce como Código de Red 2.0."],
+    ["p", "Es el conjunto de reglas para que el sistema eléctrico nacional opere con seguridad y calidad. Lo expidió la CRE, que ya no existe, y hoy está a cargo de la Comisión Nacional de Energía (CNE). Una parte está dirigida a los centros de carga, es decir, a los usuarios que consumen energía, como las plantas industriales. La versión conocida como Código de Red 2.0 es del 31 de diciembre de 2021."],
 
     ["h2", "A quién aplica"],
-    ["p", "A los centros de carga conectados en media y alta tensión. En la práctica, eso incluye a la mayoría de las plantas industriales con subestación propia."],
+    ["p", "A los centros de carga conectados en media y alta tensión, pero no a todos les pide lo mismo. En media tensión con menos de 1 MW contratado no te aplican el factor de potencia ni los armónicos, pero sí el desbalance y otros requisitos, como tensión y protecciones."],
 
     ["h2", "Qué pide, en resumen"],
+    ["p", "En calidad de la energía, a las plantas en alta tensión y en media tensión con 1 MW o más contratados les pide:"],
     ["lista", [
-      "Factor de potencia de al menos 0.95.",
-      "Distorsión armónica de corriente y de tensión dentro de límites.",
-      "Desbalance de tensión y de corriente controlado.",
-      "Fluctuaciones y variaciones de tensión dentro de rango.",
-      "Evidencia de que se cumple, y un plan para corregir lo que no."
+      "Factor de potencia de al menos 0.97. Hasta el 8 de abril de 2026 era 0.95.",
+      "Armónicos de corriente dentro de límites.",
+      "Desbalance de tensión y de corriente dentro de límites.",
+      "Fluctuaciones de tensión dentro de límites."
     ]],
-    ["p", "El factor de potencia de 0.95 es más exigente que el 0.90 a partir del cual CFE deja de cobrar el cargo en el recibo. Una planta puede no pagar cargo y aun así no cumplir el Código de Red."],
+    ["p", "El factor de potencia se mide cada cinco minutos y se tiene que cumplir al menos el 95 % del tiempo de cada mes. El 0.90 de CFE es otra cosa: decide el cargo o la bonificación en tu recibo. Una planta puede no pagar cargo y aun así no cumplir el Código de Red."],
 
     ["h2", "Cómo se demuestra el cumplimiento"],
-    ["p", "Con mediciones. Un estudio de calidad de la energía registra durante un ciclo completo de producción, normalmente una semana, el factor de potencia, los armónicos, el desbalance y los eventos de tensión en el punto de conexión y en los tableros principales. Cada valor se compara con su límite y, si algo está fuera, el estudio dice qué carga lo provoca y cómo se corrige."],
-    ["p", "Ese informe es la evidencia que se presenta ante una verificación, una auditoría corporativa o una aseguradora."],
+    ["p", "Con mediciones. Un estudio de calidad de la energía registra durante un ciclo completo de producción, normalmente una semana, el factor de potencia, los armónicos, el desbalance y los eventos de tensión en el punto de conexión y en los tableros principales. Como el factor de potencia se evalúa por mes, revisa también tus recibos, aunque ahí solo viene el promedio. Cada valor se compara con su límite y, si algo está fuera, el estudio dice qué carga lo provoca y cómo se corrige."],
+    ["p", "Ese informe es evidencia medida para una verificación, una auditoría corporativa o una aseguradora."],
 
     ["h2", "Preguntas frecuentes"],
     ["h3", "¿Qué pasa si no cumplo?"],
-    ["p", "La CRE puede verificar el cumplimiento e imponer sanciones. Además, los mismos problemas que te sacan del Código de Red, como los armónicos y el bajo factor de potencia, se pagan en el recibo y en equipos dañados."],
+    ["p", "La CNE puede verificar el cumplimiento e imponer sanciones. Además, los mismos problemas te cuestan por otro lado: el bajo factor de potencia en el recibo, y los armónicos en equipos dañados."],
     ["h3", "¿Cada cuánto hay que medir?"],
     ["p", "Conviene medir al menos una vez al año y cada vez que se agregan cargas importantes, como variadores, hornos de inducción o nuevas líneas."],
     ["h3", "¿Qué se hace si el factor de potencia está bajo?"],
     ["p", "Casi siempre se corrige con un banco de capacitores del tamaño correcto, y desintonizado si hay armónicos. Lo explicamos en la guía del [factor de potencia y el cargo de CFE](/blog/factor-de-potencia-cfe-cargo-y-bonificacion-como-se-calcula)."],
 
-    ["nota", "Medimos cada requisito del Código de Red en tu planta y te decimos qué corregir para cumplir. Conoce el [estudio de calidad de la energía](/servicios/monitoreo-condicion/calidad-de-energia). Este resumen es orientativo; para cualquier duda de cumplimiento, la referencia es el texto oficial del Código de Red."]
+    ["nota", "Medimos el factor de potencia, los armónicos y el desbalance de tu planta y te decimos qué corregir. Conoce el [estudio de calidad de la energía](/servicios/monitoreo-condicion/calidad-de-energia). Este resumen es orientativo; para cualquier duda de cumplimiento, la referencia es el texto oficial del Código de Red."]
   ]
 }

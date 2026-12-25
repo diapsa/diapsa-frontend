@@ -57,7 +57,7 @@
     ["h3", "¿Los armónicos se pagan en el recibo?"],
     ["p", "No directamente, pero bajan el factor de potencia real y dañan los capacitores que lo corrigen, y eso sí se paga. Lo explicamos en la guía del [factor de potencia y CFE](/blog/factor-de-potencia-cfe-cargo-y-bonificacion-como-se-calcula)."],
     ["h3", "¿El Código de Red pide límites de armónicos?"],
-    ["p", "Sí, a los centros de carga en media y alta tensión. Lo resumimos en la guía del [Código de Red](/blog/codigo-de-red-que-pide-a-los-centros-de-carga)."],
+    ["p", "Sí, límites de armónicos de corriente, en alta tensión y en media tensión con 1 MW o más contratados. Lo resumimos en la guía del [Código de Red](/blog/codigo-de-red-que-pide-a-los-centros-de-carga)."],
 
     ["nota", "Registramos los armónicos de tus tableros una semana completa y te decimos qué carga los provoca y cómo corregirlos. Conoce el [estudio de calidad de la energía](/servicios/monitoreo-condicion/calidad-de-energia)."]
   ]

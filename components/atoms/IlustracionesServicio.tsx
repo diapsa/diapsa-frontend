@@ -726,7 +726,7 @@ function TieCausa() {
 function TieStps() {
   const puntos = ["Resistencia de cada punto", "Continuidad de los equipos", "Registro de las mediciones", "Bajantes de pararrayos señalizadas"];
   return (
-    <Marco titulo="Listo para la inspección de la STPS" pie="Esquema: lo que pide la NOM-022-STPS-2015, punto por punto">
+    <Marco titulo="Evidencia para la STPS" pie="Esquema: lo que pide la NOM-022-STPS-2015, punto por punto">
       <div className="grid h-full grid-cols-[1.3fr_1fr] items-center gap-3 lg:gap-6">
         <Tarjeta>
           <Rotulo>Reporte de tierras físicas</Rotulo>
@@ -736,9 +736,9 @@ function TieStps() {
         </Tarjeta>
         <div className="flex flex-col items-center gap-2 text-center">
           <span className="flex h-16 w-16 items-center justify-center rounded-full border-4 text-[10px] font-extrabold leading-tight text-primary lg:h-24 lg:w-24 lg:text-sm" style={{ borderColor: NARANJA }}>
-            Unidad<br />Verificadora
+            Unidad de<br />verificación
           </span>
-          <Texto fuerte>Reporte validado</Texto>
+          <Texto fuerte>Si necesitas su dictamen, el reporte sirve de base</Texto>
         </div>
       </div>
     </Marco>
@@ -804,20 +804,20 @@ function ArcCalculo() {
   );
 }
 
-const CATEGORIAS = [
-  { n: "Ropa normal", max: 1.2, c: "#d1d5db" },
-  { n: "Categoría 1", max: 4, c: "#6ee7b7" },
-  { n: "Categoría 2", max: 8, c: "#fcd34d" },
-  { n: "Categoría 3", max: 25, c: "#fb923c" },
-  { n: "Categoría 4", max: 40, c: "#ef4444" },
+const ROPA_ARCO = [
+  { n: "Umbral de quemadura", max: 1.2, c: "#d1d5db" },
+  { n: "Ropa de 4", max: 4, c: "#6ee7b7" },
+  { n: "Ropa de 8", max: 8, c: "#fcd34d" },
+  { n: "Ropa de 25", max: 25, c: "#fb923c" },
+  { n: "Ropa de 40", max: 40, c: "#ef4444" },
 ];
 
 function ArcEpp() {
   return (
-    <Marco titulo="La protección que pide cada tablero" pie="Esquema: categorías de NFPA 70E según la energía incidente, en cal/cm²">
+    <Marco titulo="La protección que pide cada tablero" pie="Esquema: ropa contra arco según la energía incidente, en cal/cm²">
       <div className="flex h-full flex-col justify-center gap-3 lg:gap-4">
         <div className="grid grid-cols-5 gap-1">
-          {CATEGORIAS.map((c, i) => (
+          {ROPA_ARCO.map((c, i) => (
             <div key={c.n} className="flex flex-col items-center gap-1">
               <div className={`flex h-12 w-full items-end justify-center rounded-sm pb-1 text-[9px] font-extrabold text-primary lg:h-16 lg:text-xs ${i === 2 ? "ring-4 ring-primary" : ""}`} style={{ background: c.c }}>
                 hasta {c.max}
@@ -827,8 +827,8 @@ function ArcEpp() {
           ))}
         </div>
         <Tarjeta>
-          <Texto fuerte>Interruptor principal: 5.9 cal/cm² → Categoría 2</Texto>
-          <p className="mt-1 text-[10px] leading-snug text-tertiary lg:text-xs">Por arriba de 1.2 cal/cm² la ropa normal se enciende: sin la categoría correcta, abrir ese tablero es una quemadura.</p>
+          <Texto fuerte>Interruptor principal: 5.9 cal/cm² → ropa de 8 cal/cm²</Texto>
+          <p className="mt-1 text-[10px] leading-snug text-tertiary lg:text-xs">Desde 1.2 cal/cm² la piel descubierta puede sufrir una quemadura de segundo grado. La ropa se elige con capacidad igual o mayor a la energía calculada.</p>
         </Tarjeta>
       </div>
     </Marco>
@@ -870,11 +870,11 @@ function ArcReducir() {
       <div className="grid h-full grid-cols-[1fr_1.2fr] items-stretch gap-3 lg:gap-6">
         <div className="flex items-end gap-3 border-b border-primary/30 pt-4 lg:gap-5">
           <div className="flex h-full flex-1 flex-col justify-end gap-1">
-            <span className="text-center text-[10px] font-bold text-red-700 lg:text-xs">Categoría 2</span>
+            <span className="text-center text-[10px] font-bold text-red-700 lg:text-xs">Antes</span>
             <span className="rounded-t-sm bg-amber-400" style={{ height: "74%" }} />
           </div>
           <div className="flex h-full flex-1 flex-col justify-end gap-1">
-            <span className="text-center text-[10px] font-bold text-emerald-700 lg:text-xs">Categoría 1</span>
+            <span className="text-center text-[10px] font-bold text-emerald-700 lg:text-xs">Después</span>
             <span className="rounded-t-sm bg-emerald-400" style={{ height: "40%" }} />
           </div>
         </div>
@@ -898,7 +898,7 @@ const TECNICAS_INT = [
   { t: "Vibraciones", d: "Espectro de cada punto" },
   { t: "Termografía", d: "Termograma y foto" },
   { t: "Ultrasonido", d: "Lectura y grabación" },
-  { t: "Aceite", d: "Muestra al laboratorio" },
+  { t: "Aceite", d: "Donde hay depósito, cuando toca" },
 ];
 
 function MotorInt() {
@@ -914,7 +914,7 @@ function MotorInt() {
 
 function IntVisita() {
   return (
-    <Marco titulo="Las cuatro, en la misma visita" pie="Esquema: cuatro técnicas sobre la misma máquina, el mismo día">
+    <Marco titulo="Tres técnicas en cada visita, y aceite cuando toca" pie="Esquema: las técnicas que se miden sobre la misma máquina">
       <div className="flex h-full flex-col justify-center gap-3 lg:gap-5">
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 lg:gap-4">
           <div className="space-y-2">
@@ -925,7 +925,7 @@ function IntVisita() {
             {TECNICAS_INT.slice(2).map((x) => <Tarjeta key={x.t}><Texto fuerte>{x.t}</Texto><p className="text-[10px] leading-snug text-tertiary lg:text-xs">{x.d}</p></Tarjeta>)}
           </div>
         </div>
-        <p className="mx-auto rounded-full px-3 py-1 text-[10px] font-extrabold text-primary lg:text-sm" style={{ background: NARANJA }}>Mismos puntos, misma ruta, mismo día</p>
+        <p className="mx-auto rounded-full px-3 py-1 text-[10px] font-extrabold text-primary lg:text-sm" style={{ background: NARANJA }}>Siempre en los mismos puntos</p>
       </div>
     </Marco>
   );

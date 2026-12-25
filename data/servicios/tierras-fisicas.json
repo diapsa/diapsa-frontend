@@ -22,19 +22,19 @@
   ],
   "header": {
     "title": "Tierras Físicas",
-    "subtitle": "Estudio de tierras físicas y pararrayos conforme a NOM-022-STPS-2015: cumple con la STPS, evita multas y acredita tus auditorías",
+    "subtitle": "Estudio de tierras físicas y pararrayos conforme a la NOM-022-STPS-2015, con la evidencia que piden la STPS y tus auditorías",
     "backgroundImage": "/images/fondo-hero.webp"
   },
-  "seoDescription": "Medición de tierras físicas y pararrayos conforme a la NOM-022-STPS-2015, con reporte validado por Unidad Verificadora. Evita multas de la STPS.",
+  "seoDescription": "Medición de tierras físicas y pararrayos conforme a la NOM-022-STPS-2015: resistencia, continuidad y un reporte con cada punto contra su límite.",
   "content": {
     "title": "Cumplir con la norma, y que la red de verdad proteja",
-    "subtitle": "La razón principal es el cumplimiento normativo: la NOM-022-STPS-2015 obliga a medir la red de tierras y los pararrayos al menos cada año. El reporte vigente es lo que evita multas en una inspección de la STPS y lo que te permite acreditar auditorías de clientes, aseguradoras y certificaciones. Y de paso confirma que, si algo falla, la corriente se va a tierra y no a una persona.",
+    "subtitle": "Donde aplica, la NOM-022-STPS-2015 obliga a medir la red de puesta a tierra y los pararrayos al menos cada doce meses. El reporte vigente es la evidencia que enseñas en una inspección de la STPS y en las auditorías de clientes, aseguradoras y certificaciones. Y de paso confirma que, si algo falla, la corriente tiene camino a tierra.",
     "image": "/images/servicios/tierras-fisicas/registro-abierto.webp",
     "items": [
       {
         "id": "aplicaciones",
         "title": "Dónde se aplica",
-        "content": "Registros de tierra, subestaciones y cuartos eléctricos, transformadores, tanques de combustible y químicos, estructuras metálicas y sistemas de pararrayos. Toda planta industrial, y con más razón donde hay sustancias inflamables o electricidad estática, que es lo que la NOM-022-STPS-2015 obliga a controlar.",
+        "content": "Registros de tierra, subestaciones y cuartos eléctricos, transformadores, tanques de combustible y químicos, estructuras metálicas y sistemas de pararrayos. La NOM-022-STPS-2015 aplica en las áreas con sustancias inflamables o explosivas, o donde el proceso puede generar electricidad estática.",
         "foto": {
           "src": "/images/servicios/tierras-fisicas/ruta-registros.webp",
           "alt": "Analista de DIAPSA recorriendo los registros de tierra de una planta"
@@ -43,7 +43,7 @@
       {
         "id": "beneficios",
         "title": "Qué ganas",
-        "content": "Saber punto por punto qué electrodo protege y cuál no. En una ruta de 25 puntos de una planta metalmecánica, 24 cumplieron y uno tenía el electrodo quebrado y sin lectura: un pararrayos sin camino a tierra. Sin la medición, ese punto sigue pareciendo bueno hasta el día del rayo. Con ella, se sustituye el electrodo y queda documentado.",
+        "content": "Saber punto por punto qué electrodo protege y cuál no. Un pararrayos con el electrodo quebrado se queda sin camino a tierra y, sin la medición, sigue pareciendo bueno hasta el día del rayo. Con ella, se sustituye el electrodo y queda documentado.",
         "foto": {
           "src": "/images/servicios/tierras-fisicas/registro-electrodo.webp",
           "alt": "Registro de tierra abierto con el electrodo y su conexión a la vista"
@@ -52,7 +52,7 @@
       {
         "id": "como",
         "title": "Cómo lo hacemos",
-        "content": "Con telurómetro certificado y el método de caída de potencial: se clavan electrodos auxiliares de corriente y de potencial y se mide la resistencia en varias distancias hasta confirmar el valor. Se verifica la continuidad desde tableros, estructuras y equipos hasta el electrodo, y se inspecciona el estado físico de cada registro: tapa, conexión, oxidación, humedad y señalización.",
+        "content": "Con telurómetro con calibración vigente y el método de caída de potencial: se clavan electrodos auxiliares de corriente y de potencial y se mide la resistencia en varias distancias hasta confirmar el valor. Se verifica la continuidad desde tableros, estructuras y equipos hasta el electrodo, y se inspecciona el estado físico de cada registro: tapa, conexión, oxidación, humedad y señalización.",
         "foto": {
           "src": "/images/servicios/tierras-fisicas/electrodo-auxiliar.webp",
           "alt": "Analista de DIAPSA colocando el electrodo auxiliar para la medición por caída de potencial"
@@ -88,11 +88,12 @@
   },
   "mapaPuntos": {
     "etiqueta": "Lo que detectamos",
+    "aviso": "Ejemplo con datos ilustrativos",
     "titulo": "Tu planta completa en un plano, y los puntos que fallan a primera vista",
-    "texto": "Una ruta de 25 puntos repartidos por toda la instalación: registros generales, transformadores, tanques, estructuras y pararrayos. Cada marcador es un punto medido. Los verdes cumplen. Los rojos son los cuatro motivos por los que un punto deja de proteger: resistencia por arriba del límite, sin continuidad con el equipo o electrodo dañado sin lectura.",
+    "texto": "Una ruta de 25 puntos repartidos por toda la instalación: registros generales, transformadores, tanques, estructuras y pararrayos. Cada marcador es un punto medido. Los verdes cumplen. Los rojos enseñan los tres motivos por los que un punto deja de proteger: resistencia por arriba del límite, sin continuidad con el equipo o electrodo dañado sin lectura.",
     "puntos": [
       {
-        "tipo": "Almacén de químicos",
+        "tipo": "Almacén",
         "valor": "1.20",
         "clave": "cumple",
         "x": 7,
@@ -113,7 +114,7 @@
         "y": 22
       },
       {
-        "tipo": "Bombas contra incendio",
+        "tipo": "Cuarto de bombas",
         "valor": "0.33",
         "clave": "cumple",
         "x": 84,
@@ -141,35 +142,35 @@
         "y": 56
       },
       {
-        "tipo": "Nave de producción",
+        "tipo": "Nave 1",
         "valor": "0.19",
         "clave": "cumple",
         "x": 34,
         "y": 16
       },
       {
-        "tipo": "Nave de producción",
+        "tipo": "Nave 1",
         "valor": "0.18",
         "clave": "cumple",
         "x": 44,
         "y": 16
       },
       {
-        "tipo": "Nave de producción",
+        "tipo": "Nave 1",
         "valor": "1.48",
         "clave": "cumple",
         "x": 54,
         "y": 16
       },
       {
-        "tipo": "Nave de producción",
+        "tipo": "Nave 1",
         "valor": "31.6",
         "clave": "falla",
         "x": 34,
         "y": 34
       },
       {
-        "tipo": "Nave de producción",
+        "tipo": "Nave 1",
         "valor": "0.44",
         "clave": "cumple",
         "x": 44,
@@ -197,7 +198,7 @@
         "y": 50
       },
       {
-        "tipo": "Cuarto de transformadores",
+        "tipo": "Cuarto eléctrico",
         "valor": "0.50",
         "clave": "cumple",
         "x": 54,
@@ -211,7 +212,7 @@
         "y": 78
       },
       {
-        "tipo": "Tanque de diésel",
+        "tipo": "Tanque 1",
         "valor": "Sin continuidad",
         "clave": "falla",
         "x": 77,
@@ -232,28 +233,28 @@
         "y": 84
       },
       {
-        "tipo": "Residuos peligrosos",
+        "tipo": "Almacén",
         "valor": "0.46",
         "clave": "cumple",
         "x": 17,
         "y": 42
       },
       {
-        "tipo": "Pararrayos de subestación",
+        "tipo": "Pararrayos",
         "valor": "1.08",
         "clave": "cumple",
         "x": 78,
         "y": 18
       },
       {
-        "tipo": "Tanque de argón",
+        "tipo": "Tanque 2",
         "valor": "0.54",
         "clave": "cumple",
         "x": 86,
         "y": 46
       },
       {
-        "tipo": "Tanque de nitrógeno",
+        "tipo": "Tanque 3",
         "valor": "0.49",
         "clave": "cumple",
         "x": 93,
@@ -270,7 +271,7 @@
     "leyenda": [
       {
         "clave": "cumple",
-        "texto": "Verde: resistencia por debajo del límite (25 Ω en la red general, 10 Ω en pararrayos), con continuidad y electrodo en buen estado."
+        "texto": "Verde: resistencia dentro del límite de la NOM-022 (25 Ω en la red de puesta a tierra, 10 Ω en pararrayos), con continuidad y electrodo en buen estado."
       },
       {
         "clave": "falla",
@@ -279,40 +280,40 @@
     ],
     "hallazgo": {
       "etiqueta": "Los cuatro puntos en rojo",
-      "texto": "El pararrayos de transportes tiene el electrodo quebrado y no da lectura: sin camino a tierra para un rayo. El pararrayos del estacionamiento mide 12.4 Ω, por arriba de los 10 Ω que le aplican. Una nave de producción mide 31.6 Ω, por arriba de 25 Ω. Y el tanque de diésel tiene electrodo, pero no hay continuidad entre el tanque y él: el tanque está sin tierra aunque el registro parezca bueno. Cada uno lleva su acción en el reporte: sustituir el electrodo, agregar electrodos en paralelo o tratar el terreno, y reponer la conexión."
+      "texto": "El pararrayos de la Nave 3 tiene el electrodo quebrado y no da lectura: sin camino a tierra para un rayo. El pararrayos del patio mide 12.4 Ω, por arriba de los 10 Ω que le aplican. Un punto de la Nave 1 mide 31.6 Ω, por arriba de 25 Ω. Y el Tanque 1 tiene electrodo, pero no hay continuidad entre el tanque y él: el tanque está sin tierra aunque el registro parezca bueno. Cada uno lleva su acción en el reporte: sustituir el electrodo, agregar electrodos en paralelo o tratar el terreno, y reponer la conexión."
     },
-    "nota": "Ejemplo compuesto. La ruta de 25 puntos y el electrodo quebrado son reales, de septiembre de 2026, con la planta y las áreas omitidas; los otros tres puntos en rojo se tomaron de hallazgos de otras rutas para ilustrar los tres motivos de no conformidad. El plano es esquemático, no está a escala. Los límites son los que aplica DIAPSA conforme a la NOM-022-STPS-2015.",
+    "nota": "Ejemplo con datos ilustrativos: reúne lecturas de distintas rutas sobre un plano genérico, que no es el de una planta en particular ni está a escala. Los límites son los que fija la NOM-022-STPS-2015 en su numeral 7.2.",
     "zonas": [
       {
-        "nombre": "Oficinas y comedores",
+        "nombre": "Oficinas",
         "x": 3,
         "y": 5,
         "w": 21,
         "h": 24
       },
       {
-        "nombre": "Almacenes",
+        "nombre": "Almacén",
         "x": 3,
         "y": 33,
         "w": 21,
         "h": 30
       },
       {
-        "nombre": "Estacionamiento",
+        "nombre": "Patio",
         "x": 3,
         "y": 67,
         "w": 21,
         "h": 27
       },
       {
-        "nombre": "Naves de producción",
+        "nombre": "Nave 1",
         "x": 28,
         "y": 5,
         "w": 40,
         "h": 55
       },
       {
-        "nombre": "Pruebas y rayos X",
+        "nombre": "Nave 2",
         "x": 28,
         "y": 64,
         "w": 40,
@@ -326,7 +327,7 @@
         "h": 24
       },
       {
-        "nombre": "Transportes",
+        "nombre": "Nave 3",
         "x": 88,
         "y": 5,
         "w": 9,
@@ -340,7 +341,7 @@
         "h": 30
       },
       {
-        "nombre": "Contra incendio",
+        "nombre": "Servicios",
         "x": 72,
         "y": 67,
         "w": 25,
@@ -348,7 +349,7 @@
       }
     ]
   },
-  "certificacion": "NOM-022-STPS-2015 · Telurómetro con calibración vigente · Reporte validado por Unidad Verificadora",
+  "certificacion": "NOM-022-STPS-2015 · Telurómetro con calibración vigente",
   "diagramas": [
     "flujo-servicio"
   ],
@@ -359,7 +360,7 @@
     },
     {
       "titulo": "Medición en campo",
-      "texto": "Resistencia por caída de potencial con telurómetro certificado, continuidad hasta cada equipo y revisión física de cada registro, con foto."
+      "texto": "Resistencia por caída de potencial con telurómetro calibrado, continuidad hasta cada equipo y revisión física de cada registro, con foto."
     },
     {
       "titulo": "Evaluación",
@@ -386,9 +387,9 @@
       "Qué corregir y con qué prioridad"
     ],
     "muestra": {
-      "titulo": "Reporte de tierras físicas",
+      "titulo": "Tierras físicas · ejemplo",
       "equipo": "Ruta de 25 puntos · planta industrial",
-      "subtitulo": "NOM-022-STPS-2015 · caída de potencial · septiembre de 2026",
+      "subtitulo": "Ejemplo con datos ilustrativos · NOM-022-STPS-2015 · caída de potencial",
       "estado": {
         "texto": "4 fuera de norma",
         "color": "#dc2626",
@@ -398,7 +399,7 @@
         "titulo": "Resistencia a tierra por punto · Ω",
         "unidad": "Ω",
         "max": 35,
-        "nota": "La marca es el límite de cada punto: 25 Ω en la red general y 10 Ω en pararrayos.",
+        "nota": "La marca es el límite de cada punto según la NOM-022: 25 Ω en la red de puesta a tierra y 10 Ω en pararrayos.",
         "punto": 1,
         "filas": [
           {
@@ -414,7 +415,7 @@
             "color": "#16a34a"
           },
           {
-            "p": "Nave de producción",
+            "p": "Nave 1",
             "valor": 31.6,
             "ref": 25,
             "color": "#dc2626"
@@ -449,7 +450,7 @@
         ]
       },
       "hallazgo": {
-        "titulo": "Tanque de diésel sin continuidad",
+        "titulo": "Tanque 1 sin continuidad",
         "texto": "El registro mide bien, pero no hay continuidad entre el tanque y el electrodo: el tanque está sin tierra.",
         "punto": 3
       },
@@ -465,19 +466,19 @@
   "faq": [
     {
       "question": "¿Para qué sirve el estudio de tierras físicas?",
-      "answer": "Ante todo, para cumplir con la NOM-022-STPS-2015. Tener el reporte vigente evita multas en una inspección de la STPS y es la evidencia que piden las auditorías de clientes, aseguradoras y certificaciones. Además confirma que la red de tierras sigue protegiendo a las personas y a los equipos."
+      "answer": "Para cumplir con la medición que pide la NOM-022-STPS-2015 donde aplica, y para confirmar que la red de tierras sigue protegiendo a las personas y a los equipos. El reporte vigente es la evidencia que enseñas en una inspección de la STPS y en auditorías de clientes, aseguradoras y certificaciones."
     },
     {
       "question": "¿Qué dice la NOM-022-STPS-2015 sobre tierras físicas?",
-      "answer": "Que el centro de trabajo debe contar con una red de puesta a tierra, medir su resistencia y continuidad, conservar el registro de esas mediciones y señalizar las bajantes de pararrayos. Es lo que un inspector de la STPS pide ver. El reporte de DIAPSA está estructurado para responder punto por punto a esa revisión."
+      "answer": "Aplica en las áreas con sustancias inflamables o explosivas, o donde se puede generar electricidad estática. Pide medir la resistencia de la red de puesta a tierra y comprobar la continuidad al menos cada doce meses, conservar el registro y señalizar las bajantes de pararrayos. El reporte de DIAPSA está ordenado para responder a esos puntos."
     },
     {
       "question": "¿Cuál es el valor máximo permitido?",
-      "answer": "En los reportes de DIAPSA se aplica un límite de 25 ohms para la red general y de 10 ohms para sistemas de pararrayos, y se compara cada punto contra el que le corresponde. Un valor alto no siempre es un electrodo malo: puede ser el terreno, la humedad o una conexión floja, y el reporte dice cuál es el caso."
+      "answer": "La NOM-022-STPS-2015 fija 25 ohms como máximo para la red de puesta a tierra y 10 ohms para los electrodos del sistema de pararrayos. Cada punto se compara contra el que le corresponde. Un valor alto no siempre es un electrodo malo: puede ser el terreno, la humedad o una conexión floja, y el reporte dice cuál es el caso."
     },
     {
       "question": "¿Cada cuánto hay que medir?",
-      "answer": "Como referencia, una vez al año, y después de cualquier obra civil, cambio en la instalación eléctrica o evento de descarga. Los electrodos se degradan despacio, así que comparar la medición de este año con la anterior es lo que permite ver cuál se está yendo antes de que deje de cumplir."
+      "answer": "Al menos cada doce meses, como pide la NOM-022-STPS-2015. También conviene después de una obra civil, un cambio en la instalación eléctrica o una descarga. Los electrodos se degradan despacio, así que comparar la medición de este año con la anterior es lo que permite ver cuál se está yendo antes de que deje de cumplir."
     },
     {
       "question": "¿Hay que parar la planta o desenergizar?",
@@ -489,7 +490,7 @@
     },
     {
       "question": "¿Qué vigencia tiene el estudio de tierras físicas?",
-      "answer": "La NOM-022-STPS-2015 pide medir la resistencia y la continuidad al menos cada doce meses, así que el estudio se renueva cada año, y también después de cualquier modificación a la instalación."
+      "answer": "La NOM-022-STPS-2015 pide medir la resistencia y la continuidad al menos cada doce meses, así que el estudio se renueva cada año. También conviene repetirlo después de modificar la instalación."
     },
     {
       "question": "¿Qué es el método de caída de potencial?",
@@ -542,22 +543,18 @@
     ],
     "norma": {
       "etiqueta": "Obligatorio por norma",
-      "titulo": "La NOM-022-STPS-2015 la exige en tu centro de trabajo",
-      "texto": "No es una recomendación de mantenimiento: la norma obliga a tener una red de puesta a tierra que funcione, a medirla y a conservar la evidencia. Es lo primero que revisa un inspector de la STPS y lo que piden las auditorías de seguridad, de clientes y de aseguradoras.",
+      "titulo": "La NOM-022-STPS-2015 la exige donde hay inflamables o electricidad estática",
+      "texto": "Donde aplica, no es una recomendación de mantenimiento: la norma obliga a medir la red de puesta a tierra, a comprobar su continuidad y a conservar la evidencia. La STPS puede pedirla en una inspección, igual que las auditorías de seguridad, de clientes y de aseguradoras.",
       "obligaciones": [
         "Medir la resistencia de la red de puesta a tierra",
         "Verificar la continuidad hasta cada equipo",
-        "Revisar el sistema de pararrayos y sus bajantes",
-        "Conservar el registro de las mediciones",
+        "Medir los electrodos del sistema de pararrayos",
+        "Conservar el registro al menos un año",
         "Repetir la medición al menos cada 12 meses",
         "Corregir los puntos fuera de límite"
       ],
-      "nota": "Resumen de las obligaciones de la NOM-022-STPS-2015 que cubre el servicio. El reporte de DIAPSA responde a cada una y lo valida una Unidad Verificadora."
+      "nota": "Resumen de lo que pide la NOM-022-STPS-2015 y que cubre el servicio. Si necesitas el dictamen de una unidad de verificación acreditada, el reporte sirve de base."
     }
-  },
-  "flujoEncabezado": {
-    "titulo": "Del registro al expediente, en cinco pasos",
-    "texto": "No vendemos una medición: vendemos saber que la corriente de una falla tiene por dónde irse, y poder demostrarlo. Así se trabaja."
   },
   "ocultarAhorro": true,
   "seoTitle": "Estudio de tierras físicas NOM-022-STPS",
@@ -565,12 +562,12 @@
     "beneficios": [
       {
         "icono": "paro",
-        "titulo": "Evita multas de la STPS",
-        "texto": "Reporte vigente y validado para la inspección."
+        "titulo": "Evidencia para la STPS",
+        "texto": "Reporte vigente para enseñar en la inspección."
       },
       {
         "icono": "documento",
-        "titulo": "Acredita tus auditorías",
+        "titulo": "Respalda tus auditorías",
         "texto": "De clientes, aseguradoras y certificaciones."
       },
       {
@@ -624,8 +621,8 @@
         "Historial de mediciones por año",
         "Correcciones con su evidencia"
       ],
-      "video": "/videos/idap/idap-informe",
-      "descripcionVideo": "Informe de una inspección en IDAP",
+      "video": "/videos/idap/idap-equipo-v2",
+      "descripcionVideo": "Ficha de un equipo en IDAP: gemelo digital, estado por componente y diagnóstico por disciplina",
       "enlace": "/servicios/idap"
     }
   },
@@ -634,13 +631,14 @@
       "lugar": "flujo",
       "etiqueta": "Cómo trabajamos",
       "titulo": "Del registro al expediente",
+      "texto": "Video de ejemplo con datos ilustrativos.",
       "fondo": "blanco",
       "bloques": [
         {
           "titulo": "Cinco pasos, un expediente",
           "texto": "Se ubica cada punto de la red, se mide, se compara contra su límite, se dice qué corregir y se vuelve a medir lo corregido.",
-          "video": "/videos/tierras-fisicas/tie-proceso",
-          "descripcion": "Los cinco pasos del estudio de tierras físicas: 25 puntos levantados, medición con telurómetro, cada punto contra su límite, plan de acción y la nave corregida de 31.6 a 4.2 ohms",
+          "video": "/videos/tierras-fisicas/tie-proceso-v2",
+          "descripcion": "Ejemplo con datos ilustrativos de los cinco pasos del estudio de tierras físicas: 25 puntos levantados, medición con telurómetro, cada punto contra su límite, plan de acción y la Nave 1 corregida de 31.6 a 4.2 ohms",
           "pasos": [
             "Levantamiento de la red",
             "Medición en campo",
@@ -654,21 +652,21 @@
     {
       "lugar": "cobertura",
       "etiqueta": "Por qué importa",
-      "titulo": "Evita multas y acredita auditorías",
-      "texto": "El estudio es la evidencia de que tu planta cumple con la NOM-022-STPS-2015, y es lo que te van a pedir.",
+      "titulo": "La evidencia para la STPS y tus auditorías",
+      "texto": "El estudio documenta lo que pide la NOM-022-STPS-2015: cada punto medido, contra su límite.",
       "fondo": "gris",
       "bloques": [
         {
           "titulo": "Inspección de la STPS",
-          "texto": "El inspector pide el registro de la última medición, vigente, con todos los puntos y los valores dentro de norma. Con el reporte al día, la revisión queda cubierta; sin él, hay riesgo de multa.",
-          "video": "/videos/tierras-fisicas/tie-inspeccion",
-          "descripcion": "Lo que pide un inspector de la STPS sobre tierras físicas, y la diferencia entre tener el reporte vigente y no tenerlo"
+          "texto": "El inspector puede pedir el registro de la última medición, con la resistencia, la continuidad y el croquis de los puntos. Con el reporte al día tienes qué enseñar; sin él, hay riesgo de multa.",
+          "video": "/videos/tierras-fisicas/tie-inspeccion-v2",
+          "descripcion": "Lo que puede pedir un inspector de la STPS sobre tierras físicas, con los límites de 25 ohms en la red y 10 ohms en pararrayos, y la diferencia entre tener el reporte vigente y no tenerlo"
         },
         {
           "titulo": "Auditorías de clientes, aseguradoras y certificaciones",
-          "texto": "Todos piden lo mismo: evidencia. El expediente reúne el reporte validado por Unidad Verificadora, cada punto con su valor y foto, las correcciones y el historial de cada año.",
-          "video": "/videos/tierras-fisicas/tie-auditoria",
-          "descripcion": "Cliente, aseguradora y certificación piden evidencia de las tierras físicas y el expediente la acredita"
+          "texto": "Todos piden lo mismo: evidencia. El expediente reúne cada punto con su valor y foto, las correcciones y el historial de cada año. Si necesitas el dictamen de una unidad de verificación, el reporte sirve de base.",
+          "video": "/videos/tierras-fisicas/tie-auditoria-v2",
+          "descripcion": "Cliente, aseguradora y certificación piden evidencia de las tierras físicas y el expediente la reúne: cada punto con su foto, su valor y su límite. Ejemplo con datos ilustrativos"
         }
       ],
       "listas": [
@@ -690,8 +688,8 @@
           "items": [
             "Medir la resistencia de la red de puesta a tierra",
             "Verificar la continuidad hasta cada equipo",
-            "Revisar el sistema de pararrayos y sus bajantes",
-            "Conservar el registro de las mediciones",
+            "Medir los electrodos del sistema de pararrayos",
+            "Conservar el registro al menos un año",
             "Repetir la medición al menos cada 12 meses",
             "Corregir los puntos fuera de límite"
           ]
@@ -703,7 +701,7 @@
     "href": "/servicios/monitoreo-condicion/arco-electrico",
     "etiqueta": "Se contrata junto con",
     "titulo": "Estudio de Arco Eléctrico",
-    "texto": "Las tierras físicas protegen cuando algo falla; el estudio de arco eléctrico dice cuánta energía libera esa falla y con qué equipo de protección se trabaja en cada tablero. Los dos los pide la STPS y se hacen en la misma visita.",
+    "texto": "Las tierras físicas protegen cuando algo falla; el estudio de arco eléctrico dice cuánta energía libera esa falla y con qué equipo de protección se trabaja en cada tablero. Los dos se pueden hacer en la misma visita.",
     "enlace": "Ver arco eléctrico"
   }
 }

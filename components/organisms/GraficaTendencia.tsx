@@ -155,11 +155,12 @@ export default function GraficaTendencia({ tendencia, paso }: Props) {
                 </div>
               </div>
 
-              {/* Fechas */}
+              {/* Muestras. En teléfono "Muestra 1" no cabe bajo la barra: queda "M1" */}
               <div className="mt-2 flex gap-2 lg:gap-4">
                 {muestras.map((m) => (
                   <span key={m.fecha} className="flex-1 text-center text-[10px] text-white/40 lg:text-[11px]">
-                    {m.fecha}
+                    <span className="sm:hidden">{m.fecha.replace(/^Muestra /, "M")}</span>
+                    <span className="hidden sm:inline">{m.fecha}</span>
                   </span>
                 ))}
               </div>
@@ -168,7 +169,7 @@ export default function GraficaTendencia({ tendencia, paso }: Props) {
 
           <p className="mt-6 max-w-3xl text-justify text-xs leading-relaxed text-white/40">{tendencia.nota}</p>
 
-          {/* La serie prueba que bajó; el costo dice por qué importa. Va
+          {/* La serie prueba que bajó; la comparación dice por qué importa. Va
               dentro de la misma tarjeta para que se lean como una sola cosa. */}
           {tendencia.estimado && <GraficoEstimado estimado={tendencia.estimado} />}
         </div>

@@ -51,7 +51,7 @@ function Margen() {
         <div className="relative h-9 rounded-sm bg-emerald-50 ring-1 ring-emerald-600/20">
           <span className="absolute inset-y-0 left-[3%] right-[30%] rounded-sm bg-emerald-500/25" />
           <span className="absolute left-[3%] top-1/2 h-3 w-3 -translate-y-1/2 rounded-full bg-emerald-600 ring-2 ring-white" />
-          <span className="absolute left-[7%] top-1/2 -translate-y-1/2 text-[11px] font-bold text-emerald-800 lg:text-sm">Con sensor: avisa aquí, y hay semanas para planear</span>
+          <span className="absolute left-[7%] top-1/2 -translate-y-1/2 text-[11px] font-bold text-emerald-800 lg:text-sm">Con sensor: avisa aquí, y hay tiempo para planear</span>
         </div>
         <div className="relative h-9 rounded-sm bg-red-50 ring-1 ring-red-600/20">
           <span className="absolute right-[4%] top-1/2 h-3 w-3 -translate-y-1/2 rounded-full bg-red-600 ring-2 ring-white" />
@@ -183,10 +183,10 @@ function Tambores() {
 /* Diagnóstico integral: cada técnica ve la falla en un momento distinto. */
 function Etapas() {
   const marcas = [
-    { t: "Aceite", d: "Meses antes", x: 12, y: 16 },
-    { t: "Ultrasonido", d: "Semanas antes", x: 40, y: 24 },
-    { t: "Vibraciones", d: "Semanas o días", x: 62, y: 42 },
-    { t: "Termografía", d: "Días antes", x: 82, y: 66 },
+    { t: "Aceite", d: "Primer aviso", x: 12, y: 16 },
+    { t: "Ultrasonido", d: "Después", x: 40, y: 24 },
+    { t: "Vibraciones", d: "Confirma la pieza", x: 62, y: 42 },
+    { t: "Termografía", d: "Etapa avanzada", x: 82, y: 66 },
   ];
   return (
     <div className="space-y-5">
@@ -207,7 +207,7 @@ function Etapas() {
       </div>
       <div className="space-y-2">
         <p className="rounded-sm bg-red-50 px-3 py-2 text-[11px] font-bold text-red-800 ring-1 ring-red-600/20 lg:text-sm">Con una técnica: ves un punto de la curva, sin saber en qué etapa va.</p>
-        <p className="rounded-sm bg-emerald-50 px-3 py-2 text-[11px] font-bold text-emerald-800 ring-1 ring-emerald-600/20 lg:text-sm">Con las cuatro: la etapa de la falla y el margen para planear el paro.</p>
+        <p className="rounded-sm bg-emerald-50 px-3 py-2 text-[11px] font-bold text-emerald-800 ring-1 ring-emerald-600/20 lg:text-sm">Con las cuatro: la etapa de la falla y qué atender primero.</p>
       </div>
     </div>
   );

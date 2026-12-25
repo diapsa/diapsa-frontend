@@ -3,11 +3,11 @@ import Link from "next/link";
 const faqs = [
     {
         q: "¿Hay que detener la producción para medir?",
-        a: "No. Vibraciones, termografía, ultrasonido, calidad de energía y la toma de muestras de aceite se hacen con los equipos en operación normal. Esa es justamente la ventaja: datos reales sin paros programados.",
+        a: "No. Vibraciones, termografía, ultrasonido, calidad de energía y la toma de muestras de aceite se hacen con los equipos en operación normal. Esa es justamente la ventaja: datos reales sin paros programados. La alineación y el balanceo son correcciones, y esas sí piden detener el equipo.",
     },
     {
         q: "¿Cada cuánto hay que medir?",
-        a: "Depende de qué tan críticos son tus equipos. Para los críticos de proceso continuo solemos recomendar rutas mensuales o trimestrales; para el resto, semestrales pueden bastar. La frecuencia de cada equipo se define en el plan inicial.",
+        a: "Depende de la técnica y de qué tan crítico es el equipo. En vibraciones, los críticos van cada mes y el resto cada dos o tres meses; la termografía eléctrica y las tierras físicas, al menos una vez al año. La frecuencia de cada equipo se define en el plan inicial.",
     },
     {
         q: "¿Cuándo se ven resultados?",
@@ -15,7 +15,7 @@ const faqs = [
     },
     {
         q: "¿Sale caro comparado con el correctivo?",
-        a: "Compáralo con lo que te cuesta una hora de línea parada, más la reparación de emergencia y la refacción comprada con urgencia. Un solo paro evitado en un equipo crítico suele cubrir con creces el programa.",
+        a: "Compáralo con lo que te cuesta una hora de línea parada, más la reparación de emergencia y la refacción comprada con urgencia. Con esos números de tu planta se ve si el programa se justifica, y en qué equipos.",
     },
     {
         q: "¿Trabajan con maquinaria antigua?",

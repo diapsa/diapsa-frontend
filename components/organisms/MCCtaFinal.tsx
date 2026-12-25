@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { TOTAL_CONDICION } from "@/lib/bloques-inicio";
 
 const stats = [
     { value: "+20", label: "Años de experiencia" },
-    { value: "9", label: "Servicios de monitoreo" },
-    { value: "0", label: "Paros para medir" },
+    { value: String(TOTAL_CONDICION), label: "Servicios de monitoreo" },
+    { value: "0", label: "Paros para medir en ruta" },
 ];
 
 export default function MCCtaFinal() {

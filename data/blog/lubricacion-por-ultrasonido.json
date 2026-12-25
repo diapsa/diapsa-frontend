@@ -30,7 +30,7 @@
     ]],
 
     ["h2", "Los criterios en decibeles"],
-    ["p", "En ultrasonido de rodamientos se suelen usar estas referencias, siempre contra la línea base de cada punto: cerca de 8 dB por encima indica falta de lubricación, de 12 a 16 dB apunta a un daño que está empezando, y más de 35 dB por encima habla de un daño avanzado."],
+    ["p", "En ultrasonido de rodamientos se suelen usar estas referencias, siempre contra la línea base de cada punto: cerca de 8 dB por encima indica falta de lubricación, cerca de 16 dB apunta a un daño que está empezando, y más de 35 dB por encima habla de un daño avanzado."],
 
     ["h2", "Cuando el problema ya no es la grasa"],
     ["p", "Hay señales que te dicen que engrasar no va a resolver nada. Si el nivel no baja después de varios disparos, lo más probable es que el rodamiento ya tenga daño. Si sube cuando engrasas, puede ser exceso de grasa, una grasa que no es compatible o la purga tapada. Si en lugar de un siseo parejo escuchas golpeteo o crepitar, hay daño en las pistas o en los elementos que ruedan. Y si la temperatura sube después de engrasar, seguramente te pasaste."],

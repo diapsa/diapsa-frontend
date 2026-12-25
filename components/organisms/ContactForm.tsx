@@ -49,6 +49,14 @@ const TEXTO_GRUPO: Record<string, string> = {
 /** La opción sin el prefijo de su área ("Vibraciones · Taller práctico" → "Taller práctico"). */
 const sinPrefijo = (o: string) => o.replace(/^[^·]+·\s*/, "");
 
+/** Botones de los pasos 1 y 2: una lista del mismo ancho y alto, con la flecha siempre a la derecha. */
+const LISTA = "mt-4 grid auto-rows-fr gap-3";
+const RENGLON =
+  "group flex w-full items-center justify-between gap-4 rounded-lg border border-white/20 bg-white/[0.04] px-5 py-3.5 text-left transition-colors hover:border-secondary hover:bg-white/[0.08]";
+const Flecha = () => (
+  <span className="shrink-0 text-lg leading-none text-secondary transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+);
+
 type Props = {
   /** Variante de la página de detección de gas. */
   gas?: boolean;
@@ -373,15 +381,16 @@ export default function ContactForm({ gas = false, curso }: Props) {
             {!gas && paso === "motivo" && (
               <div>
                 <p className="text-xl font-extrabold text-white">¿Qué necesitas?</p>
-                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className={LISTA}>
                   {MOTIVOS.map((m) => (
                     <button
                       key={m.valor}
                       type="button"
                       onClick={() => elegirMotivo(m.valor)}
-                      className="rounded-lg border border-white/20 bg-white/[0.04] px-4 py-3.5 text-left font-semibold text-white transition-colors hover:border-secondary hover:bg-white/[0.08]"
+                      className={RENGLON}
                     >
-                      {m.texto} <span className="text-secondary" aria-hidden="true">→</span>
+                      <span className="font-semibold text-white">{m.texto}</span>
+                      <Flecha />
                     </button>
                   ))}
                 </div>
@@ -392,16 +401,19 @@ export default function ContactForm({ gas = false, curso }: Props) {
             {!gas && paso === "grupo" && (
               <div>
                 <p className="text-xl font-extrabold text-white">{motivo === "cursos" ? "¿Qué quieres aprender?" : "¿Qué tipo de servicio buscas?"}</p>
-                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className={LISTA}>
                   {grupos.map((g) => (
                     <button
                       key={g.titulo}
                       type="button"
                       onClick={() => elegirGrupo(g.titulo)}
-                      className="rounded-lg border border-white/20 bg-white/[0.04] px-4 py-3.5 text-left transition-colors hover:border-secondary hover:bg-white/[0.08]"
+                      className={RENGLON}
                     >
-                      <span className="block font-bold text-white">{g.titulo} <span className="text-secondary" aria-hidden="true">→</span></span>
-                      {TEXTO_GRUPO[g.titulo] && <span className="mt-0.5 block text-sm text-white/60">{TEXTO_GRUPO[g.titulo]}</span>}
+                      <span>
+                        <span className="block font-bold text-white">{g.titulo}</span>
+                        {TEXTO_GRUPO[g.titulo] && <span className="mt-0.5 block text-sm text-white/60">{TEXTO_GRUPO[g.titulo]}</span>}
+                      </span>
+                      <Flecha />
                     </button>
                   ))}
                 </div>

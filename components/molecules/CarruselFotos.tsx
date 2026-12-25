@@ -14,7 +14,8 @@ import Image from "next/image";
  * usuario pidió menos movimiento.
  */
 
-type Foto = { src: string; alt: string };
+/** `rotulo`: aviso corto sobre la foto, ej. "Imagen ilustrativa" cuando es generada. */
+type Foto = { src: string; alt: string; rotulo?: string };
 type Props = { fotos: Foto[]; intervalo?: number; prioridad?: boolean; etiqueta?: string; className?: string };
 
 export default function CarruselFotos({
@@ -59,6 +60,9 @@ export default function CarruselFotos({
           >
             {cerca && (
               <Image src={f.src} alt={f.alt} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" priority={prioridad && i === 0} />
+            )}
+            {f.rotulo && (
+              <span className="absolute left-3 top-3 rounded bg-black/60 px-2 py-0.5 text-[11px] font-semibold text-white">{f.rotulo}</span>
             )}
           </div>
         );

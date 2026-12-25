@@ -60,11 +60,8 @@ export default function PaginaServicio({ service, href }: { service: Servicio; h
     });
 
     // Breadcrumbs para datos estructurados
-    const breadcrumbItems = [
-        { name: "Inicio", url: "/" },
-        { name: "Servicios", url: "" },
-        { name: service.header.title, url: href },
-    ];
+    // Los mismos niveles que se ven en el encabezado de la página.
+    const breadcrumbItems = service.breadcrumbs.map(({ label, link }) => ({ name: label, url: link }));
     const breadcrumbJsonLd = createBreadcrumbSchema(breadcrumbItems);
     // Solo si el JSON del servicio trae preguntas frecuentes.
     const faqJsonLd = service.faq?.length ? createFaqSchema(service.faq) : null;
@@ -169,7 +166,7 @@ export default function PaginaServicio({ service, href }: { service: Servicio; h
                         de lubricante. En su lugar: qué contesta la muestra
                         y cómo se toma, con fotos reales de una ruta. */}
                     {service.introBeneficios ? (
-                        <IntroBeneficios intro={service.introBeneficios} />
+                        <IntroBeneficios intro={service.introBeneficios} servicio={service.header.title} />
                     ) : service.porQue ? (
                         <PorQueMuestrear porQue={service.porQue} />
                     ) : (

@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     openGraph: {
         title: "Monitoreo de Condición | Grupo DIAPSA",
         description:
-            "Consigue operación continua sin paros repentinos ni gastos innecesarios. Más de 20 años protegiendo activos industriales.",
+            "Conoce el estado real de tus equipos y programa la reparación antes del paro. Más de 20 años protegiendo activos industriales.",
         url: "/servicios/monitoreo-condicion",
         type: "website",
         locale: "es_MX",
@@ -58,7 +58,7 @@ export default function MonitoreoConditionPage() {
         <main>
             <PageHeader
                 title="Monitoreo de Condición"
-                subtitle="Operación continua sin paros repentinos ni gastos innecesarios. Conoce el estado real de tus equipos."
+                subtitle="Conoce el estado real de tus equipos y programa la reparación antes del paro."
                 breadcrumbs={[
                     { label: "Inicio", link: "/" },
                     { label: "Servicios", link: "/servicios" },

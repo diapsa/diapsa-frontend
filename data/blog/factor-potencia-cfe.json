@@ -25,7 +25,7 @@
     ["p", "El porcentaje se aplica sobre el importe de la facturación. Revisa tu tarifa y tu recibo, porque las disposiciones pueden cambiar."],
 
     ["h2", "Un ejemplo"],
-    ["p", "Una planta con factor de potencia de 86 %: 3/5 × (90 ÷ 86 − 1) × 100 = 2.8 % de recargo. Si esa planta paga 500,000 pesos al mes, son unos 14,000 pesos cada mes, casi 170,000 al año, por algo que se corrige una sola vez."],
+    ["p", "Una planta con factor de potencia de 86 %: 3/5 × (90 ÷ 86 − 1) × 100 = 2.8 % de recargo. Si esa planta paga 500,000 pesos al mes, son unos 14,000 pesos cada mes, casi 170,000 al año, por algo que casi siempre se puede corregir."],
     ["p", "Si la misma planta sube su factor a 95 %, la cuenta se invierte: 1/4 × (1 − 90 ÷ 95) × 100 = 1.3 % de bonificación."],
 
     ["h2", "Cómo se corrige"],
@@ -39,11 +39,11 @@
 
     ["h2", "Preguntas frecuentes"],
     ["h3", "¿Con 0.90 ya cumplo el Código de Red?"],
-    ["p", "No. El Código de Red pide al menos 0.95 a los centros de carga en media y alta tensión. Lo explicamos en la guía del [Código de Red](/blog/codigo-de-red-que-pide-a-los-centros-de-carga)."],
+    ["p", "No necesariamente. El 0.90 es la referencia de CFE para tu recibo. El Código de Red es aparte: en alta tensión y en media tensión con 1 MW o más contratados pide al menos 0.97, y hasta el 8 de abril de 2026 pedía 0.95. Lo explicamos en la guía del [Código de Red](/blog/codigo-de-red-que-pide-a-los-centros-de-carga)."],
     ["h3", "¿Por qué se dañan los bancos de capacitores?"],
     ["p", "Muchas veces por armónicos: los capacitores ofrecen un camino fácil a las corrientes de alta frecuencia y pueden entrar en resonancia. Lo contamos en la guía de [armónicos eléctricos](/blog/armonicos-electricos-y-thd-que-son-y-limites-ieee-519)."],
     ["h3", "¿Cuánto tarda en pagarse un banco de capacitores?"],
-    ["p", "Depende del cargo que se paga hoy y del tamaño del banco, pero cuando el cargo es alto, suele pagarse en pocos meses."],
+    ["p", "Depende del cargo que pagas hoy y del tamaño del banco. Con tus recibos y la medición se puede hacer la cuenta antes de comprarlo."],
 
     ["nota", "Medimos tu factor de potencia y tus armónicos y te decimos qué banco necesitas. Conoce el [estudio de calidad de la energía](/servicios/monitoreo-condicion/calidad-de-energia)."]
   ]

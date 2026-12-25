@@ -6,7 +6,7 @@
       {
         "label": "Análisis de Vibraciones Mecánicas",
         "href": "/servicios/monitoreo-condicion/vibraciones-mecanicas",
-        "descripcion": "Fallas en equipo rotativo, semanas antes del paro",
+        "descripcion": "Fallas en equipo rotativo, antes del paro",
         "icono": "vibraciones"
       },
       {
@@ -54,7 +54,7 @@
       {
         "label": "Tierras Físicas",
         "href": "/servicios/monitoreo-condicion/tierras-fisicas",
-        "descripcion": "Medición y certificación del sistema de tierras",
+        "descripcion": "Medición de la red de tierras y los pararrayos",
         "icono": "tierras"
       },
       {

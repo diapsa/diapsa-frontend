@@ -24,24 +24,24 @@ import { temarioDe } from "@/lib/lead-magnets";
  */
 const MEDIOS: Record<string, { video: string; titulo: string; texto: string; descripcion: string; servicio: string }> = {
   vibraciones: {
-    video: "/videos/vibraciones/vib-proceso",
+    video: "/videos/vibraciones/vib-proceso-v2",
     titulo: "Así se analiza la vibración de un equipo",
     texto: "Lo que vas a aprender a hacer: medir en los puntos correctos, leer el espectro y decir qué falla hay y qué tan grave es. Este es el mismo proceso que aplican nuestros analistas en planta.",
     descripcion: "Un analista mide un motor y una bomba, el espectro muestra la falla y el informe la califica por severidad",
     servicio: "/servicios/monitoreo-condicion/vibraciones-mecanicas",
   },
   termografia: {
-    video: "/videos/termografia/term-proceso",
+    video: "/videos/termografia/term-proceso-v2",
     titulo: "Así se hace una inspección termográfica",
     texto: "Lo que vas a aprender a hacer: recorrer tableros y motores con la cámara, encontrar el punto caliente, calificarlo con la tabla NETA y dejarlo en un informe que el equipo de planta pueda atender.",
     descripcion: "Un analista recorre tableros con la cámara termográfica, encuentra un punto caliente y lo califica",
     servicio: "/servicios/monitoreo-condicion/termografia-infrarroja",
   },
   ultrasonido: {
-    video: "/videos/ultrasonido/us-proceso",
+    video: "/videos/ultrasonido/us-proceso-v2",
     titulo: "Así se trabaja con ultrasonido en planta",
-    texto: "Lo que vas a aprender a hacer: escuchar lo que el oído no alcanza, ubicar fugas, descargas eléctricas y rodamientos sin lubricación, y estimar cuánto cuesta cada hallazgo.",
-    descripcion: "Un analista recorre la planta con el detector de ultrasonido y ubica una fuga de aire, una descarga y un rodamiento seco",
+    texto: "Lo que vas a aprender a hacer: escuchar lo que el oído no alcanza, ubicar fugas, descargas eléctricas y rodamientos con daño o sin lubricación, y decir qué atender primero. El video sigue el caso de un rodamiento.",
+    descripcion: "Ejemplo con datos ilustrativos: se mide un rodamiento, se compara contra su línea base, se califica, se recomienda qué hacer y se vuelve a medir hasta que regresa a su nivel",
     servicio: "/servicios/monitoreo-condicion/analisis-de-ultrasonido",
   },
   confiabilidad: {
@@ -57,10 +57,10 @@ const MEDIOS_POR_CURSO: Record<string, string> = {
   "cursos-de-aprendizaje-practico-vibraciones-ultrasonido-termografia": "vibraciones",
 };
 MEDIOS.alineacion = {
-  video: "/videos/alineacion-balanceo/ali-proceso",
-  titulo: "Así se alinea y balancea un equipo en sitio",
-  texto: "Lo que vas a aprender a hacer: medir la desalineación con equipo láser, corregirla dentro de tolerancia y balancear el rotor sin desmontarlo, con la máquina en su base.",
-  descripcion: "Un analista alinea un motor y una bomba con equipo láser y balancea el rotor en sitio",
+  video: "/videos/alineacion-balanceo/ali-proceso-v2",
+  titulo: "Así se alinea un equipo en sitio",
+  texto: "Lo que vas a aprender a hacer: medir la desalineación con equipo láser y corregirla dentro de tolerancia. En el curso también se balancea el rotor sin desmontarlo.",
+  descripcion: "Ejemplo con datos ilustrativos: los cinco pasos de una alineación láser en sitio, de la medición inicial a la ficha de resultado",
   servicio: "/servicios/monitoreo-condicion/alineacion-balanceo",
 };
 const GUIA_ISO_18436 = "certificacion-iso-18436-2-categorias-de-analista-de-vibraciones";

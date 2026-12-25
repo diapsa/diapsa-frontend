@@ -92,7 +92,7 @@ export default function EscenaArco({ foto, pie }: Props) {
           className="escarco overflow-hidden rounded-md shadow-xl ring-1 ring-black/10"
           style={{ width: "100%", aspectRatio: "4 / 3", background: "linear-gradient(180deg, #fbfcfd 0%, #eef1f4 100%)" }}
           role="img"
-          aria-label="Estudio de arco eléctrico: se calcula la energía incidente del tablero principal, se marcan las fronteras de aproximación, el técnico llega con su categoría de protección y el tablero queda etiquetado según la NOM-029-STPS."
+          aria-label="Estudio de arco eléctrico: se calcula la energía incidente del tablero principal, se marcan las fronteras de aproximación, el técnico llega con su equipo de protección y el tablero queda con su etiqueta."
         />
       </div>
       {pie && <figcaption className="mt-3 text-justify text-xs leading-relaxed text-tertiary/80">{pie}</figcaption>}
