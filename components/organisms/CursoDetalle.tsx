@@ -38,10 +38,10 @@ const MEDIOS: Record<string, { video: string; titulo: string; texto: string; des
     servicio: "/servicios/monitoreo-condicion/termografia-infrarroja",
   },
   ultrasonido: {
-    video: "/videos/ultrasonido/us-proceso",
+    video: "/videos/ultrasonido/us-proceso-v2",
     titulo: "Así se trabaja con ultrasonido en planta",
-    texto: "Lo que vas a aprender a hacer: escuchar lo que el oído no alcanza, ubicar fugas, descargas eléctricas y rodamientos sin lubricación, y estimar cuánto cuesta cada hallazgo.",
-    descripcion: "Un analista recorre la planta con el detector de ultrasonido y ubica una fuga de aire, una descarga y un rodamiento seco",
+    texto: "Lo que vas a aprender a hacer: escuchar lo que el oído no alcanza, ubicar fugas, descargas eléctricas y rodamientos con daño o sin lubricación, y decir qué atender primero. El video sigue el caso de un rodamiento.",
+    descripcion: "Ejemplo con datos ilustrativos: se mide un rodamiento, se compara contra su línea base, se califica, se recomienda qué hacer y se vuelve a medir hasta que regresa a su nivel",
     servicio: "/servicios/monitoreo-condicion/analisis-de-ultrasonido",
   },
   confiabilidad: {

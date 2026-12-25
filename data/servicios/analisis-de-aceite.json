@@ -473,6 +473,27 @@
   },
   "videos": [
     {
+      "lugar": "flujo",
+      "etiqueta": "Cómo trabajamos",
+      "titulo": "Del dato a la decisión",
+      "fondo": "blanco",
+      "bloques": [
+        {
+          "titulo": "Qué incluye el programa de análisis de aceite",
+          "texto": "Una muestra bien tomada, un laboratorio acreditado y un analista que lee los números contra el equipo y contra la muestra anterior.",
+          "video": "/videos/analisis-de-aceite/ace-proceso-v2",
+          "descripcion": "Los cinco pasos del análisis de aceite: muestreo, resultados de laboratorio con datos ilustrativos, interpretación, recomendación y el historial real de una chumacera en seis muestras",
+          "pasos": [
+            "Muestreo en planta",
+            "Laboratorio acreditado",
+            "Interpretación del analista",
+            "Recomendación",
+            "Tendencia"
+          ]
+        }
+      ]
+    },
+    {
       "lugar": "cobertura",
       "etiqueta": "Dónde aplica",
       "titulo": "¿Dónde aplica y qué detecta?",

@@ -122,11 +122,12 @@
         "punto": 3
       },
       "imagen": {
-        "titulo": "Imagen térmica y foto visual · imágenes ilustrativas",
+        "titulo": "Imagen térmica y foto visual",
         "termica": "/images/servicios/termografia-con-drones/termograma-paneles.webp",
         "visual": "/images/servicios/termografia-con-drones/paneles-visual.webp",
         "altTermica": "Ilustración de un termograma aéreo con una franja caliente en un módulo solar",
         "altVisual": "Ilustración de las mismas filas de paneles vistas desde el aire",
+        "rotulo": "Imagen ilustrativa",
         "punto": 0
       },
       "lecturas": {
@@ -384,7 +385,7 @@
         {
           "titulo": "Del vuelo al informe",
           "texto": "La ruta se planea contigo, el dron recorre el sitio con la cámara térmica, un termógrafo certificado descarta reflejos y sombras, y cada falla queda ubicada por bloque y fila. En el siguiente vuelo se revisa que se haya corregido.",
-          "video": "/videos/termografia-con-drones/dron-proceso",
+          "video": "/videos/termografia-con-drones/dron-proceso-v2",
           "descripcion": "Ejemplo con datos ilustrativos de los cinco pasos de una inspección termográfica con dron en un parque solar: plan de vuelo, vuelo térmico, análisis, diagnóstico ubicado y seguimiento",
           "pasos": [
             "Plan de vuelo con las reglas del sitio",

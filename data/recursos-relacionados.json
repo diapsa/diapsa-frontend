@@ -409,7 +409,7 @@
     "servicio": {
       "href": "/servicios/monitoreo-condicion/tierras-fisicas",
       "titulo": "Tierras Físicas",
-      "resumen": "Estudio de tierras físicas y pararrayos conforme a NOM-022-STPS-2015, con reporte validado."
+      "resumen": "Estudio de tierras físicas y pararrayos conforme a la NOM-022-STPS-2015."
     }
   },
   {
@@ -422,7 +422,7 @@
     "servicio": {
       "href": "/servicios/monitoreo-condicion/tierras-fisicas",
       "titulo": "Tierras Físicas",
-      "resumen": "Estudio de tierras físicas y pararrayos conforme a NOM-022-STPS-2015, con reporte validado."
+      "resumen": "Estudio de tierras físicas y pararrayos conforme a la NOM-022-STPS-2015."
     }
   },
   {
@@ -435,7 +435,7 @@
     "servicio": {
       "href": "/servicios/monitoreo-condicion/tierras-fisicas",
       "titulo": "Tierras Físicas",
-      "resumen": "Estudio de tierras físicas y pararrayos conforme a NOM-022-STPS-2015, con reporte validado."
+      "resumen": "Estudio de tierras físicas y pararrayos conforme a la NOM-022-STPS-2015."
     }
   },
   {
@@ -448,7 +448,7 @@
     "servicio": {
       "href": "/servicios/monitoreo-condicion/arco-electrico",
       "titulo": "Estudio de Arco Eléctrico",
-      "resumen": "Energía incidente, categoría de EPP y etiqueta por tablero, conforme a NOM-029-STPS-2011."
+      "resumen": "Energía incidente, EPP y etiqueta por tablero, con IEEE 1584 y NFPA 70E."
     }
   },
   {
@@ -461,7 +461,7 @@
     "servicio": {
       "href": "/servicios/monitoreo-condicion/arco-electrico",
       "titulo": "Estudio de Arco Eléctrico",
-      "resumen": "Energía incidente, categoría de EPP y etiqueta por tablero, conforme a NOM-029-STPS-2011."
+      "resumen": "Energía incidente, EPP y etiqueta por tablero, con IEEE 1584 y NFPA 70E."
     }
   },
   {
@@ -474,7 +474,7 @@
     "servicio": {
       "href": "/servicios/monitoreo-condicion/arco-electrico",
       "titulo": "Estudio de Arco Eléctrico",
-      "resumen": "Energía incidente, categoría de EPP y etiqueta por tablero, conforme a NOM-029-STPS-2011."
+      "resumen": "Energía incidente, EPP y etiqueta por tablero, con IEEE 1584 y NFPA 70E."
     }
   },
   {

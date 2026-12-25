@@ -346,7 +346,7 @@
       },
       {
         "icono": "calendario",
-        "titulo": "Una jornada, sin desmontar",
+        "titulo": "En sitio, sin desmontar",
         "texto": "Se corrige en la base del equipo, sin sacar el acople ni el rotor."
       },
       {
@@ -441,9 +441,9 @@
       "bloques": [
         {
           "titulo": "Alineación láser de ejes",
-          "texto": "Motor con bomba, ventilador, compresor o reductor: el láser dice cuánto calzar y mover en cada pata, sin desmontar el acople.",
+          "texto": "Motor con bomba, ventilador, compresor o reductor: el láser dice cuánto calzar y mover en cada pata, sin desmontar el acople. Las cifras del cierre son un ejemplo.",
           "video": "/videos/alineacion-balanceo/ali-laser",
-          "descripcion": "Secuencia real del equipo láser: cabezales en el acople, lectura inicial fuera de tolerancia y lectura final dentro de tolerancia"
+          "descripcion": "Fotos reales del equipo láser: cabezales en el acople, lectura inicial fuera de tolerancia y lectura final dentro de tolerancia. El resultado escrito al cierre es un ejemplo ilustrativo"
         },
         {
           "titulo": "Alineación láser de poleas",

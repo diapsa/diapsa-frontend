@@ -206,11 +206,11 @@
     "umbrales": [
       {
         "valor": 1.2,
-        "texto": "1.2 · umbral de quemadura"
+        "texto": "1.2 · quemadura"
       },
       {
         "valor": 8,
-        "texto": "8 · EPP de la etiqueta"
+        "texto": "8 · EPP"
       }
     ],
     "leyenda": [
@@ -303,13 +303,13 @@
             "color": "#ea580c"
           },
           {
-            "p": "Secundario del transformador",
+            "p": "Secundario del transformador principal",
             "valor": 5.72,
             "ref": 1.2,
             "color": "#ea580c"
           },
           {
-            "p": "Interruptor de proceso",
+            "p": "Interruptor de área de proceso",
             "valor": 0.72,
             "ref": 1.2,
             "color": "#ca8a04"
@@ -435,10 +435,6 @@
       "nota": "El estudio entrega la energía incidente, las fronteras, el EPP y la etiqueta de cada tablero conforme a IEEE 1584 y NFPA 70E. Los procedimientos de trabajo y la capacitación los completa el centro de trabajo."
     }
   },
-  "flujoEncabezado": {
-    "titulo": "Del diagrama unifilar a la etiqueta, en cinco pasos",
-    "texto": "Se levanta la instalación, se modela, se calcula la energía de cada tablero y se define la protección y las distancias que pide cada uno."
-  },
   "seoTitle": "Estudio de arco eléctrico NOM-029 y NFPA 70E",
   "introBeneficios": {
     "beneficios": [
@@ -479,10 +475,6 @@
         "alt": "Analista de DIAPSA con capucha de protección contra arco eléctrico de 40 cal/cm²"
       },
       {
-        "src": "/images/servicios/estudios-electricos/campo-analista-tablero.webp",
-        "alt": "Analista con un equipo de medición frente a un tablero eléctrico abierto"
-      },
-      {
         "src": "/images/servicios/analisis-de-aceite/dga-gabinete.webp",
         "alt": "Trabajo en el gabinete de un transformador con traje contra arco eléctrico"
       },
@@ -510,6 +502,27 @@
   },
   "videos": [
     {
+      "lugar": "flujo",
+      "etiqueta": "Cómo trabajamos",
+      "titulo": "Del diagrama unifilar a la etiqueta",
+      "fondo": "blanco",
+      "bloques": [
+        {
+          "titulo": "Cinco pasos, una etiqueta por tablero",
+          "texto": "Se levanta la instalación, se modela, se calcula la energía de cada tablero y se define la protección y las distancias que pide cada uno.",
+          "video": "/videos/arco-electrico/arc-proceso-v2",
+          "descripcion": "Los cinco pasos del estudio de arco eléctrico con datos ilustrativos de 18 tableros: levantamiento, modelado, energía incidente por tablero, EPP de 8 cal/cm² y fronteras del interruptor principal, y su etiqueta",
+          "pasos": [
+            "Levantamiento",
+            "Modelado",
+            "Cálculo conforme a IEEE 1584",
+            "EPP y fronteras conforme a NFPA 70E",
+            "Etiquetas e informe"
+          ]
+        }
+      ]
+    },
+    {
       "lugar": "cobertura",
       "etiqueta": "Por qué importa",
       "titulo": "Lo que pide la norma, y cómo lo calculamos",
@@ -519,8 +532,8 @@
         {
           "titulo": "Quién se acerca, y con qué",
           "texto": "Cada tablero tiene tres fronteras. El estudio dice a qué distancia empieza cada una y qué protección pide, para que nadie adivine. Aplica en interruptores principales, tableros, centros de control de motores, subestaciones y transformadores, en baja y media tensión.",
-          "video": "/videos/arco-electrico/arc-fronteras",
-          "descripcion": "Una persona se acerca al interruptor principal y cruza la frontera de arco a 124 cm, la limitada a 100 cm y la restringida a 30 cm"
+          "video": "/videos/arco-electrico/arc-fronteras-v2",
+          "descripcion": "Ejemplo: una persona se acerca al interruptor principal y cruza la frontera de arco a 124 cm, donde se pide EPP de 8 cal/cm², la limitada a 100 cm y la restringida a 30 cm"
         }
       ],
       "listas": [

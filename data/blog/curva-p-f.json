@@ -9,7 +9,7 @@
     "descripcion": "Curva P-F: el punto P y el punto F, en qué orden detecta la falla cada técnica predictiva y cómo usar el intervalo P-F para decidir cada cuánto medir."
   },
   "bloques": [
-    ["p", "Casi ninguna falla mecánica pasa de un día para otro. Un rodamiento empieza a dañarse semanas o meses antes de trabarse, y durante ese tiempo va dejando señales. La curva P-F es la forma más sencilla de ver ese camino, y es la idea que está detrás de todo el mantenimiento predictivo."],
+    ["p", "Casi ninguna falla mecánica pasa de un día para otro. Un rodamiento empieza a dañarse mucho antes de trabarse, y durante ese tiempo va dejando señales. La curva P-F es la forma más sencilla de ver ese camino, y es la idea que está detrás de todo el mantenimiento predictivo."],
 
     ["h2", "Qué es la curva P-F"],
     ["p", "Es una gráfica de la condición de un equipo contra el tiempo. Al principio la condición es buena y se mantiene. En algún momento empieza la falla, y a partir de ahí la condición cae, primero despacio y luego cada vez más rápido, hasta que el equipo deja de hacer su función."],

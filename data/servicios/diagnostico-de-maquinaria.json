@@ -128,10 +128,6 @@
       "texto": "Todas las máquinas de la planta en una sola lista por prioridad, con la acción y la ventana de cada una, y seguimiento hasta que se cierra."
     }
   ],
-  "flujoEncabezado": {
-    "titulo": "Cuatro técnicas, un diagnóstico por máquina",
-    "texto": "Se eligen las máquinas que importan, se mide cada una con las técnicas que le aplican y un analista las cruza para decir la causa, la etapa y qué hacer primero."
-  },
   "entregable": {
     "etiqueta": "Qué recibes",
     "titulo": "Esto es lo que recibes",
@@ -487,7 +483,7 @@
           },
           {
             "nombre": "Espectro de vibración",
-            "valor": "7.4 mm/s",
+            "valor": "5.6 mm/s",
             "detalle": "",
             "estado": "Precaución",
             "clave": "precaucion"
@@ -512,6 +508,27 @@
   "seoTitle": "Diagnóstico integral de maquinaria",
   "videos": [
     {
+      "lugar": "flujo",
+      "etiqueta": "Cómo trabajamos",
+      "titulo": "Del dato a la decisión",
+      "fondo": "blanco",
+      "bloques": [
+        {
+          "titulo": "Cuatro técnicas, un diagnóstico por máquina",
+          "texto": "Se eligen las máquinas que importan, se mide cada una con las técnicas que le aplican y un analista las cruza para decir la causa, la etapa y qué hacer primero.",
+          "video": "/videos/diagnostico-integral/int-proceso-v2",
+          "descripcion": "Los cinco pasos del diagnóstico integral: criticidad, ruta con aceite donde hay depósito, cruce de vibraciones, ultrasonido y termografía en el motor engrasado de un ventilador de torre, diagnóstico y lista única por prioridad",
+          "pasos": [
+            "Criticidad",
+            "Ruta integrada",
+            "Cruce",
+            "Diagnóstico",
+            "Lista única"
+          ]
+        }
+      ]
+    },
+    {
       "lugar": "cobertura",
       "etiqueta": "Por qué cuatro técnicas",
       "titulo": "La etapa de la falla, y una sola lista",
@@ -520,15 +537,15 @@
       "bloques": [
         {
           "titulo": "Cada técnica la ve en un momento distinto",
-          "texto": "El aceite ve el desgaste primero, luego el ultrasonido, luego la vibración y al final el calor. En cuáles ya aparece dice qué tan avanzada va, para pedir la refacción y programar el paro con anticipación.",
+          "texto": "Donde hay aceite, ahí se ve primero el desgaste; luego el ultrasonido, luego la vibración y al final el calor. En cuáles ya aparece dice qué tan avanzada va, para pedir la refacción y programar el paro con anticipación.",
           "video": "/videos/diagnostico-integral/int-etapas",
           "descripcion": "Curva P-F de un rodamiento con el punto en que lo detecta cada técnica: aceite, ultrasonido, vibraciones y termografía, antes de la falla funcional"
         },
         {
           "titulo": "De cuatro reportes a una sola lista",
-          "texto": "En lugar de cuatro reportes de cuatro proveedores que hay que conciliar, un diagnóstico por máquina y una lista ordenada por lo que hay que atender primero. Ejemplo con datos ilustrativos.",
-          "video": "/videos/diagnostico-integral/int-lista",
-          "descripcion": "Cuatro reportes por técnica que se integran en un informe y una lista de máquinas ordenada por prioridad"
+          "texto": "En lugar de cuatro reportes de cuatro proveedores que hay que conciliar, un diagnóstico por máquina y una lista ordenada por lo que hay que atender primero.",
+          "video": "/videos/diagnostico-integral/int-lista-v2",
+          "descripcion": "Ejemplo con datos ilustrativos: cuatro reportes por técnica se integran en un informe y una lista de máquinas por prioridad, de atender ya a vigilar"
         }
       ],
       "listas": [

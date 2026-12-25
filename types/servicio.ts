@@ -728,7 +728,8 @@ export interface HojaMuestra {
   equipo: string;
   subtitulo: string;
   estado: { texto: string; color: string; punto: number };
-  imagen?: { titulo: string; termica: string; visual: string; altTermica: string; altVisual: string; punto: number };
+  /** `rotulo`: aviso corto sobre cada imagen, ej. "Imagen ilustrativa" cuando es generada. */
+  imagen?: { titulo: string; termica: string; visual: string; altTermica: string; altVisual: string; rotulo?: string; punto: number };
   lecturas: {
     titulo: string;
     unidad: string;

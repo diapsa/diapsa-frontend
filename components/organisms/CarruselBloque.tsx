@@ -30,6 +30,8 @@ export type TarjetaBloque = {
   imagen?: { src: string; alt: string };
   /** Foto de producto con fondo blanco: se muestra completa, sin recortar. */
   contener?: boolean;
+  /** Aviso corto sobre la imagen, ej. "Imagen ilustrativa" cuando es generada. */
+  rotulo?: string;
 };
 
 export type ApartadoBloque = {
@@ -283,6 +285,9 @@ export default function CarruselBloque({ etiqueta, titulo, texto, apartados, hre
                   )}
                   {!t.contener && t.href !== RUTA_IDAP && !dipl && (
                     <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-primary/10 to-transparent" />
+                  )}
+                  {t.rotulo && (
+                    <span className="absolute left-3 top-3 rounded bg-black/60 px-2 py-0.5 text-[11px] font-semibold text-white">{t.rotulo}</span>
                   )}
                 </div>
                 <div className="flex flex-col p-5">

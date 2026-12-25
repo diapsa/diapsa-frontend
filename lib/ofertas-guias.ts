@@ -42,14 +42,14 @@ const POR_GUIA: Record<string, OfertaGuia> = {
   "nom-022-stps-2015-que-pide-sobre-tierras-fisicas-y-pararrayos": {
     etiqueta: "Antes de la auditoría",
     titulo: "Revisamos tu sistema de tierras antes de que llegue la STPS",
-    texto: "Medición de resistencia y continuidad conforme a la NOM-022-STPS-2015, con el informe que acredita el cumplimiento en la inspección.",
+    texto: "Medimos resistencia y continuidad conforme a la NOM-022-STPS-2015 y te entregamos el reporte con cada punto contra su límite.",
     whatsapp: "Hola, leí la guía de la NOM-022. Quiero revisar el sistema de tierras de mi planta antes de la auditoría.",
     interes: "Tierras Físicas",
   },
   "valor-de-resistencia-de-tierra-fisica-cuanto-debe-medir": {
     etiqueta: "Antes de la auditoría",
     titulo: "¿Tu tierra sale alta o no sabes cuánto mide?",
-    texto: "La medimos conforme a la NOM-022, te decimos si cumple y, si no, qué corregir para que pase la inspección de la STPS.",
+    texto: "La medimos conforme a la NOM-022, comparamos cada punto contra su límite y te decimos qué corregir si alguno sale alto.",
     whatsapp: "Hola, leí la guía del valor de resistencia de tierra. Quiero medir el sistema de tierras de mi planta.",
     interes: "Tierras Físicas",
   },
@@ -109,7 +109,7 @@ const POR_SERVICIO: Record<string, OfertaGuia> = {
   "/servicios/monitoreo-condicion/tierras-fisicas": {
     etiqueta: "Antes de la auditoría",
     titulo: "Revisamos tu sistema de tierras antes de que llegue la STPS",
-    texto: "Medición conforme a la NOM-022-STPS-2015 con el informe que acredita el cumplimiento.",
+    texto: "Medición conforme a la NOM-022-STPS-2015, con el reporte de cada punto contra su límite.",
     whatsapp: "Hola, leí una guía de tierras físicas. Quiero revisar el sistema de tierras de mi planta.",
     interes: "Tierras Físicas",
   },
@@ -128,7 +128,7 @@ const POR_SERVICIO: Record<string, OfertaGuia> = {
     interes: "Análisis de Aceite",
   },
   "/servicios/monitoreo-condicion/arco-electrico": {
-    etiqueta: "Cumplimiento NOM-029",
+    etiqueta: "Sustento para la NOM-029",
     titulo: "¿Tus tableros ya tienen su etiqueta de arco?",
     texto: "Calculamos la energía incidente de cada tablero y entregamos su etiqueta con el equipo de protección que corresponde.",
     whatsapp: "Hola, leí una guía de arco eléctrico. Quiero el estudio de arco eléctrico para mis tableros.",

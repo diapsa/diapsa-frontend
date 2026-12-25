@@ -101,7 +101,7 @@
     "muestra": {
       "titulo": "Informe de vibraciones",
       "equipo": "Motor-bomba de agua de enfriamiento B",
-      "subtitulo": "Ruta mensual · 28/09/2026 · analista Categoría III",
+      "subtitulo": "Ejemplo con datos ilustrativos",
       "estado": {
         "texto": "Precaución",
         "color": "#ca8a04",
@@ -402,7 +402,7 @@
       {
         "icono": "paro",
         "titulo": "Menos paros no programados",
-        "texto": "La falla se detecta semanas antes de que detenga la línea."
+        "texto": "La falla se detecta cuando empieza, antes de que detenga la línea."
       },
       {
         "icono": "engrane",
@@ -481,7 +481,7 @@
           "titulo": "De la medición a la recomendación",
           "texto": "Medimos cada rodamiento con el equipo en operación, el analista lee el espectro y compara el nivel con la ISO. Luego volvemos a medir hasta que el equipo regresa a su zona sana.",
           "video": "/videos/vibraciones/vib-proceso",
-          "descripcion": "Los cinco pasos del análisis de vibraciones: medición, espectro, diagnóstico con la ISO 10816-3, recomendación y seguimiento",
+          "descripcion": "Ejemplo con datos ilustrativos de los cinco pasos del análisis de vibraciones: medición, espectro, diagnóstico con la ISO 10816-3, recomendación y seguimiento",
           "pasos": [
             "Medición en campo, punto por punto",
             "Espectro y forma de onda",
@@ -513,7 +513,7 @@
         },
         {
           "titulo": "Rodamientos: picos que no siguen al giro",
-          "texto": "La frecuencia de falla del rodamiento y sus armónicos aparecen semanas antes de que se caliente o haga ruido.",
+          "texto": "La frecuencia de falla del rodamiento y sus armónicos aparecen antes de que se caliente o haga ruido.",
           "video": "/videos/vibraciones/vib-rodamientos",
           "descripcion": "Espectro con la frecuencia de falla de pista externa y sus armónicos en un motor"
         }

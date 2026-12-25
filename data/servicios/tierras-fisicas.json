@@ -556,10 +556,6 @@
       "nota": "Resumen de lo que pide la NOM-022-STPS-2015 y que cubre el servicio. Si necesitas el dictamen de una unidad de verificación acreditada, el reporte sirve de base."
     }
   },
-  "flujoEncabezado": {
-    "titulo": "Del registro al expediente, en cinco pasos",
-    "texto": "No vendemos una medición: vendemos saber que la corriente de una falla tiene por dónde irse, y poder demostrarlo. Así se trabaja."
-  },
   "ocultarAhorro": true,
   "seoTitle": "Estudio de tierras físicas NOM-022-STPS",
   "introBeneficios": {
@@ -641,8 +637,8 @@
         {
           "titulo": "Cinco pasos, un expediente",
           "texto": "Se ubica cada punto de la red, se mide, se compara contra su límite, se dice qué corregir y se vuelve a medir lo corregido.",
-          "video": "/videos/tierras-fisicas/tie-proceso",
-          "descripcion": "Ejemplo con datos ilustrativos de los cinco pasos del estudio de tierras físicas: 25 puntos levantados, medición con telurómetro, cada punto contra su límite, plan de acción y la nave corregida de 31.6 a 4.2 ohms",
+          "video": "/videos/tierras-fisicas/tie-proceso-v2",
+          "descripcion": "Ejemplo con datos ilustrativos de los cinco pasos del estudio de tierras físicas: 25 puntos levantados, medición con telurómetro, cada punto contra su límite, plan de acción y la Nave 1 corregida de 31.6 a 4.2 ohms",
           "pasos": [
             "Levantamiento de la red",
             "Medición en campo",
@@ -663,14 +659,14 @@
         {
           "titulo": "Inspección de la STPS",
           "texto": "El inspector puede pedir el registro de la última medición, con la resistencia, la continuidad y el croquis de los puntos. Con el reporte al día tienes qué enseñar; sin él, hay riesgo de multa.",
-          "video": "/videos/tierras-fisicas/tie-inspeccion",
-          "descripcion": "Lo que puede pedir un inspector de la STPS sobre tierras físicas, y la diferencia entre tener el reporte vigente y no tenerlo"
+          "video": "/videos/tierras-fisicas/tie-inspeccion-v2",
+          "descripcion": "Lo que puede pedir un inspector de la STPS sobre tierras físicas, con los límites de 25 ohms en la red y 10 ohms en pararrayos, y la diferencia entre tener el reporte vigente y no tenerlo"
         },
         {
           "titulo": "Auditorías de clientes, aseguradoras y certificaciones",
           "texto": "Todos piden lo mismo: evidencia. El expediente reúne cada punto con su valor y foto, las correcciones y el historial de cada año. Si necesitas el dictamen de una unidad de verificación, el reporte sirve de base.",
-          "video": "/videos/tierras-fisicas/tie-auditoria",
-          "descripcion": "Cliente, aseguradora y certificación piden evidencia de las tierras físicas y el expediente la reúne"
+          "video": "/videos/tierras-fisicas/tie-auditoria-v2",
+          "descripcion": "Cliente, aseguradora y certificación piden evidencia de las tierras físicas y el expediente la reúne: cada punto con su foto, su valor y su límite. Ejemplo con datos ilustrativos"
         }
       ],
       "listas": [

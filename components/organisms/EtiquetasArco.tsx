@@ -26,11 +26,12 @@ type Props = {
   paso?: string;
 };
 
-const NIVEL: Record<string, { barra: string; chip: string }> = {
-  "1": { barra: "bg-emerald-500", chip: "bg-emerald-50 text-emerald-700 ring-emerald-600/20" },
-  "2": { barra: "bg-amber-500", chip: "bg-amber-50 text-amber-700 ring-amber-600/20" },
-  "3": { barra: "bg-orange-600", chip: "bg-orange-50 text-orange-700 ring-orange-600/20" },
-  "4": { barra: "bg-red-600", chip: "bg-red-50 text-red-700 ring-red-600/20" },
+// Los mismos colores que el informe de muestra y el video de la página:
+// amarillo por debajo de 1.2 cal/cm², naranja de 1.2 a 8 y rojo arriba de 8.
+const NIVEL: Record<string, { barra: string }> = {
+  "1": { barra: "bg-[#ca8a04]" },
+  "2": { barra: "bg-[#ea580c]" },
+  "3": { barra: "bg-[#dc2626]" },
 };
 
 function nivelDe(n: string) {
@@ -131,7 +132,7 @@ export default function EtiquetasArco({ arco, paso }: Props) {
                   const n = nivelDe(b.nivel);
                   return (
                     <li key={b.nombre} className="grid grid-cols-[var(--col)_1fr_var(--val)] items-center gap-x-0 text-xs">
-                      <span className="truncate pr-3 text-primary" title={b.nombre}>
+                      <span className="pr-3 leading-tight text-primary">
                         {b.nombre}
                         <span className="ml-1 text-tertiary/70">{b.tension}</span>
                       </span>
@@ -147,7 +148,7 @@ export default function EtiquetasArco({ arco, paso }: Props) {
                 })}
               </ol>
               {resto.length > 0 && (
-                <p className="mt-3 rounded-sm bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-600/20">
+                <p className="mt-3 rounded-sm bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800 ring-1 ring-amber-600/20">
                   Y {resto.length} tableros más, todos con menos de {Math.ceil(restoMax * 10) / 10} cal/cm².
                 </p>
               )}

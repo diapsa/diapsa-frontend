@@ -32,7 +32,7 @@
     ["p", "Eso quiere decir que pasar de un 18 a un 20 no es un cambio menor: son unas cuatro veces más partículas."],
 
     ["h2", "Un ejemplo real"],
-    ["p", "Esta es la serie de una chumacera de bomba de proceso, contando las partículas mayores a 4 micras. En diciembre tenía 1,118 por mililitro, código 17. Para junio había subido a 27,288, código 22, y el laboratorio la calificó en alarma. Se filtró el aceite en sitio y la siguiente muestra bajó a 4,112, código 19, y se mantuvo ahí en las dos muestras que siguieron. Sin la serie, la alarma habría sido una sorpresa y la mejora, una suposición."],
+    ["p", "Esta es la serie de una chumacera de bomba de proceso, contando las partículas mayores a 4 micras. En la primera muestra tenía 1,118 por mililitro, código 17. En una muestra posterior subió a 27,288, código 22, y el laboratorio la calificó en alarma. Se filtró el aceite en sitio y la siguiente muestra bajó a 4,112, código 19, y se mantuvo ahí en las dos muestras que siguieron. Sin la serie, la alarma habría sido una sorpresa y la mejora, una suposición."],
 
     ["h2", "Qué tan limpio debe estar tu aceite"],
     ["p", "No hay un solo número correcto: depende del equipo. Los sistemas hidráulicos con servoválvulas o válvulas proporcionales tienen holguras muy chicas y piden aceites muy limpios. Los reductores y cajas de engranes toleran más. La referencia correcta es la que pide el fabricante del equipo o del componente más sensible del sistema."],

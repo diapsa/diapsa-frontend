@@ -2222,10 +2222,6 @@
       "texto": "El punto con hallazgo se vuelve a medir hasta regresar a su línea base."
     }
   ],
-  "flujoEncabezado": {
-    "titulo": "Del dato a la decisión",
-    "texto": "Medimos con el equipo en marcha, comparamos contra su línea base y te decimos qué hacer y cuándo."
-  },
   "entregable": {
     "etiqueta": "Qué recibes",
     "titulo": "Esto es lo que recibes",
@@ -2247,7 +2243,7 @@
     "muestra": {
       "titulo": "Informe de ultrasonido",
       "equipo": "Motor de bomba de alimentación B",
-      "subtitulo": "Ruta mensual · 28/09/2026 · analista Nivel II",
+      "subtitulo": "Ejemplo con datos ilustrativos",
       "estado": {
         "texto": "Precaución",
         "color": "#ea580c",
@@ -2553,6 +2549,27 @@
   },
   "videos": [
     {
+      "lugar": "flujo",
+      "etiqueta": "Cómo trabajamos",
+      "titulo": "Del dato a la decisión",
+      "fondo": "blanco",
+      "bloques": [
+        {
+          "titulo": "De la medición a la recomendación, en cinco pasos",
+          "texto": "Medimos con el equipo en marcha, comparamos contra su línea base y te decimos qué hacer y cuándo. Luego volvemos a medir hasta que el punto regresa a su nivel.",
+          "video": "/videos/ultrasonido/us-proceso-v2",
+          "descripcion": "Ejemplo con datos ilustrativos: un rodamiento 32 decibeles arriba de su línea base, en precaución, desde la medición hasta que regresa a su nivel tras el cambio",
+          "pasos": [
+            "Medición en campo",
+            "Escucha y nivel contra la línea base",
+            "Diagnóstico: componente, causa y severidad",
+            "Recomendación con su urgencia",
+            "Seguimiento hasta la línea base"
+          ]
+        }
+      ]
+    },
+    {
       "lugar": "cobertura",
       "etiqueta": "Dónde aplica",
       "titulo": "¿Dónde aplica y qué detecta?",
@@ -2563,6 +2580,12 @@
           "texto": "Con el detector puesto, cada disparo de grasa baja el nivel. Cuando deja de bajar, se detiene: ni de menos ni de más.",
           "video": "/videos/ultrasonido/us-lubricacion",
           "descripcion": "Lubricación guiada por ultrasonido: el nivel del rodamiento baja con cada disparo de grasa hasta su línea base"
+        },
+        {
+          "titulo": "Detección de fugas de aire comprimido, ubicadas y ordenadas por tamaño",
+          "texto": "Recorremos la red y marcamos cada fuga con su nivel en decibeles, para que repares primero las más grandes.",
+          "video": "/videos/ultrasonido/us-fugas-v2",
+          "descripcion": "Ejemplo con datos ilustrativos: recorrido por una red de aire comprimido con cinco fugas ubicadas y ordenadas por su nivel en decibeles"
         },
         {
           "titulo": "Efecto corona y descargas parciales, con el tablero cerrado",
@@ -2603,7 +2626,7 @@
           ]
         }
       ],
-      "texto": "Lubricación por ultrasonido, detección de fugas de aire comprimido, ubicadas y ordenadas por tamaño, e inspección eléctrica de tableros y subestaciones."
+      "texto": "Lubricación por ultrasonido, detección de fugas de aire comprimido e inspección eléctrica de tableros y subestaciones."
     }
   ],
   "seoTitle": "Análisis de ultrasonido industrial predictivo",
@@ -2612,7 +2635,7 @@
       {
         "icono": "paro",
         "titulo": "Menos paros por rodamiento",
-        "texto": "La falla se oye semanas antes de que el equipo vibre o caliente."
+        "texto": "La falla se oye antes de que el equipo vibre o caliente."
       },
       {
         "icono": "gota",

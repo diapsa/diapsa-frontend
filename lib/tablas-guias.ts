@@ -65,8 +65,8 @@ const TABLAS: Record<string, TablaGuia> = {
     filas: [
       ["Tableros y CCM", "Conexión floja o sulfatada, fusible o contactor dañado, sobrecarga", "Un punto o una fase más caliente que sus vecinas con la misma carga", "La causa más común de incendio en tableros"],
       ["Subestaciones y transformadores", "Conectores y cuchillas flojos, aisladores dañados, radiadores tapados", "Un conector o aislador caliente a distancia; un radiador frío entre calientes", "Puede sacar la planta completa"],
-      ["Motores", "Rodamiento con fricción, ventilación tapada, desbalance de fases", "Chumacera más caliente que la opuesta; carcasa caliente de un lado", "Avisa semanas antes"],
-      ["Acoplamientos, reductores y bandas", "Desalineación, falta de lubricante, banda patinando", "Calor en el acople o en el apoyo; polea más caliente que la banda", "Avisa semanas antes"],
+      ["Motores", "Rodamiento con fricción, ventilación tapada, desbalance de fases", "Chumacera más caliente que la opuesta; carcasa caliente de un lado", "Avisa antes del paro"],
+      ["Acoplamientos, reductores y bandas", "Desalineación, falta de lubricante, banda patinando", "Calor en el acople o en el apoyo; polea más caliente que la banda", "Avisa antes del paro"],
       ["Procesos", "Refractario o aislamiento dañado, trampa de vapor que pasa, tubería tapada", "Mancha caliente en el horno o el tanque; trampa igual de caliente a la salida", "Pérdida de energía continua"],
     ],
     pie: "Lo que califica la falla es la diferencia de temperatura contra un componente igual en condiciones iguales, no la temperatura absoluta.",

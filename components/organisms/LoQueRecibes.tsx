@@ -79,7 +79,7 @@ function VistaAviso() {
             </p>
             <p className="mt-2 text-xs leading-snug text-primary">Daño en el rodamiento del lado acoplado.</p>
             <p className="mt-2 rounded-md bg-secondary/15 px-2 py-1.5 text-xs font-semibold leading-snug text-primary">
-              Recomendación: programar el cambio esta semana.
+              Recomendación: cambiar el rodamiento cuanto antes.
             </p>
           </div>
           <p className="mt-2.5 text-right text-[11px] font-semibold text-emerald-600">✓ Recibido por mantenimiento</p>
@@ -251,6 +251,9 @@ export default function LoQueRecibes() {
               style={{ background: paso.id === "idap" ? ORO_IDAP : "#fc9f01" }}
             >
               {paso.cuando}
+            </span>
+            <span className="pointer-events-none absolute bottom-3 left-3 z-10 rounded bg-black/60 px-2 py-0.5 text-[11px] font-semibold text-white">
+              Ejemplo con datos ilustrativos
             </span>
           </div>
         </div>

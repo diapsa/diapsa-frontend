@@ -51,7 +51,7 @@ function Margen() {
         <div className="relative h-9 rounded-sm bg-emerald-50 ring-1 ring-emerald-600/20">
           <span className="absolute inset-y-0 left-[3%] right-[30%] rounded-sm bg-emerald-500/25" />
           <span className="absolute left-[3%] top-1/2 h-3 w-3 -translate-y-1/2 rounded-full bg-emerald-600 ring-2 ring-white" />
-          <span className="absolute left-[7%] top-1/2 -translate-y-1/2 text-[11px] font-bold text-emerald-800 lg:text-sm">Con sensor: avisa aquí, y hay semanas para planear</span>
+          <span className="absolute left-[7%] top-1/2 -translate-y-1/2 text-[11px] font-bold text-emerald-800 lg:text-sm">Con sensor: avisa aquí, y hay tiempo para planear</span>
         </div>
         <div className="relative h-9 rounded-sm bg-red-50 ring-1 ring-red-600/20">
           <span className="absolute right-[4%] top-1/2 h-3 w-3 -translate-y-1/2 rounded-full bg-red-600 ring-2 ring-white" />

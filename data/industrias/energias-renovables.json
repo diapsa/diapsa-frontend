@@ -90,7 +90,7 @@
       "id": "eolica",
       "nombre": "Parques eólicos",
       "titulo": "Cuida la multiplicadora y el generador en lo alto.",
-      "texto": "Multiplicadora, generador, cojinete principal y sistema de orientación trabajan a decenas de metros de altura y con carga variable. La vibración y el aceite cuentan el estado de engranes y rodamientos con meses de anticipación, y los sensores en línea evitan subir a la góndola sin necesidad.",
+      "texto": "Multiplicadora, generador, cojinete principal y sistema de orientación trabajan a decenas de metros de altura y con carga variable. La vibración y el aceite cuentan el estado de engranes y rodamientos con tiempo para planear, y los sensores en línea evitan subir a la góndola sin necesidad.",
       "foto": {
         "src": "/images/gallery/campo/vibracion-motor-grande.webp",
         "alt": "Analista de DIAPSA midiendo vibraciones en un generador grande"
@@ -268,7 +268,7 @@
       },
       {
         "titulo": "Cumplimiento",
-        "texto": "NOM-029, NOM-022 y Código de Red en el punto de interconexión, con su evidencia.",
+        "texto": "Sustento técnico para NOM-029, NOM-022 y Código de Red en el punto de interconexión.",
         "href": "/servicios/monitoreo-condicion/calidad-de-energia"
       }
     ]

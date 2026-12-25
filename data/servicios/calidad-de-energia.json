@@ -28,15 +28,15 @@
   "content": {
     "title": "Cómo estás frente al Código de Red, y qué le pasa a tu energía",
     "subtitle": "La razón principal es el cumplimiento: el Código de Red, expedido por la CRE y hoy a cargo de la CNE, pone requisitos a las plantas conectadas en media y alta tensión. El estudio te da la evidencia medida y te dice qué corregir, y además explica los armónicos, el bajo factor de potencia y las caídas de tensión que calientan motores, disparan protecciones o se cobran en el recibo.",
-    "image": "/images/servicios/estudios-electricos/campo-analista-tablero.webp",
+    "image": "/images/servicios/estudios-electricos/campo-transformador-seco.webp",
     "items": [
       {
         "id": "aplicaciones",
         "title": "Dónde se aplica",
         "content": "En tableros generales, subestaciones, centros de control de motores y circuitos con variadores, UPS o bancos de capacitores. Antes de ampliar la planta o conectar cargas nuevas, y cuando hay disparos, calentamientos o penalizaciones sin explicación.",
         "foto": {
-          "src": "/images/servicios/estudios-electricos/campo-analista-tablero.webp",
-          "alt": "Analista de DIAPSA conectando el analizador de calidad de energía en un tablero energizado"
+          "src": "/images/servicios/estudios-electricos/campo-transformador-seco.webp",
+          "alt": "Analista de DIAPSA con guantes revisando un transformador seco"
         }
       },
       {
@@ -195,10 +195,6 @@
       "texto": "Qué está fuera, qué carga lo provoca y cómo se corrige, en orden de prioridad."
     }
   ],
-  "flujoEncabezado": {
-    "titulo": "Del registro a la corrección",
-    "texto": "Una semana con todo operando: se conecta el analizador sin paro y cada valor se compara contra su referencia para decir qué carga lo provoca."
-  },
   "entregable": {
     "etiqueta": "Qué recibes",
     "titulo": "Esto es lo que recibes",
@@ -213,7 +209,7 @@
     "muestra": {
       "titulo": "Calidad de la energía",
       "equipo": "Tablero general 480 V",
-      "subtitulo": "Registro de 7 días · IEEE 519 · Código de Red",
+      "subtitulo": "Ejemplo con datos ilustrativos · registro de 7 días · IEEE 519 · Código de Red",
       "estado": {
         "texto": "Precaución",
         "color": "#ca8a04",
@@ -324,10 +320,6 @@
     }
   ],
   "galeria": [
-    {
-      "src": "/images/servicios/estudios-electricos/campo-analista-tablero.webp",
-      "alt": "Analista de DIAPSA conectando el analizador en un tablero de distribución energizado."
-    },
     {
       "src": "/images/servicios/estudios-electricos/campo-forma-de-onda.webp",
       "alt": "Forma de onda de corriente en el analizador, medida directamente en el interruptor."
@@ -453,10 +445,6 @@
     ],
     "fotos": [
       {
-        "src": "/images/servicios/estudios-electricos/campo-analista-tablero.webp",
-        "alt": "Analista de DIAPSA conectando el analizador en un tablero de distribución energizado."
-      },
-      {
         "src": "/images/servicios/estudios-electricos/campo-tablero-transductores.webp",
         "alt": "Transductores de corriente flexibles en las tres fases de un interruptor principal"
       },
@@ -487,6 +475,27 @@
     }
   },
   "videos": [
+    {
+      "lugar": "flujo",
+      "etiqueta": "Cómo trabajamos",
+      "titulo": "Del registro a la corrección",
+      "fondo": "blanco",
+      "bloques": [
+        {
+          "titulo": "Una semana con todo operando",
+          "texto": "Se eligen los tableros, se conecta el analizador sin paro, se registra una semana completa y cada valor se compara contra su referencia para decir qué carga lo provoca.",
+          "video": "/videos/calidad-de-energia/cal-proceso-v2",
+          "descripcion": "Los cinco pasos del estudio de calidad de la energía con datos de ejemplo: alcance, conexión segura, registro de siete días de distorsión de corriente, análisis contra referencia (0.90 de CFE y 0.97 del Código de Red en factor de potencia) y corrección",
+          "pasos": [
+            "Alcance",
+            "Conexión segura",
+            "Registro",
+            "Análisis",
+            "Reporte y corrección"
+          ]
+        }
+      ]
+    },
     {
       "lugar": "cobertura",
       "etiqueta": "Por qué importa",
