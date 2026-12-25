@@ -8,6 +8,7 @@
 import { useState, useRef, useEffect, FormEvent } from 'react';
 import { paraElCms, topeDeMensaje } from '@/lib/contacto-cms';
 import { MENSAJE_POR_MOTIVO, MOTIVOS, OPCIONES_POR_MOTIVO, esMotivo, type Motivo } from '@/lib/contacto-opciones';
+import { limpiarInteres } from '@/lib/cotizar-equipo';
 import { useContactForm } from '@/lib/hooks/useContactForm';
 import { sanitizeContactFormData } from '@/lib/utils/sanitizeFormData';
 import InputField, { TextareaField } from '@/components/atoms/InputField';
@@ -60,7 +61,14 @@ export default function ContactFormGeneral({
   // los intereses se traducen a lo que el CMS acepta (lib/contacto-cms.ts).
   const [intereses, setIntereses] = useState<string[]>([]);
   const motivo = (formData.custom_fields?.subject || '') as Motivo | '';
-  const grupos = motivo ? OPCIONES_POR_MOTIVO[motivo] : [];
+  // Un modelo concreto (HIKMICRO B20S) no está en la lista de familias: llega
+  // en la URL y se enseña como una ficha más. Antes se perdía (2026-12-24).
+  const [modelo, setModelo] = useState('');
+  const grupos = !motivo
+    ? []
+    : motivo === 'equipos' && modelo
+      ? [{ titulo: 'El equipo que estabas viendo', opciones: [modelo] }, ...OPCIONES_POR_MOTIVO.equipos]
+      : OPCIONES_POR_MOTIVO[motivo];
 
   // Las páginas del sitio llegan con el motivo y el interés en la URL
   // (/contacto?motivo=equipos&interes=...), para que el visitante no vuelva
@@ -73,7 +81,9 @@ export default function ContactFormGeneral({
     const i = q.get('interes');
     if (i) {
       const valido = OPCIONES_POR_MOTIVO[m].flatMap((g) => g.opciones).find((o) => o.toLowerCase() === i.toLowerCase());
-      setIntereses(valido ? [valido] : []);
+      const pedido = m === 'equipos' && !valido ? limpiarInteres(i) : '';
+      setModelo(pedido);
+      setIntereses(valido ? [valido] : pedido ? [pedido] : []);
     }
   }, []);
 
@@ -267,7 +277,7 @@ export default function ContactFormGeneral({
                       onClick={() => alternarInteres(o)}
                       aria-pressed={on}
                       disabled={loading}
-                      className={`rounded-full border px-3 py-1.5 text-sm font-semibold transition-colors ${on ? 'border-primary bg-primary text-white' : 'border-gray-300 bg-white text-gray-800 hover:border-primary'}`}
+                      className={`max-w-full rounded-full border px-3 py-1.5 text-sm font-semibold transition-colors [overflow-wrap:anywhere] ${on ? 'border-primary bg-primary text-white' : 'border-gray-300 bg-white text-gray-800 hover:border-primary'}`}
                     >
                       {on ? '✓ ' : ''}{o}
                     </button>

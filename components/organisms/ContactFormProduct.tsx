@@ -1,492 +1,206 @@
-/**
- * ContactFormProduct Component
- * Formulario de contacto para productos con validación completa
- */
-
 'use client';
 
-import { useState, useRef, FormEvent } from 'react';
-import { ProductDetail } from '@/types/product';
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import type { ProductDetail } from '@/types/product';
 import { useContactForm } from '@/lib/hooks/useContactForm';
 import { sanitizeContactFormData } from '@/lib/utils/sanitizeFormData';
+import { getStorageUrl } from '@/lib/api/config';
+import { nombreEquipo, whatsappEquipo } from '@/lib/cotizar-equipo';
 import InputField, { TextareaField, SelectField } from '@/components/atoms/InputField';
 import LoadingSpinner from '@/components/atoms/LoadingSpinner';
 import SuccessMessage from '@/components/atoms/SuccessMessage';
-import RateLimitNotice, { RateLimitBanner } from '@/components/molecules/RateLimitNotice';
+import RateLimitNotice from '@/components/molecules/RateLimitNotice';
 import { FormErrors } from '@/components/atoms/FormFieldError';
-import type { ContactFormProduct as ContactFormProductType } from '@/types/contact';
+
+/**
+ * ContactFormProduct
+ * Cotización desde la ficha de un equipo (rehecho el 2026-12-24). Pedía nueve
+ * datos obligatorios, el formulario más pesado del sitio, a quien ya había
+ * elegido su cámara. Quedan obligatorios nombre, correo y puesto; este último
+ * lo exige el CMS (ContactFormType::Producto en diapsa-cms). El equipo se
+ * enseña a un lado y se manda solo: producto, marca y categoría deben seguir
+ * saliendo como datos separados, porque el CMS los usa para reconocer el
+ * equipo, y el comentario viaja en problem_to_resolve, que es el texto que el
+ * CMS enseña al preparar la respuesta.
+ */
 
 interface Props {
     product: ProductDetail;
     onSuccess?: () => void;
-    className?: string;
 }
 
-const sectors = [
-    { value: 'Oil & Gas', label: 'Oil & Gas' },
-    { value: 'Petroquímica', label: 'Petroquímica' },
-    { value: 'Manufactura', label: 'Manufactura' },
-    { value: 'Energía', label: 'Energía' },
-    { value: 'Minería', label: 'Minería' },
-    { value: 'Alimentos', label: 'Alimentos' },
-    { value: 'Otro', label: 'Otro' },
-];
-
-const purchaseStages = [
-    { value: 'Investigando Opciones', label: 'Investigando Opciones' },
-    { value: 'Evaluando Proveedores', label: 'Evaluando Proveedores' },
-    { value: 'Listo para comprar', label: 'Listo para comprar' },
-    { value: 'Tengo presupuesto aprobado', label: 'Tengo presupuesto aprobado' },
-];
-
-const equipmentQuantities = [
+const CANTIDADES = [
     { value: '1', label: '1 equipo' },
-    { value: '2-5', label: '2-5 equipos' },
-    { value: '6-10', label: '6-10 equipos' },
+    { value: '2-5', label: '2 a 5 equipos' },
+    { value: '6-10', label: '6 a 10 equipos' },
     { value: '10+', label: 'Más de 10 equipos' },
 ];
 
-export default function ContactFormProduct({
-    product,
-    onSuccess,
-    className = '',
-}: Props) {
-    const {
-        submitForm,
-        loading,
-        success,
-        errors: apiErrors,
-        rateLimitExceeded,
-        retryAfter,
-        resetForm,
-        validateField,
-    } = useContactForm();
+const VACIO = { name: '', email: '', job_title: '', phone: '', company: '', amount_product: '', problem_to_resolve: '' };
+type Campo = keyof typeof VACIO;
 
-    const [formData, setFormData] = useState<ContactFormProductType>({
-        name: '',
-        email: '',
-        phone: '',
-        company: '',
-        form_type: 'products',
-        custom_fields: {
-            sector: '',
-            sector_otro: '',
-            problem_to_resolve: '',
-            purchase_stage: '',
-            job_title: '',
-            amount_product: '',
-            product: product?.name || '',
-            brand: product?.brand.name || '',
-            category: product?.category.name || '',
-        },
-    });
+export default function ContactFormProduct({ product, onSuccess }: Props) {
+    const { submitForm, loading, success, errors: apiErrors, rateLimitExceeded, retryAfter, resetForm, validateField } = useContactForm();
+    const [datos, setDatos] = useState(VACIO);
+    const [fallos, setFallos] = useState<Partial<Record<Campo, string>>>({});
 
-    const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
-    const formRef = useRef<HTMLFormElement>(null);
+    // Al enviar, el formulario se cambia por un aviso corto: sin esto podía quedar fuera de la vista
+    const equipo = nombreEquipo(product);
+    const caja = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        if (success || rateLimitExceeded) caja.current?.scrollIntoView({ block: 'center' });
+    }, [success, rateLimitExceeded]);
+    // Lo que rechaza el CMS (un correo con el dominio mal escrito) se señala en su campo
+    useEffect(() => {
+        const campo = (['name', 'email', 'phone', 'company'] as const).find((c) => apiErrors[c]?.length);
+        const entrada = campo && caja.current?.querySelector<HTMLElement>(`[name="${campo}"]`);
+        if (!entrada) return;
+        entrada.focus({ preventScroll: true });
+        entrada.scrollIntoView({ block: 'center' });
+    }, [apiErrors]);
 
-    // Handle input change
-    const handleChange = (
-        e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
-    ) => {
-        const { name, value } = e.target;
+    const principal = product.images.find((i) => i.type === 'main') ?? product.images[0];
+    const foto = principal ? getStorageUrl(principal.url) || principal.url : null;
 
-        if (
-            name === 'sector' ||
-            name === 'sector_otro' ||
-            name === 'problem_to_resolve' ||
-            name === 'purchase_stage' ||
-            name === 'job_title' ||
-            name === 'amount_product'
-        ) {
-            setFormData((prev) => ({
-                ...prev,
-                custom_fields: {
-                    ...prev.custom_fields,
-                    [name]: value,
-                },
-            }));
-        } else {
-            setFormData((prev) => ({
-                ...prev,
-                [name]: value,
-            }));
-        }
-
-        // Clear field error on change
-        if (fieldErrors[name]) {
-            setFieldErrors((prev) => {
-                const newErrors = { ...prev };
-                delete newErrors[name];
-                return newErrors;
-            });
-        }
+    const cambiar = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+        const campo = e.target.name as Campo;
+        setDatos((d) => ({ ...d, [campo]: e.target.value }));
+        setFallos((f) => ({ ...f, [campo]: undefined }));
     };
 
-    // Handle blur - validate field
-    const handleBlur = (field: string, value: string) => {
-        const error = validateField(field, value);
-        if (error) {
-            setFieldErrors((prev) => ({ ...prev, [field]: error }));
-        }
+    const revisar = (campo: Campo, valor: string): string | undefined => {
+        if (campo === 'job_title') return valor.trim() ? undefined : 'El puesto es obligatorio';
+        return validateField(campo, valor) ?? undefined;
+    };
+    const alSalir = (e: { target: { name: string; value: string } }) => {
+        const campo = e.target.name as Campo;
+        // Pasar por un campo vacío no es un error; se avisa al enviar
+        if (e.target.value) setFallos((f) => ({ ...f, [campo]: revisar(campo, e.target.value) }));
     };
 
-    // Handle submit
-    const handleSubmit = async (e: FormEvent) => {
+    const enviar = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-
-        // Validate all required fields
-        const newErrors: Record<string, string> = {};
-
-        const nameError = validateField('name', formData.name);
-        if (nameError) newErrors.name = nameError;
-
-        const emailError = validateField('email', formData.email);
-        if (emailError) newErrors.email = emailError;
-
-        if (!formData.phone) {
-            newErrors.phone = 'El teléfono es obligatorio';
-        } else {
-            const phoneError = validateField('phone', formData.phone);
-            if (phoneError) newErrors.phone = phoneError;
+        const formulario = e.currentTarget;
+        const nuevos: Partial<Record<Campo, string>> = {};
+        for (const c of ['name', 'email', 'job_title', 'phone', 'company'] as const) {
+            const fallo = revisar(c, datos[c]);
+            if (fallo) nuevos[c] = fallo;
         }
-
-        if (!formData.company) {
-            newErrors.company = 'La empresa es obligatoria';
-        }
-
-        if (!formData.custom_fields.sector) {
-            newErrors.sector = 'El sector es obligatorio';
-        }
-
-        if (formData.custom_fields.sector === 'Otro' && !formData.custom_fields.sector_otro) {
-            newErrors.sector_otro = 'Por favor especifica tu sector';
-        }
-
-        if (!formData.custom_fields.problem_to_resolve) {
-            newErrors.problem_to_resolve = 'Este campo es obligatorio';
-        }
-
-        if (!formData.custom_fields.purchase_stage) {
-            newErrors.purchase_stage = 'La etapa de compra es obligatoria';
-        }
-
-        if (!formData.custom_fields.job_title) {
-            newErrors.job_title = 'El puesto es obligatorio';
-        }
-
-        if (!formData.custom_fields.amount_product) {
-            newErrors.amount_product = 'La cantidad de equipos es obligatoria';
-        }
-
-        if (Object.keys(newErrors).length > 0) {
-            setFieldErrors(newErrors);
+        setFallos(nuevos);
+        const primero = Object.keys(nuevos)[0];
+        if (primero) {
+            formulario.querySelector<HTMLElement>(`[name="${primero}"]`)?.focus();
             return;
         }
 
-        // Submit
-        const sanitizedData = sanitizeContactFormData(formData);
-        const result = await submitForm(sanitizedData);
-
-        if (result) {
-            // Success - reset form
-            setFormData({
-                name: '',
-                email: '',
-                phone: '',
-                company: '',
+        // Sin las llaves vacías: el CMS las guarda como null y luego no deja editar el contacto
+        const opcionales = Object.fromEntries(
+            Object.entries({ amount_product: datos.amount_product, problem_to_resolve: datos.problem_to_resolve.trim() }).filter(([, v]) => v),
+        );
+        const enviado = await submitForm(
+            sanitizeContactFormData({
+                name: datos.name,
+                email: datos.email,
+                phone: datos.phone,
+                company: datos.company,
                 form_type: 'products',
                 custom_fields: {
-                    sector: '',
-                    amount_product: '',
-                    sector_otro: '',
-                    problem_to_resolve: '',
-                    purchase_stage: '',
-                    job_title: '',
-                    product: product?.name || '',
-                    brand: product?.brand.name || '',
-                    category: product?.category.name || '',
+                    job_title: datos.job_title.trim(),
+                    ...opcionales,
+                    product: equipo,
+                    brand: product.brand.name,
+                    category: product.category.name,
                 },
-            });
-            setFieldErrors({});
-            formRef.current?.reset();
+            }),
+        );
+        if (enviado) {
+            setDatos(VACIO);
             onSuccess?.();
         }
     };
 
-    // Get error message for field
-    const getFieldError = (field: string): string | undefined => {
-        if (fieldErrors[field]) return fieldErrors[field];
-        if (apiErrors[field]) return apiErrors[field][0];
-        return undefined;
-    };
-
-    // Show success message
-    if (success) {
-        return (
-            <div className={className}>
-                <SuccessMessage
-                    message="¡Gracias por tu interés! Hemos recibido tu solicitud y un especialista se pondrá en contacto contigo pronto."
-                    icon
-                    onDismiss={resetForm}
-                />
-            </div>
-        );
-    }
-
-    // Show rate limit notice
-    if (rateLimitExceeded && retryAfter) {
-        return (
-            <div className={className}>
-                <RateLimitNotice retryAfter={retryAfter} onRetryReady={resetForm} />
-            </div>
-        );
-    }
-
-    // General errors from API
-    const generalErrors = apiErrors.general || [];
+    const error = (campo: Campo) => fallos[campo] || apiErrors[campo]?.[0];
+    const comun = (campo: Campo) => ({ name: campo, value: datos[campo], onChange: cambiar, onBlur: alSalir, error: error(campo), disabled: loading });
+    const generales = apiErrors.general || [];
 
     return (
-        <div className={className}>
-            {/* Header */}
-            <div className="mb-8 text-center">
-                <h2 className="text-3xl md:text-4xl font-extrabold text-black mb-3">
-                    {product ? 'Solicita cotización del producto' : 'Contáctanos'}
-                </h2>
-                <p className="text-lg text-gray-400 max-w-2xl mx-auto">
-                    Completa el formulario y nuestro equipo de expertos te contactará para
-                    brindarte la mejor solución para tus necesidades
-                </p>
+        <div ref={caja} className="mx-auto grid max-w-6xl grid-cols-1 overflow-hidden rounded-sm bg-white shadow-xl ring-1 ring-black/10 lg:grid-cols-[20rem_minmax(0,1fr)]">
+            {/* Lo que se está cotizando, siempre a la vista */}
+            <div className="flex items-center gap-5 border-b-4 border-secondary bg-gray-50 p-5 lg:flex-col lg:items-start lg:border-b-0 lg:border-l-4 lg:p-8">
+                {foto && (
+                    <div className="relative h-24 w-24 shrink-0 lg:h-52 lg:w-full">
+                        <Image src={foto} alt="" fill sizes="(max-width: 1024px) 96px, 256px" className="object-contain" />
+                    </div>
+                )}
+                <div className="min-w-0">
+                    <p className="text-[11px] font-bold uppercase tracking-widest text-secondary-dark">Vas a cotizar</p>
+                    <p className="mt-1 text-lg font-extrabold leading-snug text-primary lg:text-xl">{equipo}</p>
+                </div>
             </div>
 
-            <form
-                ref={formRef}
-                onSubmit={handleSubmit}
-                className="space-y-6"
-                noValidate
-            >
-                {/* Rate limit banner */}
-                {retryAfter && retryAfter > 0 && (
-                    <RateLimitBanner attemptsRemaining={0} maxAttempts={5} />
-                )}
-
-                {/* Información del producto (solo lectura) */}
-                {product && (
-                    <fieldset className="border-0 p-0 m-0">
-                        <legend className="text-xl font-bold text-primary mb-4">
-                            Información del producto
-                        </legend>
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                            <InputField
-                                label="Producto"
-                                name="product"
-                                type="text"
-                                value={product.name}
-                                disabled
-                            />
-                            <InputField
-                                label="Marca"
-                                name="brand"
-                                type="text"
-                                value={product.brand.name}
-                                disabled
-                            />
-                            <InputField
-                                label="Categoría"
-                                name="category"
-                                type="text"
-                                value={product.category.name}
-                                disabled
-                            />
-                        </div>
-                    </fieldset>
-                )}
-
-                {/* Datos personales */}
-                <fieldset className="border-0 p-0 m-0">
-                    <legend className="text-xl font-bold text-primary mb-4">
-                        Cuéntanos sobre ti
-                    </legend>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        {/* Name */}
-                        <InputField
-                            label="Nombre completo"
-                            name="name"
-                            type="text"
-                            value={formData.name}
-                            onChange={handleChange}
-                            onBlur={(e) => handleBlur('name', e.target.value)}
-                            error={getFieldError('name')}
-                            required
-                            disabled={loading}
-                        />
-
-                        {/* Email */}
-                        <InputField
-                            label="Correo electrónico"
-                            name="email"
-                            type="email"
-                            value={formData.email}
-                            onChange={handleChange}
-                            onBlur={(e) => handleBlur('email', e.target.value)}
-                            error={getFieldError('email')}
-                            required
-                            disabled={loading}
-                        />
-
-                        {/* Phone */}
-                        <InputField
-                            label="Teléfono"
-                            name="phone"
-                            type="tel"
-                            value={formData.phone}
-                            onChange={handleChange}
-                            onBlur={(e) => handleBlur('phone', e.target.value)}
-                            error={getFieldError('phone')}
-                            helperText="Formato: +52 55 1234 5678"
-                            required
-                            disabled={loading}
-                        />
-
-                        {/* Company */}
-                        <InputField
-                            label="Empresa"
-                            name="company"
-                            type="text"
-                            value={formData.company}
-                            onChange={handleChange}
-                            error={getFieldError('company')}
-                            required
-                            disabled={loading}
-                        />
-
-                        {/* Job Title */}
-                        <InputField
-                            label="Puesto"
-                            name="job_title"
-                            type="text"
-                            value={formData.custom_fields.job_title}
-                            onChange={handleChange}
-                            error={getFieldError('job_title')}
-                            required
-                            disabled={loading}
-                        />
-
-                        {/* Sector */}
-                        <SelectField
-                            label="Sector"
-                            name="sector"
-                            options={sectors}
-                            value={formData.custom_fields.sector}
-                            onChange={handleChange}
-                            error={getFieldError('sector')}
-                            placeholder="Selecciona tu sector"
-                            required
-                            disabled={loading}
-                        />
-                    </div>
-
-                    {/* Sector Otro - conditional */}
-                    {formData.custom_fields.sector === 'Otro' && (
-                        <div className="mt-4">
-                            <InputField
-                                label="Especifica tu sector"
-                                name="sector_otro"
-                                type="text"
-                                value={formData.custom_fields.sector_otro}
-                                onChange={handleChange}
-                                error={getFieldError('sector_otro')}
-                                required
-                                disabled={loading}
-                                placeholder="Ingresa tu sector"
-                            />
-                        </div>
-                    )}
-                </fieldset>
-
-                {/* Información adicional */}
-                <fieldset className="border-0 p-0 m-0">
-                    <legend className="text-xl font-bold text-primary mb-4">
-                        Información adicional
-                    </legend>
-
-                    {/* Problem to resolve */}
-                    <TextareaField
-                        label="¿Qué problema deseas resolver?"
-                        name="problem_to_resolve"
-                        value={formData.custom_fields.problem_to_resolve}
-                        onChange={handleChange}
-                        error={getFieldError('problem_to_resolve')}
-                        rows={4}
-                        maxLength={500}
-                        helperText="Describe brevemente el problema o necesidad que tienes"
-                        required
-                        disabled={loading}
+            <div className="p-5 sm:p-8">
+                {success ? (
+                    <SuccessMessage
+                        message={`Listo. Recibimos tu solicitud de ${equipo} y un especialista te contacta con la cotización.`}
+                        icon
+                        onDismiss={resetForm}
                     />
+                ) : rateLimitExceeded && retryAfter ? (
+                    <RateLimitNotice retryAfter={retryAfter} onRetryReady={resetForm} />
+                ) : (
+                    <>
+                        <h2 className="text-2xl font-extrabold leading-tight text-primary lg:text-3xl">Solicita tu cotización</h2>
+                        <form onSubmit={enviar} noValidate className="mt-5 space-y-4">
+                            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                                <InputField label="Nombre completo" type="text" autoComplete="name" required {...comun('name')} />
+                                <InputField label="Correo electrónico" type="email" autoComplete="email" required {...comun('email')} />
+                                <InputField label="Puesto" type="text" autoComplete="organization-title" required {...comun('job_title')} />
+                                <InputField label="WhatsApp o teléfono (opcional)" type="tel" autoComplete="tel" {...comun('phone')} />
+                                <InputField label="Empresa (opcional)" type="text" autoComplete="organization" {...comun('company')} />
+                                <SelectField label="Cantidad (opcional)" options={CANTIDADES} placeholder="Elige una opción" {...comun('amount_product')} />
+                            </div>
+                            <TextareaField label="¿Para qué lo necesitas? (opcional)" rows={2} maxLength={500} {...comun('problem_to_resolve')} />
 
-                    <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <SelectField
-                            label="Etapa de compra"
-                            name="purchase_stage"
-                            options={purchaseStages}
-                            value={formData.custom_fields.purchase_stage}
-                            onChange={handleChange}
-                            error={getFieldError('purchase_stage')}
-                            placeholder="Selecciona tu etapa actual"
-                            required
-                            disabled={loading}
-                        />
+                            {/* El aviso va junto al botón: arriba quedaba fuera de la pantalla */}
+                            {generales.length > 0 && <FormErrors errors={generales} />}
 
-                        <SelectField
-                            label="Cantidad de equipos"
-                            name="amount_product"
-                            options={equipmentQuantities}
-                            value={formData.custom_fields.amount_product}
-                            onChange={handleChange}
-                            error={getFieldError('amount_product')}
-                            placeholder="Selecciona la cantidad"
-
-                            required
-                            disabled={loading}
-                        />
-                    </div>
-                </fieldset>
-
-                {/* Honeypot field - hidden */}
-                <input
-                    type="text"
-                    name="website"
-                    value=""
-                    onChange={() => { }}
-                    style={{ display: 'none' }}
-                    tabIndex={-1}
-                    autoComplete="off"
-                    aria-hidden="true"
-                />
-
-                {/* El aviso va junto al botón: arriba quedaba fuera de la pantalla */}
-                {generalErrors.length > 0 && <FormErrors errors={generalErrors} />}
-
-                {/* Submit button */}
-                <button
-                    type="submit"
-                    disabled={loading}
-                    className="
-            w-full px-6 py-3 bg-primary text-white rounded-xs
-            font-bold hover:bg-secondary hover:text-primary transition-all duration-300
-            disabled:opacity-50 disabled:cursor-not-allowed
-            flex items-center justify-center gap-2 shadow-md
-          "
-                >
-                    {loading ? (
-                        <>
-                            <LoadingSpinner size="small" color="white" />
-                            Enviando...
-                        </>
-                    ) : (
-                        'Enviar'
-                    )}
-                </button>
-            </form>
+                            <div className="flex flex-col gap-3 sm:flex-row">
+                                <button
+                                    type="submit"
+                                    disabled={loading}
+                                    className="flex flex-1 items-center justify-center gap-2 rounded-xs bg-secondary px-6 py-3 font-bold text-primary transition-colors hover:bg-primary hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                                >
+                                    {loading ? (
+                                        <>
+                                            <LoadingSpinner size="small" color="white" />
+                                            Enviando...
+                                        </>
+                                    ) : (
+                                        'Pedir cotización'
+                                    )}
+                                </button>
+                                <a
+                                    href={whatsappEquipo(equipo)}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex flex-1 items-center justify-center rounded-xs border-2 border-primary px-6 py-3 font-bold text-primary transition-colors hover:bg-primary hover:text-white"
+                                >
+                                    Cotizar por WhatsApp
+                                </a>
+                            </div>
+                            <p className="text-center text-xs text-tertiary">
+                                Al enviar aceptas nuestro{' '}
+                                <Link prefetch={false} href="/aviso-privacidad" target="_blank" className="font-semibold text-primary underline">
+                                    aviso de privacidad
+                                </Link>
+                                .
+                            </p>
+                        </form>
+                    </>
+                )}
+            </div>
         </div>
     );
 }

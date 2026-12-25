@@ -28,6 +28,10 @@ import type { ContactFormData } from "@/types/contact";
  * nada, y la fecha se volvía a elegir en otra lista abajo (Clarity: clics sin
  * respuesta en esta ficha). Ahora las tarjetas son la lista para elegir, y la
  * barra de celular muestra la fecha elegida.
+ *
+ * 2026-12-24: con cuatro fechas abiertas, en laptop el botón de apartar quedaba
+ * fuera de la pantalla durante casi toda la página. Ahora se ve la fecha
+ * elegida y las demás se abren con un toque; al elegir otra, se vuelven a cerrar.
  */
 
 type Props = { slug: string; nombre: string; grupos: Grupo[] };
@@ -89,12 +93,22 @@ export default function InscripcionCurso({ slug, nombre, grupos }: Props) {
   const { submitForm, loading, validateField } = useContactForm();
   const conFecha = grupos.length > 0;
   const [grupo, setGrupo] = useState(0);
+  const [todas, setTodas] = useState(false);
   const [personas, setPersonas] = useState("1");
   const [datos, setDatos] = useState({ name: "", email: "", phone: "", company: "", website: "" });
   const [acepta, setAcepta] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [listo, setListo] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
+
+  // El calendario de /cursos dice qué fecha se tocó (?grupo=2027-10-04). Se lee
+  // aquí y no en el servidor para que la ficha siga saliendo del caché.
+  useEffect(() => {
+    const inicio = new URLSearchParams(window.location.search).get("grupo");
+    const i = inicio ? grupos.findIndex((x) => x.inicio === inicio) : -1;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- la dirección solo se conoce en el navegador
+    if (i > 0) setGrupo(i);
+  }, [grupos]);
 
   // Al enviar desaparece el formulario con sus fechas, que en celular mide más
   // que la pantalla: sin esto la confirmación podía quedar fuera de la vista.
@@ -107,6 +121,8 @@ export default function InscripcionCurso({ slug, nombre, grupos }: Props) {
   const g = conFecha ? grupos[grupo] : null;
   const fecha = g ? fechaConNivel(g) : "";
   const cerrado = personas === "6+";
+  const otras = grupos.length - 1;
+  const niveles = [...new Set(grupos.filter((_, i) => i !== grupo).map((x) => x.nivel).filter(Boolean))].map((n) => String(n).replace(/^Categoría /, ""));
   const poner = (k: keyof typeof datos) => (e: React.ChangeEvent<HTMLInputElement>) => setDatos({ ...datos, [k]: e.target.value });
 
   const enviar = async (e: FormEvent) => {
@@ -189,12 +205,18 @@ export default function InscripcionCurso({ slug, nombre, grupos }: Props) {
     <form onSubmit={enviar} noValidate>
       {grupos.length > 1 && (
         <fieldset className="mb-4">
-          <legend className="text-[11px] font-bold uppercase tracking-widest text-secondary">Próximos grupos</legend>
-          <p className="mt-1 text-sm text-tertiary">Toca la fecha que te acomoda.</p>
-          <div className="mt-3 space-y-3">
-            {grupos.map((x, i) => (
+          <legend className="text-[11px] font-bold uppercase tracking-widest text-secondary">{todas ? "Próximos grupos" : grupo === 0 ? "Próximo grupo" : "Grupo elegido"}</legend>
+          {todas && <p className="mt-1 text-sm text-tertiary">Toca la fecha que te acomoda.</p>}
+          <div id="fechas-curso" className="mt-2 space-y-2">
+            {grupos.map((x, i) => (todas || i === grupo) && (
               <label
                 key={claveGrupo(x)}
+                // Con el ratón o el dedo se elige y se cierra; con el teclado (detail 0) la lista queda abierta para seguir recorriéndola
+                onClick={(e) => {
+                  if (!todas || e.detail === 0) return;
+                  setGrupo(i);
+                  setTodas(false);
+                }}
                 className={`flex cursor-pointer items-start gap-3 rounded-sm px-3 py-2.5 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary ${i === grupo ? "bg-secondary/15 ring-2 ring-secondary" : "bg-gray-50 ring-1 ring-black/10 hover:bg-secondary/5 hover:ring-secondary"}`}
               >
                 <input type="radio" name="grupo" value={claveGrupo(x)} checked={i === grupo} onChange={() => setGrupo(i)} className="mt-1 h-4 w-4 shrink-0 accent-[#fc9f01] outline-none" />
@@ -202,6 +224,9 @@ export default function InscripcionCurso({ slug, nombre, grupos }: Props) {
               </label>
             ))}
           </div>
+          <button type="button" onClick={() => setTodas((v) => !v)} aria-expanded={todas} aria-controls="fechas-curso" className="mt-2 text-sm font-bold text-primary underline decoration-secondary decoration-2 underline-offset-4 hover:text-secondary-dark">
+            {todas ? "Ver solo la fecha elegida" : `Ver ${otras === 1 ? "otra fecha" : `otras ${otras} fechas`}${niveles.length ? ` (Categoría ${niveles.sort().join(" y ")})` : ""}`}
+          </button>
         </fieldset>
       )}
       {grupos.length === 1 && (

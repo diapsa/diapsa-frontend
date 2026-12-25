@@ -43,7 +43,7 @@ const leerUrlServidor = () => "";
 function limpiarInteres(v: string | null): string {
     if (!v) return "";
     const limpio = v.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim();
-    return limpio.slice(0, 80).replace(/ · /g, ", ");
+    return limpio.slice(0, 80).replace(/[\uD800-\uDBFF]$/, "").replace(/ · /g, ", ");
 }
 
 function mensajeWhatsApp(motivo: Motivo | null, interes: string): string {

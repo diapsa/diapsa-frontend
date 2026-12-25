@@ -13,7 +13,6 @@ import ProductDetails from '@/components/organisms/ProductDetails';
 import PageHeader from '@/components/organisms/PageHeader';
 import JsonLd, { createProductSchema, createBreadcrumbSchema } from '@/components/atoms/JsonLd';
 import ContactFormProduct from '@/components/organisms/ContactFormProduct';
-import BackgroundImage from '@/components/atoms/BackgroundImage';
 import { SITE_CONFIG } from '@/lib/constants';
 
 interface ProductPageProps {
@@ -155,45 +154,41 @@ export default async function ProductPage({ params }: ProductPageProps) {
               </div>
             )}
             {/* Versiones de la misma cámara (HIKMICRO): mismo cuerpo, cambian resolución, enfoque o temperatura */}
-            {versiones.length > 1 && (
-              <nav aria-label="Versiones de esta cámara" className="mb-8 rounded-sm bg-gray-50 p-5 ring-1 ring-black/5">
-                <p className="text-sm font-extrabold text-primary">Esta cámara viene en {versiones.length} versiones</p>
-                <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
-                  {versiones.map((v) => {
-                    const actual = v.slug === product.slug;
-                    return (
-                      <li key={v.slug}>
-                        <Link
-                          href={`/productos/${product.category.slug}/${v.slug}`}
-                          aria-current={actual ? 'page' : undefined}
-                          className={`block h-full rounded-sm px-4 py-3 text-xs ring-1 transition-colors ${
-                            actual ? 'bg-primary text-white ring-primary' : 'bg-white text-tertiary ring-gray-200 hover:ring-secondary'
-                          }`}
-                        >
-                          <span className={`block text-base font-extrabold ${actual ? 'text-secondary' : 'text-primary'}`}>{v.model}</span>
-                          {v.datos.map((d) => (
-                            <span key={d} className="block">
-                              {d}
-                            </span>
-                          ))}
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </nav>
-            )}
-            <ProductDetails product={product} />
+            <ProductDetails
+              product={product}
+              versiones={versiones.length > 1 && (
+                <nav aria-label="Versiones de esta cámara" className="rounded-sm bg-gray-50 p-5 ring-1 ring-black/5">
+                  <p className="text-sm font-extrabold text-primary">Esta cámara viene en {versiones.length} versiones</p>
+                  <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
+                    {versiones.map((v) => {
+                      const actual = v.slug === product.slug;
+                      return (
+                        <li key={v.slug}>
+                          <Link
+                            href={`/productos/${product.category.slug}/${v.slug}`}
+                            aria-current={actual ? 'page' : undefined}
+                            className={`block h-full rounded-sm px-4 py-3 text-xs ring-1 transition-colors ${
+                              actual ? 'bg-primary text-white ring-primary' : 'bg-white text-tertiary ring-gray-200 hover:ring-secondary'
+                            }`}
+                          >
+                            <span className={`block text-base font-extrabold ${actual ? 'text-secondary' : 'text-primary'}`}>{v.model}</span>
+                            {v.datos.map((d) => (
+                              <span key={d} className="block">
+                                {d}
+                              </span>
+                            ))}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </nav>
+              )}
+            />
           </div>
         </section>
-        <section id='contacto' className="w-full bg-primary py-16 lg:py-24 relative overflow-hidden">
-          {/* TODO: Replace placeholder with photo of industrial warehouse or equipment showcase */}
-          <BackgroundImage
-            src="/images/servicios/placeholder.jpg"
-            alt="Almacén de equipos industriales"
-            overlayOpacity={0.75}
-          />
-          <ContactFormProduct product={product} className='relative max-w-7xl mx-2 lg:mx-auto bg-gray-100 px-6 lg:px-20 py-16  rounded-sm' />
+        <section id="contacto" className="w-full scroll-mt-20 bg-gray-100 px-4 py-12 lg:py-16">
+          <ContactFormProduct product={product} />
         </section>
         <section className="bg-white py-12">
           <div className="container mx-auto px-4">
@@ -202,25 +197,25 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 href={`/productos?categoria=${product.category.slug}`}
                 className="rounded-lg border border-gray-200 bg-gray-50 p-6 transition-colors hover:border-secondary"
               >
-                <p className="text-sm font-semibold uppercase tracking-wide text-secondary">Categoria</p>
+                <p className="text-sm font-semibold uppercase tracking-wide text-secondary">Categoría</p>
                 <h2 className="mt-2 text-xl font-bold text-primary">{product.category.name}</h2>
-                <p className="mt-2 text-sm text-gray-700">Ver mas equipos de esta familia de productos.</p>
+                <p className="mt-2 text-sm text-gray-700">Ver más equipos de esta familia de productos.</p>
               </Link>
               <Link
                 href="/servicios/monitoreo-condicion"
                 className="rounded-lg border border-gray-200 bg-gray-50 p-6 transition-colors hover:border-secondary"
               >
                 <p className="text-sm font-semibold uppercase tracking-wide text-secondary">Servicio relacionado</p>
-                <h2 className="mt-2 text-xl font-bold text-primary">Monitoreo de condicion</h2>
+                <h2 className="mt-2 text-xl font-bold text-primary">Monitoreo de condición</h2>
                 <p className="mt-2 text-sm text-gray-700">Integra este equipo a una estrategia de confiabilidad industrial.</p>
               </Link>
               <Link
                 href="/servicios/diagnostico-situacional"
                 className="rounded-lg border border-gray-200 bg-gray-50 p-6 transition-colors hover:border-secondary"
               >
-                <p className="text-sm font-semibold uppercase tracking-wide text-secondary">Diagnostico</p>
-                <h2 className="mt-2 text-xl font-bold text-primary">Diagnostico situacional</h2>
-                <p className="mt-2 text-sm text-gray-700">Define prioridades tecnicas antes de invertir en instrumentos.</p>
+                <p className="text-sm font-semibold uppercase tracking-wide text-secondary">Diagnóstico</p>
+                <h2 className="mt-2 text-xl font-bold text-primary">Diagnóstico situacional</h2>
+                <p className="mt-2 text-sm text-gray-700">Define prioridades técnicas antes de invertir en instrumentos.</p>
               </Link>
             </div>
           </div>
