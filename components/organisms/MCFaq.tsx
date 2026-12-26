@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 const faqs = [
     {
         q: "¿Hay que detener la producción para medir?",
@@ -37,11 +35,11 @@ const faqs = [
 
 export default function MCFaq() {
     return (
-        <section className="w-full bg-white py-16 lg:py-24 relative overflow-hidden">
+        <section className="w-full bg-white py-12 lg:py-16 relative overflow-hidden">
             <div className="absolute -top-32 -left-32 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
-            <div className="max-w-4xl mx-auto px-6 relative z-10">
+            <div className="max-w-6xl mx-auto px-6 relative z-10">
 
-                <div className="text-center mb-12">
+                <div className="text-center mb-8">
 
                     <h2 className="text-3xl lg:text-4xl font-extrabold text-primary mb-4">
                         PREGUNTAS <span className="text-secondary">FRECUENTES</span>
@@ -51,7 +49,7 @@ export default function MCFaq() {
                     </p>
                 </div>
 
-                <div className="space-y-3">
+                <div className="grid items-start gap-3 lg:grid-cols-2">
                     {faqs.map((faq, i) => (
                         <details
                             key={i}
@@ -68,24 +66,11 @@ export default function MCFaq() {
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
                                 </svg>
                             </summary>
-                            <div className="px-6 pb-5 text-justify text-sm text-tertiary leading-relaxed border-t border-gray-100 pt-4">
+                            <div className="px-6 pb-5 text-sm text-tertiary leading-relaxed border-t border-gray-100 pt-4">
                                 {faq.a}
                             </div>
                         </details>
                     ))}
-                </div>
-
-                <div className="mt-10 text-center">
-                    <p className="mb-5 text-sm text-tertiary">
-                        ¿Tu caso necesita una respuesta más específica?
-                    </p>
-                    <Link
-                        href="/contacto?motivo=servicios"
-                        className="inline-flex items-center gap-2 rounded-xs bg-primary px-8 py-3 font-bold text-white shadow-md transition-colors hover:bg-secondary hover:text-primary"
-                    >
-                        Resolver una duda sobre mi planta
-                        <span aria-hidden="true">&rarr;</span>
-                    </Link>
                 </div>
             </div>
         </section>

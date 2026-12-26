@@ -12,13 +12,13 @@ export default function CursosTeaser() {
     }
 
     return (
-        <section className="w-full bg-white py-16 lg:py-24 relative overflow-hidden">
+        <section className="w-full bg-white py-12 lg:py-16 relative overflow-hidden">
             {/* Glows industriales difuminados */}
             <div className="absolute -top-32 -right-32 w-125 h-125 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
             <div className="absolute -bottom-24 -left-24 w-100 h-100 bg-secondary/10 rounded-full blur-3xl pointer-events-none" />
             <div className="max-w-7xl mx-auto px-6 relative z-10">
                 {/* Header */}
-                <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-12">
+                <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-8">
                     <div>
                         <span className="inline-block text-secondary text-xs font-semibold tracking-widest uppercase">
                             Formación Profesional
@@ -42,9 +42,11 @@ export default function CursosTeaser() {
                 </div>
 
                 {/* Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-3 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0">
                     {courses.map((course) => (
-                        <CourseCard key={course.id} variant="certificado" course={course} />
+                        <div key={course.id} className="w-[72vw] max-w-[18rem] shrink-0 snap-start lg:w-auto lg:max-w-none">
+                            <CourseCard variant="certificado" course={course} />
+                        </div>
                     ))}
                 </div>
             </div>

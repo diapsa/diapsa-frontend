@@ -33,9 +33,12 @@ export default function EscenaHero() {
     const quitar = () => EVENTOS.forEach((e) => window.removeEventListener(e, activar));
     const montar = () =>
       Promise.all([import("three"), import("@/lib/escena-hero-ronda")])
-        .then(([THREE, { montarHeroRonda }]) => {
+        .then(async ([THREE, { montarHeroRonda }]) => {
           if (cancelado) return;
-          limpiar = montarHeroRonda(THREE, root);
+          const quitarEscena = await montarHeroRonda(THREE, root, { cancelada: () => cancelado });
+          if (!quitarEscena) return;
+          if (cancelado) return quitarEscena();
+          limpiar = quitarEscena;
           root.dataset.escena = "montada";
           setMontada(true);
         })

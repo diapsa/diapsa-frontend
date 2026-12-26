@@ -22,13 +22,13 @@ const FOTOS: Record<string, string> = {
   "alineacion-balanceo": "/images/servicios/alineacion-balanceo/campo-analista-tablet.webp",
   "termografia-infrarroja": "/images/servicios/termografia-infrarroja/termograma-subestacion.jpg",
   // Faltaba, y la tarjeta salía en blanco en la portada (2026-12-18).
-  "termografia-con-drones": "/images/servicios/termografia-con-drones/dron-parque-solar.webp",
+  "termografia-con-drones": "/images/servicios/termografia-con-drones/campo/dron-en-el-piso-antes-de-volar.webp",
   "calidad-de-energia": "/images/servicios/estudios-electricos/campo-transformador-seco.webp",
-  "diagnostico-de-maquinaria": "/images/servicios/medicion-bomba-planta.webp",
+  "diagnostico-de-maquinaria": "/images/servicios/diagnostico-integral/campo-bombas-medicion.webp",
   "analisis-de-ultrasonido": "/images/servicios/analisis-de-ultrasonido/acustica-en-planta.webp",
   "analisis-de-aceite": "/images/servicios/analisis-de-aceite/muestreo-motor-azul.webp",
   "tierras-fisicas": "/images/servicios/tierras-fisicas/registro-abierto.webp",
-  "arco-electrico": "/images/servicios/analisis-de-aceite/dga-gabinete.webp",
+  "arco-electrico": "/images/servicios/termografia-infrarroja/campo-63.webp",
   "camaras-termicas": "/images/servicios/termografia-infrarroja/campo-02.webp",
   "sensores-vibracion": "/images/servicios/sensores-vibracion/sensor-motor.webp",
   "sensores-acusticos": "/images/servicios/sensores-acusticos/campo-08.webp",
@@ -40,23 +40,20 @@ const FOTOS: Record<string, string> = {
   "diagnostico-situacional": "/images/diagnostico-situacional/levantamiento-campo-tarjeta.webp",
 };
 
-// Tarjetas cuya imagen es generada, no una foto nuestra: llevan su propio alt
-// y el rótulo "Imagen ilustrativa".
-const ILUSTRADAS: Record<string, string> = {
-  "termografia-con-drones": "Ilustración de un dron con cámara térmica sobre un parque solar",
+// Texto alternativo propio, para las fotos que merecen decir qué se ve.
+const ALT: Record<string, string> = {
+  "termografia-con-drones": "Persona con casco y chaleco, de espaldas, con un dron en el piso frente a una planta",
 };
 
 const slugDe = (href: string) => href.split("/").filter(Boolean).pop() ?? href;
 
 function tarjeta(e: EntradaMenu): TarjetaBloque {
   const foto = FOTOS[slugDe(e.href)];
-  const ilustracion = ILUSTRADAS[slugDe(e.href)];
   return {
     titulo: e.label,
     texto: e.descripcion,
     href: e.href,
-    imagen: foto ? { src: foto, alt: ilustracion ?? `${e.label}: trabajo de DIAPSA en campo` } : undefined,
-    rotulo: ilustracion ? "Imagen ilustrativa" : undefined,
+    imagen: foto ? { src: foto, alt: ALT[slugDe(e.href)] ?? `${e.label}: trabajo de DIAPSA en campo` } : undefined,
   };
 }
 
@@ -118,26 +115,19 @@ const FOTOS_CURSOS: Record<string, { src: string; alt: string }> = {
   },
 };
 
-/** Los dos frentes de monitoreo de condición, para su propia página. */
-export const APARTADOS_CONDICION: ApartadoBloque[] = [
-  {
-    id: "rotativa",
-    nombre: "Maquinaria rotativa",
-    icono: "vibraciones",
-    tarjetas: ["vibraciones-mecanicas", "alineacion-balanceo", "analisis-de-ultrasonido", "analisis-de-aceite", "diagnostico-de-maquinaria"].map(
-      (s) => tarjeta(porSlug(s)),
-    ),
-  },
-  {
-    id: "electricos",
-    nombre: "Sistemas eléctricos",
-    icono: "electricos",
-    tarjetas: ["termografia-infrarroja", "termografia-con-drones", "calidad-de-energia", "tierras-fisicas", "arco-electrico"].map((s) => tarjeta(porSlug(s))),
-  },
-];
-
-/** Cuántos servicios hay en los dos frentes: se cuenta, no se escribe a mano. */
-export const TOTAL_CONDICION = APARTADOS_CONDICION.reduce((n, a) => n + a.tarjetas.length, 0);
+/** Los diez servicios de monitoreo de condición, primero lo mecánico y luego lo eléctrico, para su propia página. */
+export const SERVICIOS_CONDICION = [
+  "vibraciones-mecanicas",
+  "alineacion-balanceo",
+  "analisis-de-ultrasonido",
+  "analisis-de-aceite",
+  "diagnostico-de-maquinaria",
+  "termografia-infrarroja",
+  "termografia-con-drones",
+  "calidad-de-energia",
+  "tierras-fisicas",
+  "arco-electrico",
+].map((slug) => ({ slug, icono: porSlug(slug).icono, ...tarjeta(porSlug(slug)) }));
 
 /** El bloque de servicios de la portada. */
 export const APARTADOS_SERVICIOS: ApartadoBloque[] = [

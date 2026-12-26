@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import IlustracionDolor from "@/components/atoms/IlustracionesDolor";
 import EscenaDolor from "@/components/organisms/EscenaDolor";
 
@@ -87,9 +86,10 @@ const CASOS = [
 export default function DoloresMonitoreo() {
   const [activo, setActivo] = useState<"sin" | "con">("sin");
 
+  const caso = CASOS.find((c) => c.clave === activo) ?? CASOS[0];
   return (
     <div>
-      <div role="tablist" aria-label="Tu situación" className="mx-auto mb-8 grid max-w-2xl grid-cols-2 gap-1 rounded-sm bg-white p-1 shadow-sm ring-1 ring-black/5">
+      <div role="tablist" aria-label="Tu situación" className="mx-auto mb-8 grid max-w-2xl grid-cols-2 gap-1 rounded-sm bg-gray-100 p-1">
         {CASOS.map((c) => {
           const sel = c.clave === activo;
           return (
@@ -101,7 +101,7 @@ export default function DoloresMonitoreo() {
               aria-controls={`panel-dolor-${c.clave}`}
               onClick={() => setActivo(c.clave)}
               className={`rounded-sm px-3 py-3 text-sm font-bold leading-snug transition-colors sm:text-base ${
-                sel ? "bg-primary text-white" : "text-primary hover:bg-gray-50"
+                sel ? "bg-primary text-white" : "text-primary hover:bg-white"
               }`}
             >
               {c.pestana}
@@ -110,48 +110,54 @@ export default function DoloresMonitoreo() {
         })}
       </div>
 
-      <div className="mb-8">
-        <EscenaDolor modo={activo} />
-      </div>
-
-      {CASOS.map((c) => (
-        <div
-          key={c.clave}
-          role="tabpanel"
-          id={`panel-dolor-${c.clave}`}
-          aria-labelledby={`tab-dolor-${c.clave}`}
-          hidden={c.clave !== activo}
-        >
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {c.dolores.map((d) => (
-              <div key={d.titulo} className="overflow-hidden rounded-sm border border-gray-100 bg-white shadow-sm">
-                <div className="h-36 border-b border-gray-100 bg-[#f3f6f8] px-4 py-3 sm:h-40">
-                  <IlustracionDolor clave={d.dibujo} />
-                </div>
-                <div className="p-6">
-                  <h3 className="mb-2 font-bold leading-snug text-primary">{d.titulo}</h3>
-                  <p className="text-justify text-sm leading-relaxed text-tertiary">{d.texto}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-8 flex flex-col items-start gap-5 rounded-sm bg-primary p-6 sm:p-8 md:flex-row md:items-center">
-            <div className="flex-1">
-              <p className="text-xl font-extrabold text-white">
-                {c.cierre.titulo} <span className="text-secondary">{c.cierre.acento}</span>
-              </p>
-              <p className="mt-2 text-justify text-sm leading-relaxed text-white/75">{c.cierre.texto}</p>
-            </div>
-            <Link
-              href="/contacto?motivo=servicios"
-              className="inline-flex shrink-0 items-center gap-2 rounded-xs bg-secondary px-6 py-3 font-bold text-primary transition-colors hover:bg-white"
-            >
-              {c.cierre.boton}
-              <span aria-hidden="true">&rarr;</span>
-            </Link>
-          </div>
+      {/* En computadora la escena va a la izquierda y las cuatro tarjetas a su
+          lado: antes iban en fila hacia abajo y ocupaban dos pantallas. */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,6fr)] lg:grid-rows-[auto_1fr]">
+        <div className="min-w-0">
+          <EscenaDolor modo={activo} />
         </div>
-      ))}
+
+        {CASOS.map((c) => (
+          <div
+            key={c.clave}
+            role="tabpanel"
+            id={`panel-dolor-${c.clave}`}
+            aria-labelledby={`tab-dolor-${c.clave}`}
+            hidden={c.clave !== activo}
+            className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1"
+          >
+            <div className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-3 lg:mx-0 lg:grid lg:h-full lg:grid-cols-2 lg:overflow-visible lg:px-0 lg:pb-0">
+              {c.dolores.map((d) => (
+                <div key={d.titulo} className="w-[78vw] max-w-[20rem] shrink-0 snap-start overflow-hidden rounded-sm border border-gray-200 bg-white shadow-sm lg:w-auto lg:max-w-none">
+                  <div className="h-36 border-b border-gray-100 bg-[#f3f6f8] px-4 py-3">
+                    <IlustracionDolor clave={d.dibujo} />
+                  </div>
+                  <div className="p-4">
+                    <h3 className="mb-2 font-bold leading-snug text-primary">{d.titulo}</h3>
+                    <p className="text-sm leading-relaxed text-tertiary">{d.texto}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+
+        <div className="flex flex-col items-start justify-center gap-4 rounded-sm bg-primary p-6 md:flex-row md:items-center md:gap-6 lg:col-start-1 lg:row-start-2">
+          <div className="flex-1">
+            <p className="text-xl font-extrabold text-white">
+              {caso.cierre.titulo} <span className="text-secondary">{caso.cierre.acento}</span>
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-white/75">{caso.cierre.texto}</p>
+          </div>
+          <a
+            href="#contacto"
+            className="inline-flex shrink-0 items-center gap-2 rounded-xs bg-secondary px-6 py-3 font-bold text-primary transition-colors hover:bg-white"
+          >
+            {caso.cierre.boton}
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
     </div>
   );
 }

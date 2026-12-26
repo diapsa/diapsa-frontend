@@ -1,9 +1,22 @@
 import type { Metadata } from "next";
 
-import PageHeader from "@/components/organisms/PageHeader";
-import PaginaMonitoreo from "@/components/organisms/PaginaMonitoreo";
+import JsonLd, { createBreadcrumbSchema } from "@/components/atoms/JsonLd";
+import ContactForm from "@/components/organisms/ContactForm";
 import MCFaq from "@/components/organisms/MCFaq";
-import MCCtaFinal from "@/components/organisms/MCCtaFinal";
+import Franjas from "@/components/organisms/condicion/Franjas";
+import MosaicoIndustrias from "@/components/organisms/condicion/MosaicoIndustrias";
+import Planta from "@/components/organisms/condicion/Planta";
+import Recibes from "@/components/organisms/condicion/Recibes";
+import Ruta from "@/components/organisms/condicion/Ruta";
+import { EQUIPOS_PLANTA, FRANJAS } from "@/lib/condicion/planta";
+import { SITE_CONFIG } from "@/lib/constants";
+import { leadMagnetsDe } from "@/lib/lead-magnets";
+
+const MIGAS = [
+    { label: "Inicio", link: "/" },
+    { label: "Servicios", link: "/servicios" },
+    { label: "Monitoreo de Condición", link: "/servicios/monitoreo-condicion" },
+];
 
 const OG_IMAGE = "/images/og-images/og-image-monitoreo-condicion.jpg";
 
@@ -56,19 +69,26 @@ export const metadata: Metadata = {
 export default function MonitoreoConditionPage() {
     return (
         <main>
-            <PageHeader
-                title="Monitoreo de Condición"
-                subtitle="Conoce el estado real de tus equipos y programa la reparación antes del paro."
-                breadcrumbs={[
-                    { label: "Inicio", link: "/" },
-                    { label: "Servicios", link: "/servicios" },
-                    { label: "Monitoreo de Condición", link: "/servicios/monitoreo-condicion" },
-                ]}
+            <JsonLd data={createBreadcrumbSchema(MIGAS.map(({ label, link }) => ({ name: label, url: link })))} />
+            <Planta
+                equipos={EQUIPOS_PLANTA}
+                migas={MIGAS}
+                whatsapp={{ numero: SITE_CONFIG.contact.whatsapp, servicio: "Monitoreo de Condición" }}
             />
-
-            <PaginaMonitoreo />
+            <Franjas servicios={FRANJAS} />
+            <Ruta />
+            <Recibes recurso={leadMagnetsDe("/servicios/monitoreo-condicion")[0] ?? null} />
+            <MosaicoIndustrias />
             <MCFaq />
-            <MCCtaFinal />
+            <section id="contacto">
+                <ContactForm
+                    cierre={{
+                        titulo: "¿Qué equipos no pueden parar en tu planta?",
+                        texto: "Dinos cuáles son y te proponemos qué medir en cada uno y cada cuánto.",
+                        datos: ["Registro REPSE vigente", "Servicio en todo México", "Propuesta sin compromiso"],
+                    }}
+                />
+            </section>
         </main>
     );
 }
