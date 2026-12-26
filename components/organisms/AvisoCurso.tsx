@@ -40,6 +40,10 @@ export default function AvisoCurso() {
         // suficiente para que la ficha no toque el hero, y se guarda si regresa.
         const revisar = () => {
             const hero = document.getElementById("hero");
+            // 2026-12-25: con el formulario a la vista se guarda; tapaba el botón
+            // de WhatsApp en computadora y dos opciones en celular.
+            const contacto = document.getElementById("contacto")?.getBoundingClientRect();
+            if (contacto && contacto.top < window.innerHeight - 40 && contacto.bottom > 0) return setAbierto(false);
             setAbierto(
                 hero
                     ? hero.getBoundingClientRect().bottom < window.innerHeight - ALTO_FICHA

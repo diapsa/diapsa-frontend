@@ -141,11 +141,14 @@ const columnasEmpresa: ColumnaMenu[] = [
 // El menú móvil sigue usando la lista plana.
 const empresaLinks = columnasEmpresa.flatMap((c) => c.items);
 
-// En la ficha de un equipo o de un curso, "Cotizar" baja a su propio formulario,
+// En la ficha de un equipo, de un curso o de un servicio, "Cotizar" baja a su propio formulario,
 // que ya sabe de qué se trata; en las demás lleva a Contacto (2026-12-24).
 function destinoCotizar(ruta: string) {
     if (/^\/productos\/[^/]+\/[^/]+\/?$/.test(ruta)) return "#contacto";
     if (/^\/cursos\/(?!clinicas-tecnicas|diplomado-)[^/]+\/?$/.test(ruta)) return "#grupos";
+    // Las páginas de servicio cierran con su propio formulario; IDAP y la guía
+    // PPCIEM no lo traen (2026-12-25)
+    if (/^\/servicios\/(?!idap|deteccion-gas\/)[^/]+/.test(ruta)) return "#contacto";
     return "/contacto";
 }
 

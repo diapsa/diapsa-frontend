@@ -36,7 +36,7 @@
       { "src": "/images/diagnostico-situacional/levantamiento-campo.webp", "alt": "Analistas de DIAPSA haciendo el levantamiento de un motor en una planta" },
       { "src": "/images/gallery/campo/vibracion-analista-motor.webp", "alt": "Medición base de vibraciones en un motor eléctrico" },
       { "src": "/images/diagnostico-situacional/termografia-tablero.webp", "alt": "Termografía de un centro de control de motores durante el diagnóstico" },
-      { "src": "/images/diagnostico-situacional/analista-informe.webp", "alt": "Analista de DIAPSA integrando los resultados del diagnóstico" }
+      { "src": "/images/diagnostico-situacional/analista-integra-informe.webp", "alt": "Analista de DIAPSA integrando los resultados del diagnóstico" }
     ],
     "idap": {
       "titulo": "El diagnóstico vive en IDAP",
@@ -170,7 +170,7 @@
     { "src": "/images/gallery/campo/vibracion-punto-medicion.webp", "alt": "Registro de un punto de medición durante la medición base." },
     { "src": "/images/diagnostico-situacional/termografia-tablero.webp", "alt": "Termografía de un centro de control de motores." },
     { "src": "/images/gallery/campo/vibracion-motor-grande.webp", "alt": "Medición de vibraciones en un motor de gran tamaño." },
-    { "src": "/images/diagnostico-situacional/analista-informe.webp", "alt": "Integración de resultados para el informe del diagnóstico." }
+    { "src": "/images/diagnostico-situacional/analista-integra-informe.webp", "alt": "Integración de resultados para el informe del diagnóstico." }
   ],
   "cta": {
     "title": "¿Por dónde empieza el mantenimiento de tu planta?",

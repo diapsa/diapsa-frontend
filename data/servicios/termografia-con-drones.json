@@ -22,7 +22,7 @@
   ],
   "header": {
     "title": "Termografía con Drones",
-    "subtitle": "Inspección termográfica aérea de parques solares y eólicos, líneas, subestaciones, torres de enfriamiento y estructuras altas, sin andamios ni paros",
+    "subtitle": "Inspección termográfica aérea de calderas, ductos, parques solares y eólicos, líneas, subestaciones, torres de enfriamiento y estructuras altas, sin andamios ni paros",
     "backgroundImage": "/images/fondo-hero.webp"
   },
   "seoTitle": "Inspección termográfica con drones",
@@ -30,7 +30,7 @@
   "content": {
     "title": "Lo que está en altura también se calienta antes de fallar",
     "subtitle": "El dron lleva la cámara térmica hasta donde no llega una persona sin andamio, grúa o libranza, y un termógrafo certificado te dice qué atender y con qué urgencia.",
-    "image": "/images/servicios/termografia-con-drones/dron-parque-solar.webp",
+    "image": "/images/servicios/termografia-con-drones/campo/equipo-alto-desde-el-dron.webp",
     "items": [
       {
         "id": "aplicaciones",
@@ -115,7 +115,7 @@
     "muestra": {
       "titulo": "Termografía aérea · ejemplo",
       "equipo": "Parque solar · Bloque B, fila 7",
-      "subtitulo": "Ejemplo con datos ilustrativos · vuelo con irradiancia estable · planta generando",
+      "subtitulo": "Ejemplo con datos ilustrativos",
       "estado": {
         "texto": "Severidad alta",
         "color": "#dc2626",
@@ -134,7 +134,7 @@
         "titulo": "Temperatura máxima por módulo · °C",
         "unidad": "°C",
         "max": 70,
-        "nota": "La marca es la referencia: los módulos vecinos de la misma cadena.",
+        "nota": "La marca son los módulos vecinos.",
         "punto": 2,
         "filas": [
           {
@@ -180,7 +180,7 @@
       },
       "hallazgo": {
         "titulo": "Diodo de derivación activado",
-        "texto": "Módulo 12 de la cadena 3, bloque B, fila 7: una tercera parte del módulo 10 °C arriba de sus vecinos y sin generar.",
+        "texto": "Módulo 12, unos 10 °C arriba de sus vecinos.",
         "punto": 1
       },
       "recomendacion": {
@@ -200,7 +200,7 @@
     },
     {
       "question": "¿Qué se puede inspeccionar con dron?",
-      "answer": "Paneles solares e inversores, aerogeneradores y su subestación, líneas de transmisión y distribución, subestaciones, torres de enfriamiento, techos industriales, chimeneas, tanques, aislamientos de tubería elevada y estructuras altas. Lo que necesita detalle de cerca se completa con termografía a pie."
+      "answer": "Paneles solares e inversores, aerogeneradores y su subestación, líneas de transmisión y distribución, subestaciones, torres de enfriamiento, calderas y ductos, techos industriales, chimeneas, tanques, aislamientos de tubería elevada y estructuras altas. Lo que necesita detalle de cerca se completa con termografía a pie."
     },
     {
       "question": "¿Qué fallas encuentra en un parque solar?",
@@ -243,6 +243,8 @@
     "titulo": "¿Dónde aplica y qué detecta?",
     "equiposTitulo": "Qué inspeccionamos",
     "equipos": [
+      "Calderas",
+      "Ductos",
       "Parques solares",
       "Techos solares",
       "Parques eólicos",
@@ -397,5 +399,283 @@
         }
       ]
     }
-  ]
+  ],
+  "dron": {
+    "apertura": {
+      "frase": "Revisamos lo que está en altura sin andamios y con la planta en operación.",
+      "foto": {
+        "src": "/images/servicios/termografia-con-drones/campo/equipo-alto-desde-el-dron.webp",
+        "alt": "Equipo industrial de gran altura fotografiado con dron contra el cielo azul"
+      },
+      "rotuloFoto": "Foto tomada desde el dron",
+      "clip": {
+        "src": "/videos/termografia-con-drones/dron-despega.mp4",
+        "poster": "/videos/termografia-con-drones/dron-despega-poster.webp",
+        "alt": "Un dron despega del piso y sube frente a una caldera industrial",
+        "pie": "El despegue"
+      }
+    },
+    "comparador": {
+      "titulo": "El ojo ve tubos.",
+      "resalte": "La cámara ve calor.",
+      "nota": "Fotos reales de una inspección con dron.",
+      "pares": [
+        {
+          "id": "tuberia-desde-arriba",
+          "nombre": "Ducto y tubería",
+          "frase": "El tubo oscuro que cruza al frente resalta completo entre los demás.",
+          "corte": 60,
+          "encuadre": 50,
+          "caliente": {
+            "color": "#e3261b",
+            "nombre": "rojo"
+          },
+          "visual": {
+            "src": "/images/servicios/termografia-con-drones/campo/tuberia-desde-arriba-visual.webp",
+            "alt": "Ducto y tubería industrial vistos desde arriba con un dron"
+          },
+          "termica": {
+            "src": "/images/servicios/termografia-con-drones/campo/tuberia-desde-arriba-termica.webp",
+            "alt": "Imagen térmica desde dron: un tubo resalta en rojo frente a la tubería en verde"
+          }
+        },
+        {
+          "id": "entrada-de-tubos-en-pared",
+          "nombre": "Entrada de tubos",
+          "frase": "El calor se concentra alrededor de cada tubo, justo donde entra a la pared.",
+          "corte": 45,
+          "encuadre": 0,
+          "caliente": {
+            "color": "#fff6b0",
+            "nombre": "amarillo claro"
+          },
+          "visual": {
+            "src": "/images/servicios/termografia-con-drones/campo/entrada-de-tubos-en-pared-visual.webp",
+            "alt": "Tubos que entran a una pared de lámina, con el sello abierto alrededor"
+          },
+          "termica": {
+            "src": "/images/servicios/termografia-con-drones/campo/entrada-de-tubos-en-pared-termica.webp",
+            "alt": "Imagen térmica: anillos amarillos de calor alrededor de los tubos que entran a la pared"
+          }
+        },
+        {
+          "id": "junta-abierta-entre-laminas",
+          "nombre": "Unión de láminas",
+          "frase": "La unión se ve separada. En la térmica se marca como una línea clara.",
+          "corte": 52,
+          "encuadre": 50,
+          "caliente": {
+            "color": "#fff6b0",
+            "nombre": "amarillo claro"
+          },
+          "visual": {
+            "src": "/images/servicios/termografia-con-drones/campo/junta-abierta-entre-laminas-visual.webp",
+            "alt": "Pared de lámina con una unión separada, detrás de una estructura azul"
+          },
+          "termica": {
+            "src": "/images/servicios/termografia-con-drones/campo/junta-abierta-entre-laminas-termica.webp",
+            "alt": "Imagen térmica: la unión entre láminas se ve como una línea amarilla"
+          }
+        },
+        {
+          "id": "tubo-vertical-con-vapor",
+          "nombre": "Tubo con vapor",
+          "frase": "A simple vista es un tubo más. En la térmica es lo primero que se ve.",
+          "corte": 38,
+          "encuadre": 0,
+          "caliente": {
+            "color": "#fff6b0",
+            "nombre": "amarillo claro"
+          },
+          "visual": {
+            "src": "/images/servicios/termografia-con-drones/campo/tubo-vertical-con-vapor-visual.webp",
+            "alt": "Tubo vertical con vapor blanco en la punta, junto a un ducto rojo"
+          },
+          "termica": {
+            "src": "/images/servicios/termografia-con-drones/campo/tubo-vertical-con-vapor-termica.webp",
+            "alt": "Imagen térmica: el tubo vertical brilla en amarillo entre la estructura oscura"
+          }
+        },
+        {
+          "id": "boca-de-chimenea",
+          "nombre": "Boca de chimenea",
+          "frase": "El calor está dentro de la boca. El dron la ve desde arriba.",
+          "corte": 46,
+          "encuadre": 50,
+          "caliente": {
+            "color": "#fff6b0",
+            "nombre": "amarillo claro"
+          },
+          "visual": {
+            "src": "/images/servicios/termografia-con-drones/campo/boca-de-chimenea-visual.webp",
+            "alt": "Boca de una chimenea industrial vista desde un dron"
+          },
+          "termica": {
+            "src": "/images/servicios/termografia-con-drones/campo/boca-de-chimenea-termica.webp",
+            "alt": "Imagen térmica: el interior de la chimenea brilla en amarillo"
+          }
+        }
+      ]
+    },
+    "vuelo": {
+      "titulo": "Un vuelo,",
+      "resalte": "de principio a fin",
+      "pasos": [
+        {
+          "nombre": "Plan de vuelo",
+          "titulo": "Todo acordado",
+          "texto": "La ruta, el horario y las reglas del sitio.",
+          "encuadre": "30% 100%",
+          "foto": {
+            "src": "/images/servicios/termografia-con-drones/campo/control-en-manos-vertical.webp",
+            "alt": "Manos sobre el control del dron, con la pantalla al centro"
+          }
+        },
+        {
+          "nombre": "Vuelo",
+          "titulo": "Nadie en altura",
+          "texto": "Sin andamios, grúas ni personal colgado.",
+          "encuadre": "55% 50%",
+          "clip": {
+            "src": "/videos/termografia-con-drones/dron-junto-a-estructura.mp4",
+            "poster": "/videos/termografia-con-drones/dron-junto-a-estructura-poster.webp",
+            "alt": "Un dron vuela junto a las tuberías y la pared de una caldera"
+          }
+        },
+        {
+          "nombre": "Imagen térmica",
+          "titulo": "Sin detener nada",
+          "texto": "Se mide en operación, que es cuando el calor se ve.",
+          "encuadre": "22% 50%",
+          "foto": {
+            "src": "/images/servicios/termografia-con-drones/campo/entrada-de-tubos-en-pared-termica.webp",
+            "alt": "Imagen térmica de dos tubos que entran a una pared, con el calor alrededor de cada uno"
+          }
+        },
+        {
+          "nombre": "Detalle",
+          "titulo": "El mismo tubo, de cerca",
+          "texto": "El sello se ve abierto y con óxido.",
+          "encuadre": "10% 50%",
+          "foto": {
+            "src": "/images/servicios/termografia-con-drones/campo/detalle-sello-abierto.webp",
+            "alt": "Acercamiento a un sello de tela abierto y con óxido alrededor de un tubo"
+          }
+        }
+      ],
+      "aPie": {
+        "texto": "Tableros, motores y equipos de cerca se revisan a pie en la misma visita.",
+        "enlace": "Ver termografía infrarroja",
+        "href": "/servicios/monitoreo-condicion/termografia-infrarroja"
+      }
+    },
+    "informes": {
+      "titulo": "Esto es lo que",
+      "resalte": "recibes",
+      "texto": "Un termógrafo certificado revisa cada imagen y te dice qué atender primero.",
+      "linea": {
+        "titulo": "Línea de transmisión · 120 km · 285 torres",
+        "detalle": "Ejemplo con datos ilustrativos · línea en carga, torre por torre",
+        "km": 120,
+        "foto": {
+          "src": "/images/servicios/termografia-con-drones/termograma-torre.webp",
+          "alt": "Ilustración de un termograma aéreo de una torre de alta tensión con la grapa de una fase caliente"
+        },
+        "hallazgos": [
+          {
+            "km": 18.4,
+            "torre": 43,
+            "severidad": "Alta",
+            "falla": "Grapa de suspensión de la fase C",
+            "accion": "Cambiar la grapa en la próxima libranza"
+          },
+          {
+            "km": 47.2,
+            "torre": 112,
+            "severidad": "Media",
+            "falla": "Empalme de compresión del conductor",
+            "accion": "Programar el cambio del empalme"
+          },
+          {
+            "km": 73.9,
+            "torre": 176,
+            "severidad": "Media",
+            "falla": "Cadena de aisladores con calentamiento",
+            "accion": "Revisar contaminación y lavar o cambiar la cadena"
+          },
+          {
+            "km": 101.5,
+            "torre": 241,
+            "severidad": "Baja",
+            "falla": "Puente de la torre de remate",
+            "accion": "Vigilar en el próximo vuelo"
+          }
+        ]
+      }
+    },
+    "donde": {
+      "titulo": "Lo que está en altura también",
+      "resalte": "se calienta antes de fallar",
+      "lugares": [
+        {
+          "nombre": "Calderas, ductos y tubería elevada",
+          "fallas": "Buscamos aislamiento térmico o refractario dañado",
+          "foto": {
+            "src": "/images/servicios/termografia-con-drones/campo/ductos-de-cerca-desde-el-dron.webp",
+            "alt": "Tres ductos altos y tubería de una planta industrial vistos desde un dron"
+          },
+          "encuadre": "50% 40%"
+        },
+        {
+          "nombre": "Techos, chimeneas, tanques y estructuras altas",
+          "fallas": "Buscamos humedad en techos y vemos niveles en tanques",
+          "foto": {
+            "src": "/images/servicios/termografia-con-drones/campo/techos-y-salidas-desde-el-dron.webp",
+            "alt": "Techo de lámina, salidas y tubería de una planta industrial vistos desde arriba"
+          },
+          "encuadre": "50% 40%"
+        },
+        {
+          "nombre": "Parques y techos solares",
+          "fallas": "Celdas y módulos calientes, diodos activados y cadenas sin generar",
+          "foto": {
+            "src": "/images/servicios/termografia-con-drones/dron-parque-solar.webp",
+            "alt": "Ilustración de un dron con cámara térmica sobre un parque solar"
+          },
+          "encuadre": "30% 50%",
+          "ilustracion": true
+        },
+        {
+          "nombre": "Líneas y subestaciones",
+          "fallas": "Conectores y empalmes calientes",
+          "foto": {
+            "src": "/images/servicios/termografia-con-drones/dron-linea.webp",
+            "alt": "Ilustración de un dron junto a los aisladores de una torre de transmisión"
+          },
+          "encuadre": "36% 50%",
+          "ilustracion": true
+        },
+        {
+          "nombre": "Parques eólicos",
+          "fallas": "Góndolas con sobrecalentamiento",
+          "foto": {
+            "src": "/images/servicios/termografia-con-drones/dron-parque-eolico.webp",
+            "alt": "Ilustración de un dron con cámara térmica junto a la góndola de un aerogenerador"
+          },
+          "encuadre": "50% 50%",
+          "ilustracion": true
+        },
+        {
+          "nombre": "Torres de enfriamiento",
+          "fallas": "Agua mal distribuida, ventiladores y motores calientes",
+          "foto": {
+            "src": "/images/servicios/termografia-con-drones/termograma-torre-enfriamiento.webp",
+            "alt": "Ilustración de un termograma aéreo de una torre de enfriamiento con una celda de distribución irregular"
+          },
+          "encuadre": "50% 50%",
+          "ilustracion": true
+        }
+      ]
+    }
+  }
 }

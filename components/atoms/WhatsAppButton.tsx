@@ -1,3 +1,5 @@
+"use client";
+
 /**
  * WhatsAppButton
  * Botón flotante de contacto por WhatsApp, visible en todo el sitio.
@@ -7,13 +9,16 @@
  * no tenía ni un solo enlace a WhatsApp.
  */
 
+import { usePathname } from "next/navigation";
 import { SITE_CONFIG } from "@/lib/constants";
+import { mensajeWhatsApp } from "@/lib/servicio-por-ruta";
 
 const NUMERO = SITE_CONFIG.contact.whatsapp;
 
 // Mensaje prellenado. Corto a propósito: entre más largo, más gente lo borra
 // antes de enviarlo. Habla en el lenguaje del comprador (gerente de planta o
-// de mantenimiento) en vez de describir de dónde viene.
+// de mantenimiento) en vez de describir de dónde viene. En la página de un
+// servicio el mensaje ya lo nombra (lib/servicio-por-ruta.ts).
 const MENSAJE = "Hola, necesito información para mi planta.";
 
 type Props = {
@@ -22,7 +27,7 @@ type Props = {
 };
 
 export default function WhatsAppButton({ etiqueta }: Props) {
-  const url = `https://wa.me/${NUMERO}?text=${encodeURIComponent(MENSAJE)}`;
+  const url = `https://wa.me/${NUMERO}?text=${encodeURIComponent(mensajeWhatsApp(usePathname() ?? "") ?? MENSAJE)}`;
 
   return (
     <a

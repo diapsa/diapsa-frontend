@@ -17,6 +17,7 @@ import { getProducts } from "@/lib/api/products";
 import { getCourses } from "@/lib/api/courses";
 import { productosLocalesPortada } from "@/lib/productos-locales";
 import { leadMagnetsDe } from "@/lib/lead-magnets";
+import { FICHAS_INDUSTRIA } from "@/lib/fichas-industria";
 
 // Se regenera cada hora: productos, casos y blog vienen del CMS.
 export const revalidate = 3600;
@@ -152,20 +153,22 @@ export default async function Home() {
       {/* El calendario de cursos, por correo, justo después del bloque de
           cursos (data/lead-magnets.json; se apaga ahí mismo). */}
       {leadMagnetsDe("/").map((r) => (
-        <DescargaRecurso key={r.slug} id={r.slug} recurso={r} tono="oscuro" />
+        <DescargaRecurso key={r.slug} id={r.slug} recurso={r} tono="claro" />
       ))}
 
-      {/* Las industrias, con enlace a la página de cada una */}
-      <InicioIndustrias />
+      {/* Las industrias, con enlace a la página de cada una. Desde aquí las
+          franjas azules y las claras se alternan: industrias, campo, mapa,
+          guías. Por eso el calendario va en tono claro. */}
+      <InicioIndustrias fichas={FICHAS_INDUSTRIA} />
+
+      {/* Fotos reales de campo, una por técnica (data/inicio-campo.json) */}
+      <InicioCampo />
 
       {/* Aquí iba el visor grande de casos (CasosDestacados). Se quitó el
           2026-12-23 a petición de Emiliano: repetía los casos y las cifras
           de la franja de resultados que va bajo el hero. En su lugar vuelve
           el mapa de países, ya sin formulario ni cifras propias. */}
       <InicioMapa />
-
-      {/* Fotos reales de campo, una por técnica (data/inicio-campo.json) */}
-      <InicioCampo />
 
       {blogs.length > 0 && <InicioBlog entradas={blogs} />}
 
