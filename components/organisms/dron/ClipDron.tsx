@@ -16,9 +16,17 @@ import type { ClipDeDron } from "@/types/servicio";
  * antes de verlo. El tamaño lo pone quien lo usa: los videos son chicos y no
  * deben verse más grandes que su original.
  */
-type Props = { clip: ClipDeDron; sizes: string; prioridad?: boolean; encuadre?: string };
+type Props = {
+  clip: ClipDeDron;
+  sizes: string;
+  prioridad?: boolean;
+  encuadre?: string;
+  /** Transformación CSS desde la esquina superior izquierda, para enseñar solo una parte del cuadro. */
+  acercar?: string;
+};
 
-export default function ClipDron({ clip, sizes, prioridad = false, encuadre = "50% 50%" }: Props) {
+export default function ClipDron({ clip, sizes, prioridad = false, encuadre = "50% 50%", acercar }: Props) {
+  const estilo = acercar ? { objectPosition: encuadre, transform: acercar, transformOrigin: "0 0" } : { objectPosition: encuadre };
   const video = useRef<HTMLVideoElement>(null);
   const pausado = useRef(false);
   const [corre, setCorre] = useState(false);
@@ -81,7 +89,7 @@ export default function ClipDron({ clip, sizes, prioridad = false, encuadre = "5
         sizes={sizes}
         priority={prioridad}
         className="object-cover"
-        style={{ objectPosition: encuadre }}
+        style={estilo}
       />
       <video
         ref={video}
@@ -97,7 +105,7 @@ export default function ClipDron({ clip, sizes, prioridad = false, encuadre = "5
         }}
         onPause={() => setCorre(false)}
         className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 motion-reduce:transition-none ${visto ? "opacity-100" : "opacity-0"}`}
-        style={{ objectPosition: encuadre }}
+        style={estilo}
       />
       <button
         type="button"

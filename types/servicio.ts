@@ -686,6 +686,8 @@ export interface Servicio {
   traduccion?: ServiceTraduccion;
   /** Cuerpo propio de Termografía con Drones, con fotos y clips propios (components/organisms/dron). */
   dron?: ServiceDron;
+  /** Cuerpo propio de Alineación y Balanceo (components/organisms/balanceo). */
+  balanceo?: ServiceBalanceo;
 }
 
 export interface BloqueVideo {
@@ -789,4 +791,60 @@ export interface ServiceDron {
     /** La primera va en grande. */
     lugares: { nombre: string; fallas: string; foto: GaleriaFoto; encuadre: string; ilustracion?: boolean }[];
   };
+}
+
+export type ClaveCausa = "ejes" | "poleas" | "desbalance";
+export type ClavePiezaBalanceo = "rotor" | "rodillo" | "tambor" | "ventilador" | "flecha" | "polea" | "volante" | "impulsor" | "cople";
+
+/** Alineación y Balanceo: una sola historia, de la vibración a la ficha de resultado. */
+export interface ServiceBalanceo {
+  apertura: { frase: string; desmontada: { pregunta: string; enlace: string }; foto: GaleriaFoto };
+  /** Qué tiene el equipo: las tres causas, con la falla y sin ella. */
+  causas: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    items: {
+      id: ClaveCausa;
+      nombre: string;
+      nota: string;
+      confirma: string;
+      /** El valor con la falla y la palabra que lo sustituye sin ella. */
+      lectura: { que: string; falla: string; bien: string };
+      alt: string;
+    }[];
+    rotulo: string;
+    /** Renglón final, con su enlace. */
+    pie: { pregunta: string; texto: string; enlace?: { texto: string; href: string } }[];
+  };
+  /** Cómo se corrige cada una, en el mismo orden. `recorte` es la parte del video que se enseña, en porcentaje; sin video va el dibujo del balanceo. */
+  correccion: {
+    titulo: string;
+    resalte: string;
+    items: { id: ClaveCausa; servicio: string; frase: string; texto: string; para: string; guia: { texto: string; href: string }; video?: { src: string; recorte: { x: number; y: number } }; descripcion: string }[];
+    rotulo: string;
+  };
+  /** Dónde se balancea y qué piezas van a taller. */
+  lugar: {
+    titulo: string;
+    resalte: string;
+    base: { titulo: string; texto: string; puntos: string[]; alt: string };
+    taller: { titulo: string; texto: string; puntos: string[]; alt: string };
+    piezasTitulo: string;
+    piezasTexto: string;
+    /** `mandar` es lo que se pide para confirmar; `datos`, lo mismo en el mensaje de WhatsApp. */
+    grupos: { titulo: string; prueba: boolean; mandar: string; datos: string; piezas: { id: ClavePiezaBalanceo; nombre: string; una: string; texto: string }[] }[];
+    limite: string;
+    /** Renglón final con enlace a otro servicio. */
+    salida?: { pregunta: string; enlace: string; href: string };
+  };
+  prueba: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    ficha: { etiqueta: string; equipo: string; estado: string; principal: { concepto: string; antes: string; despues: string; unidad: string }; filas: { concepto: string; antes: string; despues: string }[]; rotulo: string; nota: string };
+    foto: GaleriaFoto;
+    puntos: { texto: string; enlace?: { texto: string; href: string } }[];
+  };
+  preguntasTitulo: { titulo: string; resalte: string };
 }

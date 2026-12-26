@@ -40,6 +40,7 @@ import EscenaSensores from "@/components/organisms/EscenaSensores";
 import EscenaTermicas from "@/components/organisms/EscenaTermicas";
 import EscenaDga from "@/components/organisms/EscenaDga";
 import CuerpoDron from "@/components/organisms/dron/CuerpoDron";
+import CuerpoBalanceo from "@/components/organisms/balanceo/CuerpoBalanceo";
 
 /**
  * PaginaServicio
@@ -96,9 +97,9 @@ export default function PaginaServicio({ service, href }: { service: Servicio; h
             <JsonLd data={serviceJsonLd} />
             <JsonLd data={breadcrumbJsonLd} />
             {faqJsonLd && <JsonLd data={faqJsonLd} />}
-            {/* Drones trae su propio cuerpo, con fotos y clips propios.
+            {/* Drones y Alineación y Balanceo traen su propio cuerpo.
                 Los demás servicios siguen con las secciones de abajo, hasta el FAQ. */}
-            {service.dron ? <CuerpoDron service={service} dron={service.dron} /> : (<>
+            {service.dron ? <CuerpoDron service={service} dron={service.dron} /> : service.balanceo ? <CuerpoBalanceo service={service} balanceo={service.balanceo} /> : (<>
             {/* Page Header with Breadcrumb */}
             <PageHeader
                 title={service.header.title}
