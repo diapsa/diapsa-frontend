@@ -59,9 +59,9 @@ const EN_POSTER: Record<string, [number, number]> = {
   reductor: [59, 66],
   ventilador: [57, 44],
   vapor: [31, 33],
-  tableros: [38, 27],
+  tableros: [44, 29],
   subestacion: [78, 34],
-  solar: [38, 16],
+  solar: [35, 15],
   tierras: [70, 80],
 };
 
