@@ -684,6 +684,8 @@ export interface Servicio {
   ocultarAhorro?: boolean;
   /** En qué se traduce, con una visual propia del servicio. */
   traduccion?: ServiceTraduccion;
+  /** Cuerpo propio de Termografía con Drones, con fotos y clips propios (components/organisms/dron). */
+  dron?: ServiceDron;
 }
 
 export interface BloqueVideo {
@@ -741,4 +743,50 @@ export interface HojaMuestra {
   escala?: { titulo: string; punto: number; niveles: { t: string; r: string; c: string }[] };
   hallazgo: { titulo: string; texto: string; punto: number };
   recomendacion: { titulo: string; texto: string; urgencia: string; punto: number };
+}
+
+/** Un clip corto y sin sonido, con la foto que se ve mientras llega. */
+export interface ClipDeDron {
+  src: string;
+  poster: string;
+  alt: string;
+  pie?: string;
+}
+
+/** Termografía con Drones: todo con fotos reales, salvo lo que diga "Imagen ilustrativa". */
+export interface ServiceDron {
+  apertura: { frase: string; foto: GaleriaFoto; rotuloFoto: string; clip: ClipDeDron };
+  comparador: {
+    titulo: string;
+    resalte: string;
+    nota: string;
+    /** Cada par viene alineado. `corte` es dónde empieza la línea y `encuadre` qué lado se conserva en celular, en porcentaje de la foto.
+        La cámara usa dos paletas: `caliente` dice con qué color se ve lo más caliente en ese par. */
+    pares: { id: string; nombre: string; frase: string; corte: number; encuadre: number; caliente: { color: string; nombre: string }; visual: GaleriaFoto; termica: GaleriaFoto }[];
+  };
+  vuelo: {
+    titulo: string;
+    resalte: string;
+    pasos: { nombre: string; titulo: string; texto: string; encuadre: string; foto?: GaleriaFoto; clip?: ClipDeDron }[];
+    aPie: { texto: string; enlace: string; href: string };
+  };
+  /** La hoja del parque solar sale de `entregable.muestra`. */
+  informes: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    linea: {
+      titulo: string;
+      detalle: string;
+      km: number;
+      foto: GaleriaFoto;
+      hallazgos: { km: number; torre: number; severidad: "Alta" | "Media" | "Baja"; falla: string; accion: string }[];
+    };
+  };
+  donde: {
+    titulo: string;
+    resalte: string;
+    /** La primera va en grande. */
+    lugares: { nombre: string; fallas: string; foto: GaleriaFoto; encuadre: string; ilustracion?: boolean }[];
+  };
 }

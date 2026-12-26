@@ -39,6 +39,7 @@ import EscenaHuella from "@/components/organisms/EscenaHuella";
 import EscenaSensores from "@/components/organisms/EscenaSensores";
 import EscenaTermicas from "@/components/organisms/EscenaTermicas";
 import EscenaDga from "@/components/organisms/EscenaDga";
+import CuerpoDron from "@/components/organisms/dron/CuerpoDron";
 
 /**
  * PaginaServicio
@@ -95,6 +96,9 @@ export default function PaginaServicio({ service, href }: { service: Servicio; h
             <JsonLd data={serviceJsonLd} />
             <JsonLd data={breadcrumbJsonLd} />
             {faqJsonLd && <JsonLd data={faqJsonLd} />}
+            {/* Drones trae su propio cuerpo, con fotos y clips propios.
+                Los demás servicios siguen con las secciones de abajo, hasta el FAQ. */}
+            {service.dron ? <CuerpoDron service={service} dron={service.dron} /> : (<>
             {/* Page Header with Breadcrumb */}
             <PageHeader
                 title={service.header.title}
@@ -423,6 +427,8 @@ export default function PaginaServicio({ service, href }: { service: Servicio; h
                     </div>
                 </section>
             )}
+
+            </>)}
 
             {/* Un solo cierre: la pregunta del servicio con su formulario, justo
                 después del FAQ. Antes había una banda naranja con los mismos

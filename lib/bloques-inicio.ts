@@ -22,7 +22,7 @@ const FOTOS: Record<string, string> = {
   "alineacion-balanceo": "/images/servicios/alineacion-balanceo/campo-analista-tablet.webp",
   "termografia-infrarroja": "/images/servicios/termografia-infrarroja/termograma-subestacion.jpg",
   // Faltaba, y la tarjeta salía en blanco en la portada (2026-12-18).
-  "termografia-con-drones": "/images/servicios/termografia-con-drones/dron-parque-solar.webp",
+  "termografia-con-drones": "/images/servicios/termografia-con-drones/campo/dron-en-el-piso-antes-de-volar.webp",
   "calidad-de-energia": "/images/servicios/estudios-electricos/campo-transformador-seco.webp",
   "diagnostico-de-maquinaria": "/images/servicios/diagnostico-integral/campo-bombas-medicion.webp",
   "analisis-de-ultrasonido": "/images/servicios/analisis-de-ultrasonido/acustica-en-planta.webp",
@@ -40,23 +40,20 @@ const FOTOS: Record<string, string> = {
   "diagnostico-situacional": "/images/diagnostico-situacional/levantamiento-campo-tarjeta.webp",
 };
 
-// Tarjetas cuya imagen es generada, no una foto nuestra: llevan su propio alt
-// y el rótulo "Imagen ilustrativa".
-const ILUSTRADAS: Record<string, string> = {
-  "termografia-con-drones": "Ilustración de un dron con cámara térmica sobre un parque solar",
+// Texto alternativo propio, para las fotos que merecen decir qué se ve.
+const ALT: Record<string, string> = {
+  "termografia-con-drones": "Persona con casco y chaleco, de espaldas, con un dron en el piso frente a una planta",
 };
 
 const slugDe = (href: string) => href.split("/").filter(Boolean).pop() ?? href;
 
 function tarjeta(e: EntradaMenu): TarjetaBloque {
   const foto = FOTOS[slugDe(e.href)];
-  const ilustracion = ILUSTRADAS[slugDe(e.href)];
   return {
     titulo: e.label,
     texto: e.descripcion,
     href: e.href,
-    imagen: foto ? { src: foto, alt: ilustracion ?? `${e.label}: trabajo de DIAPSA en campo` } : undefined,
-    rotulo: ilustracion ? "Imagen ilustrativa" : undefined,
+    imagen: foto ? { src: foto, alt: ALT[slugDe(e.href)] ?? `${e.label}: trabajo de DIAPSA en campo` } : undefined,
   };
 }
 
