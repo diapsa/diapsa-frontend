@@ -1,0 +1,73 @@
+/* Alineación y Balanceo. Un solo interruptor mueve las tres máquinas: con la
+   falla tiemblan y el defecto se ve; sin ella se asientan. No usa JavaScript. */
+
+.tiembla { animation: tiembla 0.17s linear infinite; }
+.motorChueco { transform: translate(0, -9px) rotate(-5deg); transform-origin: 105px 137px; transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.corrida { translate: var(--corre); transition: translate 0.7s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.falla { opacity: 1; transition: opacity 0.35s; }
+.bien { opacity: 0; transition: opacity 0.35s; }
+.pico { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.lecturaBien { display: none; }
+
+.tablero:has(input[value="sin-falla"]:checked) .tiembla { animation: none; }
+.tablero:has(input[value="sin-falla"]:checked) .motorChueco { transform: none; }
+.tablero:has(input[value="sin-falla"]:checked) .corrida { translate: 0 0; }
+.tablero:has(input[value="sin-falla"]:checked) .falla { opacity: 0; }
+.tablero:has(input[value="sin-falla"]:checked) .bien { opacity: 1; }
+.tablero:has(input[value="sin-falla"]:checked) .pico { transform: scaleY(0.13); }
+.tablero:has(input[value="sin-falla"]:checked) .lecturaFalla { display: none; }
+.tablero:has(input[value="sin-falla"]:checked) .lecturaBien { display: inline; }
+
+@keyframes tiembla {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(1.1px, -1.5px); }
+  50% { transform: translate(-0.9px, 0.5px); }
+  75% { transform: translate(0.7px, 1.3px); }
+}
+
+/* Al elegir una pieza, baja y se asienta en los dos apoyos */
+.baja { animation: baja 0.75s cubic-bezier(0.3, 0.8, 0.3, 1) both; }
+.marca { animation: aparece 0.4s 0.6s both; }
+@keyframes baja { from { transform: translateY(-46px); opacity: 0; } 35% { opacity: 1; } to { transform: none; } }
+@keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tiembla, .baja, .marca { animation: none; }
+  .motorChueco, .corrida, .falla, .bien, .pico { transition: none; }
+}
+
+/* El hilo de la página: la vibración entra agitada en la apertura y sale plana en la ficha */
+.onda { animation: corre 1.2s linear 5; }
+@keyframes corre { to { transform: translateX(-120px); } }
+@media (prefers-reduced-motion: reduce) { .onda { animation: none; } }
+
+/* El balanceo en tres momentos, en bucle de 11 s: la rueda gira y jala hacia su
+   lado pesado, se para y se le pone el peso del lado contrario, y al girar otra
+   vez ya no jala. Sin animación se queda el resultado. */
+.rueda { transform-origin: 0 0; animation: rueda 11s linear infinite; }
+.jala { animation: jala 11s linear infinite; }
+.flechaJala { animation: flechaJala 11s linear infinite; }
+.peso { animation: peso 11s linear infinite; }
+.antes, .paso1, .paso2 { opacity: 0; }
+.antes { animation: antes 11s linear infinite; }
+.despues { animation: despues 11s linear infinite; }
+.paso1 { animation: paso1 11s linear infinite; }
+.paso2 { animation: paso2 11s linear infinite; }
+.paso3 { animation: paso3 11s linear infinite; }
+.pausa * { animation-play-state: paused !important; }
+
+@keyframes rueda { 0% { transform: rotate(0); } 34%, 60% { transform: rotate(1440deg); } 100% { transform: rotate(3240deg); } }
+/* al girar, el centro se corre hacia el lado pesado: por eso vibra */
+@keyframes jala { 0%, 34% { transform: translateY(-7px); } 38%, 98% { transform: none; } 100% { transform: translateY(-7px); } }
+@keyframes flechaJala { 0%, 50% { opacity: 1; } 56%, 97% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes peso { 0%, 40% { opacity: 0; transform: translateY(46px); } 44% { opacity: 1; transform: translateY(46px); } 52%, 97% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; transform: none; } }
+@keyframes antes { 0%, 66% { opacity: 1; } 68%, 98% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes despues { 0%, 66% { opacity: 0; } 68%, 98% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes paso1 { 0%, 34% { opacity: 1; } 36%, 98% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes paso2 { 0%, 34% { opacity: 0; } 36%, 60% { opacity: 1; } 62%, 100% { opacity: 0; } }
+@keyframes paso3 { 0%, 60% { opacity: 0; } 62%, 98% { opacity: 1; } 100% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rueda, .jala, .flechaJala, .peso, .antes, .despues, .paso1, .paso2, .paso3 { animation: none; }
+  .flechaJala { opacity: 0; }
+}
