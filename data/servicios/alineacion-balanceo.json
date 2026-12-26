@@ -22,472 +22,362 @@
   ],
   "header": {
     "title": "Alineación y Balanceo",
-    "subtitle": "Alineación láser de ejes y de poleas, y balanceo dinámico en sitio para motores, bombas, ventiladores, transportadoras y otros equipos movidos por bandas",
+    "subtitle": "Alineación láser de ejes y de poleas, y balanceo dinámico en sitio o en taller, para motores, bombas, ventiladores, transportadoras y otros equipos movidos por bandas",
     "backgroundImage": "/images/fondo-hero.webp"
   },
-  "seoDescription": "Alineación láser de ejes y de poleas y balanceo dinámico en sitio en México. Medimos antes y después para probar el resultado. Cotiza con DIAPSA.",
+  "seoDescription": "Alineación láser de ejes y poleas, y balanceo en sitio o en taller, en México. Volvemos a medir para probar que la vibración bajó. Cotiza con DIAPSA.",
   "content": {
-    "title": "El análisis las encuentra; esto las corrige",
-    "subtitle": "El análisis de vibraciones encuentra la desalineación y el desbalance; aquí los corregimos en su propia base, en equipos acoplados y en equipos movidos por bandas, y volvemos a medir para probar que quedó.",
+    "title": null,
+    "subtitle": null,
     "image": "/images/disciplinas/alineacion-balaceo.jpg",
-    "items": [
-      {
-        "id": "aplicaciones",
-        "title": "Dónde se aplica",
-        "content": "Cualquier equipo acoplado: motor con bomba, con ventilador, con compresor o con caja de engranes. Cualquier equipo movido por bandas y poleas: transportadoras, ventiladores, sopladores y compresores. Y cualquier rotor que gire desbalanceado: impulsores, ventiladores, poleas y volantes. También en equipo nuevo o recién reparado, antes de arrancarlo.",
-        "foto": {
-          "src": "/images/disciplinas/alineacion-balaceo.jpg",
-          "alt": "Analista de DIAPSA midiendo sobre un motor acoplado antes de corregir la alineación"
-        },
-        "escena": "alineacion"
-      },
-      {
-        "id": "beneficios",
-        "title": "Qué ganas",
-        "content": "Menos vibración desde el primer arranque y, sobre todo, lo que te ahorras después: un equipo desalineado o desbalanceado se come primero los rodamientos, luego los sellos, después el acople y el eje, y al final el motor. Corregirlo cuesta una jornada; el resto de esa fila cuesta bastante más.",
-        "grafico": "alineacion",
-        "foto": {
-          "src": "/images/gallery/campo/vibracion-analista-motor.webp",
-          "alt": "Medición de vibración sobre un motor eléctrico en operación"
-        }
-      },
-      {
-        "id": "como",
-        "title": "Cómo lo hacemos",
-        "content": "Alineación con equipo láser, que mide el desfase real entre los ejes y dice cuánto calzar y cuánto mover en cada pata, con la máquina en su sitio y sin desmontar el acople. En equipos por bandas, láser de poleas que pone las dos poleas en el mismo plano, y tensión de bandas al valor del fabricante. Balanceo dinámico en campo, en uno o dos planos, con el rotor montado en su propia chumacera.",
-        "foto": {
-          "src": "/images/servicios/alineacion-balanceo/campo-sensores-acople.webp",
-          "alt": "Cabezales del láser montados a cada lado del acople, con el equipo en su base"
-        },
-        "fotos": [
-          {
-            "src": "/images/servicios/alineacion-balanceo/campo-sensores-acople.webp",
-            "alt": "Se montan los dos cabezales del láser, uno en cada eje, sin desmontar el acople"
-          },
-          {
-            "src": "/images/servicios/alineacion-balanceo/pantalla-distancias.webp",
-            "alt": "Se capturan las distancias reales entre el acople y las patas del motor"
-          },
-          {
-            "src": "/images/servicios/alineacion-balanceo/pantalla-tolerancias.webp",
-            "alt": "Se elige la tolerancia según la velocidad de giro del equipo"
-          },
-          {
-            "src": "/images/servicios/alineacion-balanceo/pantalla-lectura-inicial.webp",
-            "alt": "Lectura inicial: desfase fuera de tolerancia en vertical y horizontal"
-          },
-          {
-            "src": "/images/servicios/alineacion-balanceo/pantalla-correccion.webp",
-            "alt": "Corrección en vivo: el equipo indica cuánto mover cada pata mientras se ajusta"
-          },
-          {
-            "src": "/images/servicios/alineacion-balanceo/pantalla-en-tolerancia.webp",
-            "alt": "Resultado final: el acople queda dentro de tolerancia y se registra"
-          }
-        ]
-      },
-      {
-        "id": "plataforma-idap",
-        "title": "Tus datos viven en IDAP",
-        "content": "El estado antes de la corrección, el valor alcanzado y la tolerancia aplicada quedan registrados. La próxima vez que ese equipo se mida, hay contra qué comparar.",
-        "foto": {
-          "src": "/images/idap/mockup.png",
-          "alt": "Pantallas de IDAP con el historial de un equipo",
-          "ajuste": "contener",
-          "fondo": "oscuro"
-        }
-      }
-    ]
-  },
-  "fotoPuntos": {
-    "src": "/images/disciplinas/alineacion-balaceo.jpg",
-    "alt": "Analista de DIAPSA frente a un motor acoplado durante un trabajo de alineación"
-  },
-  "diagramas": [
-    "flujo-servicio"
-  ],
-  "flujo": [
-    {
-      "titulo": "Medición inicial",
-      "texto": "Antes de tocar nada se mide la vibración y se registra cómo está el equipo, para que después haya contra qué comparar."
-    },
-    {
-      "titulo": "Diagnóstico",
-      "texto": "Se confirma si lo que hay es desalineación, desbalanceo o las dos. Corregir lo que no era no baja la vibración y sí cuesta tiempo."
-    },
-    {
-      "titulo": "Corrección en sitio",
-      "texto": "Alineación láser calzando y moviendo según lo que indica la medición, o balanceo del rotor en su propia base, sin desmontarlo."
-    },
-    {
-      "titulo": "Verificación",
-      "texto": "Se vuelve a medir con el equipo operando y se compara contra el estado inicial. Si no bajó, no está terminado."
-    },
-    {
-      "titulo": "Registro",
-      "texto": "El antes y el después quedan en el informe y en IDAP como la nueva línea base del equipo."
-    }
-  ],
-  "entregable": {
-    "etiqueta": "Qué recibes",
-    "titulo": "Esto es lo que recibes",
-    "descripcion": "Un informe que prueba el resultado con números: lo que se midió antes, lo que quedó después y contra qué tolerancia se comparó.",
-    "contenido": [
-      "Estado del equipo antes de la corrección, medido",
-      "Valores de desalineación encontrados y la tolerancia aplicada",
-      "En equipos por bandas: desfase y ángulo de las poleas, y tensión final de las bandas",
-      "Calzas colocadas y movimientos hechos en cada pata",
-      "Grado de balanceo alcanzado en el rotor",
-      "Estado después, medido en los mismos puntos que al principio"
-    ],
-    "resultado": {
-      "etiqueta": "Ficha de resultado",
-      "equipo": "Motor de bomba · 1,780 rpm",
-      "estado": "Dentro de tolerancia",
-      "filas": [
-        {
-          "concepto": "Desalineación paralela",
-          "antes": "0.38 mm",
-          "despues": "0.03 mm"
-        },
-        {
-          "concepto": "Desalineación angular",
-          "antes": "0.72 mm/100",
-          "despues": "0.05 mm/100"
-        },
-        {
-          "concepto": "Grado de balanceo del rotor",
-          "antes": "G 16",
-          "despues": "G 6.3"
-        },
-        {
-          "concepto": "Vibración global",
-          "antes": "7.4 mm/s",
-          "despues": "1.8 mm/s"
-        },
-        {
-          "concepto": "Temperatura del acople",
-          "antes": "62 °C",
-          "despues": "41 °C"
-        }
-      ],
-      "nota": "Tolerancia aplicada de 0.06 milímetros en paralela y 0.06 por cada 100 en angular, la que corresponde a un equipo de 1,800 revoluciones por minuto, y grado de balanceo G 6.3 según ISO 21940. Ejemplo ilustrativo del formato en que se entrega el resultado; no son cifras de un cliente en particular."
-    }
+    "items": []
   },
   "mostrarClientes": true,
-  "servicioRelacionado": {
-    "href": "/servicios/monitoreo-condicion/vibraciones-mecanicas",
-    "etiqueta": "Se contrata junto con",
-    "titulo": "Análisis de Vibraciones Mecánicas",
-    "texto": "Alinear y balancear sin medir antes es apostar. El análisis de vibraciones es lo que dice cuál de las dos fallas tiene el equipo, cuánta hay y si después de corregir realmente bajó. Por eso la mayoría de los trabajos de alineación y balanceo salen de una ruta de medición.",
-    "enlace": "Ver análisis de vibraciones"
-  },
   "faq": [
     {
       "question": "¿Cuál es la diferencia entre alineación y balanceo?",
-      "answer": "La alineación deja en la misma línea los ejes de dos máquinas acopladas, como el motor y la bomba. El balanceo reparte bien la masa de una pieza que gira, como un impulsor o un ventilador. Son fallas distintas y se corrigen distinto."
+      "answer": "La alineación deja en la misma línea los ejes de dos máquinas acopladas, o en el mismo plano dos poleas: corrige la desalineación paralela, que es el desfase, y la angular. El balanceo reparte bien el peso de una pieza que gira, como un impulsor o un ventilador: corrige el desbalance estático, en un plano, y el dinámico, en dos."
     },
     {
       "question": "¿Cómo sé cuál de las dos necesita mi equipo?",
-      "answer": "Por el espectro de vibración: el desbalance aparece sobre todo a la velocidad de giro en radial, y la desalineación a 1X y 2X con vibración axial. Por eso siempre empezamos midiendo."
+      "answer": "Por la medición de vibración. El desbalance aparece sobre todo a la velocidad de giro (1X) y a lo ancho del eje, en dirección radial. La desalineación aparece a 1X y al doble (2X), con movimiento a lo largo del eje. Como una flecha doblada, una base floja o una resonancia se parecen, primero se descartan."
     },
     {
       "question": "¿Se puede balancear sin desmontar el rotor?",
-      "answer": "Sí, es lo normal. Se balancea con el rotor en su propia chumacera y a su velocidad de trabajo. Solo se desmonta cuando la pieza no se puede balancear en sitio."
+      "answer": "Sí, es lo normal. Se balancea en su propia base y a su velocidad de trabajo. Si la pieza ya está desmontada o en su base no hay dónde poner los pesos, se balancea en taller y se mide el equipo cuando queda montada."
     },
     {
-      "question": "¿Qué tolerancia de alineación aplican?",
-      "answer": "La del fabricante del equipo cuando la tiene y, si no, la que corresponde a su velocidad: entre más rápido gira, más cerrada es la tolerancia. La tolerancia usada queda escrita en la ficha de resultado."
+      "question": "¿Qué piezas se balancean en taller?",
+      "answer": "Con su propia flecha van directo: rotores de motor, rodillos cuya flecha gira con ellos, tambores, ventiladores montados entre dos apoyos y flechas con sus poleas. Las que no traen flecha, como poleas, volantes, impulsores y coples, se montan primero en una flecha de prueba. El límite es de 150 kg, con el peso repartido entre los dos apoyos. Mándanos foto y medidas, y te confirmamos si se puede."
     },
     {
       "question": "¿Cuánto tiempo toma?",
-      "answer": "Una alineación normal se resuelve en una jornada, con la medición inicial, la corrección y la verificación. Un balanceo puede tardar más porque necesita varios arranques."
+      "answer": "Una alineación normal se resuelve en una jornada, con la medición inicial, la corrección y la verificación. Un balanceo en sitio puede tardar más porque necesita varios arranques."
     },
     {
-      "question": "¿Qué es la pata coja?",
-      "answer": "Es cuando una de las patas de la máquina no asienta bien en su base. Al apretar los tornillos se deforma la carcasa y la alineación no se sostiene. Por eso se revisa y se corrige antes de alinear."
+      "question": "¿Qué necesito para cotizar?",
+      "answer": "Si el equipo está montado: qué equipo es, su potencia y velocidad, si va acoplado o por bandas, y tu medición de vibración si ya la tienes. Si es una pieza suelta: foto, peso, diámetro y largo; si no trae flecha, también la medida del barreno."
+    },
+    {
+      "question": "¿Por qué mi equipo se come las bandas?",
+      "answer": "Casi siempre por poleas desalineadas, canales gastados o tensión incorrecta. Cambiar la banda sin corregir la causa solo repite la falla. Alineamos las poleas con láser y tensamos las bandas al valor del fabricante."
+    },
+    {
+      "question": "¿Qué tolerancia de alineación aplican?",
+      "answer": "En ejes, la del fabricante del equipo y, si no la hay, la que corresponde a su velocidad: entre más rápido gira, más cerrada es. En poleas, la del fabricante de la banda. Como referencia, las bandas en V aceptan hasta medio grado y las dentadas alrededor de un cuarto de grado. La tolerancia usada queda escrita en la ficha de resultado."
+    },
+    {
+      "question": "¿Qué es la pata coja y por qué se alinea con láser?",
+      "answer": "Es cuando una de las patas de la máquina no asienta bien en su base. Al apretar los tornillos se deforma la carcasa y la alineación no se sostiene. Por eso se revisa y se corrige antes de alinear. El láser dice directamente cuánto calzar y mover en cada pata; el reloj comparador también alinea, pero depende mucho de la experiencia de quien lo usa."
     },
     {
       "question": "¿Qué significa un grado de balanceo G 6.3?",
       "answer": "Es la calidad de balanceo que pide la norma ISO 21940 para la mayoría de los ventiladores, bombas y motores industriales. Las máquinas más rápidas o de precisión piden grados más finos, como G 2.5."
-    },
-    {
-      "question": "¿Láser o reloj comparador?",
-      "answer": "Los dos alinean, pero el láser es más rápido, más preciso y dice directamente cuánto calzar y mover en cada pata. El reloj comparador depende mucho de la experiencia de quien lo usa."
-    },
-    {
-      "question": "¿También alinean poleas y bandas?",
-      "answer": "Sí. En transportadoras, ventiladores, sopladores, compresores y cualquier equipo movido por bandas alineamos las poleas con láser, corregimos el desfase, el ángulo y la torsión, y tensamos las bandas al valor del fabricante."
-    },
-    {
-      "question": "¿Qué tolerancia aplican en poleas?",
-      "answer": "La del fabricante de la banda. Como referencia, las bandas en V aceptan hasta medio grado de desalineación y las dentadas alrededor de un cuarto de grado; con láser se dejan muy por debajo de esos límites."
-    },
-    {
-      "question": "¿Por qué mi equipo se come las bandas?",
-      "answer": "Casi siempre por poleas desalineadas, canales gastados o tensión incorrecta. Cambiar la banda sin corregir la causa solo repite la falla."
-    },
-    {
-      "question": "¿Qué necesito para cotizar?",
-      "answer": "El tipo de equipo, su potencia y velocidad, si está acoplado directo o por bandas, y si ya tienes una medición de vibración."
     }
   ],
-  "certificacion": "Ejecutado por analistas de vibración certificados · ISO 18436-2",
-  "galeria": [
-    {
-      "src": "/images/servicios/alineacion-balanceo/campo-analista-tablet.webp",
-      "alt": "Analista de DIAPSA siguiendo en el equipo láser la alineación de un motor de proceso."
-    },
-    {
-      "src": "/images/servicios/alineacion-balanceo/campo-sensores-acople.webp",
-      "alt": "Cabezales del láser montados en el acople, con la máquina en su base."
-    },
-    {
-      "src": "/images/servicios/alineacion-balanceo/campo-analista-equipo.webp",
-      "alt": "Ajuste de las patas del motor mientras el láser marca el desfase en vivo."
-    },
-    {
-      "src": "/images/servicios/alineacion-balanceo/pantalla-resultados.webp",
-      "alt": "Lectura del equipo láser con el desfase angular y paralelo del acoplamiento, en vertical y en horizontal."
-    },
-    {
-      "src": "/images/disciplinas/alineacion-balaceo.jpg",
-      "alt": "Analista de DIAPSA midiendo sobre un motor acoplado antes de corregir la alineación."
-    },
-    {
-      "src": "/images/gallery/campo/vibracion-punto-medicion.webp",
-      "alt": "Registro del punto en el analizador: el mismo punto antes y después, para que los valores sean comparables."
-    },
-    {
-      "src": "/images/gallery/campo-img-5.jpg",
-      "alt": "Trabajo de campo de los analistas de DIAPSA sobre equipo rotativo en planta."
-    },
-    {
-      "src": "/images/gallery/campo-img-9.jpg",
-      "alt": "Intervención en sitio, con el equipo en su base y sin desmontar el acople."
-    }
-  ],
+  "certificacion": "Medido por analistas de vibración certificados · ISO 18436-2",
   "cta": {
-    "title": "¿Tienes un equipo que vibra desde que lo instalaron?",
-    "text": "Cuéntanos qué equipo es y qué medición tienes, y te preparamos la propuesta con verificación incluida.",
-    "whatsappMessage": "Hola, quiero cotizar alineación de ejes, de poleas o balanceo para un equipo de mi planta.",
+    "title": "¿Qué equipo te está vibrando?",
+    "text": "Dinos qué equipo o qué pieza es. Con foto y medidas te decimos si conviene corregirla en su base o en taller.",
+    "whatsappMessage": "Hola, tengo un equipo que vibra y quiero cotizar alineación o balanceo.",
     "datos": [
       "Registro REPSE vigente",
-      "Se mide antes y después",
+      "Analistas de vibración certificados",
       "Servicio en todo México"
     ]
   },
-  "cobertura": {
-    "etiqueta": "Dónde aplica",
-    "titulo": "¿Dónde aplica y qué corrige?",
-    "equiposTitulo": "Equipos",
-    "equipos": [
-      "Motor con bomba",
-      "Motor con ventilador",
-      "Motor con compresor",
-      "Motor con reductor",
-      "Equipos movidos por bandas y poleas",
-      "Transportadoras de banda",
-      "Ventiladores e impulsores",
-      "Rotores de motor",
-      "Sopladores"
-    ],
-    "fallasTitulo": "Lo que corrige",
-    "fallas": [
-      "Desalineación angular",
-      "Desalineación paralela",
-      "Poleas desalineadas o en torsión",
-      "Bandas flojas o sobretensadas",
-      "Pata coja",
-      "Desbalance estático",
-      "Desbalance dinámico",
-      "Vibración alta por desbalance o desalineación",
-      "Desgaste prematuro de rodamientos, sellos y bandas"
-    ],
-    "fotos": [
-      {
-        "nombre": "Motor con bomba",
-        "ilustracion": "bomba"
+  "seoTitle": "Alineación de ejes y poleas, balanceo en sitio o taller",
+  "balanceo": {
+    "apertura": {
+      "frase": "Tu equipo vibra. Te decimos por qué y lo corregimos, en tu planta o en taller.",
+      "desmontada": {
+        "pregunta": "¿Ya tienes la pieza desmontada?",
+        "enlace": "Ver qué piezas van a taller"
       },
-      {
-        "nombre": "Motor con ventilador",
-        "ilustracion": "ventilador"
-      },
-      {
-        "nombre": "Equipos por bandas",
-        "ilustracion": "banda"
-      },
-      {
-        "nombre": "Motor con compresor",
-        "ilustracion": "compresor"
-      },
-      {
-        "nombre": "Ventiladores e impulsores",
-        "ilustracion": "impulsor"
-      },
-      {
-        "nombre": "Rotores de motor",
-        "ilustracion": "motor"
+      "foto": {
+        "src": "/images/gallery/campo/vibracion-ventilador-torre.webp",
+        "alt": "Analista de DIAPSA midiendo la vibración de un motor en operación, en lo alto de una planta"
       }
-    ]
-  },
-  "seoTitle": "Alineación láser de ejes y poleas, y balanceo en sitio",
-  "introBeneficios": {
-    "beneficios": [
-      {
-        "icono": "engrane",
-        "titulo": "Menos vibración desde el arranque",
-        "texto": "Se mide antes y después: el resultado queda en números."
-      },
-      {
-        "icono": "paro",
-        "titulo": "Rodamientos y sellos que duran",
-        "texto": "Un equipo alineado y balanceado deja de comerse sus refacciones."
-      },
-      {
-        "icono": "calendario",
-        "titulo": "En sitio, sin desmontar",
-        "texto": "Se corrige en la base del equipo, sin sacar el acople ni el rotor."
-      },
-      {
-        "icono": "documento",
-        "titulo": "Resultado comprobado",
-        "texto": "Ficha con el antes, el después y la tolerancia aplicada."
-      }
-    ],
-    "modalidades": [
-      {
-        "titulo": "Cuando la vibración lo señala",
-        "texto": "El análisis de vibraciones dice si es desalineación, desbalance o las dos.",
-        "enlace": "/servicios/monitoreo-condicion/vibraciones-mecanicas"
-      },
-      {
-        "titulo": "Equipos que se comen las bandas",
-        "texto": "Transportadoras y otros equipos con poleas desalineadas y bandas mal tensadas: se alinean con láser y se tensan al valor del fabricante.",
-        "enlace": "/blog/alineacion-de-poleas-y-bandas-tolerancias-y-como-se-corrige"
-      },
-      {
-        "titulo": "Equipo nuevo o reparado",
-        "texto": "Antes de arrancarlo, para que empiece dentro de tolerancia."
-      }
-    ],
-    "fotos": [
-      {
-        "src": "/images/servicios/alineacion-balanceo/campo-analista-tablet.webp",
-        "alt": "Analista de DIAPSA siguiendo en el equipo láser la alineación de un motor de proceso."
-      },
-      {
-        "src": "/images/servicios/alineacion-balanceo/campo-sensores-acople.webp",
-        "alt": "Cabezales del láser montados en el acople, con la máquina en su base."
-      },
-      {
-        "src": "/images/servicios/alineacion-balanceo/campo-analista-equipo.webp",
-        "alt": "Ajuste de las patas del motor mientras el láser marca el desfase en vivo."
-      },
-      {
-        "src": "/images/servicios/alineacion-balanceo/pantalla-resultados.webp",
-        "alt": "Lectura del equipo láser con el desfase angular y paralelo del acoplamiento, en vertical y en horizontal."
-      },
-      {
-        "src": "/images/disciplinas/alineacion-balaceo.jpg",
-        "alt": "Analista de DIAPSA midiendo sobre un motor acoplado antes de corregir la alineación."
-      },
-      {
-        "src": "/images/gallery/campo-img-9.jpg",
-        "alt": "Intervención en sitio, con el equipo en su base y sin desmontar el acople."
-      }
-    ],
-    "idap": {
-      "titulo": "Tus datos viven en IDAP",
-      "texto": "El antes y el después de cada corrección entran a la ficha del equipo como su nueva línea base, junto con las demás técnicas.",
-      "puntos": [
-        "Antes y después de cada corrección",
-        "Tolerancia aplicada y calzas colocadas",
-        "Historial y tendencias de cada equipo"
-      ],
-      "video": "/videos/idap/idap-equipo-v2",
-      "descripcionVideo": "Ficha de un equipo en IDAP: gemelo digital, estado por componente y diagnóstico por disciplina",
-      "enlace": "/servicios/idap"
-    }
-  },
-  "videos": [
-    {
-      "lugar": "flujo",
-      "etiqueta": "Cómo trabajamos",
-      "titulo": "Del dato a la decisión",
-      "fondo": "blanco",
-      "bloques": [
+    },
+    "causas": {
+      "titulo": "¿Qué lo hace",
+      "resalte": "vibrar?",
+      "texto": "Estas tres se corrigen con alineación o balanceo. Si es otra cosa, como un rodamiento dañado o una base floja, la medición lo dice.",
+      "items": [
         {
-          "titulo": "Se mide, se corrige y se vuelve a medir",
-          "texto": "Antes de tocar el equipo se mide la vibración y se confirma qué tiene. Se corrige en su base y se vuelve a medir: si no bajó, no está terminado.",
-          "video": "/videos/alineacion-balanceo/ali-proceso-v2",
-          "descripcion": "Ejemplo con datos ilustrativos: los cinco pasos de una alineación, con medición inicial, diagnóstico en el espectro, corrección con láser de 0.38 a 0.03 mm en paralela, verificación y ficha de resultado",
-          "pasos": [
-            "Medición inicial",
-            "Diagnóstico en el espectro",
-            "Corrección en sitio",
-            "Verificación con el equipo operando",
-            "Registro del antes y el después"
-          ]
+          "id": "ejes",
+          "nombre": "Ejes desalineados",
+          "nota": "Los rodamientos y los sellos junto al acople duran poco.",
+          "confirma": "En la gráfica salen dos picos: uno por vuelta y otro al doble. También se mueve a lo largo del eje.",
+          "lectura": {
+            "que": "Desfase entre ejes",
+            "falla": "0.38 mm",
+            "bien": "Alineados"
+          },
+          "alt": "Motor y bomba acoplados. Con la falla, el eje del motor no coincide con el de la bomba; sin ella, los dos quedan en la misma línea"
+        },
+        {
+          "id": "poleas",
+          "nombre": "Poleas desalineadas",
+          "nota": "La banda se gasta de un costado, suelta polvo de hule o chilla.",
+          "confirma": "El láser marca cuánto está corrida una polea contra la otra.",
+          "lectura": {
+            "que": "Desfase entre poleas",
+            "falla": "3.8 mm",
+            "bien": "Alineadas"
+          },
+          "alt": "Motor que mueve un equipo por bandas. Con la falla, una polea queda atrás de la línea del láser y la banda trabaja torcida; sin ella, las dos quedan en el mismo plano"
+        },
+        {
+          "id": "desbalance",
+          "nombre": "Pieza desbalanceada",
+          "nota": "Vibra más desde que juntó polvo, se desgastó o volvió de una reparación.",
+          "confirma": "Un solo pico alto, a una vez por vuelta, y casi nada a lo largo del eje. Se descarta base floja y flecha doblada.",
+          "lectura": {
+            "que": "Vibración al girar",
+            "falla": "6.2 mm/s",
+            "bien": "Balanceada"
+          },
+          "alt": "Ventilador entre dos apoyos. Con la falla, trae material pegado que lo jala hacia un lado; sin ella, está limpio y lleva un peso de corrección del lado contrario"
+        }
+      ],
+      "rotulo": "Ejemplo con datos ilustrativos. La falla y el movimiento están exagerados para que se vean.",
+      "pie": [
+        {
+          "pregunta": "¿Tiene dos a la vez?",
+          "texto": "Primero se alinea y después se balancea."
+        },
+        {
+          "pregunta": "¿Es nuevo o recién reparado?",
+          "texto": "Se revisa antes de arrancarlo."
+        },
+        {
+          "pregunta": "¿No sabes cuál es?",
+          "texto": "Se empieza por medir.",
+          "enlace": {
+            "texto": "Ver análisis de vibraciones",
+            "href": "/servicios/monitoreo-condicion/vibraciones-mecanicas"
+          }
         }
       ]
     },
-    {
-      "lugar": "cobertura",
-      "etiqueta": "Qué corregimos",
-      "titulo": "¿Dónde aplica y qué corrige?",
-      "texto": "Alineación láser de ejes en equipos acoplados, alineación láser de poleas en equipos movidos por bandas y balanceo dinámico en sitio de rotores, impulsores y ventiladores.",
-      "fondo": "gris",
-      "bloques": [
+    "correccion": {
+      "titulo": "Cada causa",
+      "resalte": "se corrige distinto",
+      "items": [
         {
-          "titulo": "Alineación láser de ejes",
-          "texto": "Motor con bomba, ventilador, compresor o reductor: el láser dice cuánto calzar y mover en cada pata, sin desmontar el acople. Las cifras del cierre son un ejemplo.",
-          "video": "/videos/alineacion-balanceo/ali-laser-v2",
-          "descripcion": "Fotos reales del equipo láser: cabezales en el acople, pantalla fuera de tolerancia al inicio y dentro de tolerancia al final, sin las cifras de la lectura. El resultado del cierre, paralela de 0.38 a 0.03 mm, es un ejemplo ilustrativo"
+          "id": "ejes",
+          "servicio": "Alineación láser de ejes",
+          "frase": "Se calza y se mueve el motor.",
+          "texto": "El láser dice cuánto en cada pata, sin desmontar el acople. Antes se revisa que todas asienten bien.",
+          "para": "Motor con bomba, ventilador, compresor o reductor.",
+          "guia": {
+            "texto": "Tabla de tolerancias",
+            "href": "/blog/tabla-de-tolerancias-para-alineacion-de-ejes"
+          },
+          "video": {
+            "src": "/videos/alineacion-balanceo/ali-laser-v2",
+            "recorte": {
+              "x": 7.2,
+              "y": 20.4
+            }
+          },
+          "descripcion": "Cabezales del láser montados en el acople; la lectura pasa de fuera de tolerancia a dentro de tolerancia después de calzar y mover el motor"
         },
         {
-          "titulo": "Alineación láser de poleas",
-          "texto": "En transportadoras y otros equipos movidos por bandas, el láser pone las dos poleas en el mismo plano: corrige el desfase, el ángulo y la torsión, y después se tensan las bandas al valor del fabricante.",
-          "video": "/videos/alineacion-balanceo/ali-poleas",
-          "descripcion": "Vista superior de un motor y un equipo movido por bandas: la polea conducida desplazada y girada se corrige con el láser hasta quedar en el mismo plano"
+          "id": "poleas",
+          "servicio": "Alineación láser de poleas",
+          "frase": "Las dos poleas, al mismo plano.",
+          "texto": "Se corrige el desfase, el ángulo y la torsión. Después se tensan las bandas al valor del fabricante.",
+          "para": "Transportadoras, ventiladores, sopladores y compresores de bandas.",
+          "guia": {
+            "texto": "Cómo se alinean las poleas",
+            "href": "/blog/alineacion-de-poleas-y-bandas-tolerancias-y-como-se-corrige"
+          },
+          "video": {
+            "src": "/videos/alineacion-balanceo/ali-poleas",
+            "recorte": {
+              "x": 7.2,
+              "y": 20.4
+            }
+          },
+          "descripcion": "Vista desde arriba de un motor y un equipo movido por bandas: la polea girada se corrige con el láser hasta quedar en el mismo plano"
         },
         {
-          "titulo": "Balanceo dinámico en sitio",
-          "texto": "En uno o dos planos, con el rotor en su propia chumacera y a su velocidad de trabajo, hasta el grado de balanceo que le corresponde.",
-          "video": "/videos/alineacion-balanceo/ali-balanceo-v2",
-          "descripcion": "Ejemplo con datos ilustrativos: diagrama polar de la vibración a 1X que se reduce de 6.2 a 0.9 mm/s con el peso de corrección"
+          "id": "desbalance",
+          "servicio": "Balanceo dinámico",
+          "frase": "Se pone o se quita peso donde hace falta.",
+          "texto": "Primero se limpia. Después gira, se mide hacia dónde jala y se compensa: una pieza angosta, en un plano; una larga, en dos.",
+          "para": "Ventiladores, impulsores, rotores, poleas, rodillos y volantes.",
+          "guia": {
+            "texto": "Qué es el grado de balanceo G",
+            "href": "/blog/balanceo-dinamico-en-sitio-y-grado-de-balanceo-g"
+          },
+          "descripcion": "Rueda de ventilador vista de frente. Gira y jala hacia su lado pesado; se le pone un peso del lado contrario y la vibración baja de 6.2 a 0.9 mm/s"
         }
       ],
-      "listas": [
+      "rotulo": "Ejemplos con datos ilustrativos."
+    },
+    "lugar": {
+      "titulo": "Si es desbalance,",
+      "resalte": "¿en su base o en taller?",
+      "base": {
+        "titulo": "En su base",
+        "texto": "Es lo normal: se balancea sin desmontar.",
+        "puntos": [
+          "Rotores grandes o difíciles de sacar",
+          "Los que solo vibran ya montados",
+          "Hay dónde poner los pesos"
+        ],
+        "alt": "Ventilador montado en su base, con su motor y sus dos apoyos, limpio y con el peso de corrección en naranja"
+      },
+      "taller": {
+        "titulo": "En taller",
+        "texto": "Se balancea la pieza suelta, sobre dos apoyos.",
+        "puntos": [
+          "Ya está desmontada, es nueva o viene de reparación",
+          "En su base no hay dónde poner los pesos"
+        ],
+        "alt": "El mismo ventilador sin su motor ni su base, con su flecha descansando en los dos apoyos de la máquina de balanceo"
+      },
+      "piezasTitulo": "¿Qué piezas van a taller?",
+      "piezasTexto": "Elige la tuya y mira cómo se monta.",
+      "grupos": [
         {
-          "titulo": "Equipos",
-          "items": [
-            "Motor con bomba",
-            "Motor con ventilador",
-            "Motor con compresor",
-            "Motor con reductor",
-            "Equipos movidos por bandas y poleas",
-            "Transportadoras de banda",
-            "Ventiladores e impulsores",
-            "Rotores de motor",
-            "Sopladores"
+          "titulo": "Con su propia flecha, van directo",
+          "prueba": false,
+          "mandar": "Mándanos foto, peso, diámetro y largo, y te confirmamos si se puede.",
+          "datos": "foto, peso, diámetro y largo",
+          "piezas": [
+            {
+              "id": "rotor",
+              "nombre": "Rotor de motor",
+              "una": "mi rotor de motor",
+              "texto": "Se corrige en dos planos, uno en cada extremo."
+            },
+            {
+              "id": "rodillo",
+              "nombre": "Rodillo",
+              "una": "mi rodillo",
+              "texto": "Si su flecha gira con él, va directo y se corrige en los dos extremos. Si la flecha es fija, como en muchas transportadoras, mándanos foto antes."
+            },
+            {
+              "id": "tambor",
+              "nombre": "Tambor",
+              "una": "mi tambor",
+              "texto": "Se corrige en dos planos, uno en cada extremo."
+            },
+            {
+              "id": "ventilador",
+              "nombre": "Ventilador en su flecha",
+              "una": "mi ventilador",
+              "texto": "Siempre que trabaje entre dos apoyos. Si va en la punta de la flecha, pregúntanos antes de mandarlo."
+            },
+            {
+              "id": "flecha",
+              "nombre": "Flecha con sus poleas",
+              "una": "mi flecha con poleas",
+              "texto": "Se balancea armada, con las poleas en su lugar."
+            }
           ]
         },
         {
-          "titulo": "Lo que corrige",
-          "items": [
-            "Desalineación angular",
-            "Desalineación paralela",
-            "Poleas desalineadas o en torsión",
-            "Bandas flojas o sobretensadas",
-            "Pata coja",
-            "Desbalance estático",
-            "Desbalance dinámico",
-            "Vibración alta por desbalance o desalineación",
-            "Desgaste prematuro de rodamientos, sellos y bandas"
+          "titulo": "Sin flecha, se montan en una de prueba",
+          "prueba": true,
+          "mandar": "Mándanos foto, peso, diámetro, ancho y medida del barreno (el hueco donde entra la flecha), y te confirmamos si se puede.",
+          "datos": "foto, peso, diámetro, ancho y medida del barreno",
+          "piezas": [
+            {
+              "id": "polea",
+              "nombre": "Polea",
+              "una": "mi polea",
+              "texto": "Esa flecha es la que descansa en los apoyos. Confirmamos con tus medidas."
+            },
+            {
+              "id": "volante",
+              "nombre": "Volante",
+              "una": "mi volante",
+              "texto": "Es angosto y pesado: lo primero que revisamos es el peso."
+            },
+            {
+              "id": "impulsor",
+              "nombre": "Impulsor",
+              "una": "mi impulsor",
+              "texto": "Angosto, se corrige en un plano; ancho, en dos."
+            },
+            {
+              "id": "cople",
+              "nombre": "Cople",
+              "una": "mi cople",
+              "texto": "Esa flecha es la que descansa en los apoyos. Confirmamos con tus medidas."
+            }
           ]
         }
+      ],
+      "limite": "Hasta 150 kg, con el peso repartido entre los dos apoyos."
+    },
+    "prueba": {
+      "titulo": "Si no bajó,",
+      "resalte": "no está terminado",
+      "texto": "Se vuelve a medir con el equipo trabajando y recibes la ficha.",
+      "ficha": {
+        "etiqueta": "Ficha de resultado",
+        "equipo": "Motor de bomba · 1,780 rpm",
+        "estado": "Dentro de tolerancia",
+        "principal": {
+          "concepto": "Vibración del equipo",
+          "antes": "7.4",
+          "despues": "1.8",
+          "unidad": "mm/s"
+        },
+        "filas": [
+          {
+            "concepto": "Desfase entre ejes",
+            "antes": "0.38 mm",
+            "despues": "0.03 mm"
+          },
+          {
+            "concepto": "Ángulo entre ejes",
+            "antes": "0.72 mm/100",
+            "despues": "0.05 mm/100"
+          },
+          {
+            "concepto": "Grado de balanceo",
+            "antes": "G 16",
+            "despues": "G 6.3"
+          },
+          {
+            "concepto": "Temperatura del acople",
+            "antes": "62 °C",
+            "despues": "41 °C"
+          }
+        ],
+        "rotulo": "Ejemplo con datos ilustrativos.",
+        "nota": "Tolerancia para 1,800 rpm: 0.06 mm de desfase y 0.06 mm por cada 100 mm de ángulo. Balanceo G 6.3 según ISO 21940."
+      },
+      "foto": {
+        "src": "/images/gallery/campo/vibracion-aplicando-recomendaciones.webp",
+        "alt": "Personal ajusta la base del motor de un ventilador mientras un analista de DIAPSA mide"
+      },
+      "puntos": [
+        {
+          "texto": "También quedan anotadas las calzas, los movimientos de cada pata y la tensión de las bandas."
+        },
+        {
+          "texto": "¿Mandaste la pieza ya desmontada? Se mide cuando queda montada, y ese es el punto de partida."
+        },
+        {
+          "texto": "Todo se guarda en el historial del equipo.",
+          "enlace": {
+            "texto": "Conoce IDAP",
+            "href": "/servicios/idap"
+          }
+        }
       ]
+    },
+    "preguntasTitulo": {
+      "titulo": "Antes de",
+      "resalte": "cotizar"
     }
-  ]
+  }
 }
