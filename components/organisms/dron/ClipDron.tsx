@@ -8,7 +8,8 @@ import type { ClipDeDron } from "@/types/servicio";
  * ClipDron
  * Un clip corto y en silencio de la inspección. Se descarga hasta que se ve
  * en pantalla (y hasta que la página terminó de cargar), se pausa al salir y
- * tiene su botón de pausa. Con movimiento reducido o ahorro de datos se queda
+ * tiene su botón de pausa. En celular espera además al primer toque o
+ * desplazamiento, para no gastar datos al abrir. Con movimiento reducido o ahorro de datos se queda
  * en la foto y solo corre si alguien lo pide.
  *
  * No usa VideoBucle porque aquel no tiene botón y pide el video una pantalla
@@ -46,11 +47,21 @@ export default function ClipDron({ clip, sizes, prioridad = false, encuadre = "5
       },
       { threshold: 0.35 },
     );
-    const observar = () => observador.observe(v);
+    const gestos = ["scroll", "touchstart", "keydown"] as const;
+    const soltar = () => gestos.forEach((g) => window.removeEventListener(g, alMoverse));
+    const alMoverse = () => {
+      soltar();
+      observador.observe(v);
+    };
+    const observar = () => {
+      if (!window.matchMedia("(hover: none)").matches || window.scrollY > 0) observador.observe(v);
+      else gestos.forEach((g) => window.addEventListener(g, alMoverse, { passive: true }));
+    };
     if (document.readyState === "complete") observar();
     else window.addEventListener("load", observar, { once: true });
     return () => {
       window.removeEventListener("load", observar);
+      soltar();
       observador.disconnect();
     };
   }, [clip.src]);

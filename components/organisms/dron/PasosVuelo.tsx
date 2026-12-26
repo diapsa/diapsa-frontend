@@ -29,7 +29,7 @@ export default function PasosVuelo({ vuelo }: { vuelo: ServiceDron["vuelo"] }) {
                   <ClipDron clip={p.clip} sizes="(min-width: 64rem) 25vw, 74vw" encuadre={p.encuadre} />
                 ) : (
                   p.foto && (
-                    <Image src={p.foto.src} alt={p.foto.alt} fill sizes="(min-width: 64rem) 34vw, 120vw" className="object-cover" style={{ objectPosition: p.encuadre }} />
+                    <Image src={p.foto.src} alt={p.foto.alt} fill sizes="(min-width: 64rem) 34vw, 95vw" className="object-cover" style={{ objectPosition: p.encuadre }} />
                   )
                 )}
                 <p className="absolute left-0 top-0 bg-primary px-4 py-2 text-lg font-extrabold leading-tight text-white">
