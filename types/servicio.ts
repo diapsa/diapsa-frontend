@@ -696,6 +696,8 @@ export interface Servicio {
   tierras?: ServiceTierras;
   /** Cuerpo propio de Sensores de Vibración (components/organisms/sensores). */
   sensores?: ServiceSensores;
+  /** Cuerpo propio de Análisis de Vibraciones (components/organisms/vibraciones). */
+  vibraciones?: ServiceVibraciones;
   /** Las guías que cierran la página; sin ellas salen las de data/recursos-relacionados.json. */
   guias?: { slug: string; titulo: string; resumen: string; portada?: string }[];
 }
@@ -1188,4 +1190,137 @@ export interface ServiceSensores {
     resalte: string;
     preguntas: string;
   };
+}
+
+type Liga = { texto: string; href: string };
+
+export type ClaveFallaVibracion = "desbalance" | "desalineacion" | "holgura" | "rodamiento" | "bandas" | "engranes" | "cavitacion";
+
+/** Una falla que se elige. Sus números salen de components/organisms/vibraciones/espectros.ts. */
+export interface FallaVibracion {
+  id: ClaveFallaVibracion;
+  nombre: string;
+  /** Después de "uno de mis equipos tiene". */
+  tiene: string;
+  /** Cuántas veces empuja en cada vuelta. */
+  vuelta: string;
+  ve: string;
+  mueve: string;
+  /** Qué la separa de la falla con la que se confunde. */
+  distingue: string;
+  /** La respuesta corta y lo que se hace. */
+  cambias: [string, string];
+  ojo: string;
+  enlace?: Liga;
+}
+
+/** Análisis de Vibraciones: un motor que ya iban a cambiar, de la duda al diagnóstico. */
+export interface ServiceVibraciones {
+  apertura: {
+    titulo: string;
+    resalte: string;
+    frase: string;
+    apoyo: string;
+    etiqueta: string;
+    /** El caso y la pregunta. */
+    pregunta: [string, string];
+    opciones: { id: "cambia" | "mide"; boton: string; responde: string }[];
+    sigue: string;
+    alt: string;
+    rotulo: string;
+  };
+  fuera: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    pistas: { id: "ruido" | "calor"; fuerte: string; texto: string }[];
+    podria: string;
+    /** Cada una lleva a Elige la falla con esa falla ya escogida. */
+    nombres: ClaveFallaVibracion[];
+    frase: string;
+    credito: string;
+    rotulo: string;
+  };
+  fallas: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    modos: Record<"falla" | "sana" | "parecida", string>;
+    vuelta: string;
+    /** La misma máquina cuando está bien. */
+    sana: { vuelta: string; cambias: [string, string] };
+    sinZona: string;
+    rotulos: Record<"ve" | "mueve" | "parece" | "cambias", string>;
+    lista: FallaVibracion[];
+    boton: string;
+    /** {falla} se cambia por `tiene`. */
+    mensaje: string;
+    /** Las que dan el mismo número. */
+    iguales: ClaveFallaVibracion[];
+    remate: [string, string];
+    confirma: string;
+    tambien: { fuerte: string; texto: string };
+    rotulo: string;
+    puente: { texto: string; enlace: string };
+  };
+  medicion: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    alt: string;
+    cuenta: [string, string];
+    cuidados: { fuerte: string; texto: string }[];
+    fotos: Record<"mide" | "registra" | "lee", GaleriaFoto>;
+    quien: { fuerte: string; texto: string };
+    enlace: Liga;
+    rotulo: string;
+  };
+  caso: {
+    etiqueta: string;
+    titulo: string;
+    resalte: string;
+    /** Según lo que se contestó en la apertura. */
+    segun: Record<"cambia" | "mide" | "nada", string>;
+    pruebas: { nombre: string; dice: string }[];
+    veredicto: [string, string];
+    apoyo: string;
+    enlaces: Liga[];
+    otraVez: string;
+    alt: string;
+    rotulo: string;
+  };
+  informe: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    hoja: string;
+    columnas: string[];
+    filas: { equipo: string; estado: string; clave: "alarma" | "precaucion" | "bien"; valor: string; tiene: string; hacer: string; cuando: string; abierta?: boolean }[];
+    /** Lo que dice la hoja arriba, antes y después de corregir. */
+    cuenta: string;
+    cuentaDespues: string;
+    /** La hoja del equipo marcado con `abierta`. */
+    abierta: {
+      equipo: string;
+      nota: string;
+      notaDespues: string;
+      botones: Record<"antes" | "despues", string>;
+      puntos: { fuerte: string; texto: string; resalta?: boolean }[];
+      /** Su renglón y su lista ya corregido; el valor sale de espectros.ts. */
+      despues: { estado: string; clave: "bien"; tiene: string; hacer: string; cuando: string };
+      puntosDespues: { fuerte: string; texto: string; resalta?: boolean }[];
+      corregido: string;
+    };
+    rotulo: string;
+    pie: { fuerte: string; texto: string; enlace: Liga };
+  };
+  caminos: {
+    titulo: string;
+    resalte: string;
+    foto: GaleriaFoto;
+    opciones: { titulo: string; texto: string; enlace?: Liga }[];
+    enlace: Liga;
+    pie: DudaAlPie[];
+  };
+  cierre: ServiceSensores["cierre"];
 }
