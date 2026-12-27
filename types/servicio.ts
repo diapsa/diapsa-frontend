@@ -688,6 +688,8 @@ export interface Servicio {
   dron?: ServiceDron;
   /** Cuerpo propio de Alineación y Balanceo (components/organisms/balanceo). */
   balanceo?: ServiceBalanceo;
+  /** Cuerpo propio de Cámaras Térmicas Fijas (components/organisms/termicas). */
+  camaras?: ServiceCamaras;
 }
 
 export interface BloqueVideo {
@@ -847,4 +849,106 @@ export interface ServiceBalanceo {
     puntos: { texto: string; enlace?: { texto: string; href: string } }[];
   };
   preguntasTitulo: { titulo: string; resalte: string };
+}
+
+export type ClaveEquipoTermico = "tablero" | "transformador" | "centro" | "motor" | "horno" | "banda" | "almacen" | "linea";
+
+/** Una duda corta con su respuesta al pie de un apartado. */
+export interface DudaAlPie {
+  pregunta: string;
+  texto: string;
+  enlace?: { texto: string; href: string };
+}
+
+/** Un equipo que se puede elegir. `una` va en el botón y en el mensaje ("mi tablero"); `manda`, después de "Mándanos". */
+export interface EquipoTermico {
+  id: ClaveEquipoTermico;
+  nombre: string;
+  /** Para el botón, si el nombre es largo. */
+  corto?: string;
+  una: string;
+  va: string;
+  encuentra: string[];
+  ojo: string;
+  manda: string;
+  rotuloCamara?: string;
+  rotuloHallazgo?: string;
+  guia?: { texto: string; href: string };
+  /** Termograma real, solo donde lo hay. */
+  campo?: { src: string; alt: string; pie: string };
+}
+
+/** Cámaras Térmicas Fijas: de lo que nadie ve entre dos rondas a la alerta que dice qué hacer. */
+export interface ServiceCamaras {
+  apertura: {
+    titulo: string;
+    resalte: string;
+    frase: string;
+    foto: GaleriaFoto;
+    pregunta: string;
+    opciones: { texto: string; href: string }[];
+    /** `camara`: lo que contesta la cámara fija, en dos renglones. */
+    trazo: { ronda: string; nadie: string; siguiente: string; camara: [string, string] };
+  };
+  equipos: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    grupos: { titulo: string; material: boolean; equipos: EquipoTermico[] }[];
+    rotuloCamara: string;
+    rotuloHallazgo: string;
+    rotulo: string;
+    pie: DudaAlPie[];
+  };
+  /** Cámara sobre riel. Es el interruptor: sin este dato no existe nada de ella en la página, ni sus preguntas. */
+  riel?: ServiceRiel;
+  falla: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    tarde: { boton: string; titulo: string; texto: string; aviso: string };
+    floja: { boton: string; titulo: string; texto: string; aviso: string };
+    fases: string[];
+    normal: string;
+    separa: string;
+    ejes: { tarde: string[]; floja: string[] };
+    /** Temperatura de la fase que falla, en °C. */
+    serie: number[];
+    pie: DudaAlPie[];
+    rotulo: string;
+  };
+  alerta: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    ficha: { hora: string; etiqueta: string; equipo: string; estado: string; de: string; a: string; tiempo: string; que: string; acciones: string[]; firma: string; rotulo: string };
+    destinos: { id: "gente" | "plc"; titulo: string; texto: string; enlace?: { texto: string; href: string } }[];
+    despues: { titulo: string; texto: string; enlace: { texto: string; href: string }; foto: GaleriaFoto };
+  };
+  cierre: { titulo: string; resalte: string; pasos: string[]; preguntas: string };
+}
+
+export interface ServiceRiel {
+  /** En la primera pantalla, la opción de la banda se parte en dos: sus poleas o toda. */
+  enApertura: { poleas: string; toda: { texto: string; href: string } };
+  enBanda: { pregunta: string; enlace: string; href: string };
+  enFalla: DudaAlPie;
+  /** Cambia un paso del cierre; `paso` cuenta desde 0. */
+  enCierre: { paso: number; texto: string };
+  titulo: string;
+  resalte: string;
+  texto: string;
+  /** `valor` es lo que dice el lector de pantalla: {k} y {n} se cambian por el rodillo y cuántos son. */
+  control: { titulo: string; marcas: [string, string, string]; valor: string };
+  alt: string;
+  /** `loVe` y `noLoVe`: lo que se resalta y el resto de la frase. */
+  quieta: { titulo: string; texto: string; loVe: [string, string]; noLoVe: [string, string]; cuando: string; conviene: string };
+  sobreRiel: { titulo: string; texto: string; loVe: [string, string]; cuando: string; conviene: string; comprueba: string; limite: string };
+  /** Lo que lleva el equipo y qué encuentra cada cosa. */
+  lleva: { id: "termica" | "visible" | "microfono"; nombre: string; encuentra: string }[];
+  pie: DudaAlPie[];
+  cotizar: { boton: string; manda: string; mensaje: string };
+  rotulo: string;
+  /** Se suman al final de las preguntas frecuentes al cargar el servicio. */
+  preguntas: FaqItem[];
 }
