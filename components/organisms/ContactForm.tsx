@@ -81,6 +81,8 @@ type Props = {
   curso?: string;
   /** Sustituye el título general por el cierre de la página. */
   cierre?: CierreFormulario;
+  /** Lo que la página ya sabe del visitante: se anota en "Cuéntanos" y se puede cambiar. */
+  mensaje?: string;
 };
 
 function estadoInicial(gas: boolean, curso?: string): ContactFormMain {
@@ -102,7 +104,7 @@ function estadoInicial(gas: boolean, curso?: string): ContactFormMain {
   };
 }
 
-export default function ContactForm({ gas = false, curso, cierre }: Props) {
+export default function ContactForm({ gas = false, curso, cierre, mensaje }: Props) {
   const ruta = usePathname() ?? "";
   const whatsapp = enlaceWhatsApp(cierre?.whatsapp ?? mensajeWhatsApp(ruta) ?? MENSAJE_WHATSAPP);
   const {
@@ -182,6 +184,10 @@ export default function ContactForm({ gas = false, curso, cierre }: Props) {
     setPaso(deducido.interes ? "datos" : deducido.grupo ? "opcion" : "grupo");
   }, [gas, curso]);
 
+  // Lo que la página ya sabe se ve en "Cuéntanos" hasta que el visitante escribe ahí.
+  const [escribio, setEscribio] = useState(false);
+  const comentario = (escribio ? undefined : mensaje) ?? formData.custom_fields?.message ?? "";
+
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [aceptaPrivacidad, setAceptaPrivacidad] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
@@ -245,7 +251,7 @@ export default function ContactForm({ gas = false, curso, cierre }: Props) {
   };
 
   const tope = topeDeMensaje(motivo, gas ? LARGO_PERFIL_GAS : 0);
-  const escritos = formData.custom_fields?.message?.length ?? 0;
+  const escritos = comentario.length;
 
   // Handle submit
   const handleSubmit = async (e: FormEvent) => {
@@ -286,7 +292,7 @@ export default function ContactForm({ gas = false, curso, cierre }: Props) {
       ...paraElCms({
         motivo,
         intereses,
-        mensaje: formData.custom_fields?.message ?? "",
+        mensaje: comentario,
         perfil: gas ? perfilDeGas(perfil.area, perfil.ppciem) : undefined,
       }),
     };
@@ -304,6 +310,7 @@ export default function ContactForm({ gas = false, curso, cierre }: Props) {
       setGrupoSel(null);
       setPaso(pasoInicial());
       setAceptaPrivacidad(false);
+      setEscribio(false);
       setFieldErrors({});
       formRef.current?.reset();
     }
@@ -618,8 +625,8 @@ export default function ContactForm({ gas = false, curso, cierre }: Props) {
                   <textarea
                     id="message"
                     name="message"
-                    value={formData.custom_fields?.message}
-                    onChange={handleChange}
+                    value={comentario}
+                    onChange={(e) => { setEscribio(true); handleChange(e); }}
                     rows={3}
                     maxLength={tope}
                     disabled={loading}

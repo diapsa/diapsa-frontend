@@ -1,0 +1,68 @@
+/* Calidad de Energía. Todo se mueve por un toque y se queda quieto; lo único que
+   sigue andando es la energía en los cables y el columpio, y se detienen con
+   data-quieto="si" en un elemento de afuera (pausa o fuera de vista). */
+[data-quieto="si"] :is(.corre, .mece, .empuja, .calienta) { animation-play-state: paused; }
+
+/* la energía corre por el ducto */
+.corre { stroke-dasharray: 16 30; animation: corre 1.6s linear infinite; }
+@keyframes corre { to { stroke-dashoffset: -92; } }
+/* lo que se calienta */
+.calienta { animation: calienta 2.4s ease-in-out infinite alternate; }
+@keyframes calienta { from { transform: none; opacity: 0.55; } to { transform: translateY(-7px); opacity: 1; } }
+
+/* letreros y marcas que llegan con el toque */
+.llega { animation: llega 0.35s 0.15s both; }
+@keyframes llega { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* agujas de carátula: --g es su ángulo */
+.aguja { transform-origin: 0 0; transform: rotate(var(--g)); transition: transform 0.45s cubic-bezier(0.3, 0.8, 0.3, 1); }
+/* reglas: --p va de 0 a 1 */
+.llena { transform: scaleX(var(--p)); transition: transform 0.5s cubic-bezier(0.3, 0.8, 0.3, 1); }
+
+/* el recibo se voltea: data-lado="frente" o "reverso" afuera. Sin él, el reverso */
+.voltea { perspective: 1600px; }
+.hoja { display: grid; transform-style: preserve-3d; transform: rotateY(-180deg); transition: transform 0.8s cubic-bezier(0.5, 0, 0.2, 1); }
+.hoja > * { grid-area: 1 / 1; backface-visibility: hidden; }
+.reverso { transform: rotateY(180deg); }
+[data-lado="frente"] .hoja { transform: none; }
+
+/* el banco y el reactor se enchufan: data-banco afuera ("sin", "solo", "reactor") */
+.banco, .reactor, .hueco, .crece { transition: transform 0.55s cubic-bezier(0.3, 0.8, 0.3, 1), opacity 0.3s; }
+.banco, .reactor { opacity: 0; transform: translate(70px, 60px); }
+[data-banco="solo"] .banco, [data-banco="reactor"] :is(.banco, .reactor) { opacity: 1; transform: none; }
+[data-banco="solo"] .hueco, [data-banco="reactor"] .hueco { opacity: 0; }
+.crece { opacity: 0; }
+[data-banco="solo"] .crece { opacity: 1; transition-delay: 0.45s; }
+[data-banco="solo"] .tiembla { animation: tiembla 0.14s linear 0.55s 8; }
+@keyframes tiembla { 0%, 100% { transform: none; } 25% { transform: translate(1.6px, -1.4px); } 50% { transform: translate(-1.6px, 0.6px); } 75% { transform: translate(1px, 1.4px); } }
+
+/* columpio: el empujón cae cada vez que regresa */
+.mece { transform-origin: 0 0; animation: mece 1.1s ease-in-out infinite alternate; }
+@keyframes mece { from { transform: rotate(var(--de)); } to { transform: rotate(var(--a)); } }
+.empuja { animation: empuja 2.2s ease-out infinite; }
+@keyframes empuja { 0% { transform: translateX(0); opacity: 1; } 25% { transform: translateX(12px); opacity: 1; } 50%, 90% { transform: translateX(0); opacity: 0.25; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .corre, .calienta, .llega, .mece, .empuja, [data-banco] .tiembla { animation: none; }
+  .aguja, .llena, .hoja, .banco, .reactor, .hueco, .crece { transition: none; }
+}
+
+/* ---------- controles ---------- */
+/* la barra que se arrastra; --lleno es qué parte va en naranja */
+.rango { display: block; width: 100%; height: 44px; cursor: pointer; appearance: none; background: transparent; --pista: rgb(255 255 255 / 0.35); --borde: #fff; }
+.sobreClaro { --pista: #c5d3dd; --borde: var(--primary); }
+.rango::-webkit-slider-runnable-track { height: 8px; background: linear-gradient(to right, var(--secondary) var(--lleno), var(--pista) var(--lleno)); }
+.rango::-moz-range-track { height: 8px; background: linear-gradient(to right, var(--secondary) var(--lleno), var(--pista) var(--lleno)); }
+.rango::-webkit-slider-thumb { appearance: none; width: 30px; height: 30px; margin-top: -11px; border: 3px solid var(--borde); border-radius: 50%; background: var(--secondary); }
+.rango::-moz-range-thumb { box-sizing: border-box; width: 30px; height: 30px; border: 3px solid var(--borde); border-radius: 50%; background: var(--secondary); }
+.rango:focus { outline: none; }
+.rango:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--borde); outline-offset: 3px; }
+.rango:focus-visible::-moz-range-thumb { outline: 3px solid var(--borde); outline-offset: 3px; }
+
+/* listas largas: se pliegan en celular; en computadora siempre están abiertas */
+@media (min-width: 64rem) {
+  @supports selector(details::details-content) {
+    .pliega::details-content { content-visibility: visible; }
+    .pliega > summary { pointer-events: none; }
+  }
+}

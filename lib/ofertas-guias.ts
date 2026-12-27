@@ -151,7 +151,7 @@ const POR_SERVICIO: Record<string, OfertaGuia> = {
   "/servicios/monitoreo-condicion/calidad-de-energia": {
     etiqueta: "Código de Red",
     titulo: "¿CFE te está cobrando por bajo factor de potencia?",
-    texto: "Medimos la calidad de la energía en tu acometida y te decimos cómo estás frente al Código de Red y al 0.90 de CFE, y qué corregir.",
+    texto: "Medimos la calidad de la energía en tu acometida y te decimos cómo estás frente al Código de Red y al mínimo de tu recibo, y qué corregir.",
     whatsapp: "Hola, leí una guía de calidad de energía. Quiero un estudio de calidad de energía para mi planta.",
     interes: "Análisis de Calidad de Energía",
   },
