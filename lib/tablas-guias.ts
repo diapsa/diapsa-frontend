@@ -116,6 +116,41 @@ const TABLAS: Record<string, TablaGuia> = {
     ],
     pie: "Pide que estos puntos queden en la propuesta, no solo en la presentación.",
   },
+  "fallas-en-bandas-transportadoras-como-inspeccionarlas": {
+    despuesDe: "Qué detecta cada método y qué se le escapa",
+    saltar: 1,
+    titulo: "Métodos para inspeccionar una banda transportadora, comparados",
+    columnas: ["Método", "Qué encuentra", "Qué se le escapa"],
+    filas: [
+      ["Ronda a pie", "Ruido, olor, derrame, banda desalineada", "Lo que pasa entre rondas y el daño interno"],
+      ["Cámara térmica de mano", "Rodillos y rodamientos que ya se calientan", "Lo que todavía no calienta y lo que cambia después de la visita"],
+      ["Ultrasonido", "Rodamientos en etapa temprana", "Se confunde con otros ruidos y con los golpes del empalme"],
+      ["Sensores de vibración y temperatura", "Cambios en motor, reductor y poleas", "Los rodillos, que son miles"],
+      ["Cámara térmica fija", "Calor en un punto, todo el tiempo", "Lo que queda fuera de su vista"],
+      ["Cámara sobre riel", "Rodillo caliente o trabado, ruido de rodamiento, desalineación, daño y derrame a lo largo de la banda", "Mientras va por un tramo no ve los otros"],
+    ],
+    pie: "La ronda a pie va siempre, como base. Ningún método sustituye el paro de emergencia ni la protección contra incendio. Lo común es combinar dos o tres según el riesgo de cada tramo.",
+  },
+  "procedimiento-de-alineacion-y-balanceo-industrial-en-sitio": {
+    despuesDe: "Cuándo no se puede balancear en sitio",
+    saltar: 1,
+    titulo: "Qué se encuentra y qué conviene hacer",
+    columnas: ["Lo que se encuentra", "¿Se balancea en sitio?", "Qué conviene"],
+    filas: [
+      ["Rotor grande o difícil de sacar, con dónde poner los pesos", "Sí", "Balancearlo en su base"],
+      ["Equipo que solo vibra ya montado", "Sí", "Balancear el conjunto armado"],
+      ["No hay dónde poner o sujetar los pesos", "No", "Sacar la pieza y balancearla en taller"],
+      ["Pieza desmontada, nueva o recién reparada", "No", "Balancearla en taller y medir cuando quede montada"],
+      ["Flecha doblada", "Todavía no", "Enderezarla o cambiarla"],
+      ["Grietas en aspas o refuerzos", "Todavía no", "Repararlas primero"],
+      ["Rodamiento dañado o pieza floja en su flecha", "Todavía no", "Cambiarlo o corregir el ajuste primero"],
+      ["La fase cambia de una lectura a otra", "Todavía no", "Buscar holgura o resonancia"],
+      ["Resonancia en la base o la estructura", "No se quita con pesos", "Cambiar la rigidez o la velocidad de trabajo"],
+      ["Rotor que se flexiona a su velocidad de trabajo", "Con otro método", "Pedir un procedimiento para rotores flexibles; los trata la ISO 21940-12"],
+      ["El motor ya no admite otro arranque", "Más tarde", "Esperar el descanso que pide el fabricante o reprogramar"],
+    ],
+    pie: "Todavía no: primero se corrige esa falla, se vuelve a medir y con ese dato se decide si hace falta balancear.",
+  },
 };
 
 export const tablaDeGuia = (slug: string): TablaGuia | null => TABLAS[slug] ?? null;
