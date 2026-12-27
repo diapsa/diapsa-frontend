@@ -1,12 +1,12 @@
 {
   "slug": "factor-de-potencia-cfe-cargo-y-bonificacion-como-se-calcula",
   "titulo": "Factor de potencia y CFE: cómo se calcula el cargo o la bonificación en tu recibo",
-  "extracto": "Qué es el factor de potencia, por qué CFE cobra cuando está por debajo de 0.90 y bonifica cuando está arriba, la fórmula con un ejemplo y cómo se corrige con un banco de capacitores.",
+  "extracto": "Qué es el factor de potencia, por qué CFE cobra cuando está por debajo del mínimo y bonifica cuando está arriba, cuándo ese mínimo es 0.90 y cuándo 0.97, la fórmula con un ejemplo y cómo se corrige con un banco de capacitores.",
   "portada": "/images/blog/medidores-electricos.webp",
   "fecha": "2026-09-30T23:59:58.000000Z",
   "seo": {
     "titulo": "Factor de potencia CFE: fórmula del cargo y la bonificación",
-    "descripcion": "Factor de potencia CFE: cómo se cobra abajo de 0.90 y cómo se bonifica arriba, las dos fórmulas con sus topes y un ejemplo resuelto en pesos."
+    "descripcion": "Factor de potencia CFE: cuándo el mínimo es 0.90 y cuándo 0.97, las dos fórmulas con sus topes y un ejemplo resuelto en pesos."
   },
   "bloques": [
     ["p", "Si en el recibo de luz de tu planta aparece un renglón por factor de potencia, estás pagando por algo que casi siempre se puede corregir. Y si tu factor de potencia es bueno, CFE incluso te da una pequeña bonificación. Aquí te explicamos cómo se calcula y qué hacer."],
@@ -16,7 +16,7 @@
     ["p", "Para CFE, un factor de potencia bajo significa cables, transformadores y generadores más cargados sin vender más energía. Por eso lo cobra."],
 
     ["h2", "Cómo se calcula el cargo o la bonificación"],
-    ["p", "En las tarifas para usuarios con demanda medida, CFE toma como referencia un factor de potencia de 0.90, o 90 %:"],
+    ["p", "El mínimo depende de cómo estás conectado. En suministro básico, según el acuerdo de tarifas vigente hasta el 31 de diciembre de 2026, es 0.90, o 90 %, en media tensión con menos de 1 MW contratado. Con 1 MW o más, y en alta tensión, es el mismo del Código de Red: 0.97 desde el 9 de abril de 2026. En ese caso, cambia el 90 por 97 en estas fórmulas:"],
     ["lista", [
       "Si es menor a 90 %, se aplica un recargo: 3/5 × (90 ÷ FP − 1) × 100, en porcentaje.",
       "Si es de 90 % o más, se aplica una bonificación: 1/4 × (1 − 90 ÷ FP) × 100, en porcentaje.",
@@ -25,8 +25,8 @@
     ["p", "El porcentaje se aplica sobre el importe de la facturación. Revisa tu tarifa y tu recibo, porque las disposiciones pueden cambiar."],
 
     ["h2", "Un ejemplo"],
-    ["p", "Una planta con factor de potencia de 86 %: 3/5 × (90 ÷ 86 − 1) × 100 = 2.8 % de recargo. Si esa planta paga 500,000 pesos al mes, son unos 14,000 pesos cada mes, casi 170,000 al año, por algo que casi siempre se puede corregir."],
-    ["p", "Si la misma planta sube su factor a 95 %, la cuenta se invierte: 1/4 × (1 − 90 ÷ 95) × 100 = 1.3 % de bonificación."],
+    ["p", "Una planta en media tensión, con menos de 1 MW contratado y factor de potencia de 86 %: 3/5 × (90 ÷ 86 − 1) × 100 = 2.8 % de recargo. Si esa planta paga 500,000 pesos al mes, son unos 14,000 pesos cada mes, casi 170,000 al año, por algo que casi siempre se puede corregir."],
+    ["p", "Si la misma planta sube su factor a 95 %, la cuenta se invierte: 1/4 × (1 − 90 ÷ 95) × 100 = 1.3 % de bonificación. Con 1 MW o más, o en alta tensión, ese mismo 95 % queda abajo de 97 y es 1.3 % de recargo."],
 
     ["h2", "Cómo se corrige"],
     ["numerada", [
@@ -39,7 +39,7 @@
 
     ["h2", "Preguntas frecuentes"],
     ["h3", "¿Con 0.90 ya cumplo el Código de Red?"],
-    ["p", "No necesariamente. El 0.90 es la referencia de CFE para tu recibo. El Código de Red es aparte: en alta tensión y en media tensión con 1 MW o más contratados pide al menos 0.97, y hasta el 8 de abril de 2026 pedía 0.95. Lo explicamos en la guía del [Código de Red](/blog/codigo-de-red-que-pide-a-los-centros-de-carga)."],
+    ["p", "Depende. En media tensión con menos de 1 MW, el Código de Red no te pide factor de potencia y el 0.90 es el mínimo de tu recibo. En alta tensión, y en media con 1 MW o más, pide al menos 0.97, y ese es también el mínimo de tu recibo. Además lo mide cada cinco minutos, no por promedio. Lo explicamos en la guía del [Código de Red](/blog/codigo-de-red-que-pide-a-los-centros-de-carga)."],
     ["h3", "¿Por qué se dañan los bancos de capacitores?"],
     ["p", "Muchas veces por armónicos: los capacitores ofrecen un camino fácil a las corrientes de alta frecuencia y pueden entrar en resonancia. Lo contamos en la guía de [armónicos eléctricos](/blog/armonicos-electricos-y-thd-que-son-y-limites-ieee-519)."],
     ["h3", "¿Cuánto tarda en pagarse un banco de capacitores?"],

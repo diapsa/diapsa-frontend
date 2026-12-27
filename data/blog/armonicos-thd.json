@@ -35,7 +35,7 @@
     ]],
 
     ["h2", "Los límites de IEEE 519"],
-    ["p", "IEEE 519 es la referencia más usada. Para la tensión, en su versión de 2014, los límites de THD son:"],
+    ["p", "IEEE 519 es la referencia más usada. La versión vigente es la de 2022. Aplica en el punto de conexión con la red. Para la tensión, los límites de THD son:"],
     ["lista", [
       "Hasta 1 kV: 8 %.",
       "De 1 a 69 kV: 5 %.",
