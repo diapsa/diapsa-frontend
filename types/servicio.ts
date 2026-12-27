@@ -57,6 +57,8 @@ export interface RelatedProducts {
 export interface FaqItem {
   question: string;
   answer: string;
+  /** Para seguir leyendo, al final de la respuesta. */
+  enlace?: { texto: string; href: string };
 }
 
 export interface GaleriaFoto {
@@ -692,6 +694,10 @@ export interface Servicio {
   camaras?: ServiceCamaras;
   /** Cuerpo propio de Tierras Físicas (components/organisms/tierras). */
   tierras?: ServiceTierras;
+  /** Cuerpo propio de Sensores de Vibración (components/organisms/sensores). */
+  sensores?: ServiceSensores;
+  /** Las guías que cierran la página; sin ellas salen las de data/recursos-relacionados.json. */
+  guias?: { slug: string; titulo: string; resumen: string; portada?: string }[];
 }
 
 export interface BloqueVideo {
@@ -1068,6 +1074,118 @@ export interface ServiceTierras {
     enCero: string;
     sinContar: { boton: string; mensaje: string };
     pie: DudaAlPie[];
+    preguntas: string;
+  };
+}
+
+export type ClaveEquipoSensor = "motor" | "bomba" | "ventilador" | "torre" | "compresor" | "reductor";
+
+export interface EquipoSensor {
+  id: ClaveEquipoSensor;
+  nombre: string;
+  /** Como lo diría el dueño: "mi motor". */
+  mi: string;
+  /** Dónde va el sensor y dónde no. */
+  va: string;
+  no: string;
+  /** Qué se mide ahí en lugar de la falla. */
+  porque: string;
+  avisa: string[];
+  ojo?: string;
+  manda: string;
+  enlace?: { texto: string; href: string };
+}
+
+/** Un ventilador, una semana: seis alarmas, el límite bien puesto y todo lo que hace falta para lograrlo. */
+export interface ServiceSensores {
+  apertura: {
+    titulo: string;
+    resalte: string;
+    frase: string;
+    apoyo: string;
+    dato: string;
+    enlace: { texto: string; href: string };
+    equipo: string;
+    /** Lo que dicen las seis tarjetas: todas igual. */
+    alarma: string;
+    pregunta: string;
+    invita: string;
+    /** Abre de un jalón las seis; `boton`, las que falten. */
+    todas: string;
+    /** Qué era cada una: corto para la charola y completo al abrirla. */
+    causas: Record<"arranque" | "carga", { corto: string; era: string }>;
+    boton: string;
+    otraVez: string;
+    respuesta: string;
+    pieza: string;
+    cierre: string;
+    rotulo: string;
+  };
+  limite: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    modos: { parejo: string; configurado: string };
+    control: string;
+    extremos: [string, string];
+    /** Lo que invita a moverlo y lo que se lee después de intentarlo. */
+    pista: [string, string];
+    boton: string;
+    /** Se lee mientras ese límite no alcance a ver la falla. */
+    calla: string;
+    listo: { cuenta: string; dice: string };
+    aviso: { estado: string; que: string; hacer: string; firma: string };
+    ideas: DudaAlPie[];
+    norma: DudaAlPie;
+    rotulo: string;
+    puente: { antes: string; fin: string };
+  };
+  oferta: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    caja: string;
+    respuestas: {
+      pregunta: string;
+      titulo: string;
+      texto: string;
+      lista?: string[];
+      foto?: GaleriaFoto;
+      /** Segunda foto, de cerca. */
+      detalle?: GaleriaFoto;
+      enlace?: { pregunta: string; texto: string; href: string };
+    }[];
+    dato: { cifra: string; texto: string };
+    compra: DudaAlPie;
+    entrada: string;
+    puertas: { id: "no-tengo" | "ya-tengo"; titulo: string; fuerte: string; texto: string; boton: { texto: string; href?: string; mensaje?: string }; enlace?: DudaAlPie }[];
+  };
+  equipos: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    botones: { va: string; no: string };
+    lista: EquipoSensor[];
+    /** Lo que pasa con cualquier sensor mal puesto. */
+    mal: string;
+    rotulo: string;
+    pie: DudaAlPie[];
+  };
+  /** Las cifras y la serie están en `tendenciaIntervencion`. */
+  caso: {
+    titulo: string;
+    resalte: string;
+    cambio: [string, string];
+    leyenda: string;
+    resultados: { cifra: string; texto: string; mal?: boolean }[];
+    plegable: string;
+    criterio: string;
+    foto: GaleriaFoto;
+    historial: DudaAlPie;
+  };
+  cierre: {
+    titulo: string;
+    resalte: string;
     preguntas: string;
   };
 }

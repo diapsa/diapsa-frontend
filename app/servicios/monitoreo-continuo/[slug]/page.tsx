@@ -144,7 +144,7 @@ export default async function ServicePage({
     // Las páginas de sensores que ya tienen el paquete nuevo (beneficios,
     // videos y guías) usan la plantilla común de servicios; las demás siguen
     // con esta hasta que se rehagan (2026-09-30).
-    if (service.introBeneficios || service.camaras) {
+    if (service.introBeneficios || service.camaras || service.sensores) {
         return <PaginaServicio service={service} href={`/servicios/monitoreo-continuo/${slug}`} />;
     }
 

@@ -22,178 +22,392 @@
   ],
   "header": {
     "title": "Sensores de Vibración",
-    "subtitle": "Tus equipos críticos medidos cada 10 minutos, con un analista viendo la tendencia",
+    "subtitle": "Sensores de vibración inalámbricos con configuración, capacitación de tu gente y analistas que dan seguimiento",
     "backgroundImage": "/images/fondo-hero.webp"
   },
-  "seoDescription": "Sensores inalámbricos de vibración en motores, bombas y compresores: una lectura cada 10 minutos y cada alerta revisada por un analista Categoría III.",
+  "seoTitle": "Sensores de vibración inalámbricos y monitoreo en línea",
+  "seoDescription": "Sensores de vibración inalámbricos: los instalamos, los configuramos a tu máquina, capacitamos a tu gente y un analista revisa cada alerta.",
   "content": {
-    "title": "Tus equipos críticos, medidos cada 10 minutos",
-    "subtitle": "El sensor se queda en la máquina, manda una lectura cada 10 minutos y un especialista revisa cada cambio contra el espectro antes de avisarte. La falla que nace entre dos rutas se ve el mismo día, y los equipos a los que nadie debería subir se miden sin exponer a nadie.",
-    "image": "/images/servicios/sensores-vibracion/sensor-motor.webp",
-    "items": [
-      {
-        "id": "donde-aplica",
-        "title": "Dónde se aplica",
-        "content": "Equipos rotativos críticos donde una falla evoluciona más rápido que la ruta de medición periódica: bombas de proceso, ventiladores, compresores, reductores y motores cuya parada detiene la línea o pone en riesgo la operación.",
-        "escena": "vibracion-semaforo"
-      },
-      {
-        "id": "que-incluye",
-        "title": "Qué incluye el proyecto",
-        "content": "Selección de los activos que sí justifican sensorización, instalación de sensores triaxiales inalámbricos y estación base, línea base de condición, umbrales de alarma por equipo y análisis remoto de las alertas por nuestros especialistas."
-      },
-      {
-        "id": "beneficios",
-        "title": "Beneficios",
-        "content": "Tendencias continuas en lugar de fotografías mensuales, alertas tempranas ante cambios de condición, menos rutas manuales en zonas peligrosas y complemento natural del análisis de vibraciones periódico en el resto de la planta."
-      }
-    ]
-  },
-  "cta": {
-    "title": "¿Qué equipos de tu planta no pueden esperar a la siguiente ruta?",
-    "text": "Compártenos tus activos críticos y te proponemos cuántos sensores necesitas, dónde van y qué vas a ver en la plataforma.",
-    "whatsappMessage": "Hola, quiero información sobre sensores de vibración para monitoreo continuo.",
-    "datos": [
-      "Especialistas en vibraciones Categoría III",
-      "Instalación sin parar el equipo",
-      "Alertas revisadas por especialista"
-    ]
+    "title": null,
+    "subtitle": null,
+    "image": "/images/servicios/sensores-vibracion/instalacion-sensor.webp",
+    "items": []
   },
   "relatedProducts": {
     "title": "Productos Relacionados",
     "subtitle": "Equipos y soluciones complementarias",
     "items": []
   },
-  "certificacion": "Instalación y análisis por especialistas en vibraciones Categoría III · Sensores KCF Technologies · IDAP",
-  "diagramas": [
-    "flujo-servicio"
-  ],
-  "flujo": [
-    {
-      "titulo": "Selección de equipos",
-      "texto": "Se eligen los que justifican un sensor: los críticos, los que fallan rápido y los de acceso difícil o peligroso. El resto sigue en ruta."
-    },
-    {
-      "titulo": "Instalación",
-      "texto": "Un especialista Categoría III elige el punto de cada rodamiento y monta el sensor, con el equipo en operación."
-    },
-    {
-      "titulo": "Línea base",
-      "texto": "Las primeras semanas de lecturas definen cómo vibra cada equipo sano; con eso se fijan sus umbrales, no con un valor genérico."
-    },
-    {
-      "titulo": "Vigilancia",
-      "texto": "Lectura cada 10 minutos. Cada cambio de tendencia lo revisa un especialista contra el espectro antes de volverse alerta."
-    },
-    {
-      "titulo": "Aviso y acción",
-      "texto": "La alerta llega con el diagnóstico, la severidad y qué hacer, y se sigue hasta que el equipo regresa a su línea base."
-    }
-  ],
-  "entregable": {
-    "etiqueta": "Qué recibes",
-    "titulo": "La alerta llega así: qué es y qué hacer",
-    "descripcion": "No una gráfica para interpretar. Cada alerta llega revisada por un especialista, con la causa y las acciones. Esta es la de esa misma planta.",
-    "contenido": [
-      "Estado del equipo en semáforo",
-      "Qué es y de dónde viene",
-      "Qué hacer, en orden",
-      "Tendencia cada 10 minutos en IDAP"
-    ],
-    "alerta": {
-      "hora": "07:40",
-      "origen": "DIAPSA · Alerta de vibración",
-      "equipo": "Homogeneizador · tubería de succión",
-      "estado": {
-        "clave": "alarma",
-        "etiqueta": "Crítico"
+  "mostrarClientes": true,
+  "certificacion": "Analistas de vibraciones Categoría III · ISO 18436-2",
+  "cta": {
+    "title": "Pon tus sensores a trabajar",
+    "text": "¿Vas a empezar? Mándanos la lista de equipos que te preocupan, con tipo, potencia y ubicación. ¿Ya tienes sensores? Dinos cuáles son, cuántos puntos y en qué equipos están.",
+    "whatsappMessage": "Hola, quiero cotizar sensores de vibración con instalación, configuración y capacitación para mi planta.",
+    "datos": [
+      "Sensores, configuración y capacitación",
+      "Analistas de vibraciones Categoría III",
+      "Compra o renta por punto"
+    ]
+  },
+  "sensores": {
+    "apertura": {
+      "titulo": "Sensores",
+      "resalte": "de vibración",
+      "frase": "Deja de gastar en sensores que solo alarman.",
+      "apoyo": "Ponemos los sensores, los configuramos a tu máquina, capacitamos a tu gente y damos seguimiento.",
+      "dato": "Analistas de vibraciones Categoría III. Hoy monitoreamos 3,000 sensores.",
+      "enlace": {
+        "texto": "¿Ya tienes y nadie los usa?",
+        "href": "#ya-tengo"
       },
-      "tendencia": [
-        30,
-        32,
-        29,
-        33,
-        31,
-        34,
-        33,
-        36,
-        35,
-        38,
-        44,
-        52,
-        61
+      "equipo": "Ventilador 2",
+      "alarma": "Vibración alta",
+      "pregunta": "Seis alarmas esta semana. ¿Cuál es la falla?",
+      "invita": "O ábrelas una por una.",
+      "todas": "Abrir las seis",
+      "causas": {
+        "arranque": {
+          "corto": "Arranque",
+          "era": "Era un arranque."
+        },
+        "carga": {
+          "corto": "Carga",
+          "era": "Era un cambio de carga."
+        }
+      },
+      "boton": "Abrir las que faltan",
+      "otraVez": "Volver a empezar",
+      "respuesta": "Ninguna. La falla está aquí.",
+      "pieza": "Material pegado en el rodete, la rueda del ventilador.",
+      "cierre": "El sensor sí la midió. El límite no la dejó avisar.",
+      "rotulo": "Ejemplo con datos ilustrativos."
+    },
+    "limite": {
+      "titulo": "El límite de fábrica",
+      "resalte": "no conoce tu máquina",
+      "texto": "Es el mismo para todas. Esta es la semana del Ventilador 2: mueve el límite y trata de quedarte solo con la falla.",
+      "modos": {
+        "parejo": "Límite de fábrica",
+        "configurado": "Configurado a esta máquina"
+      },
+      "control": "Sube o baja el límite",
+      "extremos": [
+        "Más bajo",
+        "Más alto"
       ],
-      "que": "La tubería vibra hasta 20 veces más que la bomba. Es una resonancia de la línea, no una falla de la bomba.",
-      "acciones": [
-        "Revisar el amortiguador de pulsaciones.",
-        "Verificar las condiciones de succión de la bomba.",
-        "Confirmar la resonancia con una prueba de impacto."
+      "pista": [
+        "Súbelo o bájalo.",
+        "Ninguna posición te deja solo la falla."
       ],
-      "firma": "Revisada por un especialista en vibraciones Categoría III",
-      "nota": "Basada en el reporte real de la línea, con la planta omitida. La tendencia es ilustrativa."
+      "boton": "Configurarlo a este ventilador",
+      "listo": {
+        "cuenta": "1 aviso",
+        "dice": "Y es la falla."
+      },
+      "aviso": {
+        "estado": "Precaución",
+        "que": "desbalance. La vibración subió al ritmo del giro, con la misma carga.",
+        "hacer": "parar y bloquear el equipo, limpiar el rodete y volver a medir. Si no baja, se balancea.",
+        "firma": "Revisado por un analista"
+      },
+      "ideas": [
+        {
+          "pregunta": "Se aprende cómo vibra sana.",
+          "texto": "Es su línea base."
+        },
+        {
+          "pregunta": "Un límite para cada carga.",
+          "texto": "Este ventilador vibra más con más carga, y ese es su normal."
+        },
+        {
+          "pregunta": "El arranque se mide aparte.",
+          "texto": "Dura un momento."
+        }
+      ],
+      "norma": {
+        "pregunta": "La norma ISO 20816 da la referencia.",
+        "texto": "Tu máquina da el límite.",
+        "enlace": {
+          "texto": "Por qué hay tantas falsas alarmas",
+          "href": "/blog/falsas-alarmas-en-monitoreo-con-sensores-iot-como-evitarlas"
+        }
+      },
+      "rotulo": "Ejemplo con datos ilustrativos. Los límites se siguen afinando con los primeros datos.",
+      "puente": {
+        "antes": "Mismo ventilador. Mismo sensor. Misma semana.",
+        "fin": "Cambió lo que se hizo con él."
+      },
+      "calla": "La vibración se duplicó y ni así lo alcanzó."
+    },
+    "oferta": {
+      "titulo": "No te dejamos",
+      "resalte": "solo la caja",
+      "texto": "Sensores, configuración, capacitación y seguimiento, con el mismo equipo.",
+      "caja": "El sensor cabe en una caja. Estas cuatro respuestas, no.",
+      "respuestas": [
+        {
+          "pregunta": "¿Dónde lo pongo?",
+          "titulo": "Sensores",
+          "texto": "Sensores inalámbricos, puestos donde van: firmes, sobre el rodamiento. Quien los instala es quien después lee los datos.",
+          "foto": {
+            "src": "/images/servicios/sensores-vibracion/preparando-sensor.webp",
+            "alt": "Persona con chaleco de DIAPSA, cofia, cubrebocas y guantes prepara un sensor junto a una máquina."
+          },
+          "detalle": {
+            "src": "/images/servicios/sensores-vibracion/sensor-puesto.webp",
+            "alt": "Sensor sobre su base de acero, pegada a un tubo de metal."
+          }
+        },
+        {
+          "pregunta": "¿Cuándo debe avisar?",
+          "titulo": "Configuración",
+          "texto": "Cada máquina con su nombre, su línea base y su límite. Se afinan con los primeros datos."
+        },
+        {
+          "pregunta": "¿Quién le entiende?",
+          "titulo": "Capacitación",
+          "texto": "Tu gente aprende a:",
+          "lista": [
+            "Leer la alerta",
+            "Ver la tendencia",
+            "Cuidar el sensor",
+            "Decidir qué hacer"
+          ],
+          "foto": {
+            "src": "/images/servicios/sensores-vibracion/capacitacion-motor.webp",
+            "alt": "Personas con lentes de seguridad junto a un motor; una sostiene un medidor y alguien con chaleco naranja señala el equipo."
+          },
+          "enlace": {
+            "pregunta": "¿Quieres formar analistas?",
+            "texto": "Ver cursos de vibraciones",
+            "href": "/cursos#catalogo"
+          }
+        },
+        {
+          "pregunta": "Avisó. ¿Y ahora?",
+          "titulo": "Seguimiento",
+          "texto": "En el monitoreo en línea, la inteligencia artificial es el primer filtro. Un analista Categoría III te dice qué es y qué hacer, y sigue el caso hasta que se corrige. Cada mes, un reporte.",
+          "foto": {
+            "src": "/images/gallery/campo/vibracion-aplicando-recomendaciones.webp",
+            "alt": "Persona con chaleco de DIAPSA de pie junto a tres trabajadores en la base de un motor."
+          }
+        }
+      ],
+      "dato": {
+        "cifra": "3,000",
+        "texto": "sensores instalados que monitoreamos hoy"
+      },
+      "compra": {
+        "pregunta": "¿Comprar o rentar?",
+        "texto": "Compra el equipo o réntalo por punto al mes."
+      },
+      "entrada": "¿Por dónde entras?",
+      "puertas": [
+        {
+          "id": "no-tengo",
+          "titulo": "Todavía no tengo sensores",
+          "fuerte": "No gastes en ponerlos en todos.",
+          "texto": "Empezamos por los equipos que sí lo justifican.",
+          "boton": {
+            "texto": "Elegir mi equipo",
+            "href": "#tu-equipo"
+          }
+        },
+        {
+          "id": "ya-tengo",
+          "titulo": "Ya tengo y nadie los usa",
+          "fuerte": "No compres otros todavía.",
+          "texto": "Ponemos a trabajar los tuyos, de la marca que sean: revisamos dónde están, corregimos sus límites y capacitamos a tu gente.",
+          "boton": {
+            "texto": "Poner a trabajar los míos",
+            "mensaje": "Hola, ya tengo sensores de vibración y nadie los usa. Quiero ponerlos a trabajar. Les digo cuáles son, cuántos puntos y en qué equipos están."
+          },
+          "enlace": {
+            "pregunta": "¿Solo te falta quién revise las alarmas?",
+            "texto": "",
+            "enlace": {
+              "texto": "Ver Diagnóstico Remoto",
+              "href": "/servicios/monitoreo-continuo/diagnostico-remoto"
+            }
+          }
+        }
+      ]
+    },
+    "equipos": {
+      "titulo": "Elige tu equipo y mira",
+      "resalte": "dónde va",
+      "texto": "¿Ya tienes sensores? Compara dónde están los tuyos.",
+      "botones": {
+        "va": "Dónde va",
+        "no": "Dónde no"
+      },
+      "lista": [
+        {
+          "id": "motor",
+          "nombre": "Motor",
+          "mi": "mi motor",
+          "va": "en sus dos rodamientos, sobre metal firme.",
+          "no": "en la tapa del ventilador ni en las aletas.",
+          "porque": "La tapa es lámina y vibra sola. Mides la tapa, no el rodamiento.",
+          "avisa": [
+            "Rodamiento gastado",
+            "Desbalance",
+            "Desalineación",
+            "Base floja"
+          ],
+          "manda": "foto del motor completo y de su placa",
+          "enlace": {
+            "texto": "Cómo se ve un rodamiento gastado",
+            "href": "/blog/frecuencias-de-falla-de-rodamientos-bpfo-bpfi-bsf-ftf"
+          }
+        },
+        {
+          "id": "bomba",
+          "nombre": "Bomba",
+          "mi": "mi bomba",
+          "va": "en los dos rodamientos de la bomba y en los dos del motor.",
+          "no": "en la guarda del acople, la unión entre motor y bomba.",
+          "porque": "Es una cubierta ligera. Mides cómo se sacude la guarda, no la bomba.",
+          "avisa": [
+            "Desalineación",
+            "Rodamiento gastado",
+            "Cavitación: burbujas que golpean por dentro"
+          ],
+          "manda": "foto de la bomba con su motor, sus placas y qué líquido mueve",
+          "enlace": {
+            "texto": "Cómo detectar la cavitación",
+            "href": "/blog/cavitacion-en-bombas-centrifugas-como-detectarla-y-evitarla"
+          }
+        },
+        {
+          "id": "ventilador",
+          "nombre": "Ventilador",
+          "mi": "mi ventilador",
+          "va": "en las dos chumaceras, los apoyos de la flecha, y en el motor.",
+          "no": "en la carcasa.",
+          "porque": "Es lámina delgada y se mueve con el aire. Mides la lámina, no la rueda.",
+          "avisa": [
+            "Desbalance por material pegado",
+            "Rodamiento gastado",
+            "Partes flojas"
+          ],
+          "manda": "foto del ventilador, de sus chumaceras y de su motor",
+          "enlace": {
+            "texto": "Cómo se ve una parte floja",
+            "href": "/blog/holgura-mecanica-tipos-y-como-se-ve-en-el-espectro-de-vibracion"
+          }
+        },
+        {
+          "id": "torre",
+          "nombre": "Torre de enfriamiento",
+          "mi": "mi torre",
+          "va": "en los dos rodamientos del motor y en el reductor. Se sube para instalar; después las lecturas bajan solas.",
+          "no": "en la lámina de la torre.",
+          "porque": "Se sacude con el aire y el agua. Mides la torre, no el reductor.",
+          "avisa": [
+            "Desbalance",
+            "Engranes gastados",
+            "Rodamiento gastado"
+          ],
+          "ojo": "el ventilador gira lento. Primero se revisa qué sensor alcanza a verlo.",
+          "manda": "foto de la torre y las placas que tengas, sin subirte"
+        },
+        {
+          "id": "compresor",
+          "nombre": "Compresor",
+          "mi": "mi compresor",
+          "va": "en los rodamientos del compresor y de su motor.",
+          "no": "en la cabina.",
+          "porque": "Es lámina: mide su propia vibración, no la del compresor.",
+          "avisa": [
+            "Rodamiento gastado",
+            "Desalineación",
+            "Partes flojas"
+          ],
+          "manda": "foto por fuera, de la placa y si es de tornillo o de pistones"
+        },
+        {
+          "id": "reductor",
+          "nombre": "Reductor",
+          "mi": "mi reductor",
+          "va": "sobre la caja, cerca de cada eje.",
+          "no": "en la tapa de inspección.",
+          "porque": "Es una cubierta, lejos de los rodamientos. Mides la tapa, no los engranes.",
+          "avisa": [
+            "Engranes gastados",
+            "Rodamiento gastado",
+            "Desalineación"
+          ],
+          "ojo": "si gira muy lento, primero se revisa qué sensor alcanza a verlo.",
+          "manda": "foto y placa, con su velocidad de salida"
+        }
+      ],
+      "rotulo": "Dibujos ilustrativos, sin escala. Cuántos sensores lleva tu equipo se define con tus datos.",
+      "pie": [
+        {
+          "pregunta": "¿Un sensor en cada equipo? No.",
+          "texto": "El monitoreo en línea es para los que paran tu producción, los que fallan rápido y los de acceso difícil. El resto sigue en ruta, que cuesta menos por equipo.",
+          "enlace": {
+            "texto": "Ver Análisis de Vibraciones",
+            "href": "/servicios/monitoreo-condicion/vibraciones-mecanicas"
+          }
+        },
+        {
+          "pregunta": "¿No está el tuyo?",
+          "texto": "También van en bombas de desplazamiento positivo, homogeneizadores, sopladores, transportadores, mezcladoras, molinos y tuberías de proceso."
+        }
+      ],
+      "mal": "Mal puesto, alarma por lo que no es y calla lo que sí."
+    },
+    "caso": {
+      "titulo": "Se reparó el piso.",
+      "resalte": "El sensor dijo cuánto sirvió",
+      "cambio": [
+        "Bajó",
+        "45 %"
+      ],
+      "leyenda": "Vibración promedio del punto reparado, mm/s. El 19 se reparó el piso; sin lecturas por corte de energía.",
+      "resultados": [
+        {
+          "cifra": "45 %",
+          "texto": "bajó la vibración en el punto reparado."
+        },
+        {
+          "cifra": "7 de 12",
+          "texto": "puntos de la línea mejoraron."
+        },
+        {
+          "cifra": "1 punto",
+          "texto": "subió 65 %, y el sensor también lo dijo. Lo que sigue es revisar su montaje.",
+          "mal": true
+        }
+      ],
+      "plegable": "Ver los 12 puntos, antes y después",
+      "criterio": "Los cambios de 4 % o menos se cuentan como sin cambio.",
+      "foto": {
+        "src": "/images/servicios/sensores-vibracion/instalacion-tuberia.webp",
+        "alt": "Persona con chaleco de DIAPSA y guantes sostiene una pieza junto a una tubería."
+      },
+      "historial": {
+        "pregunta": "Todo queda en el historial de tu equipo,",
+        "texto": "junto con tus rutas.",
+        "enlace": {
+          "texto": "Conoce IDAP",
+          "href": "/servicios/idap"
+        }
+      }
+    },
+    "cierre": {
+      "titulo": "Antes de",
+      "resalte": "cotizar",
+      "preguntas": "Preguntas frecuentes sobre sensores de vibración."
     }
   },
-  "mostrarClientes": true,
-  "faq": [
-    {
-      "question": "¿El sistema detecta las fallas automáticamente?",
-      "answer": "Sí. El sistema aprende cómo vibra cada equipo sano y avisa solo cuando una lectura se sale de ese comportamiento o de los límites de la norma ISO 10816 y 20816, sin que nadie tenga que revisar los datos todo el día. Además, antes de avisarte, un especialista de DIAPSA confirma la causa en el espectro: así la alerta dice qué falla es y qué hacer, y se filtran las falsas alarmas. Está pensado para plantas en México, con instalación, soporte y seguimiento en español."
-    },
-    {
-      "question": "¿Sustituye a la ruta de vibraciones?",
-      "answer": "No, la complementa. Los sensores van en los equipos que lo justifican: los críticos, los que fallan rápido y los de acceso difícil. El resto de la planta sigue en ruta periódica, que es más económica por equipo. Lo habitual es combinar las dos."
-    },
-    {
-      "question": "¿Quién instala los sensores?",
-      "answer": "Especialistas en vibraciones Categoría III de DIAPSA, no técnicos de instalación ni analistas de datos. El punto donde va cada sensor decide qué tan bien se ve una falla: tiene que estar sobre la carga del rodamiento y en la dirección correcta. Quien lo monta es el mismo especialista que después lee el espectro."
-    },
-    {
-      "question": "¿Cada cuánto mide el sensor?",
-      "answer": "Toma lecturas de forma programada, típicamente cada 10 minutos, y las envía a la plataforma por radio a través de la estación base. Eso da una tendencia continua en lugar de una lectura al mes."
-    },
-    {
-      "question": "¿Hay que cablear o parar la máquina para instalarlos?",
-      "answer": "No. Los sensores son inalámbricos y de batería, se fijan con epóxico o tornillo sobre el alojamiento del rodamiento y se instalan con el equipo operando. Solo la estación base necesita alimentación."
-    },
-    {
-      "question": "¿Quién recibe las alertas?",
-      "answer": "Las revisa primero un especialista en vibraciones Categoría III de DIAPSA contra el espectro y el historial del equipo, no un analista de datos. A tu equipo le llega la alerta ya interpretada: qué es, qué tan grave y qué hacer. Así se evita la fatiga de alarmas que hace que un sistema de sensores termine ignorado."
-    },
-    {
-      "question": "¿Qué equipos conviene sensorizar?",
-      "answer": "Los que paran la línea si fallan, los que no tienen respaldo, los que tienen historial de fallas rápidas y los que están en lugares peligrosos o de difícil acceso. Se define con un análisis de criticidad al inicio del proyecto."
-    },
-    {
-      "question": "¿Qué necesito para cotizar?",
-      "answer": "El listado de equipos que te preocupan, con su tipo, potencia y ubicación. Con eso proponemos cuántos sensores, dónde van y cuántas estaciones base hacen falta."
-    }
-  ],
-  "galeria": [
-    {
-      "src": "/images/servicios/sensores-vibracion/instalacion-sensor.webp",
-      "alt": "Instalación de un sensor inalámbrico en un equipo de proceso."
-    },
-    {
-      "src": "/images/servicios/sensores-vibracion/instalacion-tuberia.webp",
-      "alt": "Técnica de DIAPSA montando sensores en la línea de proceso."
-    },
-    {
-      "src": "/images/servicios/sensores-vibracion/sensor-montado.webp",
-      "alt": "Sensor inalámbrico montado sobre una estructura."
-    },
-    {
-      "src": "/images/servicios/sensores-vibracion/preparacion-sensor.webp",
-      "alt": "Preparación de un sensor antes de su montaje."
-    },
-    {
-      "src": "/images/servicios/sensores-vibracion/sensor-en-mano.webp",
-      "alt": "Sensor de vibración inalámbrico antes de la instalación."
-    }
-  ],
   "tendenciaIntervencion": {
-    "etiqueta": "Caso real",
+    "etiqueta": "Caso real: un sensor que sí se usa",
     "titulo": "Se reparó el piso, y al día siguiente el sensor dijo cuánto sirvió",
-    "texto": "Una planta de lácteos reparó el piso donde apoya la succión de su homogeneizador. En lugar de suponer que funcionó, lo supo con datos.",
+    "texto": "Una planta de lácteos reparó el piso donde apoya la succión de su homogeneizador, la máquina que mezcla a alta presión. Al día siguiente el sensor ya decía cuánto sirvió.",
     "punto": "El punto reparado, día por día",
     "medida": "Vibración promedio, mm/s",
     "eje": "Septiembre de 2026",
@@ -349,253 +563,77 @@
         "cambio": 4
       }
     ],
-    "lectura": "En el mismo lapso el motor cambió 2 % y la temperatura de la línea menos de un grado: misma excitación, mismo fluido. La baja generalizada se debe a la reparación. El punto 4 radial subió 65 %: el siguiente paso es revisar su montaje.",
-    "nota": "Datos reales de sensores KCF, septiembre de 2026, con la planta omitida. Misma bomba y misma temperatura antes y después.",
-    "resultados": [
-      {
-        "cifra": "−45 %",
-        "texto": "bajó la vibración en el punto reparado.",
-        "tono": "bien"
-      },
-      {
-        "cifra": "7 de 12",
-        "texto": "puntos de la línea mejoraron, sin volver a medir a mano."
-      },
-      {
-        "cifra": "1 punto",
-        "texto": "empeoró. La siguiente reparación ya sabe a dónde ir.",
-        "tono": "mal"
-      }
-    ]
+    "lectura": "En el mismo lapso el motor cambió 2 % y la temperatura de la línea, menos de un grado.",
+    "nota": "Datos reales de sensores inalámbricos, septiembre de 2026, con la planta omitida. Misma bomba y misma temperatura antes y después."
   },
-  "cobertura": {
-    "etiqueta": "Dónde aplica",
-    "titulo": "¿Sirve para tus equipos?",
-    "equiposTitulo": "Equipos",
-    "equipos": [
-      "Motores eléctricos",
-      "Bombas centrífugas",
-      "Bombas de desplazamiento positivo",
-      "Homogeneizadores",
-      "Compresores",
-      "Ventiladores",
-      "Sopladores",
-      "Reductores y cajas de engranes",
-      "Torres de enfriamiento",
-      "Transportadores",
-      "Mezcladoras",
-      "Molinos",
-      "Tuberías de proceso"
-    ],
-    "fallasTitulo": "Modos de falla",
-    "fallas": [
-      "Desgaste de rodamientos",
-      "Falla de lubricación",
-      "Desbalance",
-      "Desalineación",
-      "Holgura mecánica",
-      "Holgura estructural",
-      "Resonancia",
-      "Pulsación",
-      "Cavitación",
-      "Desgaste de engranes",
-      "Desgaste de bandas",
-      "Excentricidad",
-      "Soltura de base"
-    ],
-    "fotos": [
-      {
-        "nombre": "Motores eléctricos",
-        "ilustracion": "motor"
-      },
-      {
-        "nombre": "Bombas centrífugas",
-        "ilustracion": "bomba"
-      },
-      {
-        "nombre": "Compresores",
-        "ilustracion": "compresor"
-      },
-      {
-        "nombre": "Ventiladores",
-        "ilustracion": "ventilador"
-      },
-      {
-        "nombre": "Torres de enfriamiento",
-        "ilustracion": "torre-enfriamiento"
-      }
-    ]
-  },
-  "flujoEncabezado": {
-    "titulo": "Del sensor a la decisión, en cinco pasos",
-    "texto": "No vendemos sensores: vendemos saber a tiempo qué le pasa a tu equipo y qué hacer. Así se llega de la lectura al aviso."
-  },
-  "seoTitle": "Sensores de vibración inalámbricos en línea",
-  "introBeneficios": {
-    "beneficios": [
-      {
-        "icono": "paro",
-        "titulo": "La falla entre rutas, el mismo día",
-        "texto": "Una lectura cada 10 minutos, día y noche."
-      },
-      {
-        "icono": "engrane",
-        "titulo": "Instalado por especialistas",
-        "texto": "Categoría III, en el punto de cada rodamiento."
-      },
-      {
-        "icono": "documento",
-        "titulo": "Cada alerta, revisada",
-        "texto": "Confirmada contra el espectro, con qué hacer."
-      },
-      {
-        "icono": "fuego",
-        "titulo": "Sin exponer a nadie",
-        "texto": "Torres, alturas y zonas calientes."
-      }
-    ],
-    "modalidades": [
-      {
-        "titulo": "Equipos críticos",
-        "texto": "Los que detienen la línea si fallan."
-      },
-      {
-        "titulo": "Acceso difícil o peligroso",
-        "texto": "Donde una ruta cuesta o arriesga."
-      },
-      {
-        "titulo": "¿Ya tienes sensores?",
-        "texto": "Expertos 24/7 atienden sus alarmas, de la marca que sea.",
-        "enlace": "/servicios/monitoreo-continuo/diagnostico-remoto"
-      }
-    ],
-    "fotos": [
-      {
-        "src": "/images/servicios/sensores-vibracion/instalacion-sensor.webp",
-        "alt": "Especialista de DIAPSA instalando un sensor de vibración inalámbrico"
-      },
-      {
-        "src": "/images/servicios/sensores-vibracion/sensor-motor.webp",
-        "alt": "Sensor de vibración montado en un motor"
-      },
-      {
-        "src": "/images/servicios/sensores-vibracion/sensor-rodamiento.webp",
-        "alt": "Sensor montado sobre la caja de un rodamiento"
-      },
-      {
-        "src": "/images/servicios/sensores-vibracion/estacion-base.webp",
-        "alt": "Estación base que recibe los datos de los sensores"
-      },
-      {
-        "src": "/images/gallery/campo/vibracion-ventilador-torre.webp",
-        "alt": "Ventilador de torre de enfriamiento, un equipo típico para sensor"
-      }
-    ],
-    "idap": {
-      "titulo": "Tus datos viven en IDAP",
-      "texto": "Cada sensor manda su tendencia a IDAP, junto con las rutas y las demás técnicas del mismo equipo. La alerta llega con el diagnóstico y queda el seguimiento hasta cerrarla.",
-      "puntos": [
-        "Tendencia cada 10 minutos",
-        "Alertas con diagnóstico y acción",
-        "Historial junto a las rutas"
-      ],
-      "video": "/videos/idap/idap-aviso-v2",
-      "descripcionVideo": "Un aviso en IDAP, con datos ilustrativos: tendencia al alza, estado del equipo y acción recomendada",
-      "enlace": "/servicios/idap"
-    }
-  },
-  "videos": [
+  "faq": [
     {
-      "lugar": "flujo",
-      "etiqueta": "Cómo trabajamos",
-      "titulo": "Del sensor al aviso",
-      "fondo": "blanco",
-      "bloques": [
-        {
-          "titulo": "Cinco pasos, del montaje a la alerta",
-          "texto": "Se eligen los equipos, un especialista instala cada sensor, las primeras semanas dicen cómo vibra el equipo sano y, cuando algo cambia, el especialista confirma la causa antes de avisarte.",
-          "video": "/videos/sensores-vibracion/sv-proceso",
-          "descripcion": "Los cinco pasos del monitoreo con sensores de vibración: selección, instalación por un especialista Categoría III, línea base, revisión del espectro y la alerta con qué hacer",
-          "pasos": [
-            "Selección de equipos",
-            "Instalación",
-            "Línea base",
-            "Vigilancia",
-            "Aviso y acción"
-          ]
-        }
-      ]
+      "question": "¿Qué incluye el servicio?",
+      "answer": "Los sensores inalámbricos y su montaje, la configuración de cada punto, la capacitación de tu gente y analistas que dan seguimiento. Empieza con un diagnóstico y la línea base. Sigue el arranque: montaje, alarmas, nombre de cada punto y capacitación. Después, monitoreo y análisis, reporte mensual y seguimiento de cada recomendación hasta corregir."
     },
     {
-      "lugar": "cobertura",
-      "etiqueta": "Dónde aplica",
-      "titulo": "¿Sirve para tus equipos?",
-      "texto": "Qué fallas ve el sensor, y dónde vale más que una ruta.",
-      "fondo": "gris",
-      "bloques": [
-        {
-          "titulo": "Cada falla deja su firma",
-          "texto": "Desbalance, desalineación, rodamientos y holgura se ven distinto en el espectro. Por eso la alerta no dice solo que algo subió: dice qué es.",
-          "video": "/videos/sensores-vibracion/sv-fallas",
-          "descripcion": "Espectros típicos de desbalance, desalineación, falla de rodamiento y holgura mecánica"
-        },
-        {
-          "titulo": "Donde la ruta no llega, o llega con riesgo",
-          "texto": "Ventiladores de torres de enfriamiento, motores en altura y equipos en zonas calientes. Se sube una vez para instalar y después los datos bajan solos.",
-          "video": "/videos/sensores-vibracion/sv-acceso",
-          "descripcion": "Equipos en torres de enfriamiento, en altura y en estructuras que se miden con sensor sin exponer al personal"
-        }
-      ],
-      "listas": [
-        {
-          "titulo": "Equipos",
-          "items": [
-            "Motores eléctricos",
-            "Bombas centrífugas",
-            "Bombas de desplazamiento positivo",
-            "Homogeneizadores",
-            "Compresores",
-            "Ventiladores",
-            "Sopladores",
-            "Reductores y cajas de engranes",
-            "Torres de enfriamiento",
-            "Transportadores",
-            "Mezcladoras",
-            "Molinos",
-            "Tuberías de proceso"
-          ]
-        },
-        {
-          "titulo": "Modos de falla",
-          "items": [
-            "Desgaste de rodamientos",
-            "Falla de lubricación",
-            "Desbalance",
-            "Desalineación",
-            "Holgura mecánica",
-            "Holgura estructural",
-            "Resonancia",
-            "Pulsación",
-            "Cavitación",
-            "Desgaste de engranes",
-            "Desgaste de bandas",
-            "Excentricidad",
-            "Soltura de base"
-          ]
-        }
-      ]
+      "question": "¿Capacitan a mi personal?",
+      "answer": "Sí. Tu gente aprende a leer la alerta, ver la tendencia, cuidar el sensor y decidir qué hacer. Si quieres formar analistas, tenemos cursos de vibraciones, que se contratan aparte."
+    },
+    {
+      "question": "Ya tengo sensores de otra marca. ¿Me sirven?",
+      "answer": "En general sí. Revisamos dónde están y qué miden, corregimos los mal puestos y ajustamos sus límites con tu historial. Solo conviene cambiar uno si no mide lo que tu equipo necesita. Si lo que falta es quién revise las alarmas, eso hace Diagnóstico Remoto."
+    },
+    {
+      "question": "¿Los compro o los rento?",
+      "answer": "Como te convenga: compras el equipo o lo contratas en renta mensual por punto."
+    },
+    {
+      "question": "¿Qué fallas detectan?",
+      "answer": "Desbalance, desalineación, rodamientos y engranes gastados, partes flojas, base floja, falta de lubricación, bandas gastadas, excentricidad, resonancia, cavitación y pulsación. El analista las confirma en el espectro, la huella de la vibración, donde cada falla se ve distinta."
+    },
+    {
+      "question": "¿Por qué hay tantas falsas alarmas?",
+      "answer": "Por lo general, por un límite igual para todas las máquinas, un sensor mal puesto o un arranque que se cuenta como falla. La norma ISO 20816, que actualiza a la ISO 10816, da la referencia; ajustar cada límite a su máquina reduce las falsas alarmas, y un analista revisa lo que queda antes de avisarte."
+    },
+    {
+      "question": "¿El sistema detecta las fallas solo?",
+      "answer": "Detecta los cambios. La inteligencia artificial es el primer filtro: vigila todos los puntos y marca lo que se salió de lo normal. Un analista confirma qué es y qué conviene hacer.",
+      "enlace": {
+        "texto": "Qué hace y qué no hace la IA",
+        "href": "/blog/inteligencia-artificial-en-monitoreo-de-vibraciones-que-hace-y-que-no"
+      }
+    },
+    {
+      "question": "¿Cada cuánto miden? ¿Hay que cablear o parar la máquina?",
+      "answer": "Lo típico es una lectura cada 10 minutos. Son inalámbricos y de batería; solo la estación que recibe los datos necesita corriente. Por lo general se montan con el equipo trabajando."
+    },
+    {
+      "question": "¿Sustituyen a la ruta de vibraciones?",
+      "answer": "No, la complementan. Los sensores van en los equipos que lo justifican: los críticos, los que fallan rápido y los de acceso difícil. El resto sigue en ruta, que cuesta menos por equipo.",
+      "enlace": {
+        "texto": "Monitoreo en línea o rutas",
+        "href": "/blog/monitoreo-en-linea-o-rutas-cuando-conviene-cada-uno"
+      }
+    },
+    {
+      "question": "¿Qué necesito para cotizar?",
+      "answer": "La lista de equipos que te preocupan, con tipo, potencia y ubicación. Si ya tienes sensores, dinos cuáles son y en qué equipos están."
     }
   ],
-  "servicioRelacionado": {
-    "href": "/servicios/monitoreo-condicion/vibraciones-mecanicas",
-    "etiqueta": "Se complementa con",
-    "titulo": "Análisis de Vibraciones por rutas",
-    "texto": "Los sensores van en los equipos que lo justifican; el resto de la planta sigue en ruta periódica, que cuesta menos por equipo. Los dos datos terminan en IDAP, en la misma ficha de cada máquina.",
-    "enlace": "Ver análisis de vibraciones"
-  },
-  "escena3d": "sensores",
-  "escenaFoto": {
-    "src": "/images/servicios/sensores-vibracion/instalacion-sensor.webp",
-    "alt": "Técnica de DIAPSA instalando un sensor de vibración inalámbrico en un equipo de proceso"
-  }
+  "guias": [
+    {
+      "slug": "compre-sensores-de-vibracion-quien-analiza-los-datos",
+      "titulo": "Compré sensores, ¿quién analiza los datos?",
+      "resumen": "Lo que queda pendiente después de instalar.",
+      "portada": "/images/gallery/campo/vibracion-analista-motor.webp"
+    },
+    {
+      "slug": "falsas-alarmas-en-monitoreo-con-sensores-iot-como-evitarlas",
+      "titulo": "Por qué hay tantas falsas alarmas",
+      "resumen": "Por qué pasan y cómo ajustar los límites.",
+      "portada": "/images/gallery/campo/vibracion-analizador-mano.webp"
+    },
+    {
+      "slug": "sensores-inalambricos-de-vibracion-como-elegirlos-e-instalarlos",
+      "titulo": "Sensores inalámbricos: cómo elegirlos e instalarlos",
+      "resumen": "Qué revisar para que sirvan en tu planta.",
+      "portada": "/images/servicios/sensores-vibracion/instalacion-sensor.webp"
+    }
+  ]
 }

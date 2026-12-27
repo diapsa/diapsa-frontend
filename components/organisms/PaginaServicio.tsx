@@ -43,6 +43,7 @@ import CuerpoDron from "@/components/organisms/dron/CuerpoDron";
 import CuerpoBalanceo from "@/components/organisms/balanceo/CuerpoBalanceo";
 import CuerpoTermicas from "@/components/organisms/termicas/CuerpoTermicas";
 import CuerpoTierras from "@/components/organisms/tierras/CuerpoTierras";
+import CuerpoSensores from "@/components/organisms/sensores/CuerpoSensores";
 
 /**
  * PaginaServicio
@@ -70,7 +71,7 @@ export default function PaginaServicio({ service, href }: { service: Servicio; h
     // Solo si el JSON del servicio trae preguntas frecuentes.
     const faqJsonLd = service.faq?.length ? createFaqSchema(service.faq) : null;
     // Artículo del blog que trata el mismo tema, si existe.
-    const articulosRelacionados = getArticulosPorServicio(href);
+    const articulosRelacionados = service.guias ?? getArticulosPorServicio(href);
     const overviewTitle =
         service.content.title || `Servicio especializado de ${service.header.title}`;
     const overviewSubtitle =
@@ -99,9 +100,9 @@ export default function PaginaServicio({ service, href }: { service: Servicio; h
             <JsonLd data={serviceJsonLd} />
             <JsonLd data={breadcrumbJsonLd} />
             {faqJsonLd && <JsonLd data={faqJsonLd} />}
-            {/* Drones, Alineación y Balanceo, Cámaras Térmicas y Tierras Físicas traen su propio cuerpo.
+            {/* Drones, Alineación y Balanceo, Cámaras Térmicas, Tierras Físicas y Sensores de Vibración traen su propio cuerpo.
                 Los demás servicios siguen con las secciones de abajo, hasta el FAQ. */}
-            {service.dron ? <CuerpoDron service={service} dron={service.dron} /> : service.balanceo ? <CuerpoBalanceo service={service} balanceo={service.balanceo} /> : service.camaras ? <CuerpoTermicas service={service} camaras={service.camaras} /> : service.tierras ? <CuerpoTierras service={service} tierras={service.tierras} /> : (<>
+            {service.dron ? <CuerpoDron service={service} dron={service.dron} /> : service.balanceo ? <CuerpoBalanceo service={service} balanceo={service.balanceo} /> : service.camaras ? <CuerpoTermicas service={service} camaras={service.camaras} /> : service.tierras ? <CuerpoTierras service={service} tierras={service.tierras} /> : service.sensores ? <CuerpoSensores service={service} sensores={service.sensores} /> : (<>
             {/* Page Header with Breadcrumb */}
             <PageHeader
                 title={service.header.title}
