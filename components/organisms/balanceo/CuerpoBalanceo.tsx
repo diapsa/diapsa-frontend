@@ -16,7 +16,7 @@ import Titulo from "./Titulo";
 /** Las que se ven de entrada; las demás se abren con un clic y siguen en el HTML. */
 const A_LA_VISTA = 6;
 
-const Pregunta = ({ question, answer }: { question: string; answer: string }) => (
+export const Pregunta = ({ question, answer }: { question: string; answer: string }) => (
   <details className="group/p">
     <summary className="flex min-h-13 cursor-pointer list-none items-center justify-between gap-4 py-2.5 text-lg font-bold leading-snug text-primary focus-visible:outline-3 focus-visible:outline-secondary [&::-webkit-details-marker]:hidden">
       {question}
