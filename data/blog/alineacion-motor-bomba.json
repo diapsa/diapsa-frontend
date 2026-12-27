@@ -20,7 +20,7 @@
       "Corregir primero el plano vertical con calzas y después el horizontal moviendo el motor.",
       "Apretar en el orden correcto y volver a medir."
     ]],
-    ["p", "Casi siempre se mueve el motor y la bomba se deja fija, porque la bomba está sujeta a la tubería y moverla puede meterle esfuerzos."],
+    ["p", "Casi siempre se mueve el motor y la bomba se deja fija, porque la bomba está sujeta a la tubería y moverla puede meterle esfuerzos. Si el equipo también necesita balanceo, el orden del trabajo completo está en el [procedimiento de alineación y balanceo en sitio](/blog/procedimiento-de-alineacion-y-balanceo-industrial-en-sitio)."],
 
     ["h2", "La pata coja"],
     ["p", "Pata coja es cuando una de las patas de la máquina no asienta plana sobre su base. Puede ser porque la base está torcida, porque hay calzas de más o mal puestas, o porque hay suciedad u óxido debajo. Al apretar el tornillo, la pata baja a la fuerza y deforma la carcasa del motor. El resultado es una alineación que cambia cada vez que se aprieta o se afloja algo, y a veces vibración al doble de la frecuencia de la red."],

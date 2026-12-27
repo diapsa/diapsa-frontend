@@ -26,6 +26,7 @@ const POR_GUIA: Record<string, typeof TERMOGRAFIA> = {
   "termografia-industrial-una-herramienta-clave-para-el-mantenimiento-predictivo": TERMOGRAFIA,
   "termografia-en-tableros-electricos-como-se-hace-y-que-buscar": TERMOGRAFIA,
   "termografia-en-motores-electricos-que-revisa-y-como-interpretarla": TERMOGRAFIA,
+  "fallas-en-bandas-transportadoras-como-inspeccionarlas": TERMOGRAFIA,
   "tabla-iso-10816-3-y-20816-3-limites-de-vibracion": VIBRACIONES,
   "analisis-de-vibraciones-guia-completa-de-fallas-parametros-y-normas-iso": VIBRACIONES,
   "analisis-de-vibraciones-en-motores-y-bombas-centrifugas": VIBRACIONES,
@@ -35,6 +36,7 @@ const POR_GUIA: Record<string, typeof TERMOGRAFIA> = {
   "holgura-mecanica-tipos-y-como-se-ve-en-el-espectro-de-vibracion": VIBRACIONES,
   "vibraciones-en-turbinas-de-vapor-gas-e-hidraulicas": VIBRACIONES,
   "certificacion-iso-18436-2-categorias-de-analista-de-vibraciones": VIBRACIONES,
+  "procedimiento-de-alineacion-y-balanceo-industrial-en-sitio": VIBRACIONES,
 };
 
 /** Hoy en México, AAAA-MM-DD: el servidor corre en otra hora. */

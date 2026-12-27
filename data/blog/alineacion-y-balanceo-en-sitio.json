@@ -1,0 +1,160 @@
+{
+  "slug": "procedimiento-de-alineacion-y-balanceo-industrial-en-sitio",
+  "titulo": "Procedimiento de alineación y balanceo industrial en sitio, de principio a fin",
+  "extracto": "Qué va primero, qué preparar en la planta, cómo es la jornada, cuándo hay que sacar la pieza, qué debe traer el reporte y qué preguntar antes de contratar.",
+  "portada": "/images/blog/alineacion-y-balanceo-en-sitio.webp",
+  "fecha": "2026-12-27T15:00:00.000000Z",
+  "seo": {
+    "titulo": "Procedimiento de alineación y balanceo en sitio",
+    "descripcion": "Alineación y balanceo de máquinas en sitio: qué va primero, qué preparar, la jornada paso a paso, cuándo sacar la pieza y qué debe traer el reporte."
+  },
+  "bloques": [
+    ["p", "La alineación y el balanceo industrial en sitio se hacen con la máquina en su propia base y en este orden: se mide para saber qué la hace vibrar, se corrige la base, se alinea, se balancea si todavía hace falta y se vuelve a medir. La pieza se saca y se lleva a taller cuando en su base no hay forma de corregirla."],
+    ["p", "Esta guía sirve para motores, bombas, ventiladores y equipos movidos por bandas."],
+
+    ["h2", "Qué corrige la alineación y qué corrige el balanceo"],
+    ["p", "Alinear es dejar en la misma línea los ejes de dos máquinas acopladas, o en el mismo plano dos poleas. Balancear es repartir bien el peso de la pieza que gira, para que no jale hacia un lado en cada vuelta. Las dos fallas hacen vibrar la máquina y es fácil confundirlas. Cómo distinguirlas está en la guía de [desbalance y desalineación](/blog/diferencia-entre-desbalance-y-desalineacion)."],
+
+    ["h2", "Qué es primero, la alineación o el balanceo"],
+    ["p", "Primero la alineación. El balanceo va al final porque los pesos solo compensan una masa mal repartida. La vibración que viene de un acople desalineado, una base floja o un rodamiento gastado sigue ahí por más peso que se ponga. El orden completo es este:"],
+    ["numerada", [
+      "Medir la vibración y confirmar la causa.",
+      "Limpiar la pieza que gira y apretar la base.",
+      "Corregir la pata coja, que es la pata de la máquina que no asienta plana, y revisar que la tubería no jale.",
+      "Alinear los ejes o las poleas.",
+      "Medir otra vez y, si queda desbalance, balancear la pieza que gira. En un ventilador es la rueda, la parte con aspas.",
+      "Revisar que las guardas quedaron puestas, medir con carga y dejar el reporte."
+    ]],
+    ["img", "/images/blog/alineacion-balanceo-orden.webp", "Ventilador con su motor en la misma base y tres puntos numerados en orden: primero la base y las patas, después el acople, que se alinea, y al final la rueda, que se balancea"],
+    ["p", "Hay una excepción: la pieza que ya está desmontada, como el impulsor nuevo de una bomba o el rotor de un motor que volvió de reparación. Esa se balancea antes de montarla. Después se alinea el equipo y se mide ya armado. En la página de [alineación y balanceo](/servicios/monitoreo-condicion/alineacion-balanceo) puedes ver cómo se corrige cada causa."],
+
+    ["h2", "Qué se revisa antes de alinear o balancear"],
+    ["p", "La ISO 21940-11, la norma de balanceo para rotores rígidos (los que casi no se flexionan al girar), advierte que la vibración de una máquina trabajando puede venir de causas distintas al desbalance. Por eso la jornada empieza midiendo en los rodamientos, en horizontal, en vertical y a lo largo del eje, que es la dirección axial. En la guía de [vibraciones en motores y bombas](/blog/analisis-de-vibraciones-en-motores-y-bombas-centrifugas) está dónde se pone el sensor."],
+    ["p", "Se mira cuánta vibración ocurre una vez por vuelta, que los analistas llaman 1X, y cuánta al doble, o 2X. Una regla de oficio, que no viene de una norma: si el 1X no llega a cerca de 80 % de la vibración total, busca otro problema además del desbalance. Y si llega, falta descartar holgura, flecha doblada y resonancia, que también dan 1X alto."],
+    ["p", "Con el equipo parado se revisa lo demás:"],
+    ["lista", [
+      "Piezas flojas: pernos, soportes, una base agrietada. La [holgura mecánica](/blog/holgura-mecanica-tipos-y-como-se-ve-en-el-espectro-de-vibracion) se parece al desbalance y no se quita con pesos.",
+      "Cabeceo: con un reloj comparador se mide cuánto baila el acople o la flecha al girar. Una flecha doblada o un acople descentrado falsean la medición de alineación.",
+      "Tubería: la fuerza de una tubería mal soportada mueve la bomba y con ella la alineación. La norma ANSI/ASA S2.75 acepta hasta 0.05 mm de movimiento, medido en el acople.",
+      "Rodamientos: si tienen juego o están dañados, se cambian primero.",
+      "Resonancia: pasa cuando la velocidad de giro coincide con la frecuencia a la que la base o la estructura vibran por sí solas, y todo se amplifica. Se busca con una prueba de golpe.",
+      "Pesos de balanceos anteriores: se anota cuántos hay, dónde están y si siguen firmes."
+    ]],
+    ["p", "Si una pieza estaba balanceada y dejó de estarlo, algo le pasó: se le pegó material, se desgastó o se agrietó. Hay que encontrarlo antes de poner pesos. Volver a balancear un ventilador con refuerzos agrietados puede bajar la vibración y dejar escondida una pieza que se puede romper de golpe."],
+
+    ["h2", "Lista de lo que debes tener listo ese día"],
+    ["p", "Una jornada se atora por cosas sencillas: falta un permiso, nadie puede arrancar el equipo, no hay por dónde llegar a la rueda. Revisa esta lista antes de confirmar la fecha:"],
+    ["lista", [
+      "Datos de placa del motor y del equipo: potencia, velocidad y si va acoplado o por bandas.",
+      "Las mediciones de vibración que tengas y qué se le hizo en la última reparación.",
+      "La ventana de paro autorizada por producción, con margen para varios arranques.",
+      "Cuántos arranques por hora admite el motor, según su fabricante.",
+      "Los permisos de trabajo y quién hará el bloqueo de energía.",
+      "Un operador disponible toda la jornada para arrancar y parar.",
+      "La pieza que gira limpia, sin polvo ni producto pegado.",
+      "Acceso a los rodamientos, a las patas del motor y a la rueda, por una tapa o registro.",
+      "Calzas limpias de varios espesores y tornillos en buen estado.",
+      "Si los pesos van soldados: soldador y permiso de trabajo en caliente. La pinza de tierra va junto a la soldadura, para que la corriente no pase por los rodamientos y los dañe.",
+      "Andamio, plataforma o grúa, si el equipo está en alto o hay que levantar algo."
+    ]],
+    ["p", "El dato de los arranques es fácil de olvidar. Cada arranque calienta el motor, y un balanceo necesita varios. El criterio de NEMA, que resume el Departamento de Energía de Estados Unidos, permite dos arranques seguidos con el motor a temperatura ambiente y la carga dentro de su límite de inercia. Después hay que dejarlo descansar. Cuánto, y cuántos arranques por hora admite, depende de su potencia y su velocidad. En tu equipo manda lo que diga el fabricante del motor."],
+
+    ["h2", "Procedimiento de alineación y balanceo, paso a paso"],
+    ["h3", "1. Medir y bloquear la energía"],
+    ["p", "Con el equipo trabajando como siempre se toma la medición inicial. Se anotan la velocidad y la carga, porque la medición final se hace en esas mismas condiciones. Luego se para y se bloquea. Si el ventilador puede girar solo por el tiro del ducto, también se traba la rueda antes de meter la mano o de poner pesos, y se destraba antes de arrancar."],
+    ["p", "La NOM-004-STPS-1999 pide bloquear la energía antes y durante el mantenimiento, poner tarjetas y candados, comprobar que el bloqueo funciona y avisar cuando se retira. La tarjeta la quita quien la puso. En un balanceo esto se repite varias veces al día, así que define desde el principio quién bloquea y quién da la orden de arrancar."],
+    ["h3", "2. Corregir la base y alinear"],
+    ["p", "Se afloja una pata a la vez para encontrar la pata coja y se corrige con calzas limpias, tres o cuatro por pata como máximo. Con la base firme se mide la alineación: el desfase, que es cuánto queda un eje separado del otro, y el ángulo entre los dos. Luego se calza y se mueve el motor hasta quedar en tolerancia. El detalle está en la guía de [alineación motor-bomba](/blog/alineacion-de-ejes-motor-bomba-laser-vs-reloj-comparador), y cuánto se acepta según la velocidad, en la [tabla de tolerancias](/blog/tabla-de-tolerancias-para-alineacion-de-ejes)."],
+    ["p", "Aquí entra la temperatura. El metal crece al calentarse: un soporte de acero de 400 mm de alto que sube 40 °C crece cerca de 0.18 mm, más de lo que esa tabla acepta de desfase a cualquier velocidad. Si una máquina se calienta más que la otra, los ejes que quedaron en línea en frío se separan al trabajar. Se resuelve dejando el motor desfasado a propósito en frío, con el dato del fabricante, o midiendo en caliente. En el dibujo el movimiento va exagerado para que se vea."],
+    ["img", "/images/blog/alineacion-dilatacion-termica.webp", "Motor y bomba en dos momentos. En frío los ejes quedan en línea; ya caliente, el soporte de 400 mm de la bomba sube 0.18 mm con 40 grados más y los ejes dejan de coincidir"],
+    ["h3", "3. Si el equipo va por bandas"],
+    ["p", "En lugar de ejes se alinean las poleas y se tensan las bandas al valor de su fabricante. Después de tensar se mide otra vez, porque al tensar se mueve el motor. Los pasos están en las guías de [alineación de poleas](/blog/alineacion-de-poleas-y-bandas-tolerancias-y-como-se-corrige) y [tensión de bandas en V](/blog/tension-de-bandas-en-v-como-medirla-y-cuanto-debe-tener)."],
+    ["h3", "4. Medir otra vez y balancear si hace falta"],
+    ["p", "Con el equipo alineado se vuelve a medir. Si la vibración ya quedó en un nivel aceptable, no se balancea. Si queda desbalance, se hacen al menos tres corridas. Una corrida es arrancar, llegar a la velocidad de trabajo, medir y parar."],
+    ["img", "/images/blog/balanceo-en-sitio-corridas.webp", "Las tres corridas del balanceo en sitio: en la primera se mide y la rueda jala hacia su lado pesado, en la segunda se pone un peso de prueba y la vibración cambia, en este caso sube, en la tercera se corrige con el peso definitivo y casi no vibra"],
+    ["p", "Cómo se usa el peso de prueba y cuándo se corrige en uno o en dos planos está en la guía de [balanceo dinámico en sitio](/blog/balanceo-dinamico-en-sitio-y-grado-de-balanceo-g). Desde afuera, estas reglas de oficio te dicen si va bien:"],
+    ["lista", [
+      "Todas las corridas son a la misma velocidad, y los pesos van al mismo radio.",
+      "El peso de prueba se nota: la vibración cambia alrededor de 30 %, o su fase 30 grados. La fase es el punto de la vuelta en que la máquina se mueve más. Puede subir o bajar, porque ese peso solo sirve para ver cómo responde la máquina. Si casi no cambia nada, el cálculo no es confiable.",
+      "Se hacen dos ajustes finos como máximo. Si con eso no queda, se empieza de nuevo.",
+      "Si cada corrida pide más peso y la vibración sube, se para y se busca otra causa."
+    ]],
+    ["p", "En cada corrida la tapa va cerrada, las guardas puestas y la zona acordonada. Nadie se queda frente al plano en que gira la rueda. La fuerza crece con el cuadrado de la velocidad: al doble de vueltas, cuatro veces la fuerza. Un peso mal sujeto puede salir disparado."],
+    ["h3", "5. Cerrar todo y medir con carga"],
+    ["p", "Con los pesos definitivos bien fijos, se revisa que todas las guardas y tapas estén en su lugar, como pide la NOM-004. Se retira el bloqueo, se arranca y se mide en los mismos puntos, a la misma velocidad y con la misma carga que al principio."],
+
+    ["h2", "Cuándo no se puede balancear en sitio"],
+    ["p", "Lo normal es corregir en su base. Hay casos en que conviene sacar la pieza, y otros en que primero se repara algo y después se balancea:"],
+    ["p", "En taller, las piezas que traen su propia flecha, como un rotor de motor o un rodillo cuya flecha gira con él, se montan directo en la máquina de balanceo. Una polea, un impulsor o un acople van primero en una flecha de prueba. Si el ventilador va en la punta de la flecha, o el rodillo tiene flecha fija, mándanos foto antes. En nuestro servicio el límite es de 150 kg, con el peso repartido entre los dos apoyos. Aquí puedes ver [qué piezas van a taller y cómo se montan](/servicios/monitoreo-condicion/alineacion-balanceo#piezas-de-taller)."],
+    ["p", "La pieza que se balanceó en taller se mide otra vez ya montada. Puede salir bien sola y vibrar en la máquina por el ajuste con su flecha, por la base o por la alineación."],
+
+    ["h2", "Cómo saber si la alineación y el balanceo quedaron bien"],
+    ["p", "Compara la medición de antes con la de después. Tiene que ser en el mismo punto, a la misma velocidad y con la misma carga; si algo de eso cambió, la comparación no sirve. Puedes revisar cuatro cosas sin ser analista:"],
+    ["lista", [
+      "Si se alineó, el desfase y el ángulo finales, en vertical y en horizontal, quedaron dentro de la tolerancia acordada.",
+      "Si el 2X o la vibración axial junto al acople estaban altos, bajaron.",
+      "Si se balanceó, bajó el 1X en horizontal y en vertical.",
+      "La vibración total quedó en una zona aceptable de la [tabla ISO 10816-3](/blog/tabla-iso-10816-3-y-20816-3-limites-de-vibracion) para el tamaño y la base de tu equipo. Las bombas centrífugas tienen su propia parte, la ISO 10816-7, y los equipos de menos de 15 kW se comparan con el criterio del fabricante."
+    ]],
+    ["img", "/images/blog/alineacion-balanceo-antes-despues.webp", "Ejemplo ilustrativo: dos gráficas de vibración antes y después. Con el balanceo baja el pico de una vez por vuelta, 1X; con la alineación bajan sobre todo el pico del doble, 2X, y la vibración axial"],
+    ["p", "Pide que se mida también cuando el equipo ya tomó su temperatura de trabajo. Si en frío quedó bien y en caliente sube, revisa el crecimiento por temperatura."],
+
+    ["h2", "Qué debe traer el reporte de alineación y balanceo"],
+    ["p", "El reporte es parte del trabajo. La ISO 21940-13, la norma del balanceo en sitio, le dedica un capítulo. Y la NOM-004 pide llevar registro del mantenimiento de la maquinaria, con fecha, y guardarlo al menos doce meses."],
+    ["h3", "De la alineación"],
+    ["lista", [
+      "Equipo, velocidad y tipo de acople.",
+      "La tolerancia que se usó y de dónde salió: el fabricante, una norma o una tabla.",
+      "La pata coja que se encontró y cómo quedó, pata por pata.",
+      "Desfase y ángulo, en vertical y en horizontal, antes y después.",
+      "Las calzas que se pusieron y el apriete de los tornillos."
+    ]],
+    ["h3", "Del balanceo"],
+    ["lista", [
+      "Velocidad de las corridas y puntos donde se midió.",
+      "Vibración y fase, antes y después.",
+      "Cuánto pesa cada corrección, en qué ángulo y a qué radio quedó, y cómo se fijó.",
+      "Si se corrigió en uno o en dos planos.",
+      "Quién lo hizo, con qué equipo de medición y en qué fecha."
+    ]],
+    ["p", "Guarda sobre todo los datos de los pesos. Si esa máquina vuelve a vibrar, el analista ya sabe qué trae puesto y cómo respondió."],
+
+    ["h2", "Qué hacer si sigue vibrando después de alinear y balancear"],
+    ["p", "La causa es otra, o algo se movió. Esto es lo que se descarta:"],
+    ["numerada", [
+      "Que la alineación haya cambiado al apretar. Se miden otra vez la pata coja y los ejes.",
+      "Que la tubería esté jalando la bomba.",
+      "Que el equipo se desalinee al calentarse.",
+      "Que haya holgura en la base, en un soporte o en un rodamiento.",
+      "Que se haya vuelto a pegar material en las aspas.",
+      "Que haya resonancia. Una pista es la fase que salta de una lectura a otra. Aquí no sirve agregar peso: se cambia la rigidez de la base o la velocidad de trabajo."
+    ]],
+
+    ["h2", "Qué preguntar antes de contratar el servicio"],
+    ["lista", [
+      "¿Miden antes para confirmar la causa?",
+      "¿Revisan pata coja, cabeceo y tubería antes de alinear?",
+      "¿Qué tolerancia van a aplicar? ¿La dejan por escrito?",
+      "¿Cómo van a sujetar los pesos? ¿Quién suelda, si hace falta?",
+      "¿Quién hace el bloqueo de energía?",
+      "¿Vuelven a medir con carga al terminar?",
+      "¿Qué sigue si la causa resulta ser otra?",
+      "¿Entregan las lecturas y los datos de los pesos?",
+      "¿Qué certificación tiene el analista? En vibraciones, la referencia es la [ISO 18436-2](/blog/certificacion-iso-18436-2-categorias-de-analista-de-vibraciones)."
+    ]],
+    ["p", "La ISO 21940-11 recomienda que el método y la tolerancia queden definidos entre las dos partes. Déjalos por escrito antes de empezar y los dos sabrán cuándo está terminado el trabajo."],
+
+    ["h2", "Preguntas frecuentes sobre alineación y balanceo en sitio"],
+    ["h3", "¿Se puede alinear y balancear el mismo día?"],
+    ["p", "Sí, si el equipo está listo y el paro alcanza. Depende de lo que aparezca en la base y la tubería, de cuántas corridas pida el balanceo y de cuánto tenga que descansar el motor entre arranques, así que conviene un paro con margen."],
+    ["h3", "¿Hay que desmontar el acople?"],
+    ["p", "Para alinear con láser, no: basta con que los dos ejes puedan girar juntos. A veces se separa para probar el motor solo y saber de cuál de las dos máquinas viene la vibración."],
+    ["h3", "¿Cada cuánto se alinea y se balancea una máquina?"],
+    ["p", "Cuando la medición lo pide, y siempre se revisa la alineación después de cambiar un motor, un acople, un rodamiento o la base. Lo que va por calendario es medir la vibración, para enterarte a tiempo."],
+    ["h3", "¿Un motor nuevo se tiene que alinear?"],
+    ["p", "Sí. Aunque el motor y la bomba lleguen montados en la misma base, el traslado, el anclaje y la conexión de la tubería pueden mover los ejes. Se revisa antes de arrancar."],
+    ["h3", "¿Se puede balancear sin parar la planta?"],
+    ["p", "El equipo que se balancea sí tiene que parar y arrancar varias veces. El resto de la planta puede seguir si ese equipo tiene respaldo o se puede sacar de operación."],
+    ["nota", "Para cotizar, mándanos qué equipo es, su potencia y velocidad, si va acoplado o por bandas, una foto y tu medición de vibración si ya la tienes. Si es una pieza suelta: foto, peso, diámetro y largo, y la medida del barreno si no trae flecha. Con eso te decimos si conviene en sitio o en taller. Está en nuestro servicio de [alineación y balanceo](/servicios/monitoreo-condicion/alineacion-balanceo)."]
+  ]
+}

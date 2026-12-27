@@ -1,0 +1,48 @@
+/* Cámaras Térmicas Fijas. Todo se mueve una vez y se queda quieto. */
+
+/* La temperatura de la apertura se dibuja de una ronda a la siguiente */
+.sube { animation: sube 2.6s 0.3s cubic-bezier(0.5, 0, 0.3, 1) both; }
+/* y al terminar llega la cámara fija y lo ve */
+.llegaDespues { animation: llega 0.5s 2.2s cubic-bezier(0.3, 0.8, 0.3, 1) both; }
+.veDespues { animation: aparece 0.5s 2.7s both; }
+@keyframes sube { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+/* Al elegir: se asienta el equipo, llega la cámara, se abre su vista y ahí
+   dentro aparece el color */
+.asienta { animation: asienta 0.45s cubic-bezier(0.3, 0.8, 0.3, 1) both; }
+.llega { animation: llega 0.45s 0.25s cubic-bezier(0.3, 0.8, 0.3, 1) both; }
+.abre { animation: aparece 0.35s 0.6s both; }
+.revela { animation: aparece 0.45s 0.85s both; }
+.rotula { animation: aparece 0.3s 1.1s both; }
+@keyframes asienta { from { opacity: 0; transform: translateY(-22px); } to { opacity: 1; transform: none; } }
+@keyframes llega { from { opacity: 0; transform: translateX(-44px); } to { opacity: 1; transform: none; } }
+@keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
+
+/* La cámara que recorre la banda: el navegador lleva la estación de un número a otro */
+@property --c { syntax: "<number>"; inherits: true; initial-value: 5; }
+.viajeLargo { transition: --c 2.6s cubic-bezier(0.45, 0.05, 0.3, 1); }
+.viajeCorto { transition: --c 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+
+.perilla { display: block; width: 100%; height: 44px; margin: 0; cursor: grab; appearance: none; background: transparent; }
+.perilla:active { cursor: grabbing; }
+.perilla::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: rgb(255 255 255 / 0.35); }
+.perilla::-moz-range-track { height: 6px; border-radius: 3px; background: rgb(255 255 255 / 0.35); }
+.perilla::-webkit-slider-thumb { appearance: none; width: 32px; height: 32px; margin-top: -13px; border: 5px solid #fff; border-radius: 50%; background: radial-gradient(#ffffee 12%, #ffe05c 34%, #fa9216 70%); }
+.perilla::-moz-range-thumb { box-sizing: border-box; width: 32px; height: 32px; border: 5px solid #fff; border-radius: 50%; background: radial-gradient(#ffffee 12%, #ffe05c 34%, #fa9216 70%); }
+.perilla:focus { outline: none; }
+.perilla:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--secondary); outline-offset: 3px; }
+.perilla:focus-visible::-moz-range-thumb { outline: 3px solid var(--secondary); outline-offset: 3px; }
+
+/* ¿Es falla o el calor de la tarde? Dos botones de radio cambian todo a la vez */
+.enFloja, .enTarde { transition: opacity 0.45s; }
+.enTarde { opacity: 0; }
+.soloTarde { visibility: hidden; }
+.compara:has(input[value="tarde"]:checked) .enTarde { opacity: 1; }
+.compara:has(input[value="tarde"]:checked) .enFloja { opacity: 0; }
+.compara:has(input[value="tarde"]:checked) .soloTarde { visibility: visible; }
+.compara:has(input[value="tarde"]:checked) .soloFloja { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sube, .llegaDespues, .veDespues, .asienta, .llega, .abre, .revela, .rotula { animation: none; }
+  .viajeLargo, .viajeCorto, .enFloja, .enTarde { transition: none; }
+}

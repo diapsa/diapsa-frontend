@@ -25,7 +25,7 @@
       "Zonas con riesgo de incendio: almacenes de material combustible, bandas y colectores de polvo.",
       "Procesos de temperatura crítica, como hornos y secadores."
     ]],
-    ["p", "Para todo lo demás, la ruta con cámara de mano es más económica y suficiente."],
+    ["p", "Para todo lo demás, la ruta con cámara de mano es más económica y suficiente. Si lo tuyo es una transportadora, compara los métodos en la guía de [fallas en bandas transportadoras](/blog/fallas-en-bandas-transportadoras-como-inspeccionarlas)."],
 
     ["h2", "Qué hace falta para que una cámara fija funcione"],
     ["numerada", [

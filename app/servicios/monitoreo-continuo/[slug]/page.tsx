@@ -55,7 +55,13 @@ export async function generateStaticParams() {
 async function getServiceData(slug: string): Promise<Servicio | null> {
     try {
         const data = await import(`@/data/servicios/${slug}.json`);
-        return data.default as Servicio;
+        const service = data.default as Servicio;
+        // Las preguntas de la cámara sobre riel solo entran si ese dato existe,
+        // para que la lista y los datos estructurados digan lo mismo.
+        const riel = service.camaras?.riel;
+        if (!riel || !service.faq) return service;
+        const [primera, ...demas] = riel.preguntas;
+        return { ...service, faq: [...service.faq.slice(0, 3), primera, ...service.faq.slice(3), ...demas] };
     } catch {
         return null;
     }
@@ -138,7 +144,7 @@ export default async function ServicePage({
     // Las páginas de sensores que ya tienen el paquete nuevo (beneficios,
     // videos y guías) usan la plantilla común de servicios; las demás siguen
     // con esta hasta que se rehagan (2026-09-30).
-    if (service.introBeneficios) {
+    if (service.introBeneficios || service.camaras) {
         return <PaginaServicio service={service} href={`/servicios/monitoreo-continuo/${slug}`} />;
     }
 
