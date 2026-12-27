@@ -698,6 +698,8 @@ export interface Servicio {
   sensores?: ServiceSensores;
   /** Cuerpo propio de Análisis de Vibraciones (components/organisms/vibraciones). */
   vibraciones?: ServiceVibraciones;
+  /** Cuerpo propio de Calidad de Energía (components/organisms/energia). */
+  energia?: ServiceEnergia;
   /** Las guías que cierran la página; sin ellas salen las de data/recursos-relacionados.json. */
   guias?: { slug: string; titulo: string; resumen: string; portada?: string }[];
 }
@@ -1321,6 +1323,134 @@ export interface ServiceVibraciones {
     opciones: { titulo: string; texto: string; enlace?: Liga }[];
     enlace: Liga;
     pie: DudaAlPie[];
+  };
+  cierre: ServiceSensores["cierre"];
+}
+
+export type ClavePlantaEnergia = "media" | "media1mw" | "alta";
+export type ClaveProblemaEnergia = "armonicos" | "potencia" | "desbalance" | "caida";
+type Remarcado = { fuerte: string; texto: string };
+
+/** Calidad de Energía: el recibo trae un promedio y el Código de Red mira cada cinco minutos. Los números salen de components/organisms/energia/calculos.ts. */
+export interface ServiceEnergia {
+  /** WhatsApp con lo elegido en la página: {planta} y {factor} se cambian por lo que puso. */
+  mensaje: string;
+  /** Lo que se anota en el formulario del cierre y su texto, cuando ya puso su planta. */
+  formulario: { mensaje: string; texto: string };
+  plantas: { id: ClavePlantaEnergia; boton: [string, string]; mensaje: string }[];
+  apertura: {
+    titulo: string;
+    resalte: string;
+    frase: string;
+    herramienta: string;
+    ejemplo: string;
+    conexion: string;
+    ayuda: { pregunta: string; texto: string };
+    factor: string;
+    factorEs: string;
+    /** Cada respuesta es título y apoyo; {p} es el porcentaje. */
+    recibo: { nombre: string } & Record<"recargo" | "igual" | "bonificacion", [string, string]>;
+    codigo: { nombre: string } & Record<"mala" | "duda" | "noPide", [string, string]>;
+    verCuales: string;
+    /** Solo a quien le toca 0.97 y trae entre 0.90 y 0.96. */
+    aviso: Remarcado;
+    sigue: string;
+    rotulo: string;
+  };
+  noches: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    control: string;
+    voltea: Record<"frente" | "reverso", string>;
+    recibo: Record<"nombre" | "que" | "bien", string>;
+    codigo: Record<"nombre" | "que" | "bien" | "apenas" | "mal", string>;
+    pista: string;
+    remate: [string, string];
+    dato: string;
+    ojo: Remarcado;
+    /** Para la planta a la que el Código no le pide factor de potencia. */
+    menos: { texto: string; enlace: string };
+    enlace: Liga;
+    rotulo: string;
+  };
+  pide: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    columnas: [string, string, string];
+    /** `siempre`: también a media tensión con menos de 1 MW. */
+    requisitos: { nombre: string; vara: string; recibo: string; medimos: boolean; siempre?: boolean }[];
+    medimos: string;
+    aparte: string;
+    noPide: string;
+    cuenta: Record<ClavePlantaEnergia, string>;
+    sinGuion: string;
+    alt: string;
+    final: Remarcado;
+    baja: Remarcado;
+    rotulo: string;
+  };
+  onda: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    rotulos: Record<"provoca" | "sufre" | "corrige" | "recibo", string>;
+    problemas: { id: ClaveProblemaEnergia; nombre: string; sintoma: string; es: string; cifra: string; provoca: string; sufre: string; corrige: string; ojo?: string; recibo: string; enlace?: Liga }[];
+    /** Letrero de la lista cuando se pliega en celular. */
+    pliegue: string;
+    /** Junto a los armónicos sueltos, y lo que dice ahí cuando el problema no los trae. */
+    sueltos: string;
+    sinSueltos: string;
+    boton: string;
+    /** {sintoma} se cambia por el del botón. */
+    mensaje: string;
+    tambien: Remarcado;
+    rotulo: string;
+  };
+  banco: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    posiciones: { id: "sin" | "solo" | "reactor"; boton: string; frase: [string, string] }[];
+    lecturas: Record<"atraso" | "atrasoEs" | "tarde" | "contra" | "distorsion" | "antes", string>;
+    alt: string;
+    columpio: { titulo: string; texto: string; fuerte: string };
+    tamano: { titulo: string; texto: string; nota: string };
+    justicia: string;
+    remate: [string, string];
+    ya: Remarcado & { enlace: Liga };
+    ingeniero: { titulo: string; textos: string[] };
+    rotulo: string;
+  };
+  informe: {
+    titulo: string;
+    resalte: string;
+    pasos: Remarcado[];
+    foto: GaleriaFoto;
+    letreros: [string, string][];
+    hoja: string;
+    planta: string;
+    /** Para la planta a la que el Código no le pide factor de potencia ni armónicos. */
+    menos: string;
+    botones: Record<"antes" | "despues", string>;
+    recibo: string;
+    reciboDespues: string;
+    semana: string;
+    noche: string;
+    columnas: string[];
+    /** `desde`: está bien si alcanza su vara; si no, está bien si no se pasa. `referencia`: nadie lo pide, se compara. */
+    filas: { que: string; donde: string; salio: string; pide: string; referencia?: boolean; valor: number; vara: number; max: number; desde?: boolean; estado: string; despues?: { salio: string; valor: number; estado: string } }[];
+    provoca: { titulo: string; texto: string };
+    corrige: { titulo: string; lista: (Remarcado & { hecho?: string })[] };
+    compra: { titulo: string; texto: string };
+    pie: { texto: string; historial: string; enlace: Liga };
+    cotiza: string;
+    rotulo: string;
+  };
+  pie: {
+    arco: { titulo: string; resalte: string; texto: string; enlace: Liga };
+    dudas: DudaAlPie[];
   };
   cierre: ServiceSensores["cierre"];
 }

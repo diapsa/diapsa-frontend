@@ -25,7 +25,7 @@
       "Desbalance de tensión y de corriente dentro de límites.",
       "Fluctuaciones de tensión dentro de límites."
     ]],
-    ["p", "El factor de potencia se mide cada cinco minutos y se tiene que cumplir al menos el 95 % del tiempo de cada mes. El 0.90 de CFE es otra cosa: decide el cargo o la bonificación en tu recibo. Una planta puede no pagar cargo y aun así no cumplir el Código de Red."],
+    ["p", "El factor de potencia se mide cada cinco minutos y se tiene que cumplir al menos el 95 % del tiempo de cada mes. Tu recibo solo trae el promedio del mes. Por eso una planta puede no pagar cargo y aun así no cumplir el Código de Red."],
 
     ["h2", "Cómo se demuestra el cumplimiento"],
     ["p", "Con mediciones. Un estudio de calidad de la energía registra durante un ciclo completo de producción, normalmente una semana, el factor de potencia, los armónicos, el desbalance y los eventos de tensión en el punto de conexión y en los tableros principales. Como el factor de potencia se evalúa por mes, revisa también tus recibos, aunque ahí solo viene el promedio. Cada valor se compara con su límite y, si algo está fuera, el estudio dice qué carga lo provoca y cómo se corrige."],
