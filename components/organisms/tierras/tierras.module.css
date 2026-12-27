@@ -1,0 +1,93 @@
+/* Tierras Físicas. Todo se mueve una vez, nace de un toque y se queda quieto. */
+
+/* ¿Dónde se corta tu camino a tierra? El estado lo manda data-estado, afuera */
+.soloBien { display: none; }
+[data-estado="bien"] .soloBien { display: inline; }
+[data-estado="bien"] .soloFalla { display: none; }
+/* lo mismo, para el texto de al lado */
+.siBien { display: none; }
+[data-estado="bien"] .siBien { display: block; }
+[data-estado="bien"] .siFalla { display: none; }
+
+/* La corriente baja por el conductor, de punta a punta: cada trazo mide 1 */
+.corre { stroke-dasharray: 1; animation: corre 0.9s 0.2s cubic-bezier(0.4, 0, 0.4, 1) both; }
+.asienta { animation: asienta 0.4s cubic-bezier(0.3, 0.8, 0.3, 1) both; }
+.reparte { animation: aparece 0.5s 0.9s both; }
+.abre { animation: aparece 0.35s 1s both; }
+@keyframes corre { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes asienta { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: none; } }
+@keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .corre, .asienta, .reparte, .abre { animation: none; }
+}
+
+/* ¿Cuál es el malo? data-a y data-b, afuera, dicen si cada registro está tapado.
+   Abierto es lo normal: así se ve sin JavaScript. */
+.tapa { transform-box: fill-box; transform-origin: 50% 50%; transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1); }
+.ladoA .tapa { transform: translate(-112px, 20px) rotate(-15deg); }
+.ladoB .tapa { transform: translate(112px, 20px) rotate(15deg); }
+.corte { clip-path: inset(0); transition: clip-path 0.6s 0.4s cubic-bezier(0.4, 0, 0.4, 1); }
+.electrico, .suelta, .lectura { transition: opacity 0.3s 0.95s; }
+.suelta { transition-delay: 1.25s; }
+.lectura { transition-delay: 1.4s; }
+:is([data-a="no"] .ladoA, [data-b="no"] .ladoB) .tapa { transform: none; }
+:is([data-a="no"] .ladoA, [data-b="no"] .ladoB) .corte { clip-path: inset(0 0 100% 0); transition-delay: 0s; transition-duration: 0.3s; }
+:is([data-a="no"] .ladoA, [data-b="no"] .ladoB) :is(.electrico, .suelta, .lectura) { opacity: 0; transition-delay: 0s; }
+
+.hastaVe { transition: opacity 0.3s 0.95s; }
+:is([data-a="no"], [data-b="no"]) .hastaVe { opacity: 0; transition-delay: 0s; }
+
+/* Corregido y vuelto a medir: se clavan los electrodos y la tapa regresa */
+.clava { animation: clava 0.5s cubic-bezier(0.3, 0.8, 0.3, 1) both; }
+.tapaVuelve { animation: tapaVuelve 0.5s 0.9s cubic-bezier(0.3, 0.8, 0.3, 1) both; }
+@keyframes clava { from { opacity: 0; transform: translateY(-60px); } to { opacity: 1; transform: none; } }
+@keyframes tapaVuelve { from { transform: translate(116px, 10px); } to { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tapa, .corte, .electrico, .suelta, .lectura, .hastaVe { transition: none !important; }
+  .clava, .tapaVuelve { animation: none; }
+}
+
+/* Una tierra mala puede salir buena. --p, --y y data-zona llegan de afuera; sin
+   ellos la estaca queda al 62 %, con el valor bueno. */
+.mueve { transform: translateX(calc(var(--p, 0.618) * var(--d))); }
+.estira { transform: scaleX(var(--p, 0.618)); }
+.hasta { transform: scaleX(var(--p, 0.618)); }
+.crece { transform: scaleY(var(--y, 1)); }
+.sube2 { transform: translateY(calc(var(--y, 1) * var(--a))); }
+.zCerca, .zLejos { opacity: 0.5; transition: opacity 0.25s; }
+.zPlana { opacity: 1; transition: opacity 0.25s; }
+:is([data-zona="parece"], [data-zona="cerca"]) .zCerca, [data-zona="lejos"] .zLejos { opacity: 1; }
+[data-zona]:not([data-zona="plana"]) .zPlana { opacity: 0.75; }
+/* la pantalla del aparato: engaña, sigue cambiando o ya se quedó quieta */
+.diceParece, .diceCambia { display: none; }
+[data-zona]:not([data-zona="plana"]) .dicePlana { display: none; }
+[data-zona="parece"] .diceParece { display: inline; }
+:is([data-zona="cerca"], [data-zona="sube"], [data-zona="lejos"]) .diceCambia { display: inline; }
+.invita { transition: opacity 0.25s; }
+[data-movida="si"] .invita { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .zCerca, .zLejos, .zPlana, .invita { transition: none; }
+}
+
+/* El plano: el anillo marca el punto en rojo que se tocó */
+.anillo0, .anillo1, .anillo2, .anillo3 { opacity: 0; transition: opacity 0.2s; }
+[data-elegido="0"] .anillo0, [data-elegido="1"] .anillo1, [data-elegido="2"] .anillo2, [data-elegido="3"] .anillo3 { opacity: 1; }
+
+/* La perilla es la cabeza de la estaca, con una flecha a cada lado. Solo ella se
+   agarra: lo demás del renglón deja pasar el dedo al dibujo. */
+.perilla { pointer-events: none; display: block; height: 48px; cursor: grab; appearance: none; background: transparent; --flechas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none' stroke='%23002338' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-6 6 6 6M17 7l6 6-6 6'/%3E%3C/svg%3E"); }
+.perilla:active { cursor: grabbing; }
+.perilla::-webkit-slider-runnable-track { height: 6px; background: transparent; }
+.perilla::-moz-range-track { height: 6px; background: transparent; }
+.perilla::-webkit-slider-thumb { appearance: none; pointer-events: auto; width: 40px; height: 40px; margin-top: -17px; border: 3px solid #fff; border-radius: 50%; background: var(--secondary) var(--flechas) center / 26px no-repeat; }
+.perilla::-moz-range-thumb { box-sizing: border-box; pointer-events: auto; width: 40px; height: 40px; border: 3px solid #fff; border-radius: 50%; background: var(--secondary) var(--flechas) center / 26px no-repeat; }
+.perilla:focus { outline: none; }
+.perilla:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--secondary); outline-offset: 3px; }
+.perilla:focus-visible::-moz-range-thumb { outline: 3px solid var(--secondary); outline-offset: 3px; }
+
+/* Cuántos tienes: el número se escribe o se sube de uno en uno */
+.numero { appearance: textfield; }
+.numero::-webkit-inner-spin-button, .numero::-webkit-outer-spin-button { appearance: none; margin: 0; }

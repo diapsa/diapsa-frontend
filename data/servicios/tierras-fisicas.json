@@ -22,58 +22,27 @@
   ],
   "header": {
     "title": "Tierras Físicas",
-    "subtitle": "Estudio de tierras físicas y pararrayos conforme a la NOM-022-STPS-2015, con la evidencia que piden la STPS y tus auditorías",
+    "subtitle": "Estudio de tierras físicas y pararrayos conforme a la NOM-022-STPS-2015: resistencia y continuidad de cada punto, contra su límite",
     "backgroundImage": "/images/fondo-hero.webp"
   },
+  "seoTitle": "Estudio de tierras físicas NOM-022-STPS-2015",
   "seoDescription": "Medición de tierras físicas y pararrayos conforme a la NOM-022-STPS-2015: resistencia, continuidad y un reporte con cada punto contra su límite.",
   "content": {
-    "title": "Cumplir con la norma, y que la red de verdad proteja",
-    "subtitle": "Donde aplica, la NOM-022-STPS-2015 obliga a medir la red de puesta a tierra y los pararrayos al menos cada doce meses. El reporte vigente es la evidencia que enseñas en una inspección de la STPS y en las auditorías de clientes, aseguradoras y certificaciones. Y de paso confirma que, si algo falla, la corriente tiene camino a tierra.",
+    "title": null,
+    "subtitle": null,
     "image": "/images/servicios/tierras-fisicas/registro-abierto.webp",
-    "items": [
-      {
-        "id": "aplicaciones",
-        "title": "Dónde se aplica",
-        "content": "Registros de tierra, subestaciones y cuartos eléctricos, transformadores, tanques de combustible y químicos, estructuras metálicas y sistemas de pararrayos. La NOM-022-STPS-2015 aplica en las áreas con sustancias inflamables o explosivas, o donde el proceso puede generar electricidad estática.",
-        "foto": {
-          "src": "/images/servicios/tierras-fisicas/ruta-registros.webp",
-          "alt": "Analista de DIAPSA recorriendo los registros de tierra de una planta"
-        }
-      },
-      {
-        "id": "beneficios",
-        "title": "Qué ganas",
-        "content": "Saber punto por punto qué electrodo protege y cuál no. Un pararrayos con el electrodo quebrado se queda sin camino a tierra y, sin la medición, sigue pareciendo bueno hasta el día del rayo. Con ella, se sustituye el electrodo y queda documentado.",
-        "foto": {
-          "src": "/images/servicios/tierras-fisicas/registro-electrodo.webp",
-          "alt": "Registro de tierra abierto con el electrodo y su conexión a la vista"
-        }
-      },
-      {
-        "id": "como",
-        "title": "Cómo lo hacemos",
-        "content": "Con telurómetro con calibración vigente y el método de caída de potencial: se clavan electrodos auxiliares de corriente y de potencial y se mide la resistencia en varias distancias hasta confirmar el valor. Se verifica la continuidad desde tableros, estructuras y equipos hasta el electrodo, y se inspecciona el estado físico de cada registro: tapa, conexión, oxidación, humedad y señalización.",
-        "foto": {
-          "src": "/images/servicios/tierras-fisicas/electrodo-auxiliar.webp",
-          "alt": "Analista de DIAPSA colocando el electrodo auxiliar para la medición por caída de potencial"
-        }
-      },
-      {
-        "id": "plataforma-idap",
-        "title": "Tus datos viven en IDAP",
-        "content": "Cada punto queda registrado con su valor, su límite, su estado físico y sus fotos. La siguiente medición se compara con esta, así que un electrodo que se va degradando se ve venir antes de que deje de cumplir.",
-        "foto": {
-          "src": "/images/idap/mockup.png",
-          "alt": "Pantallas de IDAP con el historial de un equipo",
-          "ajuste": "contener",
-          "fondo": "oscuro"
-        }
-      }
-    ]
+    "items": []
   },
+  "relatedProducts": {
+    "title": "Productos Relacionados",
+    "subtitle": "Equipos y soluciones complementarias",
+    "items": []
+  },
+  "mostrarClientes": true,
+  "certificacion": "NOM-022-STPS-2015 · Telurómetro con calibración vigente",
   "cta": {
-    "title": "¿Tu reporte de tierras está vigente para la STPS?",
-    "text": "Dinos cuántos puntos de puesta a tierra tiene tu planta y te armamos la ruta de medición con su reporte normativo.",
+    "title": "Mide tus tierras físicas",
+    "text": "Dinos cuántos puntos tienes y dónde está tu planta.",
     "whatsappMessage": "Hola, quiero información sobre medición de tierras físicas para mi planta.",
     "datos": [
       "Registro REPSE vigente",
@@ -81,627 +50,719 @@
       "Reporte conforme a NOM-022-STPS-2015"
     ]
   },
-  "relatedProducts": {
-    "title": "Productos Relacionados",
-    "subtitle": "Equipos y soluciones complementarias",
-    "items": []
-  },
-  "mapaPuntos": {
-    "etiqueta": "Lo que detectamos",
-    "aviso": "Ejemplo con datos ilustrativos",
-    "titulo": "Tu planta completa en un plano, y los puntos que fallan a primera vista",
-    "texto": "Una ruta de 25 puntos repartidos por toda la instalación: registros generales, transformadores, tanques, estructuras y pararrayos. Cada marcador es un punto medido. Los verdes cumplen. Los rojos enseñan los tres motivos por los que un punto deja de proteger: resistencia por arriba del límite, sin continuidad con el equipo o electrodo dañado sin lectura.",
-    "puntos": [
-      {
-        "tipo": "Almacén",
-        "valor": "1.20",
-        "clave": "cumple",
-        "x": 7,
-        "y": 56
+  "tierras": {
+    "apertura": {
+      "titulo": "Tierras",
+      "resalte": "físicas",
+      "frase": "Una tierra buena y una mala se ven igual por fuera. Medimos las de tu planta y te decimos cuáles no cumplen.",
+      "enlace": {
+        "texto": "¿Te toca la NOM-022?",
+        "href": "#norma"
       },
-      {
-        "tipo": "Registro general",
-        "valor": "1.70",
-        "clave": "cumple",
-        "x": 8,
-        "y": 18
+      "pregunta": "¿Cuál es el malo? Quita la tapa.",
+      "otra": "Ahora quita la otra.",
+      "alAbrir": "Lo dañado está bajo tierra. Solo se sabe midiendo.",
+      "boton": "Quitar la tapa",
+      "tapar": "Volver a taparlos",
+      "a": {
+        "nombre": "Registro A",
+        "valor": "1.70 Ω",
+        "estado": "Cumple",
+        "detalle": "Electrodo entero"
       },
-      {
-        "tipo": "Registro general",
-        "valor": "1.36",
-        "clave": "cumple",
-        "x": 18,
-        "y": 22
+      "b": {
+        "nombre": "Registro B",
+        "valor": "31.6 Ω",
+        "estado": "No cumple",
+        "detalle": "Electrodo corroído, bajo tierra"
       },
-      {
-        "tipo": "Cuarto de bombas",
-        "valor": "0.33",
-        "clave": "cumple",
-        "x": 84,
-        "y": 82
+      "rotulo": "Ejemplo con datos ilustrativos. Límite de la red: 25 Ω.",
+      "hastaAqui": [
+        "Hasta aquí",
+        "se ve"
+      ]
+    },
+    "puntos": {
+      "titulo": "¿Dónde falla",
+      "resalte": "tu camino a tierra?",
+      "texto": "Elige tu punto y síguelo hasta abajo.",
+      "botones": {
+        "falla": "Así falla",
+        "bien": "Corregido"
       },
-      {
-        "tipo": "Pararrayos",
-        "valor": "0.89",
-        "clave": "cumple",
-        "x": 8,
-        "y": 82
-      },
-      {
-        "tipo": "Pararrayos",
-        "valor": "12.4",
-        "clave": "falla",
-        "x": 18,
-        "y": 78
-      },
-      {
-        "tipo": "Registro general",
-        "valor": "0.19",
-        "clave": "cumple",
-        "x": 19,
-        "y": 56
-      },
-      {
-        "tipo": "Nave 1",
-        "valor": "0.19",
-        "clave": "cumple",
-        "x": 34,
-        "y": 16
-      },
-      {
-        "tipo": "Nave 1",
-        "valor": "0.18",
-        "clave": "cumple",
-        "x": 44,
-        "y": 16
-      },
-      {
-        "tipo": "Nave 1",
-        "valor": "1.48",
-        "clave": "cumple",
-        "x": 54,
-        "y": 16
-      },
-      {
-        "tipo": "Nave 1",
-        "valor": "31.6",
-        "clave": "falla",
-        "x": 34,
-        "y": 34
-      },
-      {
-        "tipo": "Nave 1",
-        "valor": "0.44",
-        "clave": "cumple",
-        "x": 44,
-        "y": 34
-      },
-      {
-        "tipo": "Transformador",
-        "valor": "0.51",
-        "clave": "cumple",
-        "x": 63,
-        "y": 22
-      },
-      {
-        "tipo": "Transformador",
-        "valor": "0.55",
-        "clave": "cumple",
-        "x": 63,
-        "y": 36
-      },
-      {
-        "tipo": "Transformador",
-        "valor": "0.57",
-        "clave": "cumple",
-        "x": 63,
-        "y": 50
-      },
-      {
-        "tipo": "Cuarto eléctrico",
-        "valor": "0.50",
-        "clave": "cumple",
-        "x": 54,
-        "y": 50
-      },
-      {
-        "tipo": "Pararrayos",
-        "valor": "0.40",
-        "clave": "cumple",
-        "x": 34,
-        "y": 78
-      },
-      {
-        "tipo": "Tanque 1",
-        "valor": "Sin continuidad",
-        "clave": "falla",
-        "x": 77,
-        "y": 40
-      },
-      {
-        "tipo": "Estructura",
-        "valor": "2.06",
-        "clave": "cumple",
-        "x": 52,
-        "y": 78
-      },
-      {
-        "tipo": "Pararrayos",
-        "valor": "0.39",
-        "clave": "cumple",
-        "x": 62,
-        "y": 84
-      },
-      {
-        "tipo": "Almacén",
-        "valor": "0.46",
-        "clave": "cumple",
-        "x": 17,
-        "y": 42
-      },
-      {
-        "tipo": "Pararrayos",
-        "valor": "1.08",
-        "clave": "cumple",
-        "x": 78,
-        "y": 18
-      },
-      {
-        "tipo": "Tanque 2",
-        "valor": "0.54",
-        "clave": "cumple",
-        "x": 86,
-        "y": 46
-      },
-      {
-        "tipo": "Tanque 3",
-        "valor": "0.49",
-        "clave": "cumple",
-        "x": 93,
-        "y": 58
-      },
-      {
-        "tipo": "Pararrayos",
-        "valor": "",
-        "clave": "falla",
-        "x": 92,
-        "y": 16
+      "corregido": "Llega a tierra",
+      "grupos": [
+        {
+          "titulo": "Red de puesta a tierra: hasta 25 Ω",
+          "puntos": [
+            {
+              "id": "tanque",
+              "nombre": "Tanque",
+              "una": "mi tanque",
+              "causa": "Cable roto",
+              "electrodo": "Mide bien",
+              "medicion": [
+                "Sin continuidad",
+                "Hay continuidad"
+              ],
+              "mide": "su electrodo, y que el tanque de verdad esté unido a él.",
+              "falla": "el cable está roto bajo tierra. El registro mide bien y el tanque está sin tierra.",
+              "corrige": "se repone la conexión y se vuelve a medir.",
+              "manda": "foto del tanque por fuera, qué guarda y cuántos son",
+              "mensaje": "Les mando una foto y les digo qué guarda y cuántos son"
+            },
+            {
+              "id": "registro",
+              "nombre": "Registro general",
+              "una": "mi registro",
+              "causa": "Electrodo corroído",
+              "corregido": "Electrodo agregado",
+              "electrodo": "Electrodo",
+              "medicion": [
+                "31.6 Ω",
+                "Baja del límite"
+              ],
+              "mide": "la resistencia del electrodo. También se revisan la tapa, la conexión, el óxido, la humedad y la señalización.",
+              "falla": "el electrodo está corroído y ya no hace buen contacto con el terreno.",
+              "corrige": "se agregan electrodos en paralelo, separados entre sí, y se miden todos juntos.",
+              "manda": "foto del registro por fuera y cuántos son",
+              "mensaje": "Les mando una foto y les digo cuántos son",
+              "campo": {
+                "src": "/images/servicios/tierras-fisicas/registro-con-guantes.webp",
+                "alt": "Manos con guantes sobre un registro de tierra abierto",
+                "pie": "Se revisa registro por registro."
+              },
+              "enlace": {
+                "texto": "Por qué sale alta una tierra",
+                "href": "/blog/valor-de-resistencia-de-tierra-fisica-cuanto-debe-medir"
+              }
+            },
+            {
+              "id": "transformador",
+              "nombre": "Transformador o subestación",
+              "una": "mi transformador",
+              "causa": "Cable suelto",
+              "electrodo": "Electrodo",
+              "medicion": [
+                "Sin continuidad",
+                "Hay continuidad"
+              ],
+              "mide": "su electrodo, y que el transformador esté unido a él.",
+              "falla": "la conexión se aflojó y el cable se salió, dentro del registro, bajo la tapa.",
+              "corrige": "se limpia y se aprieta, o se repone. Y se vuelve a medir.",
+              "ojo": "algunos piden menos de 25 Ω. Manda el proyecto o el fabricante.",
+              "manda": "foto por fuera, sin abrir ni acercarte, y cuántos son",
+              "mensaje": "Les mando una foto y les digo cuántos son"
+            },
+            {
+              "id": "tablero",
+              "nombre": "Tablero",
+              "una": "mi tablero",
+              "causa": "Cable sin conectar",
+              "electrodo": "Electrodo",
+              "medicion": [
+                "Sin continuidad",
+                "Hay continuidad"
+              ],
+              "mide": "que el tablero esté unido al electrodo, y el electrodo.",
+              "falla": "el cable de tierra nunca se conectó.",
+              "corrige": "se conecta y se comprueba.",
+              "manda": "foto por fuera, sin abrirlo, y cuántos son",
+              "mensaje": "Les mando una foto y les digo cuántos son",
+              "campo": {
+                "src": "/images/servicios/tierras-fisicas/tablero-continuidad.webp",
+                "alt": "Manos con guantes apoyan un cable de prueba en el costado de un tablero",
+                "pie": "Comprobando la continuidad de un tablero."
+              },
+              "enlace": {
+                "pregunta": "¿Se trabaja con el tablero abierto?",
+                "texto": "Ver Arco Eléctrico",
+                "href": "/servicios/monitoreo-condicion/arco-electrico"
+              }
+            },
+            {
+              "id": "estructura",
+              "nombre": "Estructura",
+              "una": "mi estructura",
+              "causa": "Unión oxidada",
+              "electrodo": "Electrodo",
+              "medicion": [
+                "Sin continuidad",
+                "Hay continuidad"
+              ],
+              "mide": "que la columna esté unida al electrodo, y el electrodo.",
+              "falla": "la unión con la columna está oxidada.",
+              "corrige": "se limpia o se cambia la unión.",
+              "manda": "foto de la nave por fuera y cuántas conexiones conoces",
+              "mensaje": "Les mando una foto de la nave y les digo cuántas conexiones conozco"
+            }
+          ]
+        },
+        {
+          "titulo": "Pararrayos: hasta 10 Ω",
+          "pararrayos": true,
+          "puntos": [
+            {
+              "id": "pararrayos",
+              "nombre": "Pararrayos",
+              "una": "mi pararrayos",
+              "causa": "Electrodo quebrado",
+              "electrodo": "Electrodo",
+              "medicion": [
+                "Sin lectura",
+                "Vuelve a dar lectura"
+              ],
+              "mide": "su electrodo. Y se revisa la bajante, el cable que baja de la punta.",
+              "falla": "el electrodo se quebró justo abajo del registro. Arriba todo se ve igual, pero el rayo no tiene por dónde irse.",
+              "corrige": "se cambia el electrodo y se vuelve a medir.",
+              "ojo": "12.4 Ω cumple en la red. En un pararrayos, no.",
+              "manda": "foto desde el piso de la punta y de donde baja el cable, y cuántos son",
+              "mensaje": "Les mando fotos y les digo cuántos son"
+            }
+          ]
+        }
+      ],
+      "rotulo": "Ejemplos con datos ilustrativos. Dibujos sin escala.",
+      "pie": {
+        "pregunta": "¿No sabes cuáles tienes?",
+        "texto": "Mándanos un plano o una lista. Se ubican en el levantamiento."
       }
-    ],
-    "leyenda": [
-      {
-        "clave": "cumple",
-        "texto": "Verde: resistencia dentro del límite de la NOM-022 (25 Ω en la red de puesta a tierra, 10 Ω en pararrayos), con continuidad y electrodo en buen estado."
-      },
-      {
-        "clave": "falla",
-        "texto": "Rojo: resistencia por arriba del límite, sin continuidad entre el equipo y el electrodo, o electrodo dañado sin lectura."
-      }
-    ],
-    "hallazgo": {
-      "etiqueta": "Los cuatro puntos en rojo",
-      "texto": "El pararrayos de la Nave 3 tiene el electrodo quebrado y no da lectura: sin camino a tierra para un rayo. El pararrayos del patio mide 12.4 Ω, por arriba de los 10 Ω que le aplican. Un punto de la Nave 1 mide 31.6 Ω, por arriba de 25 Ω. Y el Tanque 1 tiene electrodo, pero no hay continuidad entre el tanque y él: el tanque está sin tierra aunque el registro parezca bueno. Cada uno lleva su acción en el reporte: sustituir el electrodo, agregar electrodos en paralelo o tratar el terreno, y reponer la conexión."
     },
-    "nota": "Ejemplo con datos ilustrativos: reúne lecturas de distintas rutas sobre un plano genérico, que no es el de una planta en particular ni está a escala. Los límites son los que fija la NOM-022-STPS-2015 en su numeral 7.2.",
-    "zonas": [
-      {
-        "nombre": "Oficinas",
-        "x": 3,
-        "y": 5,
-        "w": 21,
-        "h": 24
-      },
-      {
-        "nombre": "Almacén",
-        "x": 3,
-        "y": 33,
-        "w": 21,
-        "h": 30
-      },
-      {
-        "nombre": "Patio",
-        "x": 3,
-        "y": 67,
-        "w": 21,
-        "h": 27
-      },
-      {
-        "nombre": "Nave 1",
-        "x": 28,
-        "y": 5,
-        "w": 40,
-        "h": 55
-      },
-      {
-        "nombre": "Nave 2",
-        "x": 28,
-        "y": 64,
-        "w": 40,
-        "h": 30
-      },
-      {
-        "nombre": "Subestación",
-        "x": 72,
-        "y": 5,
-        "w": 13,
-        "h": 24
-      },
-      {
-        "nombre": "Nave 3",
-        "x": 88,
-        "y": 5,
-        "w": 9,
-        "h": 24
-      },
-      {
-        "nombre": "Tanques",
-        "x": 72,
-        "y": 33,
-        "w": 25,
-        "h": 30
-      },
-      {
-        "nombre": "Servicios",
-        "x": 72,
-        "y": 67,
-        "w": 25,
-        "h": 27
-      }
-    ]
-  },
-  "certificacion": "NOM-022-STPS-2015 · Telurómetro con calibración vigente",
-  "diagramas": [
-    "flujo-servicio"
-  ],
-  "flujo": [
-    {
-      "titulo": "Levantamiento",
-      "texto": "Se identifican todos los puntos de la red: registros, electrodos, bajantes de pararrayos, tableros y equipos que deben estar aterrizados."
-    },
-    {
-      "titulo": "Medición en campo",
-      "texto": "Resistencia por caída de potencial con telurómetro calibrado, continuidad hasta cada equipo y revisión física de cada registro, con foto."
-    },
-    {
-      "titulo": "Evaluación",
-      "texto": "Cada valor contra su límite normativo, y cada registro contra su estado físico: tapa, conexión, oxidación, humedad, señalización."
-    },
-    {
-      "titulo": "Plan de acción",
-      "texto": "Los hallazgos ordenados por prioridad: qué corregir de inmediato, qué programar y qué mantener, con la acción concreta de cada punto."
-    },
-    {
-      "titulo": "Seguimiento",
-      "texto": "El punto corregido se vuelve a medir, y la siguiente ruta se compara con esta para ver qué electrodo se está degradando."
-    }
-  ],
-  "entregable": {
-    "etiqueta": "Qué recibes",
-    "titulo": "Esto es lo que recibes",
-    "descripcion": "Un reporte con cada punto de la red, su valor contra el límite de la norma y qué corregir. Pasa el cursor por la lista para ver dónde va cada cosa.",
-    "contenido": [
-      "Resumen de la ruta en semáforo",
-      "Resistencia de cada punto contra su límite",
-      "Los límites que aplica la norma",
-      "Los hallazgos, con foto",
-      "Qué corregir y con qué prioridad"
-    ],
-    "muestra": {
-      "titulo": "Tierras físicas · ejemplo",
-      "equipo": "Ruta de 25 puntos · planta industrial",
-      "subtitulo": "Ejemplo con datos ilustrativos · NOM-022-STPS-2015 · caída de potencial",
-      "estado": {
-        "texto": "4 fuera de norma",
-        "color": "#dc2626",
-        "punto": 0
-      },
+    "medicion": {
+      "titulo": "Una tierra mala",
+      "resalte": "puede salir buena",
+      "texto": "Pasa si la estaca queda muy cerca. Este es el registro B: muévela.",
+      "control": "Mueve la estaca",
       "lecturas": {
-        "titulo": "Resistencia a tierra por punto · Ω",
-        "unidad": "Ω",
-        "max": 35,
-        "nota": "La marca es el límite de cada punto según la NOM-022: 25 Ω en la red de puesta a tierra y 10 Ω en pararrayos.",
-        "punto": 1,
-        "filas": [
-          {
-            "p": "Registro general",
-            "valor": 1.7,
-            "ref": 25,
-            "color": "#16a34a"
-          },
-          {
-            "p": "Transformador",
-            "valor": 0.51,
-            "ref": 25,
-            "color": "#16a34a"
-          },
-          {
-            "p": "Nave 1",
-            "valor": 31.6,
-            "ref": 25,
-            "color": "#dc2626"
-          },
-          {
-            "p": "Pararrayos",
-            "valor": 12.4,
-            "ref": 10,
-            "color": "#dc2626"
-          }
+        "parece": [
+          "Parece que cumple.",
+          "Lectura falsa: la estaca está muy cerca del registro."
+        ],
+        "cerca": [
+          "Lectura falsa.",
+          "La estaca está muy cerca del registro."
+        ],
+        "sube": [
+          "Todavía cambia.",
+          "Hay que alejarla más."
+        ],
+        "plana": [
+          "Ahora sí: no cumple.",
+          "Ya no cambia: este es el valor."
+        ],
+        "lejos": [
+          "Vuelve a cambiar.",
+          "Quedó muy cerca de la otra estaca."
         ]
       },
-      "escala": {
-        "titulo": "Límites aplicados",
-        "punto": 2,
-        "niveles": [
-          {
-            "t": "Red general",
-            "r": "hasta 25 Ω",
-            "c": "#16a34a"
-          },
-          {
-            "t": "Pararrayos",
-            "r": "hasta 10 Ω",
-            "c": "#1d4ed8"
-          },
-          {
-            "t": "Fuera de norma",
-            "r": "o sin continuidad",
-            "c": "#dc2626"
+      "rotulos": {
+        "registro": "Registro B",
+        "mueve": "Muévela",
+        "lejos": [
+          "Esta se",
+          "queda lejos"
+        ],
+        "limite": "Límite 25 Ω",
+        "regla": "Cerca del 62 %",
+        "plana": [
+          "Aquí casi",
+          "no cambia"
+        ],
+        "valor": "31.6 Ω"
+      },
+      "ideas": [
+        {
+          "pregunta": "No es una sola lectura.",
+          "texto": "Se mide en varias distancias hasta que el valor se repite. En terreno parejo, cerca del 62 %.",
+          "enlace": {
+            "texto": "Cómo se mide por caída de potencial",
+            "href": "/blog/metodo-de-caida-de-potencial-como-se-mide-una-tierra-fisica"
           }
+        },
+        {
+          "pregunta": "Y hay otra prueba: continuidad.",
+          "texto": "Que tu equipo de verdad esté unido a ese electrodo."
+        },
+        {
+          "pregunta": "Conectado o desconectado, no es lo mismo.",
+          "texto": "Conectado se lee toda la red. Para conocer un solo electrodo se desconecta, uno a la vez, mientras los demás protegen."
+        }
+      ],
+      "foto": {
+        "src": "/images/servicios/tierras-fisicas/pantalla-058-ohms.webp",
+        "alt": "Pantalla de un telurómetro con una lectura de 0.58 ohms",
+        "pie": "Lectura real en campo: 0.58 Ω"
+      },
+      "rotulo": "Ejemplo con datos ilustrativos. Dibujo sin escala.",
+      "pantalla": {
+        "falsa": "Falsa",
+        "menos": [
+          "Menos de",
+          "25 Ω"
+        ],
+        "cambia": "Cambia"
+      },
+      "puente": "Con las dos pruebas se llena un registro. ¿Te lo pueden pedir?"
+    },
+    "norma": {
+      "titulo": "¿Te toca",
+      "resalte": "la NOM-022?",
+      "texto": "Basta con que un área de tu planta esté en uno de estos dos casos.",
+      "casos": [
+        {
+          "id": "inflamables",
+          "titulo": "Hay inflamables o explosivos",
+          "texto": "Se almacenan, se manejan o se transportan."
+        },
+        {
+          "id": "estatica",
+          "titulo": "Se genera o se acumula electricidad estática",
+          "texto": "Por el proceso, los materiales o los equipos."
+        }
+      ],
+      "pararrayos": {
+        "pregunta": "¿Y el pararrayos?",
+        "texto": "Lo pide donde el riesgo de incendio es alto. Sus bajantes van señalizadas."
+      },
+      "dictamen": {
+        "pregunta": "¿Necesitas dictamen?",
+        "texto": "Lo emite una unidad de verificación. Nuestro reporte le sirve de base."
+      },
+      "hoja": {
+        "subtitulo": "Si te toca, la STPS te puede pedir este registro",
+        "nota": "También sirve en auditorías de clientes y aseguradoras.",
+        "titulo": "Registro de medición",
+        "norma": "NOM-022-STPS-2015",
+        "renglones": [
+          "Datos de tu planta, fecha, y nombre y firma de quien midió",
+          "Instrumento, con copia de su calibración vigente",
+          "Resistencia: hasta 25 Ω en la red y 10 Ω en pararrayos",
+          "Continuidad: si la hay o no",
+          "Croquis con los puntos medidos",
+          "Si hay pararrayos: tipo, altura, ubicación y área que cubre"
+        ],
+        "croquis": {
+          "renglon": 4,
+          "texto": "Así se ve",
+          "href": "#resultado"
+        }
+      },
+      "margen": [
+        [
+          "Al menos cada doce meses",
+          "se mide."
+        ],
+        [
+          "Con el terreno en su peor momento,",
+          "que suele ser en secas."
+        ],
+        [
+          "Al menos un año",
+          "se guarda, impreso o digital."
         ]
+      ],
+      "enlace": {
+        "texto": "La NOM-022, punto por punto",
+        "href": "/blog/nom-022-stps-2015-que-pide-sobre-tierras-fisicas-y-pararrayos"
       },
-      "hallazgo": {
-        "titulo": "Tanque 1 sin continuidad",
-        "texto": "El registro mide bien, pero no hay continuidad entre el tanque y el electrodo: el tanque está sin tierra.",
-        "punto": 3
+      "aviso": "Resumen orientativo. La referencia es el texto oficial de la norma."
+    },
+    "resultado": {
+      "titulo": "Tus puntos malos,",
+      "resalte": "a la vista",
+      "texto": "Toca un punto en rojo.",
+      "puntos": [
+        {
+          "tipo": "Almacén",
+          "valor": "1.20",
+          "clave": "cumple",
+          "x": 7,
+          "y": 56
+        },
+        {
+          "tipo": "Registro general",
+          "valor": "1.70",
+          "clave": "cumple",
+          "x": 8,
+          "y": 18
+        },
+        {
+          "tipo": "Registro general",
+          "valor": "1.36",
+          "clave": "cumple",
+          "x": 18,
+          "y": 22
+        },
+        {
+          "tipo": "Cuarto de bombas",
+          "valor": "0.33",
+          "clave": "cumple",
+          "x": 84,
+          "y": 82
+        },
+        {
+          "tipo": "Pararrayos",
+          "valor": "0.89",
+          "clave": "cumple",
+          "x": 8,
+          "y": 82
+        },
+        {
+          "tipo": "Pararrayos",
+          "valor": "12.4",
+          "clave": "falla",
+          "x": 18,
+          "y": 78
+        },
+        {
+          "tipo": "Registro general",
+          "valor": "0.19",
+          "clave": "cumple",
+          "x": 19,
+          "y": 56
+        },
+        {
+          "tipo": "Nave 1",
+          "valor": "0.19",
+          "clave": "cumple",
+          "x": 34,
+          "y": 16
+        },
+        {
+          "tipo": "Nave 1",
+          "valor": "0.18",
+          "clave": "cumple",
+          "x": 44,
+          "y": 16
+        },
+        {
+          "tipo": "Nave 1",
+          "valor": "1.48",
+          "clave": "cumple",
+          "x": 54,
+          "y": 16
+        },
+        {
+          "tipo": "Nave 1",
+          "valor": "31.6",
+          "clave": "falla",
+          "x": 34,
+          "y": 34
+        },
+        {
+          "tipo": "Nave 1",
+          "valor": "0.44",
+          "clave": "cumple",
+          "x": 44,
+          "y": 34
+        },
+        {
+          "tipo": "Transformador",
+          "valor": "0.51",
+          "clave": "cumple",
+          "x": 63,
+          "y": 22
+        },
+        {
+          "tipo": "Transformador",
+          "valor": "0.55",
+          "clave": "cumple",
+          "x": 63,
+          "y": 36
+        },
+        {
+          "tipo": "Transformador",
+          "valor": "0.57",
+          "clave": "cumple",
+          "x": 63,
+          "y": 50
+        },
+        {
+          "tipo": "Cuarto eléctrico",
+          "valor": "0.50",
+          "clave": "cumple",
+          "x": 54,
+          "y": 50
+        },
+        {
+          "tipo": "Pararrayos",
+          "valor": "0.40",
+          "clave": "cumple",
+          "x": 34,
+          "y": 78
+        },
+        {
+          "tipo": "Tanque 1",
+          "valor": "Sin continuidad",
+          "clave": "falla",
+          "x": 77,
+          "y": 40
+        },
+        {
+          "tipo": "Estructura",
+          "valor": "2.06",
+          "clave": "cumple",
+          "x": 52,
+          "y": 78
+        },
+        {
+          "tipo": "Pararrayos",
+          "valor": "0.39",
+          "clave": "cumple",
+          "x": 62,
+          "y": 84
+        },
+        {
+          "tipo": "Almacén",
+          "valor": "0.46",
+          "clave": "cumple",
+          "x": 17,
+          "y": 42
+        },
+        {
+          "tipo": "Pararrayos",
+          "valor": "1.08",
+          "clave": "cumple",
+          "x": 78,
+          "y": 18
+        },
+        {
+          "tipo": "Tanque 2",
+          "valor": "0.54",
+          "clave": "cumple",
+          "x": 86,
+          "y": 46
+        },
+        {
+          "tipo": "Tanque 3",
+          "valor": "0.49",
+          "clave": "cumple",
+          "x": 93,
+          "y": 58
+        },
+        {
+          "tipo": "Pararrayos",
+          "valor": "",
+          "clave": "falla",
+          "x": 92,
+          "y": 16
+        }
+      ],
+      "zonas": [
+        {
+          "nombre": "Oficinas",
+          "x": 3,
+          "y": 5,
+          "w": 21,
+          "h": 24
+        },
+        {
+          "nombre": "Almacén",
+          "x": 3,
+          "y": 33,
+          "w": 21,
+          "h": 30
+        },
+        {
+          "nombre": "Patio",
+          "x": 3,
+          "y": 67,
+          "w": 21,
+          "h": 27
+        },
+        {
+          "nombre": "Nave 1",
+          "x": 28,
+          "y": 5,
+          "w": 40,
+          "h": 55
+        },
+        {
+          "nombre": "Nave 2",
+          "x": 28,
+          "y": 64,
+          "w": 40,
+          "h": 30
+        },
+        {
+          "nombre": "Subestación",
+          "x": 72,
+          "y": 5,
+          "w": 13,
+          "h": 24
+        },
+        {
+          "nombre": "Nave 3",
+          "x": 88,
+          "y": 5,
+          "w": 9,
+          "h": 24
+        },
+        {
+          "nombre": "Tanques",
+          "x": 72,
+          "y": 33,
+          "w": 25,
+          "h": 30
+        },
+        {
+          "nombre": "Servicios",
+          "x": 72,
+          "y": 67,
+          "w": 25,
+          "h": 27
+        }
+      ],
+      "abre": 1,
+      "hallazgos": [
+        {
+          "nombre": "Pararrayos del patio",
+          "valor": "12.4 Ω",
+          "limite": "Límite 10 Ω",
+          "tiene": "pasa del límite. En la red cumpliría; aquí no.",
+          "hacer": "agregar electrodos en paralelo o tratar el terreno, y volver a medir.",
+          "dibujo": "pararrayos"
+        },
+        {
+          "nombre": "Registro B, en la Nave 1",
+          "valor": "31.6 Ω",
+          "limite": "Límite 25 Ω",
+          "tiene": "electrodo corroído.",
+          "hacer": "cambiar el electrodo o agregar otros en paralelo, y volver a medir."
+        },
+        {
+          "nombre": "Tanque 1",
+          "valor": "Sin continuidad",
+          "tiene": "no está unido a tierra.",
+          "hacer": "reponer la conexión y volver a medir.",
+          "urge": "Primero este: es inmediato.",
+          "dibujo": "tanque"
+        },
+        {
+          "nombre": "Pararrayos de la Nave 3",
+          "valor": "Sin lectura",
+          "tiene": "hoy no protege: su electrodo está quebrado.",
+          "hacer": "cambiarlo y volver a medir.",
+          "dibujo": "quebrado"
+        }
+      ],
+      "correccion": {
+        "boton": "Corregir y volver a medir",
+        "regresa": "Ver cómo estaba",
+        "valor": "4.2 Ω",
+        "estado": "Cumple",
+        "nota": "Los tres electrodos juntos"
       },
-      "recomendacion": {
-        "titulo": "Reponer la conexión del tanque al electrodo",
-        "urgencia": "inmediata",
-        "texto": "Y volver a medir los cuatro puntos en rojo después de corregir.",
-        "punto": 4
-      }
+      "plegable": "Ver los 25 puntos con su valor",
+      "reporte": {
+        "titulo": "En tu reporte",
+        "puntos": [
+          "Cada punto con su valor, su límite y su foto.",
+          "Qué corregir primero.",
+          "El punto corregido, vuelto a medir."
+        ],
+        "foto": {
+          "src": "/images/servicios/tierras-fisicas/medicion-registro.webp",
+          "alt": "Analista de DIAPSA con guantes, hincado, con la mano dentro de un registro de tierra abierto"
+        }
+      },
+      "historial": {
+        "texto": "Todo queda en su historial y la próxima medición se compara con esta.",
+        "enlace": {
+          "texto": "Conoce IDAP",
+          "href": "/servicios/idap"
+        }
+      },
+      "rotulo": "Ejemplo con datos ilustrativos. Plano genérico, sin escala."
+    },
+    "cuenta": {
+      "titulo": "¿Cuántos puntos",
+      "resalte": "tienes?",
+      "texto": "Con eso armamos la ruta. Un número aproximado sirve.",
+      "puntos": [
+        {
+          "id": "registro",
+          "nombre": "Registros",
+          "uno": "registro",
+          "varios": "registros"
+        },
+        {
+          "id": "transformador",
+          "nombre": "Transformadores",
+          "uno": "transformador",
+          "varios": "transformadores"
+        },
+        {
+          "id": "tanque",
+          "nombre": "Tanques",
+          "uno": "tanque",
+          "varios": "tanques"
+        },
+        {
+          "id": "tablero",
+          "nombre": "Tableros",
+          "uno": "tablero",
+          "varios": "tableros"
+        },
+        {
+          "id": "estructura",
+          "nombre": "Estructuras",
+          "uno": "estructura",
+          "varios": "estructuras"
+        },
+        {
+          "id": "pararrayos",
+          "nombre": "Pararrayos",
+          "uno": "pararrayos",
+          "varios": "pararrayos"
+        }
+      ],
+      "sinContar": {
+        "boton": "No sé cuántos son",
+        "mensaje": "Hola, quiero cotizar la medición de tierras físicas. No sé cuántos puntos tengo, les puedo mandar un plano o fotos"
+      },
+      "pie": [
+        {
+          "pregunta": "¿Tienes un reporte anterior?",
+          "texto": "Mándalo: sirve para comparar."
+        },
+        {
+          "pregunta": "¿También te preocupa el arco eléctrico?",
+          "texto": "Los dos estudios se pueden hacer en la misma visita.",
+          "enlace": {
+            "texto": "Ver Arco Eléctrico",
+            "href": "/servicios/monitoreo-condicion/arco-electrico"
+          }
+        }
+      ],
+      "preguntas": "Preguntas frecuentes",
+      "enCero": "Suma los tuyos"
     }
   },
-  "mostrarClientes": true,
   "faq": [
     {
-      "question": "¿Para qué sirve el estudio de tierras físicas?",
-      "answer": "Para cumplir con la medición que pide la NOM-022-STPS-2015 donde aplica, y para confirmar que la red de tierras sigue protegiendo a las personas y a los equipos. El reporte vigente es la evidencia que enseñas en una inspección de la STPS y en auditorías de clientes, aseguradoras y certificaciones."
+      "question": "¿Cuánto debe medir una tierra física?",
+      "answer": "Hasta 25 ohms en la red de puesta a tierra y hasta 10 ohms en los electrodos de pararrayos, según la NOM-022-STPS-2015. Un valor alto no siempre es un electrodo malo: puede ser el terreno seco o una conexión floja."
     },
     {
-      "question": "¿Qué dice la NOM-022-STPS-2015 sobre tierras físicas?",
-      "answer": "Aplica en las áreas con sustancias inflamables o explosivas, o donde se puede generar electricidad estática. Pide medir la resistencia de la red de puesta a tierra y comprobar la continuidad al menos cada doce meses, conservar el registro y señalizar las bajantes de pararrayos. El reporte de DIAPSA está ordenado para responder a esos puntos."
-    },
-    {
-      "question": "¿Cuál es el valor máximo permitido?",
-      "answer": "La NOM-022-STPS-2015 fija 25 ohms como máximo para la red de puesta a tierra y 10 ohms para los electrodos del sistema de pararrayos. Cada punto se compara contra el que le corresponde. Un valor alto no siempre es un electrodo malo: puede ser el terreno, la humedad o una conexión floja, y el reporte dice cuál es el caso."
-    },
-    {
-      "question": "¿Cada cuánto hay que medir?",
-      "answer": "Al menos cada doce meses, como pide la NOM-022-STPS-2015. También conviene después de una obra civil, un cambio en la instalación eléctrica o una descarga. Los electrodos se degradan despacio, así que comparar la medición de este año con la anterior es lo que permite ver cuál se está yendo antes de que deje de cumplir."
+      "question": "¿Cada cuánto se mide y qué vigencia tiene el estudio?",
+      "answer": "Donde aplica, la NOM-022-STPS-2015 pide medir la resistencia y comprobar la continuidad al menos cada doce meses, así que el estudio se renueva cada año. El registro se guarda al menos un año. También conviene medir después de una obra, de un cambio en la red o de una descarga que haya causado daño."
     },
     {
       "question": "¿Hay que parar la planta o desenergizar?",
-      "answer": "No para la medición de resistencia, que se hace en los registros con el equipo operando. La verificación de continuidad en tableros se coordina con el personal eléctrico de la planta y sigue los procedimientos de seguridad del área."
-    },
-    {
-      "question": "¿Cómo se mide la resistencia?",
-      "answer": "Por caída de potencial: se hace circular corriente entre el electrodo bajo prueba y un electrodo auxiliar, y se mide el potencial en varias distancias intermedias hasta que el valor se estabiliza. Ese valor estable es la resistencia del electrodo. Se hace con telurómetro con calibración vigente y se documenta cada lectura con foto."
-    },
-    {
-      "question": "¿Qué vigencia tiene el estudio de tierras físicas?",
-      "answer": "La NOM-022-STPS-2015 pide medir la resistencia y la continuidad al menos cada doce meses, así que el estudio se renueva cada año. También conviene repetirlo después de modificar la instalación."
+      "answer": "No siempre. La norma permite medir en operación normal si cada electrodo se desconecta por separado, para no dejar a nadie sin protección. Qué se mide en operación y qué pide un paro se define antes con tu gente."
     },
     {
       "question": "¿Qué es el método de caída de potencial?",
-      "answer": "Es la forma estándar de medir la resistencia de un electrodo. Se inyecta corriente entre el electrodo y una estaca lejana, y se mide el voltaje con otra estaca en varias distancias. El valor correcto es el de la zona donde la lectura se estabiliza, cerca del 62 % de la distancia."
+      "answer": "Es la forma de medir la resistencia de un electrodo con dos estacas auxiliares. Una se clava lejos y la otra se mueve entre las dos hasta que la lectura se estabiliza. En un terreno uniforme, eso ocurre cerca del 62 % de la distancia."
+    },
+    {
+      "question": "¿El estudio lo tiene que hacer una unidad de verificación?",
+      "answer": "No es obligatorio. La norma da la opción de contratar una unidad de verificación o un laboratorio de pruebas, acreditados y aprobados. DIAPSA no emite ese dictamen: nuestro reporte sirve de base."
     },
     {
       "question": "¿Qué necesito para cotizar?",
-      "answer": "Cuántos puntos de puesta a tierra tiene tu planta, o un plano o listado aproximado si no lo sabes, y si hay sistemas de pararrayos, tanques o subestaciones. Con eso se arma la ruta y la propuesta; si tienes un reporte anterior, sirve para comparar."
+      "answer": "Cuántos puntos tiene tu planta, aunque sea aproximado, o un plano. Dinos también si hay pararrayos, tanques o subestaciones."
     }
-  ],
-  "galeria": [
-    {
-      "src": "/images/servicios/tierras-fisicas/ruta-registros.webp",
-      "alt": "Recorrido por los registros de tierra de una planta, con el equipo de medición."
-    },
-    {
-      "src": "/images/servicios/tierras-fisicas/registro-abierto.webp",
-      "alt": "Inspección del electrodo y la conexión dentro de un registro."
-    },
-    {
-      "src": "/images/servicios/tierras-fisicas/electrodo-auxiliar.webp",
-      "alt": "Colocación del electrodo auxiliar para la prueba de caída de potencial."
-    },
-    {
-      "src": "/images/servicios/tierras-fisicas/medicion-registro-2.webp",
-      "alt": "Medición de resistencia a tierra en un registro de planta."
-    },
-    {
-      "src": "/images/servicios/tierras-fisicas/continuidad-tablero.webp",
-      "alt": "Verificación de continuidad a tierra en un tablero eléctrico."
-    },
-    {
-      "src": "/images/servicios/tierras-fisicas/medicion-registro.webp",
-      "alt": "Analista de DIAPSA conectando el telurómetro al electrodo."
-    }
-  ],
-  "cobertura": {
-    "etiqueta": "Por qué aplica",
-    "titulo": "¿Por qué aplica y qué encuentra?",
-    "fallasTitulo": "Lo que encuentra",
-    "fallas": [
-      "Resistencia fuera de límite",
-      "Electrodos corroídos",
-      "Conexiones flojas o rotas",
-      "Falta de continuidad",
-      "Registros dañados",
-      "Equipos sin aterrizar",
-      "Riesgo de descarga al personal",
-      "Incumplimiento de NOM-022-STPS"
-    ],
-    "norma": {
-      "etiqueta": "Obligatorio por norma",
-      "titulo": "La NOM-022-STPS-2015 la exige donde hay inflamables o electricidad estática",
-      "texto": "Donde aplica, no es una recomendación de mantenimiento: la norma obliga a medir la red de puesta a tierra, a comprobar su continuidad y a conservar la evidencia. La STPS puede pedirla en una inspección, igual que las auditorías de seguridad, de clientes y de aseguradoras.",
-      "obligaciones": [
-        "Medir la resistencia de la red de puesta a tierra",
-        "Verificar la continuidad hasta cada equipo",
-        "Medir los electrodos del sistema de pararrayos",
-        "Conservar el registro al menos un año",
-        "Repetir la medición al menos cada 12 meses",
-        "Corregir los puntos fuera de límite"
-      ],
-      "nota": "Resumen de lo que pide la NOM-022-STPS-2015 y que cubre el servicio. Si necesitas el dictamen de una unidad de verificación acreditada, el reporte sirve de base."
-    }
-  },
-  "ocultarAhorro": true,
-  "seoTitle": "Estudio de tierras físicas NOM-022-STPS",
-  "introBeneficios": {
-    "beneficios": [
-      {
-        "icono": "paro",
-        "titulo": "Evidencia para la STPS",
-        "texto": "Reporte vigente para enseñar en la inspección."
-      },
-      {
-        "icono": "documento",
-        "titulo": "Respalda tus auditorías",
-        "texto": "De clientes, aseguradoras y certificaciones."
-      },
-      {
-        "icono": "rayo",
-        "titulo": "La corriente tiene por dónde irse",
-        "texto": "Cada punto medido contra su límite."
-      },
-      {
-        "icono": "calendario",
-        "titulo": "Sin parar la planta",
-        "texto": "Se mide con la operación normal."
-      }
-    ],
-    "modalidades": [
-      {
-        "titulo": "Red de puesta a tierra",
-        "texto": "Registros, transformadores, tableros, tanques y estructuras."
-      },
-      {
-        "titulo": "Sistema de pararrayos",
-        "texto": "Electrodos y bajantes, contra su propio límite."
-      }
-    ],
-    "fotos": [
-      {
-        "src": "/images/servicios/tierras-fisicas/medicion-registro.webp",
-        "alt": "Analista de DIAPSA conectando el telurómetro al electrodo."
-      },
-      {
-        "src": "/images/servicios/tierras-fisicas/electrodo-auxiliar.webp",
-        "alt": "Colocación del electrodo auxiliar para la prueba de caída de potencial"
-      },
-      {
-        "src": "/images/servicios/tierras-fisicas/continuidad-tablero.webp",
-        "alt": "Verificación de continuidad a tierra en un tablero eléctrico"
-      },
-      {
-        "src": "/images/servicios/tierras-fisicas/lectura-ohm.webp",
-        "alt": "Lectura de resistencia a tierra en el telurómetro"
-      },
-      {
-        "src": "/images/servicios/tierras-fisicas/ruta-registros.webp",
-        "alt": "Recorrido por los registros de tierra de una planta"
-      }
-    ],
-    "idap": {
-      "titulo": "Tus datos viven en IDAP",
-      "texto": "Cada punto queda con su valor, su foto y su historial. La siguiente medición se compara contra esta, y los puntos corregidos quedan documentados.",
-      "puntos": [
-        "Valor y foto de cada punto",
-        "Historial de mediciones por año",
-        "Correcciones con su evidencia"
-      ],
-      "video": "/videos/idap/idap-equipo-v2",
-      "descripcionVideo": "Ficha de un equipo en IDAP: gemelo digital, estado por componente y diagnóstico por disciplina",
-      "enlace": "/servicios/idap"
-    }
-  },
-  "videos": [
-    {
-      "lugar": "flujo",
-      "etiqueta": "Cómo trabajamos",
-      "titulo": "Del registro al expediente",
-      "texto": "Video de ejemplo con datos ilustrativos.",
-      "fondo": "blanco",
-      "bloques": [
-        {
-          "titulo": "Cinco pasos, un expediente",
-          "texto": "Se ubica cada punto de la red, se mide, se compara contra su límite, se dice qué corregir y se vuelve a medir lo corregido.",
-          "video": "/videos/tierras-fisicas/tie-proceso-v2",
-          "descripcion": "Ejemplo con datos ilustrativos de los cinco pasos del estudio de tierras físicas: 25 puntos levantados, medición con telurómetro, cada punto contra su límite, plan de acción y la Nave 1 corregida de 31.6 a 4.2 ohms",
-          "pasos": [
-            "Levantamiento de la red",
-            "Medición en campo",
-            "Evaluación contra la norma",
-            "Plan de acción",
-            "Seguimiento"
-          ]
-        }
-      ]
-    },
-    {
-      "lugar": "cobertura",
-      "etiqueta": "Por qué importa",
-      "titulo": "La evidencia para la STPS y tus auditorías",
-      "texto": "El estudio documenta lo que pide la NOM-022-STPS-2015: cada punto medido, contra su límite.",
-      "fondo": "gris",
-      "bloques": [
-        {
-          "titulo": "Inspección de la STPS",
-          "texto": "El inspector puede pedir el registro de la última medición, con la resistencia, la continuidad y el croquis de los puntos. Con el reporte al día tienes qué enseñar; sin él, hay riesgo de multa.",
-          "video": "/videos/tierras-fisicas/tie-inspeccion-v2",
-          "descripcion": "Lo que puede pedir un inspector de la STPS sobre tierras físicas, con los límites de 25 ohms en la red y 10 ohms en pararrayos, y la diferencia entre tener el reporte vigente y no tenerlo"
-        },
-        {
-          "titulo": "Auditorías de clientes, aseguradoras y certificaciones",
-          "texto": "Todos piden lo mismo: evidencia. El expediente reúne cada punto con su valor y foto, las correcciones y el historial de cada año. Si necesitas el dictamen de una unidad de verificación, el reporte sirve de base.",
-          "video": "/videos/tierras-fisicas/tie-auditoria-v2",
-          "descripcion": "Cliente, aseguradora y certificación piden evidencia de las tierras físicas y el expediente la reúne: cada punto con su foto, su valor y su límite. Ejemplo con datos ilustrativos"
-        }
-      ],
-      "listas": [
-        {
-          "titulo": "Lo que encuentra",
-          "items": [
-            "Resistencia fuera de límite",
-            "Electrodos corroídos",
-            "Conexiones flojas o rotas",
-            "Falta de continuidad",
-            "Registros dañados",
-            "Equipos sin aterrizar",
-            "Riesgo de descarga al personal",
-            "Incumplimiento de NOM-022-STPS"
-          ]
-        },
-        {
-          "titulo": "Lo que pide la NOM-022-STPS-2015",
-          "items": [
-            "Medir la resistencia de la red de puesta a tierra",
-            "Verificar la continuidad hasta cada equipo",
-            "Medir los electrodos del sistema de pararrayos",
-            "Conservar el registro al menos un año",
-            "Repetir la medición al menos cada 12 meses",
-            "Corregir los puntos fuera de límite"
-          ]
-        }
-      ]
-    }
-  ],
-  "servicioRelacionado": {
-    "href": "/servicios/monitoreo-condicion/arco-electrico",
-    "etiqueta": "Se contrata junto con",
-    "titulo": "Estudio de Arco Eléctrico",
-    "texto": "Las tierras físicas protegen cuando algo falla; el estudio de arco eléctrico dice cuánta energía libera esa falla y con qué equipo de protección se trabaja en cada tablero. Los dos se pueden hacer en la misma visita.",
-    "enlace": "Ver arco eléctrico"
-  }
+  ]
 }
