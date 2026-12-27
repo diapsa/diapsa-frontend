@@ -1,0 +1,152 @@
+/* Análisis de Vibraciones. Un solo reloj para todo: una vuelta de la flecha dura
+   --vuelta, y la máquina, la lupa y la carátula empujan al mismo tiempo. Fuera
+   de vista o en pausa, data-quieto="si" en un elemento de afuera lo detiene. */
+
+.reloj { --vuelta: 2s; }
+[data-quieto="si"] .reloj *, [data-quieto="si"].reloj * { animation-play-state: paused !important; }
+
+/* ---------- espectro ---------- */
+.sube, .baja { animation: crece 0.42s cubic-bezier(0.2, 0.8, 0.3, 1) both; transform-box: fill-box; transform-origin: 50% 100%; }
+.baja { transform-origin: 50% 0; }
+@keyframes crece { from { transform: scaleY(0.02); } to { transform: none; } }
+.llega { animation: llega 0.3s 0.3s both; }
+@keyframes llega { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- lo que gira ---------- */
+.gira { transform-origin: 0 0; animation: gira calc(var(--vuelta) * var(--dura, 1)) linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+.giraAlReves { transform-origin: 0 0; animation: giraAlReves calc(var(--vuelta) * var(--dura, 1)) linear infinite; }
+@keyframes giraAlReves { to { transform: rotate(-360deg); } }
+
+/* ---------- hacia dónde vibra ---------- */
+/* de ida y vuelta, una vez por vuelta; el desfase es en vueltas */
+.vaiven { animation: vaiven calc(var(--vuelta) / 2) ease-in-out calc(var(--vuelta) * var(--desfase, 0)) infinite alternate both; }
+@keyframes vaiven { from { transform: translate(var(--dx), var(--dy)); } to { transform: translate(calc(var(--dx) * -1), calc(var(--dy) * -1)); } }
+/* dos empujones por vuelta, uno más fuerte que el otro */
+.empuja { animation: empuja var(--vuelta) ease-in-out infinite; }
+@keyframes empuja {
+  0%, 100% { transform: translate(var(--dx), var(--dy)); }
+  25% { transform: translate(calc(var(--dx) * -0.7), calc(var(--dy) * -0.7)); }
+  50% { transform: translate(calc(var(--dx) * 0.45), calc(var(--dy) * 0.45)); }
+  75% { transform: translate(calc(var(--dx) * -0.7), calc(var(--dy) * -0.7)); }
+}
+/* brinca sin orden */
+.brinca { animation: brinca calc(var(--vuelta) * 2) linear infinite; }
+@keyframes brinca {
+  0%, 100% { transform: translate(0, 0); }
+  7% { transform: translate(2px, -6px); } 14% { transform: translate(0, 0); }
+  24% { transform: translate(-3px, -3px); } 33% { transform: translate(1px, 0); }
+  40% { transform: translate(3px, -8px); } 47% { transform: translate(0, 0); }
+  59% { transform: translate(-2px, -4px); } 71% { transform: translate(0, 1px); }
+  79% { transform: translate(-3px, -7px); } 86% { transform: translate(1px, 0); }
+  93% { transform: translate(2px, -3px); }
+}
+/* temblor fino */
+.tiembla { animation: tiembla 0.16s linear infinite; }
+@keyframes tiembla { 0%, 100% { transform: none; } 25% { transform: translate(0.9px, -1px); } 50% { transform: translate(-0.8px, 0.4px); } 75% { transform: translate(0.5px, 0.9px); } }
+
+/* ---------- la misma máquina, sana ---------- */
+/* data-sana afuera: se quita lo dañado, los ejes quedan en línea y nada se sacude; solo gira */
+[data-sana] .falla { visibility: hidden; }
+[data-sana] :is(.vaiven, .empuja, .brinca, .tiembla) { animation: none; }
+[data-sana] .chueco { transform: none; }
+.ajusta { transform: translate(0, 13px); }
+[data-sana] .ajusta { transform: scale(1.31); }
+
+/* ---------- golpes ---------- */
+/* un destello cada vez que golpea: --cada va en vueltas */
+.destella { animation: destella calc(var(--vuelta) * var(--cada)) linear calc(var(--vuelta) * var(--desfase, 0)) infinite both; }
+@keyframes destella { 0% { opacity: 1; } 45%, 100% { opacity: 0; } }
+/* las marcas de la carátula: aparecen con su golpe y se apagan en poco más de una vuelta */
+.marca { animation: marca calc(var(--vuelta) * var(--ciclo)) linear calc(var(--vuelta) * (var(--cuando) - var(--ciclo))) infinite both; }
+@keyframes marca { 0% { opacity: 1; } 100% { opacity: 0.12; } }
+.marcaLarga { animation: marcaLarga calc(var(--vuelta) * var(--ciclo)) linear calc(var(--vuelta) * (var(--cuando) - var(--ciclo))) infinite both; }
+@keyframes marcaLarga { 0% { opacity: 1; } 34% { opacity: 0.12; } 40%, 100% { opacity: 0; } }
+.marcaBanda { animation: marcaBanda calc(var(--vuelta) * var(--ciclo)) linear calc(var(--vuelta) * (var(--cuando) - var(--ciclo))) infinite both; }
+@keyframes marcaBanda { 0% { opacity: 1; } 16% { opacity: 0.12; } 18%, 100% { opacity: 0; } }
+.burbuja { transform-box: fill-box; transform-origin: 50% 50%; animation: burbuja var(--dura) linear var(--desde) infinite both; }
+@keyframes burbuja { 0% { transform: scale(0.2); opacity: 0; } 20% { opacity: 1; } 72% { transform: scale(1); opacity: 1; } 76% { transform: scale(1.5); opacity: 0.9; } 84%, 100% { transform: scale(1.7); opacity: 0; } }
+.revienta { animation: revienta var(--dura) linear var(--desde) infinite both; }
+@keyframes revienta { 0%, 73% { opacity: 0; } 76% { opacity: 1; } 90%, 100% { opacity: 0; } }
+/* la marca de la banda recorre toda la banda */
+.recorre { animation: recorre calc(var(--vuelta) * var(--dura)) linear infinite; }
+@keyframes recorre { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1; } }
+
+/* ---------- el caso ---------- */
+/* Apertura. Lo manda data-elige, afuera: sin ella solo tiembla. */
+.nuevo { transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1); }
+[data-elige="cambia"] .nuevo { transform: translate(22px, -46px); }
+.eslinga, .mide { opacity: 0; transition: opacity 0.3s; }
+[data-elige="cambia"] .eslinga { opacity: 1; }
+.mide { transform: translateY(-60px); transition: opacity 0.25s, transform 0.6s cubic-bezier(0.3, 0.8, 0.3, 1); }
+[data-elige="mide"] .mide { opacity: 1; transform: none; }
+[data-elige="mide"] .suena { opacity: 0; }
+.suena { transition: opacity 0.3s; }
+
+/* Desenlace. Lo manda data-paso, de 1 a 4, afuera; sin él se ve ya corregido, con la huella de cómo estaba. */
+.calor, .axial, .sano, .desviada, .enLinea, .antes { transition: opacity 0.45s; }
+.calor, .axial, .desviada { opacity: 0; }
+.corre { transition: translate 0.9s cubic-bezier(0.3, 0.7, 0.2, 1); }
+[data-paso="1"] .corre, [data-paso="2"] .corre, [data-paso="3"] .corre { translate: var(--corre); }
+[data-paso="1"] .enLinea, [data-paso="2"] .enLinea, [data-paso="3"] .enLinea { opacity: 0; }
+[data-paso="1"] .desviada, [data-paso="2"] .desviada, [data-paso="3"] .desviada { opacity: 1; }
+[data-paso="1"] .antes, [data-paso="2"] .antes, [data-paso="3"] .antes { opacity: 0; }
+[data-paso="1"] .calor, [data-paso="2"] .calor, [data-paso="3"] .calor { opacity: 1; }
+[data-paso="2"] .axial, [data-paso="3"] .axial { opacity: 1; }
+[data-paso="1"] .sano, [data-paso="2"] .sano { opacity: 0; }
+[data-paso="1"] .laser { opacity: 0; }
+.laser { transition: opacity 0.45s; }
+[data-paso="1"] .tiemblaPaso, [data-paso="2"] .tiemblaPaso, [data-paso="3"] .tiemblaPaso { animation: tiembla 0.16s linear infinite; }
+
+/* ---------- dónde se mide ---------- */
+/* con data-visto="si" aparece una vez, punto por punto; sin JavaScript ya está completo */
+[data-visto="no"] .punto { opacity: 0; }
+[data-visto="si"] .punto { animation: llega 0.35s calc(0.25s + var(--orden) * 0.45s) both; }
+
+/* ---------- listas largas ---------- */
+/* se pliegan en celular; en computadora siempre están abiertas */
+@media (min-width: 64rem) {
+  @supports selector(details::details-content) {
+    .pliega::details-content { content-visibility: visible; }
+    .pliega > summary { pointer-events: none; }
+  }
+}
+
+/* ---------- direcciones y norma ---------- */
+.direcciones { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.direccion { display: flex; width: 100%; min-height: 50px; align-items: center; gap: 10px; border: 2px solid transparent; border-radius: 2px; background: #fff; padding: 6px 10px; color: var(--primary); font: inherit; font-size: 1rem; line-height: 1.25; text-align: left; }
+.direccion svg { flex: none; width: 36px; height: 36px; }
+button.direccion { cursor: pointer; }
+button.direccion:hover { border-color: rgb(0 46 70 / 0.3); }
+.direccion[aria-pressed="true"], .direccion[data-activa] { border-color: var(--secondary); }
+.direccion:focus-visible { outline: 3px solid var(--secondary); outline-offset: 2px; }
+@media (max-width: 64rem) {
+  .direccion { gap: 6px; padding: 5px 6px; }
+  .direccion svg { width: 28px; height: 28px; }
+}
+.direccionTexto { flex: 1; min-width: 0; }
+.barra { display: block; height: 8px; margin-top: 5px; background: #dbe5ec; }
+.barra span { display: block; height: 100%; background: var(--secondary); transition: width 0.45s cubic-bezier(0.2, 0.8, 0.3, 1); }
+.valor { min-width: 2.2rem; text-align: right; font-size: 1.375rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.zona { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 700; }
+.zona b { display: inline-block; min-width: 1.75rem; border-radius: 2px; font-weight: 800; line-height: 1.75rem; text-align: center; }
+.escalaTexto { margin: 0; font-size: 1rem; line-height: 1.25; }
+.escalaTexto strong { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
+.escalaTexto span { margin-left: 0.4rem; font-weight: 700; }
+.regla { position: relative; display: flex; gap: 2px; margin-top: 16px; }
+.regla span { flex-basis: 0; border-bottom: 5px solid var(--tono); padding: 3px 0; font-size: 1rem; font-weight: 700; line-height: 1.35; text-align: center; }
+.regla span[data-si] { background: var(--tono); color: #fff; font-weight: 800; }
+.regla span[data-si]:nth-child(3) { color: #002e46; }
+.regla i { position: absolute; top: -13px; width: 0; border: 8px solid transparent; border-top: 11px solid currentColor; border-bottom: 0; transform: translateX(-50%); transition: left 0.45s cubic-bezier(0.2, 0.8, 0.3, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .barra span, .regla i { transition: none; }
+  .sube, .baja, .llega, .gira, .giraAlReves, .vaiven, .empuja, .brinca, .tiembla, .destella, .burbuja, .revienta, .recorre { animation: none; }
+  .marca, .marcaLarga, .marcaBanda { animation: none; opacity: 1; }
+  .otraVuelta { display: none; }
+  .segundaVuelta { opacity: 0.4; }
+  .revienta { opacity: 1; }
+  .nuevo, .eslinga, .mide, .suena, .calor, .axial, .sano, .desviada, .enLinea, .antes, .corre, .laser { transition: none; }
+  [data-paso] .tiemblaPaso { animation: none !important; }
+  [data-visto] .punto { animation: none; opacity: 1; }
+}
