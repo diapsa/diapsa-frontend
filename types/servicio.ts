@@ -690,6 +690,8 @@ export interface Servicio {
   balanceo?: ServiceBalanceo;
   /** Cuerpo propio de Cámaras Térmicas Fijas (components/organisms/termicas). */
   camaras?: ServiceCamaras;
+  /** Cuerpo propio de Tierras Físicas (components/organisms/tierras). */
+  tierras?: ServiceTierras;
 }
 
 export interface BloqueVideo {
@@ -951,4 +953,121 @@ export interface ServiceRiel {
   rotulo: string;
   /** Se suman al final de las preguntas frecuentes al cargar el servicio. */
   preguntas: FaqItem[];
+}
+
+export type ClavePuntoTierra = "tanque" | "registro" | "transformador" | "tablero" | "estructura" | "pararrayos";
+
+/** Un punto que se elige. `una` va en el botón y en el mensaje ("mi tanque"). */
+export interface PuntoTierra {
+  id: ClavePuntoTierra;
+  nombre: string;
+  una: string;
+  /** Lo que se lee en la lupa, junto al corte. */
+  causa: string;
+  /** Lo mismo ya corregido, si no basta con el de todos. */
+  corregido?: string;
+  /** Rótulo del electrodo enterrado. */
+  electrodo: string;
+  /** Lo que dice la medición con la falla y ya corregido. */
+  medicion: [string, string];
+  mide: string;
+  falla: string;
+  corrige: string;
+  ojo?: string;
+  /** Lo que se le pide a quien lee, después de "Mándanos". */
+  manda: string;
+  /** Lo que esa persona escribe en WhatsApp. */
+  mensaje: string;
+  campo?: GaleriaFoto & { pie: string };
+  enlace?: { pregunta?: string; texto: string; href: string };
+}
+
+/** Tierras Físicas: una sola historia, la del registro B, de su tapa a volverlo a medir. */
+export interface ServiceTierras {
+  apertura: {
+    titulo: string;
+    resalte: string;
+    frase: string;
+    enlace: { texto: string; href: string };
+    pregunta: string;
+    /** Sustituyen a la pregunta con uno abierto y con los dos. */
+    otra: string;
+    alAbrir: string;
+    boton: string;
+    tapar: string;
+    a: { nombre: string; valor: string; estado: string; detalle: string };
+    b: { nombre: string; valor: string; estado: string; detalle: string };
+    rotulo: string;
+    /** Hasta dónde se alcanza a ver sin la tapa, en dos renglones. */
+    hastaAqui: string[];
+  };
+  puntos: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    botones: { falla: string; bien: string };
+    /** Lo que se lee en la lupa cuando el camino ya está completo. */
+    corregido: string;
+    grupos: { titulo: string; pararrayos?: boolean; puntos: PuntoTierra[] }[];
+    rotulo: string;
+    pie: DudaAlPie;
+  };
+  medicion: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    /** Nombre de la perilla, para quien no ve el dibujo. */
+    control: string;
+    /** Qué dice la lectura según dónde está la estaca: lo que se resalta y el resto. */
+    lecturas: Record<"parece" | "cerca" | "sube" | "plana" | "lejos", [string, string]>;
+    rotulos: { registro: string; mueve: string; lejos: string[]; limite: string; regla: string; plana: string[]; valor: string };
+    /** Lo que dice la pantalla del aparato cuando todavía no hay valor. */
+    pantalla: { falsa: string; menos: [string, string]; cambia: string };
+    ideas: DudaAlPie[];
+    foto: GaleriaFoto & { pie: string };
+    /** Lleva al apartado de la norma. */
+    puente: string;
+    rotulo: string;
+  };
+  norma: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    casos: { id: "inflamables" | "estatica"; titulo: string; texto: string }[];
+    pararrayos: DudaAlPie;
+    dictamen: DudaAlPie;
+    /** `croquis.renglon` cuenta desde 0. */
+    hoja: { subtitulo: string; nota: string; titulo: string; norma: string; renglones: string[]; croquis: { renglon: number; texto: string; href: string } };
+    margen: [string, string][];
+    enlace: { texto: string; href: string };
+    aviso: string;
+  };
+  resultado: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    /** `clave`: cumple | falla. `x`, `y` en porcentaje del plano. */
+    puntos: { tipo: string; valor: string; clave: string; x: number; y: number }[];
+    zonas: { nombre: string; x: number; y: number; w: number; h: number }[];
+    /** Los puntos en rojo, en el mismo orden en que vienen en `puntos`, y cuál se abre primero. */
+    hallazgos: { nombre: string; valor: string; limite?: string; tiene: string; hacer: string; urge?: string; dibujo?: "tanque" | "pararrayos" | "quebrado" }[];
+    abre: number;
+    /** El punto que abre es el que se corrige y se vuelve a medir. */
+    correccion: { boton: string; regresa: string; valor: string; estado: string; nota: string };
+    plegable: string;
+    reporte: { titulo: string; puntos: string[]; foto: GaleriaFoto };
+    historial: { texto: string; enlace: { texto: string; href: string } };
+    rotulo: string;
+  };
+  cuenta: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    puntos: { id: ClavePuntoTierra; nombre: string; uno: string; varios: string }[];
+    /** Se lee en lugar del total mientras no hay ninguno. */
+    enCero: string;
+    sinContar: { boton: string; mensaje: string };
+    pie: DudaAlPie[];
+    preguntas: string;
+  };
 }
