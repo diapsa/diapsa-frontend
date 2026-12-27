@@ -25,37 +25,24 @@
     "subtitle": "Vigilancia térmica continua para los equipos críticos y centros de datos que no pueden esperar a la siguiente ruta",
     "backgroundImage": "/images/fondo-hero.webp"
   },
-  "seoDescription": "Cámaras térmicas fijas para tableros, subestaciones, hornos y control de calidad, conectadas a tu PLC y con alertas revisadas por termógrafos.",
+  "seoTitle": "Cámaras térmicas fijas: monitoreo 24/7",
+  "seoDescription": "Cámaras térmicas fijas en México para tableros, subestaciones, hornos, bandas y calidad en línea. La alerta dice qué es y qué hacer, a tu gente o a tu PLC.",
   "content": {
-    "title": "Para los equipos donde medir una vez al mes no alcanza",
-    "subtitle": "No es para toda la planta: es para los equipos críticos, donde una falla para la línea, tira un centro de datos o puede causar un incendio. Ahí la cámara mide sin parar, y los algoritmos e IA aprenden cómo se comporta cada punto para reconocer el patrón de una falla antes de que ocurra.",
+    "title": null,
+    "subtitle": null,
     "image": "/images/servicios/termografia-infrarroja/campo-02.webp",
-    "items": [
-      {
-        "id": "donde-aplica",
-        "title": "Dónde se aplica",
-        "content": "Tableros y subestaciones eléctricas, motores y reductores críticos, hornos, secadores, bandas transportadoras y zonas con riesgo de incendio como almacenes de material combustible. También en el proceso: inspección térmica de cada pieza en la línea para control de calidad, conectada a tu PLC."
-      },
-      {
-        "id": "que-incluye",
-        "title": "Qué incluye el proyecto",
-        "content": "Selección de puntos y ángulos de visión, instalación de las cámaras, definición de umbrales de alarma por equipo, integración de las alertas y acompañamiento en la interpretación: qué hacer cuando la temperatura sale de rango."
-      },
-      {
-        "id": "beneficios",
-        "title": "Beneficios",
-        "content": "Detección de calentamientos anómalos en tiempo real, prevención de incendios y paros eléctricos, histórico de temperatura por punto vigilado y menos dependencia de rondas manuales en zonas de difícil o riesgoso acceso."
-      }
-    ]
+    "items": []
   },
+  "mostrarClientes": true,
+  "certificacion": "Diseño y revisión por termógrafos de DIAPSA",
   "cta": {
-    "title": "¿Qué puntos de tu planta deberían vigilarse en continuo?",
-    "text": "Cuéntanos qué equipos o tableros te preocupan y te proponemos el proyecto: cuántas cámaras, dónde y con qué umbrales.",
-    "whatsappMessage": "Hola, quiero información sobre proyectos de cámaras térmicas para mi planta.",
+    "title": "Mándanos la foto de tu equipo",
+    "text": "Por WhatsApp, o cuéntanos aquí cuál es. Te proponemos cuántas cámaras, dónde y a quién le avisan.",
+    "whatsappMessage": "Hola, quiero cotizar cámaras térmicas fijas para mi planta.",
     "datos": [
-      "Para equipos críticos",
-      "Parámetros con algoritmos e IA",
-      "Alertas revisadas por termógrafos de DIAPSA"
+      "Diseño y revisión por termógrafos de DIAPSA",
+      "Conexión a tu PLC, SCADA o MES",
+      "También con las cámaras que ya tienes"
     ]
   },
   "relatedProducts": {
@@ -63,108 +50,357 @@
     "subtitle": "Equipos y soluciones complementarias",
     "items": []
   },
-  "cobertura": {
-    "etiqueta": "Dónde aplica",
-    "titulo": "¿Dónde aplica y qué detecta?",
-    "equiposTitulo": "Equipos",
-    "equipos": [
-      "Tableros y subestaciones",
-      "Centros de datos",
-      "Transformadores",
-      "Motores y reductores",
-      "Hornos y secadores",
-      "Bandas transportadoras",
-      "Almacenes de material combustible",
-      "Líneas de producción y control de calidad"
-    ],
-    "fallasTitulo": "Fallas que detecta",
-    "fallas": [
-      "Calentamiento en conexiones",
-      "Sobrecarga eléctrica",
-      "Rodamientos con fricción",
-      "Daño en refractario",
-      "Inicio de incendio",
-      "Temperatura de proceso fuera de rango",
-      "Puntos calientes en racks y PDU",
-      "Sellados y soldaduras incompletos",
-      "Producto fuera de temperatura"
-    ],
-    "fotos": [
-      {
-        "nombre": "Tableros y subestaciones",
-        "ilustracion": "subestacion"
+  "camaras": {
+    "apertura": {
+      "titulo": "Cámaras térmicas",
+      "resalte": "fijas",
+      "frase": "La ronda pasa y se va. La cámara se queda viendo lo que se calienta después.",
+      "foto": {
+        "src": "/images/servicios/camaras-termicas/ronda-tableros.webp",
+        "alt": "Termógrafo de DIAPSA en su ronda por un pasillo de tableros eléctricos"
       },
-      {
-        "nombre": "Centros de datos",
-        "ilustracion": "centro-datos"
-      },
-      {
-        "nombre": "Transformadores",
-        "ilustracion": "transformador"
-      },
-      {
-        "nombre": "Hornos y secadores",
-        "ilustracion": "horno"
-      },
-      {
-        "nombre": "Bandas transportadoras",
-        "ilustracion": "banda"
-      },
-      {
-        "nombre": "Almacenes de material combustible",
-        "ilustracion": "almacen"
+      "pregunta": "¿Qué te preocupa?",
+      "opciones": [
+        {
+          "texto": "Mi tablero",
+          "href": "#equipo-tablero"
+        },
+        {
+          "texto": "Mi horno",
+          "href": "#equipo-horno"
+        },
+        {
+          "texto": "Mi banda",
+          "href": "#equipo-banda"
+        },
+        {
+          "texto": "Otro equipo",
+          "href": "#tu-equipo"
+        }
+      ],
+      "trazo": {
+        "ronda": "Ronda",
+        "nadie": "Aquí se calienta y nadie lo ve",
+        "siguiente": "Siguiente ronda",
+        "camara": [
+          "La cámara fija",
+          "sí lo ve"
+        ]
       }
-    ]
-  },
-  "certificacion": "Para equipos críticos · Parámetros con algoritmos e IA · Diseño y revisión por termógrafos de DIAPSA",
-  "diagramas": [
-    "flujo-servicio"
-  ],
-  "flujoEncabezado": {
-    "titulo": "Del punto crítico a la alerta, en cinco pasos",
-    "texto": "No vendemos cámaras: vendemos saber a tiempo que algo se está calentando. Así se arma el proyecto."
-  },
-  "flujo": [
-    {
-      "titulo": "Equipos críticos",
-      "texto": "Un termógrafo define contigo qué equipos justifican vigilancia continua: los que paran la línea, los que no tienen respaldo y los de riesgo de incendio."
     },
-    {
-      "titulo": "Diseño",
-      "texto": "Para cada punto: cámara, lente, ubicación, ángulo y protección. Se asegura la vista directa, porque la cámara no ve a través de puertas ni cristal."
+    "equipos": {
+      "titulo": "¿Qué equipo",
+      "resalte": "no puede esperar?",
+      "texto": "Elige el tuyo y mira dónde se queda la cámara.",
+      "grupos": [
+        {
+          "titulo": "Si falla, para tu planta",
+          "material": false,
+          "equipos": [
+            {
+              "id": "tablero",
+              "nombre": "Tablero",
+              "una": "mi tablero",
+              "va": "De frente a las conexiones.",
+              "encuentra": [
+                "Conexión floja",
+                "Sobrecarga"
+              ],
+              "ojo": "No ve a través de la lámina. Si trabaja cerrado, mira por una ventana infrarroja, un cristal que sí deja pasar el calor.",
+              "manda": "foto por fuera, sin abrirlo, y cuántos tableros son",
+              "guia": {
+                "texto": "¿Cámara fija o de mano?",
+                "href": "/blog/camara-termica-fija-o-termografia-con-camara-de-mano"
+              },
+              "campo": {
+                "src": "/images/servicios/termografia-infrarroja/campo-02.webp",
+                "alt": "Termograma de un tablero con 476 °C en un punto",
+                "pie": "Termograma real: 476 °C en un punto de un tablero."
+              }
+            },
+            {
+              "id": "transformador",
+              "nombre": "Transformador o subestación",
+              "una": "mi transformador",
+              "va": "En alto, con vista directa a las conexiones.",
+              "encuentra": [
+                "Conexión que se calienta",
+                "Sobrecarga"
+              ],
+              "ojo": "El lente se elige según la distancia.",
+              "manda": "foto del área y desde dónde se podría ver",
+              "campo": {
+                "src": "/images/servicios/termografia-infrarroja/termograma-subestacion.jpg",
+                "alt": "Termograma de una subestación con sus conexiones",
+                "pie": "Termograma real de una subestación."
+              }
+            },
+            {
+              "id": "centro",
+              "nombre": "Centro de datos",
+              "una": "mi centro de datos",
+              "va": "Hacia los racks, los tableros y los respaldos de energía.",
+              "encuentra": [
+                "Punto caliente en un rack",
+                "Conexión que se calienta"
+              ],
+              "ojo": "También cuida las baterías y los pasillos.",
+              "manda": "foto de los pasillos y qué equipos no tienen respaldo",
+              "guia": {
+                "texto": "Qué vigilar en un centro de datos",
+                "href": "/blog/monitoreo-termico-en-centros-de-datos-que-vigilar"
+              }
+            },
+            {
+              "id": "motor",
+              "nombre": "Motor y reductor",
+              "una": "mi motor",
+              "va": "A un costado, con vista al acople y a los dos equipos.",
+              "encuentra": [
+                "Rodamiento con fricción"
+              ],
+              "ojo": "Si una guarda tapa el punto, se busca otro ángulo.",
+              "manda": "foto del equipo completo con sus guardas",
+              "campo": {
+                "src": "/images/servicios/camaras-termicas/termograma-motor.webp",
+                "alt": "Termograma de un motor con el calor concentrado en un costado",
+                "pie": "Termograma real de un motor."
+              }
+            },
+            {
+              "id": "horno",
+              "nombre": "Horno o secador",
+              "una": "mi horno",
+              "va": "Hacia la pared, o a la salida del producto.",
+              "encuentra": [
+                "Refractario dañado, el forro que aguanta el calor",
+                "Proceso fuera de temperatura"
+              ],
+              "ojo": "Se elige para el calor y el polvo de tu área.",
+              "manda": "foto, a qué temperatura trabaja y qué hay alrededor"
+            },
+            {
+              "id": "banda",
+              "nombre": "Banda transportadora",
+              "una": "mi banda",
+              "va": "En las poleas y donde el material pasa de una banda a otra.",
+              "encuentra": [
+                "Rodamiento con fricción",
+                "Inicio de incendio"
+              ],
+              "ojo": "Cuida los puntos donde se instala, no toda la banda.",
+              "manda": "foto de las poleas y qué material mueve",
+              "rotuloCamara": "Las cámaras"
+            }
+          ]
+        },
+        {
+          "titulo": "Lo que cuidas es el material",
+          "material": true,
+          "equipos": [
+            {
+              "id": "almacen",
+              "nombre": "Almacén de material combustible",
+              "una": "mi almacén",
+              "va": "En alto, con vista al material.",
+              "encuentra": [
+                "Zona que se calienta",
+                "Inicio de incendio"
+              ],
+              "ojo": "Lo que queda detrás de una pila no se ve. Por eso primero se define desde dónde mirar.",
+              "manda": "foto del almacén, sus medidas y qué guardas",
+              "corto": "Almacén",
+              "guia": {
+                "texto": "Detección temprana de incendios",
+                "href": "/blog/deteccion-temprana-de-incendios-con-camaras-termicas-en-plantas"
+              }
+            },
+            {
+              "id": "linea",
+              "nombre": "Producto en la línea",
+              "una": "mi línea",
+              "va": "A un lado de la línea, con vista a cada pieza que pasa.",
+              "encuentra": [
+                "Sellado incompleto",
+                "Soldadura fría",
+                "Pieza fuera de temperatura"
+              ],
+              "ojo": "La señal va a tu PLC, el control de la línea, y la pieza se rechaza.",
+              "manda": "foto de la línea, de una pieza buena y de una mala",
+              "rotuloHallazgo": "Sellado incompleto",
+              "guia": {
+                "texto": "Cámaras térmicas para control de calidad",
+                "href": "/blog/camaras-termicas-industriales-para-control-de-calidad-y-plc"
+              }
+            }
+          ]
+        }
+      ],
+      "rotuloCamara": "La cámara",
+      "rotuloHallazgo": "Aquí se calienta",
+      "rotulo": "Dibujos ilustrativos. El color es lo que ve la cámara.",
+      "pie": [
+        {
+          "pregunta": "¿Basta con revisarlo una vez al mes?",
+          "texto": "La ruta con cámara de mano es más barata.",
+          "enlace": {
+            "texto": "Ver Termografía Infrarroja",
+            "href": "/servicios/monitoreo-condicion/termografia-infrarroja"
+          }
+        },
+        {
+          "pregunta": "¿Ya tienes cámaras?",
+          "texto": "Atendemos las que tienes.",
+          "enlace": {
+            "texto": "Ver Diagnóstico Remoto",
+            "href": "/servicios/monitoreo-continuo/diagnostico-remoto"
+          }
+        }
+      ]
     },
-    {
-      "titulo": "Instalación",
-      "texto": "Montaje, conexión y configuración de las áreas de medición en cada imagen, con la operación en marcha."
-    },
-    {
-      "titulo": "Algoritmos e IA",
-      "texto": "Con los primeros días de datos, los algoritmos aprenden el comportamiento normal de cada punto y se fijan los parámetros que reconocen el patrón de una falla."
-    },
-    {
-      "titulo": "Vigilancia y aviso",
-      "texto": "La alerta llega con el termograma, el patrón detectado y qué hacer: revisada por un termógrafo de DIAPSA o directo a tu sistema."
-    }
-  ],
-  "entregable": {
-    "etiqueta": "Qué recibes",
-    "titulo": "La alerta llega así: qué es y qué hacer",
-    "descripcion": "No una imagen para interpretar. La alerta trae el punto, cuánto subió contra sus vecinos y la acción. Este es un ejemplo simulado.",
-    "contenido": [
-      "Termograma del punto en el momento de la alerta",
-      "El patrón detectado y contra qué se compara",
-      "Qué hacer, en orden",
-      "Historial de temperatura de cada punto vigilado"
-    ],
-    "alerta": {
-      "hora": "03:12",
-      "origen": "DIAPSA · Alerta térmica",
-      "equipo": "Tablero de fuerza · interruptor principal",
-      "estado": {
-        "clave": "alarma",
-        "etiqueta": "Crítico"
+    "riel": {
+      "enBanda": {
+        "pregunta": "¿Te preocupa toda la banda?",
+        "enlace": "Mira la cámara sobre riel",
+        "href": "#toda-la-banda"
       },
-      "tendencia": [
+      "titulo": "¿Cámara quieta",
+      "resalte": "o sobre riel?",
+      "texto": "La misma banda y el mismo rodillo dañado. Muévelo y mira cuál lo ve.",
+      "control": {
+        "titulo": "Mueve el rodillo dañado",
+        "marcas": [
+          "Principio",
+          "A medio tramo",
+          "Final"
+        ],
+        "valor": "Rodillo {k} de {n}"
+      },
+      "alt": "La misma banda dos veces. Arriba, dos cámaras quietas ven solo los extremos. Abajo, una cámara sobre riel llega hasta el rodillo dañado y lo ve caliente de un extremo.",
+      "quieta": {
+        "titulo": "Cámara quieta",
+        "texto": "Cuida un punto todo el tiempo.",
+        "loVe": [
+          "Lo ve,",
+          "y lo sigue viendo."
+        ],
+        "noLoVe": [
+          "No lo ve.",
+          "Queda fuera de su vista."
+        ],
+        "cuando": "¿Cuándo quieta?",
+        "conviene": "Si te preocupan unos puntos: un tablero, un horno, una polea. Cuesta menos."
+      },
+      "sobreRiel": {
+        "titulo": "Cámara sobre riel",
+        "texto": "Recorre la banda completa.",
+        "loVe": [
+          "Lo encuentra al pasar:",
+          "un extremo a 64 °C y el otro a 31. También se oye el rodamiento."
+        ],
+        "cuando": "¿Cuándo sobre riel?",
+        "conviene": "Si hay que cuidar todo lo largo. Tu gente deja de hacer ese recorrido junto a la banda en operación.",
+        "limite": "Mientras va por un tramo, no ve los otros.",
+        "comprueba": "En la ronda siguiente comprueba que quedó corregido."
+      },
+      "pie": [
+        {
+          "pregunta": "¿Por dónde va el riel?",
+          "texto": "Se define en el levantamiento, en tu planta."
+        },
+        {
+          "pregunta": "¿Área clasificada, con riesgo de explosión?",
+          "texto": "Primero se revisa la certificación."
+        }
+      ],
+      "cotizar": {
+        "boton": "Cotizar riel para mi banda",
+        "manda": "Mándanos el largo, qué material mueve y si va en túnel, en galería o a cielo abierto.",
+        "mensaje": "Hola, quiero cotizar una cámara térmica sobre riel para mi banda. Les mando el largo, el material y por dónde corre."
+      },
+      "rotulo": "Ejemplo con datos ilustrativos. Dibujo sin escala.",
+      "preguntas": [
+        {
+          "question": "¿Hay que parar la banda para montar el riel?",
+          "answer": "El riel va junto a la banda. Qué se hace en operación y qué pide un paro se define en el levantamiento."
+        },
+        {
+          "question": "¿Cuándo conviene una cámara sobre riel?",
+          "answer": "Cuando hay que cuidar todo lo largo de una banda. Si solo te preocupan poleas y transferencias, bastan cámaras quietas, que cuestan menos."
+        },
+        {
+          "question": "¿La cámara sobre riel sirve en un área clasificada?",
+          "answer": "Antes de proponerlo revisamos la certificación del equipo para esa zona."
+        }
+      ],
+      "enApertura": {
+        "poleas": "Poleas de mi banda",
+        "toda": {
+          "texto": "Toda mi banda",
+          "href": "#toda-la-banda"
+        }
+      },
+      "enFalla": {
+        "pregunta": "¿Y en una banda?",
+        "texto": "Un extremo del rodillo contra el otro: 64 y 31 °C."
+      },
+      "enCierre": {
+        "paso": 2,
+        "texto": "Las quietas se instalan con la operación en marcha. La ventana de un tablero y el riel se programan."
+      },
+      "lleva": [
+        {
+          "id": "termica",
+          "nombre": "Cámara térmica",
+          "encuentra": "Rodillo caliente o trabado"
+        },
+        {
+          "id": "microfono",
+          "nombre": "Micrófono",
+          "encuentra": "Ruido de rodamiento"
+        },
+        {
+          "id": "visible",
+          "nombre": "Cámara visible",
+          "encuentra": "Banda desalineada, daño en la banda y derrame"
+        }
+      ]
+    },
+    "falla": {
+      "titulo": "¿Es falla",
+      "resalte": "o el calor de la tarde?",
+      "texto": "En un tablero, tres conexiones iguales trabajan juntas. Cada una se compara con sus vecinas y con su historial.",
+      "tarde": {
+        "boton": "Tarde de calor",
+        "titulo": "Suben las tres, como cada tarde.",
+        "texto": "Es el calor del día.",
+        "aviso": "No te avisa"
+      },
+      "floja": {
+        "boton": "Conexión floja",
+        "titulo": "Sube una sola.",
+        "texto": "La fase B pasó de 49 a 91 °C en tres horas; las otras siguen en 50.",
+        "aviso": "Te avisa"
+      },
+      "fases": [
+        "Fase A",
+        "Fase B",
+        "Fase C"
+      ],
+      "normal": "Lo normal",
+      "separa": "Aquí se separa",
+      "ejes": {
+        "tarde": [
+          "Mañana",
+          "Tarde",
+          "Noche"
+        ],
+        "floja": [
+          "Tres horas antes",
+          "Ahora"
+        ]
+      },
+      "serie": [
         48,
         49,
         48,
@@ -179,261 +415,116 @@
         83,
         91
       ],
-      "que": "La fase B sube más rápido que la carga: de 49 a 91 °C en tres horas, mientras A y C siguen en 50 °C. El patrón es de conexión floja, no de sobrecarga.",
-      "acciones": [
-        "Bajar la carga del circuito si es posible.",
-        "Reapretar o cambiar la conexión en la próxima ventana.",
-        "Confirmar con termografía de mano después de la corrección."
+      "pie": [
+        {
+          "pregunta": "¿Y si es sobrecarga?",
+          "texto": "También suben las tres, pero se salen de su historial. Ahí sí te avisa."
+        },
+        {
+          "pregunta": "¿Cómo aprende?",
+          "texto": "Los primeros días mide tu equipo trabajando bien. Así conoce lo normal de cada punto."
+        }
       ],
-      "firma": "Revisada por un termógrafo de DIAPSA",
-      "insignia": "IR",
-      "nota": "Ejemplo simulado: el equipo, las temperaturas y la hora no corresponden a ningún cliente."
+      "rotulo": "Ejemplo con datos ilustrativos."
+    },
+    "alerta": {
+      "titulo": "La alerta ya dice",
+      "resalte": "qué hacer",
+      "texto": "Llega a tu gente, a tu PLC o a los dos. Tú decides.",
+      "ficha": {
+        "hora": "03:12",
+        "etiqueta": "Alerta térmica",
+        "equipo": "Tablero de fuerza, interruptor principal",
+        "estado": "Crítico",
+        "de": "49",
+        "a": "91 °C",
+        "tiempo": "en tres horas",
+        "que": "Conexión floja en la fase B. No es sobrecarga.",
+        "acciones": [
+          "Baja la carga si es posible.",
+          "Programa cuanto antes un paro para reapretar o cambiar la conexión.",
+          "Después de corregir, comprueba con cámara de mano."
+        ],
+        "firma": "Revisada por un termógrafo de DIAPSA",
+        "rotulo": "Ejemplo con datos ilustrativos."
+      },
+      "destinos": [
+        {
+          "id": "gente",
+          "titulo": "A tu gente",
+          "texto": "Un termógrafo de DIAPSA la revisa y te avisa con el diagnóstico. Con Diagnóstico Remoto, a cualquier hora.",
+          "enlace": {
+            "texto": "Ver Diagnóstico Remoto",
+            "href": "/servicios/monitoreo-continuo/diagnostico-remoto"
+          }
+        },
+        {
+          "id": "plc",
+          "titulo": "A tu PLC",
+          "texto": "Directo al control de tu planta, PLC, SCADA o MES, por salida de alarma, Modbus TCP o red. Para rechazar la pieza, parar la línea o ajustar el proceso."
+        }
+      ],
+      "despues": {
+        "titulo": "Queda en su historial.",
+        "texto": "Cada punto guarda el suyo en IDAP.",
+        "enlace": {
+          "texto": "Conoce IDAP",
+          "href": "/servicios/idap"
+        },
+        "foto": {
+          "src": "/images/servicios/termografia-infrarroja/campo-72.webp",
+          "alt": "Termógrafo de DIAPSA comprobando un tablero abierto con cámara de mano"
+        }
+      }
+    },
+    "cierre": {
+      "titulo": "De tu foto a",
+      "resalte": "la primera alerta",
+      "pasos": [
+        "Mándanos fotos de lo que te preocupa.",
+        "Un termógrafo define contigo cuántas cámaras y dónde.",
+        "Se instalan con la operación en marcha. Si un tablero pide ventana, se programa.",
+        "Aprenden qué es normal y empiezan a avisar."
+      ],
+      "preguntas": "Preguntas frecuentes"
     }
   },
-  "galeria": [
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-09.webp",
-      "alt": "Termógrafo de DIAPSA inspeccionando un centro de control de motores."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-25.webp",
-      "alt": "Termograma de un motor con el calentamiento concentrado en un costado."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-12.webp",
-      "alt": "Termograma de conexiones con la temperatura máxima medida en pantalla."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-35.webp",
-      "alt": "Termografía de un equipo de proceso desde la plataforma de mantenimiento."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-49.webp",
-      "alt": "Inspección de un tablero de control junto al motor que alimenta."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-57.webp",
-      "alt": "Termograma en pantalla con la distribución de temperatura del equipo."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-32.webp",
-      "alt": "Termograma de un punto caliente en equipo eléctrico."
-    }
-  ],
   "faq": [
     {
-      "question": "¿Para qué equipos conviene una cámara fija?",
-      "answer": "Para los críticos: los que paran la línea si fallan, los que no tienen respaldo, los que se calientan rápido y los que tienen riesgo de incendio, como tableros principales, subestaciones, centros de datos (racks, PDU, UPS y aire acondicionado de precisión), hornos, bandas y almacenes de material combustible. Donde basta revisar una vez al mes, la ruta con cámara de mano es más económica."
-    },
-    {
-      "question": "¿Sirve para centros de datos?",
-      "answer": "Sí. En un centro de datos un punto caliente puede tirar un rack o una sala completa. Las cámaras vigilan las 24 horas los tableros, las PDU, los UPS y sus bancos de baterías, y la temperatura de los pasillos; los algoritmos distinguen la carga normal de una conexión que se calienta, y la alerta llega antes de que el equipo se apague o se dañe."
-    },
-    {
       "question": "¿Sustituye a la ruta de termografía?",
-      "answer": "No, la complementa. Las cámaras van en los puntos que no pueden esperar a la siguiente ruta: los críticos, los que se calientan rápido y los de riesgo de incendio. El resto de la planta sigue en ruta con cámara de mano, que es más económica por punto."
-    },
-    {
-      "question": "¿Sirven para control de calidad?",
-      "answer": "Sí. Una cámara térmica fija puede medir cada pieza que pasa por la línea, sin tocarla: sellados de empaques, soldaduras de plástico o metal, piezas que salen de un horno, moldes de inyección, curado o laminado. Detecta lo que a simple vista no se ve, como un sellado incompleto o una zona fría, y deja el registro térmico de cada pieza para tus auditorías de calidad."
-    },
-    {
-      "question": "¿Se pueden conectar a un PLC o a un sistema de control?",
-      "answer": "Sí. Según la cámara, la conexión va por salidas de alarma, por protocolos industriales como Modbus TCP o por la red de la planta, para que el PLC rechace la pieza, detenga la línea o ajuste el proceso. También se integra con sistemas más complejos, como el SCADA o el MES de la planta. El tipo de conexión lo definimos en el diseño del proyecto, según tu equipo de control."
-    },
-    {
-      "question": "¿Cómo se usan los algoritmos y la IA?",
-      "answer": "Aprenden el comportamiento normal de cada punto según su carga, la hora y la temperatura ambiente, y reconocen el patrón de una falla: una fase que se calienta más que sus vecinas, una temperatura que sube más rápido que la carga o un calentamiento que se repite a la misma hora. Así la alerta llega por el patrón y no solo por un límite fijo, con menos falsas alarmas. Cada alerta la puede confirmar un termógrafo de DIAPSA."
+      "answer": "No, la complementa. Las cámaras cuidan lo que para la línea, no tiene respaldo, se calienta rápido o puede iniciar un incendio. Donde basta revisar una vez al mes, la ruta con cámara de mano es más barata."
     },
     {
       "question": "¿Qué cámara instalan?",
-      "answer": "La que pide cada punto. Se elige por resolución, lente, rango de temperatura y protección contra el ambiente: polvo, humedad o calor de proceso. Siempre radiométrica, es decir, que mide la temperatura de cada píxel y no solo muestra la imagen."
+      "answer": "La que pide cada punto. Se elige por resolución, lente, rango de temperatura y protección contra polvo, humedad o calor. Siempre radiométrica: mide la temperatura de cada píxel, no solo muestra la imagen."
     },
     {
-      "question": "¿Quién recibe las alertas?",
-      "answer": "Tú decides. Un termógrafo de DIAPSA puede revisar cada alerta y avisarte con el diagnóstico y la acción, o las alertas pueden llegar directo a tu sistema o a tu equipo. También se pueden tener las dos. Con el Diagnóstico Remoto 24/7 la revisión es a cualquier hora, también de noche y en fin de semana."
+      "question": "¿Cómo se usan los algoritmos y la IA?",
+      "answer": "Aprenden cómo se comporta cada punto según su carga, la hora y la temperatura del lugar. Avisan cuando uno se separa de sus vecinos o de su historial. Así hay menos falsas alarmas que con un límite fijo."
     },
     {
-      "question": "¿Y si ya tengo cámaras fijas instaladas?",
-      "answer": "No hay que cambiarlas. Con el Diagnóstico Remoto 24/7 nuestros termógrafos revisan las alertas de las cámaras que ya tienes, sobre tu propio sistema, y les dan seguimiento hasta la corrección."
+      "question": "¿Sirven para centros de datos?",
+      "answer": "Sí. Vigilan racks, tableros, PDU (los equipos que reparten la energía), UPS, baterías, aire acondicionado de precisión y pasillos. Distinguen la carga normal de una conexión que se calienta."
     },
     {
-      "question": "¿La cámara ve dentro de un tablero cerrado?",
-      "answer": "No. La radiación infrarroja no atraviesa lámina ni vidrio común, así que la cámara necesita vista directa al punto. En tableros se resuelve con la ubicación de la cámara o con ventanas de inspección infrarroja; lo definimos en el diseño."
+      "question": "¿Sirven para control de calidad?",
+      "answer": "Sí. Miden cada pieza sin tocarla: sellados de empaque, soldaduras, piezas que salen de un horno, moldes, curado o laminado. La señal va a tu PLC y queda el registro de cada pieza."
     },
     {
       "question": "¿Qué necesito para cotizar?",
-      "answer": "La lista de equipos o áreas que te preocupan, fotos de cómo están y si tienes un sistema al que deban llegar las alertas. Con eso proponemos cuántas cámaras, dónde y cómo se monitorean."
-    }
-  ],
-  "mostrarClientes": true,
-  "seoTitle": "Cámaras térmicas fijas para monitoreo 24/7",
-  "introBeneficios": {
-    "beneficios": [
-      {
-        "icono": "fuego",
-        "titulo": "Una conexión floja, en minutos",
-        "texto": "No semanas después, en la siguiente ruta."
-      },
-      {
-        "icono": "engrane",
-        "titulo": "Patrones, no solo límites",
-        "texto": "Menos falsas alarmas por el calor del día."
-      },
-      {
-        "icono": "documento",
-        "titulo": "Alertas revisadas",
-        "texto": "Con el termograma, el patrón y qué hacer."
-      },
-      {
-        "icono": "paro",
-        "titulo": "Solo donde es indispensable",
-        "texto": "Equipos críticos o con riesgo de incendio."
-      }
-    ],
-    "modalidades": [
-      {
-        "titulo": "Equipos eléctricos y centros de datos",
-        "texto": "Tableros, subestaciones, PDU, UPS y baterías."
-      },
-      {
-        "titulo": "Procesos y riesgo de incendio",
-        "texto": "Hornos, bandas y almacenes combustibles."
-      },
-      {
-        "titulo": "Control de calidad en proceso",
-        "texto": "Cada pieza medida en la línea, con la señal directa a tu PLC."
-      },
-      {
-        "titulo": "¿Ya tienes cámaras fijas?",
-        "texto": "Expertos 24/7 atienden sus alertas, de la marca que sea.",
-        "enlace": "/servicios/monitoreo-continuo/diagnostico-remoto"
-      }
-    ],
-    "fotos": [
-      {
-        "src": "/images/servicios/termografia-infrarroja/campo-02.webp",
-        "alt": "Termograma de un tablero con un punto caliente"
-      },
-      {
-        "src": "/images/servicios/termografia-infrarroja/campo-09.webp",
-        "alt": "Termógrafo de DIAPSA inspeccionando un centro de control de motores"
-      },
-      {
-        "src": "/images/servicios/termografia-infrarroja/campo-49.webp",
-        "alt": "Inspección térmica de un tablero de control"
-      },
-      {
-        "src": "/images/servicios/termografia-infrarroja/termograma-subestacion.jpg",
-        "alt": "Termograma de una subestación"
-      },
-      {
-        "src": "/images/servicios/termografia-infrarroja/campo-25.webp",
-        "alt": "Termograma de un motor con calentamiento concentrado"
-      }
-    ],
-    "idap": {
-      "titulo": "Tus datos viven en IDAP",
-      "texto": "Cada punto vigilado guarda su historial de temperatura en IDAP, junto con las rutas de termografía y las demás técnicas. La alerta llega con el termograma y queda el seguimiento hasta cerrarla.",
-      "puntos": [
-        "Historial de cada punto",
-        "Alertas con termograma y acción",
-        "Junto a las rutas de termografía"
-      ],
-      "video": "/videos/idap/idap-aviso-v2",
-      "descripcionVideo": "Un aviso en IDAP, con datos ilustrativos: tendencia al alza, estado del equipo y acción recomendada",
-      "enlace": "/servicios/idap"
-    }
-  },
-  "videos": [
-    {
-      "lugar": "flujo",
-      "etiqueta": "Cómo trabajamos",
-      "titulo": "Del punto crítico a la alerta",
-      "fondo": "blanco",
-      "bloques": [
-        {
-          "titulo": "Un proyecto, no solo cámaras",
-          "texto": "Un termógrafo decide qué vigilar y desde dónde, se instala con la operación en marcha, los algoritmos aprenden cómo se comporta cada punto y la alerta llega con qué hacer.",
-          "video": "/videos/camaras-termicas/cam-proceso",
-          "descripcion": "Los cinco pasos de un proyecto de cámaras térmicas: equipos críticos, diseño de la vista, instalación, comportamiento normal de las tres fases y la alerta del interruptor principal",
-          "pasos": [
-            "Equipos críticos",
-            "Diseño",
-            "Instalación",
-            "Algoritmos e IA",
-            "Vigilancia y aviso"
-          ]
-        }
-      ]
+      "answer": "La lista de equipos que te preocupan, fotos de cómo están y si las alertas deben llegar a un sistema. Con eso proponemos cuántas cámaras, dónde y cómo se monitorean."
     },
     {
-      "lugar": "cobertura",
-      "etiqueta": "Dónde aplica",
-      "titulo": "¿Dónde aplica y qué detecta?",
-      "texto": "Por qué el patrón importa más que el número, dónde una cámara fija vale más que una ruta y cómo se usa para la calidad de tu proceso.",
-      "fondo": "gris",
-      "bloques": [
-        {
-          "titulo": "Una tarde de calor no es una falla",
-          "texto": "Los algoritmos comparan cada fase contra sus vecinas y contra su propio historial. Si suben las tres, es el calor del día. Si una se despega, es una conexión que se está aflojando, y avisa antes de llegar a un límite fijo.",
-          "video": "/videos/camaras-termicas/cam-patron",
-          "descripcion": "Temperatura de tres fases en 24 horas: por la tarde suben las tres por el calor y no hay aviso; en la noche solo la fase B se despega y se genera la alerta"
-        },
-        {
-          "titulo": "Donde una falla se calienta en horas",
-          "texto": "Tableros y centros de datos, subestaciones, motores críticos, hornos, bandas y almacenes. Donde basta revisar una vez al mes, la ruta con cámara de mano sale más barata.",
-          "video": "/videos/camaras-termicas/cam-aplicaciones",
-          "descripcion": "Aplicaciones de las cámaras térmicas fijas con termogramas reales: tableros, subestaciones, motores y procesos"
-        },
-        {
-          "titulo": "Calidad en la línea, conectada a tu PLC",
-          "texto": "La misma cámara que vigila un tablero puede medir cada pieza de tu línea: un sellado incompleto, una soldadura fría o una pieza que salió del horno fuera de temperatura. Cuando una sale de rango, manda la señal a tu PLC para rechazarla o ajustar el proceso, y queda el registro de cada pieza.",
-          "video": "/videos/camaras-termicas/cam-calidad",
-          "descripcion": "Una cámara térmica fija mide cada pieza en una banda; una pieza con sellado incompleto sale fuera de rango, la cámara manda la señal al PLC y la pieza se rechaza"
-        }
-      ],
-      "listas": [
-        {
-          "titulo": "Equipos",
-          "items": [
-            "Tableros y subestaciones",
-            "Centros de datos",
-            "Transformadores",
-            "Motores y reductores",
-            "Hornos y secadores",
-            "Bandas transportadoras",
-            "Almacenes de material combustible",
-            "Líneas de producción y control de calidad"
-          ]
-        },
-        {
-          "titulo": "Fallas que detecta",
-          "items": [
-            "Calentamiento en conexiones",
-            "Sobrecarga eléctrica",
-            "Rodamientos con fricción",
-            "Daño en refractario",
-            "Inicio de incendio",
-            "Temperatura de proceso fuera de rango",
-            "Puntos calientes en racks y PDU",
-            "Sellados y soldaduras incompletos",
-            "Producto fuera de temperatura"
-          ]
-        }
-      ]
+      "question": "¿La cámara ve dentro de un tablero cerrado?",
+      "answer": "No. El calor no atraviesa la lámina ni el vidrio común, así que necesita vista directa. Se resuelve con la ubicación o con una ventana infrarroja."
+    },
+    {
+      "question": "¿Se conecta a mi PLC, SCADA o MES?",
+      "answer": "Sí. Según la cámara, por salida de alarma, Modbus TCP o red. Se define en el diseño, según tu equipo de control."
+    },
+    {
+      "question": "¿Quién recibe las alertas? ¿Y si ya tengo cámaras?",
+      "answer": "Tú decides: las revisa un termógrafo de DIAPSA, llegan directo a tu sistema, o las dos. Llegan con el termograma. Si ya tienes cámaras fijas, no hay que cambiarlas: atendemos las que tienes."
     }
-  ],
-  "servicioRelacionado": {
-    "href": "/servicios/monitoreo-condicion/termografia-infrarroja",
-    "etiqueta": "Se complementa con",
-    "titulo": "Termografía por rutas",
-    "texto": "Las cámaras fijas van en los puntos que no pueden esperar; el resto de la planta se revisa con termografía de mano en ruta, que cuesta menos por punto. Los dos datos terminan en IDAP.",
-    "enlace": "Ver termografía infrarroja"
-  },
-  "escena3d": "termicas",
-  "escenaFoto": {
-    "src": "/images/servicios/termografia-infrarroja/campo-02.webp",
-    "alt": "Termograma de un tablero con un punto caliente"
-  }
+  ]
 }

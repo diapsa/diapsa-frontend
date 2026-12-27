@@ -5,12 +5,12 @@ import type { ServiceBalanceo } from "@/types/servicio";
 import Titulo from "./Titulo";
 
 /** Las mismas cifras de ServiceProof. */
-const CIFRAS = [
+export const CIFRAS = [
   ["+50,000", "fallas detectadas"],
   ["+1,500", "servicios realizados"],
   ["+20", "años de trayectoria"],
 ];
-const CON_LOGO = (clientes.clients as { name: string; logo: string | null }[]).filter((c): c is { name: string; logo: string } => Boolean(c.logo));
+export const CON_LOGO = (clientes.clients as { name: string; logo: string | null }[]).filter((c): c is { name: string; logo: string } => Boolean(c.logo));
 
 /** La vibración de la apertura, que aquí se apaga: cada golpe es menor que el anterior. */
 const APAGADA = `M0 60${Array.from({ length: 26 }, (_, k) => {

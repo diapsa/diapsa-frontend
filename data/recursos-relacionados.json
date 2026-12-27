@@ -180,6 +180,19 @@
   },
   {
     "articulo": {
+      "slug": "procedimiento-de-alineacion-y-balanceo-industrial-en-sitio",
+      "titulo": "Procedimiento de alineación y balanceo en sitio",
+      "resumen": "Qué va primero, qué preparar, la jornada paso a paso y qué debe traer el reporte.",
+      "portada": "/images/blog/alineacion-y-balanceo-en-sitio.webp"
+    },
+    "servicio": {
+      "href": "/servicios/monitoreo-condicion/alineacion-balanceo",
+      "titulo": "Alineación y Balanceo",
+      "resumen": "Alineación láser de ejes y de poleas, y balanceo dinámico en sitio o en taller, con la vibración medida antes y después."
+    }
+  },
+  {
+    "articulo": {
       "slug": "tension-de-bandas-en-v-como-medirla-y-cuanto-debe-tener",
       "titulo": "Tensión de bandas en V",
       "resumen": "Cómo medirla, qué daña una banda floja y una apretada, y cuándo volver a tensar.",
@@ -644,6 +657,19 @@
       "href": "/servicios/monitoreo-continuo/sensores-vibracion",
       "titulo": "Sensores de Vibración",
       "resumen": "Una lectura cada 10 minutos, instalados por especialistas y con cada alerta revisada."
+    }
+  },
+  {
+    "articulo": {
+      "slug": "fallas-en-bandas-transportadoras-como-inspeccionarlas",
+      "titulo": "Fallas en bandas transportadoras",
+      "resumen": "Cómo se ve cada falla, una lista para tu ronda y qué método conviene.",
+      "portada": "/images/blog/banda-transportadora-rodillo-caliente.webp"
+    },
+    "servicio": {
+      "href": "/servicios/monitoreo-continuo/camaras-termicas",
+      "titulo": "Cámaras Térmicas Fijas",
+      "resumen": "Vigilancia térmica continua para equipos críticos, con alertas por patrón revisadas por termógrafos."
     }
   },
   {

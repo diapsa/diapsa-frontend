@@ -42,7 +42,7 @@
     ["h3", "¿Por qué un ventilador se desbalancea con el tiempo?"],
     ["p", "Por acumulación de polvo o producto en las aspas, por desgaste o erosión, o porque se desprende material de forma desigual. A veces limpiar las aspas resuelve el problema sin balancear."],
     ["h3", "¿Cuánto tarda un balanceo?"],
-    ["p", "Depende de cuánto tarda el equipo en arrancar y en parar. Un ventilador pequeño puede quedar en un par de horas; uno grande, con arranques lentos, puede ocupar la jornada."],
+    ["p", "Depende de cuánto tarda el equipo en arrancar y en parar. Un ventilador pequeño puede quedar en un par de horas; uno grande, con arranques lentos, puede ocupar la jornada. Qué tener listo ese día está en el [procedimiento de alineación y balanceo en sitio](/blog/procedimiento-de-alineacion-y-balanceo-industrial-en-sitio)."],
     ["h3", "¿Hay que balancear después de cambiar rodamientos?"],
     ["p", "No siempre, pero conviene medir la vibración al arrancar. Si el rotor se movió o se golpeó durante la reparación, el desbalance aparece enseguida."],
 

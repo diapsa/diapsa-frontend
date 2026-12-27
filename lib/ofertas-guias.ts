@@ -81,6 +81,20 @@ const POR_GUIA: Record<string, OfertaGuia> = {
     whatsapp: "Hola, leí la guía del PPCIEM. Quiero ayuda para armar o actualizar el PPCIEM de mi instalación.",
     interes: "Detección de Gas",
   },
+  "fallas-en-bandas-transportadoras-como-inspeccionarlas": {
+    etiqueta: "Para tu banda",
+    titulo: "¿Qué le conviene vigilar a tu banda?",
+    texto: "Mándanos el largo, qué material mueve y fotos de las poleas y las transferencias. Te proponemos qué puntos vigilar y con qué método.",
+    whatsapp: "Hola, leí la guía de fallas en bandas transportadoras. Quiero saber qué conviene vigilar en mi banda. Les mando el largo, el material y fotos.",
+    interes: "Proyectos de Cámaras Térmicas",
+  },
+  "procedimiento-de-alineacion-y-balanceo-industrial-en-sitio": {
+    etiqueta: "En sitio o en taller",
+    titulo: "¿Tienes un equipo que vibra de más?",
+    texto: "Lo medimos y te decimos la causa. Si es alineación o balanceo, lo corregimos en su base. Si la pieza ya está desmontada, la balanceamos en taller. Recibes la vibración de antes y de después.",
+    whatsapp: "Hola, leí la guía de alineación y balanceo en sitio. Tengo un equipo que vibra de más y quiero cotizar.",
+    interes: "Alineación y Balanceo",
+  },
 };
 
 /** Por servicio, para las guías sin oferta propia. */
