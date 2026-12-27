@@ -44,6 +44,7 @@ import CuerpoBalanceo from "@/components/organisms/balanceo/CuerpoBalanceo";
 import CuerpoTermicas from "@/components/organisms/termicas/CuerpoTermicas";
 import CuerpoTierras from "@/components/organisms/tierras/CuerpoTierras";
 import CuerpoSensores from "@/components/organisms/sensores/CuerpoSensores";
+import CuerpoVibraciones from "@/components/organisms/vibraciones/CuerpoVibraciones";
 
 /**
  * PaginaServicio
@@ -100,9 +101,9 @@ export default function PaginaServicio({ service, href }: { service: Servicio; h
             <JsonLd data={serviceJsonLd} />
             <JsonLd data={breadcrumbJsonLd} />
             {faqJsonLd && <JsonLd data={faqJsonLd} />}
-            {/* Drones, Alineación y Balanceo, Cámaras Térmicas, Tierras Físicas y Sensores de Vibración traen su propio cuerpo.
+            {/* Drones, Alineación y Balanceo, Cámaras Térmicas, Tierras Físicas, Sensores de Vibración y Análisis de Vibraciones traen su propio cuerpo.
                 Los demás servicios siguen con las secciones de abajo, hasta el FAQ. */}
-            {service.dron ? <CuerpoDron service={service} dron={service.dron} /> : service.balanceo ? <CuerpoBalanceo service={service} balanceo={service.balanceo} /> : service.camaras ? <CuerpoTermicas service={service} camaras={service.camaras} /> : service.tierras ? <CuerpoTierras service={service} tierras={service.tierras} /> : service.sensores ? <CuerpoSensores service={service} sensores={service.sensores} /> : (<>
+            {service.dron ? <CuerpoDron service={service} dron={service.dron} /> : service.balanceo ? <CuerpoBalanceo service={service} balanceo={service.balanceo} /> : service.camaras ? <CuerpoTermicas service={service} camaras={service.camaras} /> : service.tierras ? <CuerpoTierras service={service} tierras={service.tierras} /> : service.sensores ? <CuerpoSensores service={service} sensores={service.sensores} /> : service.vibraciones ? <CuerpoVibraciones service={service} vibraciones={service.vibraciones} /> : (<>
             {/* Page Header with Breadcrumb */}
             <PageHeader
                 title={service.header.title}
