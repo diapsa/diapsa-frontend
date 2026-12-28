@@ -24,9 +24,9 @@
 
     ["h2", "Cómo se hace bien"],
     ["h3", "Con el tablero en operación y con carga"],
-    ["p", "Un punto caliente solo aparece cuando pasa corriente. Si el tablero está con poca carga, la falla casi no se nota. Por eso lo recomendable es medir con al menos 40 % de la carga nominal, y anotar la carga del momento en el informe."],
+    ["p", "Un punto caliente solo aparece cuando pasa corriente. Si el tablero está con poca carga, la falla casi no se nota. Por eso se mide con la carga normal de operación y, si no se puede, con al menos 40 % de la carga nominal, y se anota la carga del momento en el informe."],
     ["h3", "Comparando fase contra fase"],
-    ["p", "La temperatura por sí sola dice poco. Lo que importa es la diferencia contra un componente igual con carga parecida: la misma conexión en la fase vecina. Si las tres fases están a 40 °C no hay problema; si dos están a 40 y una a 55, ahí está el hallazgo."],
+    ["p", "La temperatura por sí sola dice poco. Lo que importa es la diferencia contra un componente igual con carga parecida: la misma conexión en la fase vecina. Si las tres fases están a 40 °C, no hay una que destaque; si dos están a 40 y una a 55, ahí está el hallazgo. Falta medir la corriente de cada fase: una fase también se calienta más cuando lleva más carga que las otras."],
     ["h3", "Con la seguridad por delante"],
     ["p", "Para ver las conexiones muchas veces hay que abrir el tablero energizado, y eso implica riesgo de arco eléctrico. Se hace con el equipo de protección adecuado y con personal capacitado. Una buena alternativa en tableros críticos son las ventanas de inspección infrarroja, que permiten ver dentro sin abrir la puerta."],
 
@@ -47,7 +47,7 @@
 
     ["h2", "Preguntas frecuentes"],
     ["h3", "¿Cada cuánto se hace?"],
-    ["p", "En tableros y subestaciones, al menos una vez al año, como pide la NFPA 70B, y más seguido si la carga es alta o el ambiente es agresivo. Si quieres conocer la norma, revisa nuestra guía de la [NFPA 70B 2023](/blog/nfpa-70b-2023-el-mantenimiento-electrico-dejo-de-ser-opcional)."],
+    ["p", "En tableros y subestaciones, al menos una vez al año, y cada seis meses si el equipo está deteriorado, tiene un hallazgo urgente sin atender o trabaja en un ambiente agresivo. Son los intervalos de la NFPA 70B, que en México es referencia técnica, no ley. Si quieres conocer la norma, revisa nuestra guía de la [NFPA 70B 2023](/blog/nfpa-70b-2023-el-mantenimiento-electrico-dejo-de-ser-opcional)."],
     ["h3", "¿Hay que parar la planta?"],
     ["p", "No. De hecho, se tiene que hacer con todo funcionando, porque sin carga los puntos calientes no aparecen."],
     ["h3", "¿La termografía lo encuentra todo?"],

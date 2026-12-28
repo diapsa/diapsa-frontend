@@ -56,7 +56,7 @@
     ],
     [
       "p",
-      "En instalaciones eléctricas la referencia más usada es la tabla de la NETA, que califica por la diferencia de temperatura contra un componente similar bajo carga parecida: de 1 a 3 °C es una posible deficiencia que se vigila, de 4 a 15 °C una deficiencia probable que se repara cuando el tiempo lo permita, y más de 15 °C una deficiencia mayor que se repara de inmediato. Contra el ambiente, más de 40 °C también es deficiencia mayor. Los rangos completos y cómo aplicarlos están en la guía de la [tabla NETA de termografía](/blog/tabla-neta-termografia-como-se-califica-un-punto-caliente)."
+      "En instalaciones eléctricas la referencia más usada es la tabla de la NETA, que califica por la diferencia de temperatura contra un componente similar bajo carga parecida: de 1 a 3 °C es una posible deficiencia que conviene investigar, de 4 a 15 °C una deficiencia probable que se repara cuando el tiempo lo permita, y más de 15 °C una deficiencia mayor que se repara de inmediato. Contra el ambiente, más de 40 °C también es deficiencia mayor. Los rangos completos y cómo aplicarlos están en la guía de la [tabla NETA de termografía](/blog/tabla-neta-termografia-como-se-califica-un-punto-caliente)."
     ],
     [
       "p",
@@ -68,7 +68,7 @@
     ],
     [
       "p",
-      "En tableros y subestaciones, al menos una vez al año, como pide la NFPA 70B desde su edición 2023, y cada seis meses cuando la carga es alta, el ambiente es agresivo o el equipo ya tuvo hallazgos. Lo que sale con hallazgo se vuelve a revisar hasta que se corrige, y después de cualquier reparación se toma la termografía de cierre para confirmar que la conexión opera ya a la temperatura de sus vecinas. En equipo mecánico, la termografía suele ir dentro de la misma ruta mensual o trimestral que las vibraciones y el ultrasonido."
+      "En tableros y subestaciones, al menos una vez al año, y cada seis meses cuando el equipo está deteriorado, tiene un hallazgo urgente sin atender o trabaja en un ambiente agresivo. Son los intervalos de la NFPA 70B, que es norma en Estados Unidos desde su edición 2023 y en México se usa como referencia técnica. Lo que sí pide la autoridad mexicana es un programa anual de revisión a las instalaciones eléctricas que considere los puntos calientes, en la NOM-002-STPS-2010. Lo que sale con hallazgo se vuelve a revisar hasta que se corrige, y después de cualquier reparación se toma la termografía de cierre para confirmar que la conexión opera ya a la temperatura de sus vecinas. En equipo mecánico, la termografía suele ir dentro de la misma ruta mensual o trimestral que las vibraciones y el ultrasonido."
     ],
     [
       "h2",
@@ -122,7 +122,7 @@
     ],
     [
       "p",
-      "Sí, y así debe hacerse. Las fallas eléctricas solo se calientan con carga y las mecánicas con la máquina girando. Lo ideal es inspeccionar con al menos el 40 % de la carga nominal."
+      "Sí, y así debe hacerse. Las fallas eléctricas solo se calientan con carga y las mecánicas con la máquina girando. Lo ideal es inspeccionar con la carga normal de operación y, si no se puede, con al menos 40 % de la carga nominal."
     ],
     [
       "h3",
