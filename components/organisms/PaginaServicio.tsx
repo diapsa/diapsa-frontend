@@ -47,6 +47,8 @@ import CuerpoSensores from "@/components/organisms/sensores/CuerpoSensores";
 import CuerpoVibraciones from "@/components/organisms/vibraciones/CuerpoVibraciones";
 import CuerpoEnergia from "@/components/organisms/energia/CuerpoEnergia";
 import FormularioEnergia from "@/components/organisms/energia/Formulario";
+import CuerpoTermografia from "@/components/organisms/termografia/CuerpoTermografia";
+import FormularioTermo from "@/components/organisms/termografia/Formulario";
 
 /**
  * PaginaServicio
@@ -103,9 +105,9 @@ export default function PaginaServicio({ service, href }: { service: Servicio; h
             <JsonLd data={serviceJsonLd} />
             <JsonLd data={breadcrumbJsonLd} />
             {faqJsonLd && <JsonLd data={faqJsonLd} />}
-            {/* Drones, Alineación y Balanceo, Cámaras Térmicas, Tierras Físicas, Sensores de Vibración, Análisis de Vibraciones y Calidad de Energía traen su propio cuerpo.
+            {/* Drones, Alineación y Balanceo, Cámaras Térmicas, Tierras Físicas, Sensores de Vibración, Análisis de Vibraciones, Calidad de Energía y Termografía Infrarroja traen su propio cuerpo.
                 Los demás servicios siguen con las secciones de abajo, hasta el FAQ. */}
-            {service.dron ? <CuerpoDron service={service} dron={service.dron} /> : service.balanceo ? <CuerpoBalanceo service={service} balanceo={service.balanceo} /> : service.camaras ? <CuerpoTermicas service={service} camaras={service.camaras} /> : service.tierras ? <CuerpoTierras service={service} tierras={service.tierras} /> : service.sensores ? <CuerpoSensores service={service} sensores={service.sensores} /> : service.vibraciones ? <CuerpoVibraciones service={service} vibraciones={service.vibraciones} /> : service.energia ? <CuerpoEnergia service={service} energia={service.energia} /> : (<>
+            {service.dron ? <CuerpoDron service={service} dron={service.dron} /> : service.balanceo ? <CuerpoBalanceo service={service} balanceo={service.balanceo} /> : service.camaras ? <CuerpoTermicas service={service} camaras={service.camaras} /> : service.tierras ? <CuerpoTierras service={service} tierras={service.tierras} /> : service.sensores ? <CuerpoSensores service={service} sensores={service.sensores} /> : service.vibraciones ? <CuerpoVibraciones service={service} vibraciones={service.vibraciones} /> : service.energia ? <CuerpoEnergia service={service} energia={service.energia} /> : service.termo ? <CuerpoTermografia service={service} termo={service.termo} /> : (<>
             {/* Page Header with Breadcrumb */}
             <PageHeader
                 title={service.header.title}
@@ -442,7 +444,7 @@ export default function PaginaServicio({ service, href }: { service: Servicio; h
                 botones y, en celular, dos pantallas y media de cursos antes del
                 formulario (2026-12-25). */}
             <section id="contacto">
-                {service.energia && service.cta ? <FormularioEnergia cta={service.cta} energia={{ formulario: service.energia.formulario, mensaje: service.energia.mensaje, plantas: service.energia.plantas }} /> : <ContactForm
+                {service.energia && service.cta ? <FormularioEnergia cta={service.cta} energia={{ formulario: service.energia.formulario, mensaje: service.energia.mensaje, plantas: service.energia.plantas }} /> : service.termo && service.cta ? <FormularioTermo cta={service.cta} formulario={service.termo.formulario} /> : <ContactForm
                     cierre={
                         service.cta && {
                             titulo: service.cta.title,

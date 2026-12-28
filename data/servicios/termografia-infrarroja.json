@@ -25,681 +25,538 @@
     "subtitle": "Estudio termográfico de tableros, subestaciones y motores con el equipo en operación: cada punto caliente con su imagen, su severidad y qué hacer",
     "backgroundImage": "/images/fondo-hero.webp"
   },
-  "seoDescription": "Termografía infrarroja industrial: estudio termográfico de tableros, subestaciones y motores con termógrafos certificados. Informe en 2 días hábiles.",
+  "seoTitle": "Termografía infrarroja industrial: estudio termográfico",
+  "seoDescription": "Estudio de termografía infrarroja en tableros, subestaciones, motores y hornos, con la planta trabajando. Termógrafos certificados e informe en 2 días hábiles.",
   "content": {
-    "title": "Vemos el calor antes de que se vuelva falla",
-    "subtitle": "Hacemos el estudio termográfico con cámara térmica, en operación y con carga, y te decimos qué punto caliente atender, por qué y con qué urgencia.",
+    "title": null,
+    "subtitle": null,
     "image": "/images/servicios/termografia-infrarroja/termograma-subestacion.jpg",
-    "items": [
-      {
-        "id": "aplicaciones",
-        "title": "Dónde se aplica",
-        "content": "Tableros y centros de carga, subestaciones y transformadores, motores, rodamientos, hornos, aislamientos y trampas de vapor. Todo lo que se calienta antes de fallar.",
-        "foto": {
-          "src": "/images/servicios/termografia-infrarroja/termograma-subestacion.jpg",
-          "alt": "Termograma de una subestación eléctrica con los aisladores y conexiones en color según su temperatura"
-        },
-        "escena": "termografia"
-      },
-      {
-        "id": "beneficios",
-        "title": "Qué ganas",
-        "content": "Menos paros por falla eléctrica, menos riesgo de incendio en tableros y evidencia para tu programa conforme a NFPA 70B y para tu aseguradora.",
-        "grafico": "paros",
-        "foto": {
-          "src": "/images/servicios/termografia-infrarroja/subestacion.jpg",
-          "alt": "Subestación eléctrica en operación bajo cielo despejado"
-        }
-      },
-      {
-        "id": "modalidades",
-        "title": "Puntual o continuo",
-        "content": "Rutas periódicas con cámara térmica y termógrafo certificado, o cámaras fijas que vigilan las 24 horas donde un incendio no da tiempo de reaccionar.",
-        "foto": {
-          "src": "/images/gallery/campo-img-7.jpg",
-          "alt": "Termógrafo de DIAPSA con equipo de protección contra arco eléctrico inspeccionando un tablero con cámara térmica"
-        }
-      },
-      {
-        "id": "plataforma-idap",
-        "title": "Tus datos viven en IDAP",
-        "content": "Cada hallazgo con su imagen térmica y visual, historial por equipo y tendencias consultables en línea cuando las necesites.",
-        "foto": {
-          "src": "/images/idap/mockup.png",
-          "alt": "Pantallas de IDAP con el tablero, la lista de equipos y el historial de inspecciones",
-          "ajuste": "contener",
-          "fondo": "oscuro"
-        }
-      }
-    ]
+    "items": []
   },
-  "fotoPuntos": {
-    "src": "/images/gallery/campo-img-7.jpg",
-    "alt": "Termógrafo de DIAPSA inspeccionando un tablero eléctrico con cámara térmica"
-  },
-  "comparador": {
-    "titulo": "El problema no se ve. La cámara sí lo ve.",
-    "texto": "Los mismos aisladores, en la misma inspección. A simple vista no hay nada; en la imagen térmica, el conector que señala el triángulo rojo de abajo está a 49.0 °C, cerca de 4 °C arriba de la zona del círculo, a 45.3 °C.",
-    "visual": {
-      "src": "/images/servicios/termografia-infrarroja/par-visual.jpg",
-      "alt": "Aisladores y conectores de una subestación eléctrica vistos a simple vista"
-    },
-    "termica": {
-      "src": "/images/servicios/termografia-infrarroja/termograma-punto-caliente.jpg",
-      "alt": "Los mismos aisladores en imagen térmica, con el conector más caliente señalado por un triángulo rojo"
-    },
-    "pie": "Inspección real de DIAPSA, sin los datos de la planta. Se mide en operación y con carga, sin detener nada."
-  },
-  "diagramas": [
-    "flujo-servicio"
-  ],
-  "flujo": [
-    {
-      "titulo": "Inspección en campo",
-      "texto": "Ruta por tableros y equipos con cámara térmica, en operación y con carga, sin abrir nada que no haga falta."
-    },
-    {
-      "titulo": "Análisis de imágenes",
-      "texto": "Un termógrafo certificado compara cada imagen contra la fase vecina, el ambiente y la carga del momento."
-    },
-    {
-      "titulo": "Diagnóstico",
-      "texto": "Se nombra el componente, la causa probable y la severidad por diferencia de temperatura, no solo un color rojo."
-    },
-    {
-      "titulo": "Recomendación",
-      "texto": "Qué apretar, limpiar o reemplazar, con qué urgencia y qué vigilar en la siguiente ruta."
-    },
-    {
-      "titulo": "Seguimiento",
-      "texto": "El punto con hallazgo entra a reinspección hasta que se corrige y la temperatura vuelve a lo normal."
-    }
-  ],
-  "entregable": {
-    "etiqueta": "Qué recibes",
-    "titulo": "Esto es lo que recibes",
-    "descripcion": "El informe del estudio termográfico trae cada hallazgo con su imagen térmica, su foto, la temperatura contra la referencia y qué hacer. Pasa el cursor por la lista para ver dónde va cada cosa en el informe.",
-    "contenido": [
-      "Imagen térmica y foto visual de cada hallazgo",
-      "Temperatura máxima y diferencia contra la referencia",
-      "Estado de cada equipo en semáforo",
-      "Componente afectado y causa probable",
-      "Acción recomendada y con qué urgencia"
-    ],
-    "paginas": [
-      "/images/informe/pagina-1.png",
-      "/images/informe/pagina-2.png"
-    ],
-    "altPaginas": "Páginas de un informe de monitoreo de condición de Grupo DIAPSA, con el estado por disciplina y las imágenes termográficas de los hallazgos",
-    "dato": "3",
-    "datoTexto": "disciplinas en un solo informe",
-    "muestra": {
-      "titulo": "Informe de termografía",
-      "equipo": "Subestación principal · aisladores y conectores",
-      "subtitulo": "Ejemplo con datos ilustrativos · termógrafo Nivel II · carga 72 %",
-      "estado": {
-        "texto": "Observación",
-        "color": "#d97706",
-        "punto": 2
-      },
-      "imagen": {
-        "titulo": "Imagen térmica y foto visual",
-        "termica": "/images/servicios/termografia-infrarroja/termograma-punto-caliente.jpg",
-        "visual": "/images/servicios/termografia-infrarroja/par-visual.jpg",
-        "altTermica": "Termograma de los aisladores de una subestación con el conector más caliente señalado",
-        "altVisual": "Foto visual de los mismos aisladores",
-        "punto": 0
-      },
-      "lecturas": {
-        "titulo": "Temperatura máxima por conector · °C",
-        "unidad": "°C",
-        "max": 60,
-        "nota": "La marca es la referencia: la fase vecina con carga similar.",
-        "punto": 1,
-        "filas": [
-          {
-            "p": "Fase A",
-            "valor": 45.1,
-            "ref": 45.3,
-            "color": "#16a34a"
-          },
-          {
-            "p": "Fase B",
-            "valor": 49.0,
-            "ref": 45.3,
-            "color": "#ea580c"
-          },
-          {
-            "p": "Fase C",
-            "valor": 45.3,
-            "ref": 45.3,
-            "color": "#16a34a"
-          }
-        ]
-      },
-      "escala": {
-        "titulo": "Tabla NETA · diferencia contra componentes similares",
-        "punto": 1,
-        "niveles": [
-          {
-            "t": "Posible",
-            "r": "1 a 3 °C",
-            "c": "#ca8a04"
-          },
-          {
-            "t": "Probable",
-            "r": "4 a 15 °C",
-            "c": "#ea580c"
-          },
-          {
-            "t": "Mayor",
-            "r": "más de 15 °C",
-            "c": "#dc2626"
-          }
-        ]
-      },
-      "hallazgo": {
-        "titulo": "Conector de la fase B",
-        "texto": "Cerca de 4 °C arriba de sus vecinos con carga similar: probable conexión con alta resistencia. En la tabla, 3.7 se redondea a 4.",
-        "punto": 3
-      },
-      "recomendacion": {
-        "titulo": "Revisar y reapretar el conector",
-        "urgencia": "próxima libranza",
-        "texto": "Mientras tanto, volver a medir en la siguiente ruta.",
-        "punto": 4
-      }
-    }
+  "relatedProducts": {
+    "title": "Productos Relacionados",
+    "subtitle": "Equipos y soluciones complementarias",
+    "items": []
   },
   "mostrarClientes": true,
+  "certificacion": "Termógrafos certificados · ISO 18436-7",
+  "cta": {
+    "title": "Cotiza tu estudio termográfico",
+    "text": "Dinos cuántos tableros y equipos tienes. Te proponemos la ruta.",
+    "whatsappMessage": "Hola, quiero información sobre un estudio de termografía infrarroja para mi planta",
+    "datos": [
+      "Registro REPSE vigente",
+      "Termógrafos certificados",
+      "Informe en menos de 2 días hábiles"
+    ]
+  },
+  "termo": {
+    "apertura": {
+      "titulo": "Termografía",
+      "resalte": "Infrarroja",
+      "frase": [
+        "Más de 200 °C.",
+        "Y seguía trabajando."
+      ],
+      "texto": "Una de estas tres conexiones se estaba quemando. Pasa la cámara y búscala.",
+      "boton": "Cotizar mi estudio",
+      "whatsapp": "Escríbenos por WhatsApp",
+      "datos": [
+        "Con la planta trabajando",
+        "Termógrafos certificados, ISO 18436-7",
+        "Informe en menos de 2 días hábiles"
+      ],
+      "control": "Mueve la cámara",
+      "mueve": "Mover la cámara térmica de izquierda a derecha",
+      "encontrada": [
+        "Aquí.",
+        "Las otras dos se ven frías."
+      ],
+      "alt": "Tres cables conectados a un contactor. El de la derecha tiene el aislamiento quemado y, en la imagen térmica, es el único caliente.",
+      "rotulo": "Inspección real de DIAPSA, sin los datos de la planta"
+    },
+    "rastro": {
+      "titulo": "Dos bombas iguales.",
+      "resalte": "Una estaba caliente.",
+      "texto": "El calor te dice dónde empezar a buscar, no dónde acaba el problema.",
+      "control": "Sigue el rastro",
+      "vistas": [
+        "A simple vista",
+        "Con la cámara"
+      ],
+      "pasos": [
+        {
+          "id": "bombas",
+          "boton": "El motor",
+          "texto": "Con la cámara, uno está caliente y su gemelo no.",
+          "alt": [
+            "Dos motores iguales junto a su tubería.",
+            "En la imagen térmica el de adelante está rojo al centro y el de atrás, azul."
+          ]
+        },
+        {
+          "id": "arrancadores",
+          "boton": "Su arrancador",
+          "texto": "El arrancador de ese motor también está caliente.",
+          "alt": [
+            "Dos gabinetes abiertos con sus arrancadores.",
+            "En la imagen térmica el de la derecha está caliente y el de la izquierda, frío."
+          ]
+        },
+        {
+          "id": "valvula",
+          "boton": "La válvula",
+          "texto": "La válvula de descarga estaba cerrada de más.",
+          "tapado": "¿Y la causa?"
+        }
+      ],
+      "remate": [
+        "El calor estaba en el motor.",
+        "El rastro terminó en la válvula."
+      ],
+      "este": "Esta",
+      "gemelo": "Su gemela",
+      "alt": "Dibujo de dos bombas con sus arrancadores y sus tubos de descarga. En una está marcada la válvula, casi cerrada.",
+      "rotulo": "Inspección real de DIAPSA, sin los datos de la planta",
+      "dibujo": "Dibujo ilustrativo",
+      "avanza": [
+        "Sigue el cable",
+        "Sigue el tubo",
+        "Volver al motor"
+      ],
+      "sinFoto": "De la válvula no hay foto: por eso va en dibujo."
+    },
+    "escala": {
+      "titulo": "El rojo no es la falla.",
+      "resalte": "La diferencia, sí.",
+      "texto": "En automático, la cámara pinta de rojo lo más caliente del cuadro, aunque todo esté sano. Ahora mueve tú la escala.",
+      "par": [
+        {
+          "src": "/images/servicios/termografia-infrarroja/aislador-conector.webp",
+          "pie": [
+            "Todo rojo:",
+            "47 °C"
+          ],
+          "alt": "Imagen térmica de un aislador y sus cables, rojos y parejos sobre el cielo azul, con las marcas de la cámara"
+        },
+        {
+          "src": "/images/servicios/termografia-infrarroja/contactor-termica.webp",
+          "pie": [
+            "Casi todo azul:",
+            "más de 200 °C"
+          ],
+          "alt": "Imagen térmica de un contactor: todo azul, menos una conexión"
+        }
+      ],
+      "parRotulo": "Inspecciones reales de DIAPSA, sin los datos de la planta",
+      "control": "Mueve la escala",
+      "valor": "Hasta {tope} °C",
+      "lee": "La escala va de 20 a {tope} grados",
+      "mensajes": {
+        "tres": "Parece que todo está mal.",
+        "una": "Aquí atinas, pero de suerte.",
+        "ninguna": "Parece que no pasa nada."
+      },
+      "fijo": "Es el mismo tablero. Las temperaturas no se movieron.",
+      "botones": {
+        "quita": "Quita el color",
+        "pon": "Ponle color",
+        "compara": "Compárala con su gemela",
+        "regresa": "Volver a la escala"
+      },
+      "resultado": "arriba de su gemela",
+      "nombres": [
+        "Fase B",
+        "Fase C"
+      ],
+      "rangos": {
+        "investiga": [
+          "1 a 3 °C",
+          "Investiga"
+        ],
+        "programa": [
+          "4 a 15 °C",
+          "Programa la reparación"
+        ],
+        "repara": [
+          "Más de 15 °C",
+          "Repara de inmediato"
+        ]
+      },
+      "pie": "Tabla ANSI/NETA MTS, contra una pieza igual con carga similar.",
+      "enlace": {
+        "texto": "Cómo se usa la tabla",
+        "href": "/blog/tabla-neta-termografia-como-se-califica-un-punto-caliente"
+      },
+      "alt": "Tablero con tres conexiones: A y C a 35.4 °C, B a 45.5 °C",
+      "rotulo": "Ejemplo con datos ilustrativos"
+    },
+    "carga": {
+      "titulo": "Con poca carga,",
+      "resalte": "la falla se esconde",
+      "texto": "Es la misma conexión floja. Solo cambia cuánto está trabajando el tablero.",
+      "control": "¿Con cuánta carga la medimos?",
+      "diferencia": "de diferencia",
+      "decisiones": {
+        "baja": [
+          "No se califica.",
+          "Con tan poca carga se vuelve a medir."
+        ],
+        "programa": [
+          "Programa la reparación.",
+          ""
+        ],
+        "repara": [
+          "Repara de inmediato.",
+          ""
+        ]
+      },
+      "barras": "La misma falla, a cinco cargas",
+      "regla": "Medimos con tu carga normal. Si no se puede, con al menos 40 % de la nominal. Y la carga queda anotada en el informe.",
+      "nota": "Regla simple: el calentamiento crece con el cuadrado de la corriente.",
+      "rotulo": "Ejemplo con datos ilustrativos",
+      "escala": "Escala fija, de {piso} a {tope} °C. Aquí lo que cambia es el calor."
+    },
+    "equipos": {
+      "titulo": "Elige tu equipo",
+      "resalte": "y busca a su gemelo",
+      "texto": "Ya sabes comparar y con cuánta carga. Ahora, en tu planta: qué se ve, qué puede ser y qué no se ve.",
+      "este": "Este",
+      "gemelo": "Su gemelo",
+      "renglones": {
+        "ve": "Se ve",
+        "es": "Puede ser",
+        "confirma": "Lo confirma",
+        "no": "No se ve"
+      },
+      "frio": "Aquí lo raro es lo frío.",
+      "boton": "Quiero revisar los míos",
+      "lista": [
+        {
+          "id": "tablero",
+          "boton": "Tableros",
+          "nombre": "Tableros y centros de carga",
+          "ve": "Una conexión más caliente que la de junto.",
+          "es": "Floja, sulfatada o con más corriente que las otras.",
+          "confirma": "Medir la corriente de cada fase.",
+          "no": "Lo que tapan una puerta, un vidrio o un acrílico."
+        },
+        {
+          "id": "subestacion",
+          "boton": "Subestación",
+          "nombre": "Subestaciones",
+          "ve": "Un conector más caliente que el de la otra fase.",
+          "es": "Mal contacto en el conector o en la cuchilla.",
+          "confirma": "Medir la resistencia del contacto, sin energía.",
+          "no": "Las descargas en los aisladores: se buscan con {liga}.",
+          "liga": {
+            "texto": "ultrasonido",
+            "href": "/servicios/monitoreo-condicion/analisis-de-ultrasonido"
+          }
+        },
+        {
+          "id": "transformador",
+          "boton": "Transformador",
+          "nombre": "Transformadores",
+          "ve": "Un radiador frío entre los calientes.",
+          "es": "El aceite no pasa por ahí: válvula cerrada, nivel bajo u obstrucción.",
+          "confirma": "Revisar la válvula del radiador y el nivel de aceite.",
+          "no": "Los devanados: lo de adentro se busca con {liga}.",
+          "liga": {
+            "texto": "análisis de aceite",
+            "href": "/servicios/monitoreo-condicion/analisis-de-aceite"
+          },
+          "frio": true
+        },
+        {
+          "id": "motor",
+          "boton": "Motores",
+          "nombre": "Motores, rodamientos y acoplamientos",
+          "ve": "Un rodamiento más caliente que el del motor gemelo.",
+          "es": "Lubricación, desalineación o desgaste.",
+          "confirma": "Un {liga}.",
+          "no": "El devanado: se ve la carcasa.",
+          "liga": {
+            "texto": "análisis de vibraciones",
+            "href": "/servicios/monitoreo-condicion/vibraciones-mecanicas"
+          }
+        },
+        {
+          "id": "horno",
+          "boton": "Hornos",
+          "nombre": "Hornos, refractario y aislamiento térmico",
+          "ve": "Una mancha caliente en una pared pareja.",
+          "es": "El forro perdió espesor o se abrió.",
+          "confirma": "Revisarlo por dentro en el siguiente paro.",
+          "no": "Cuánto forro queda."
+        },
+        {
+          "id": "trampa",
+          "boton": "Trampas de vapor",
+          "nombre": "Trampas de vapor",
+          "ve": "Una trampa fría junto a otra caliente.",
+          "es": "No le llega vapor o se quedó cerrada: línea tapada, válvula cerrada o trampa atorada.",
+          "confirma": "Revisar las válvulas y la línea.",
+          "no": "Si fuga: eso se busca con {liga}.",
+          "liga": {
+            "texto": "ultrasonido",
+            "href": "/servicios/monitoreo-condicion/analisis-de-ultrasonido"
+          },
+          "frio": true
+        }
+      ],
+      "rotulo": "Dibujo ilustrativo",
+      "lecturas": {
+        "titulo": "De nuestras inspecciones",
+        "fotos": [
+          {
+            "src": "/images/servicios/termografia-infrarroja/tablero-lectura.webp",
+            "pie": [
+              "476 °C",
+              "en un tablero"
+            ],
+            "alt": "Imagen térmica de un tablero con la cámara apuntando a la zona más caliente y otras piezas también en rojo"
+          },
+          {
+            "src": "/images/servicios/termografia-infrarroja/motor-termica.webp",
+            "pie": [
+              "122.5 °C",
+              "en la carcasa de un motor"
+            ],
+            "alt": "Imagen térmica de un motor más caliente de un costado"
+          },
+          {
+            "src": "/images/servicios/termografia-infrarroja/conectores-termica.webp",
+            "pie": [
+              "¿Cuál es distinto?",
+              "Aquí sí hay gemelo: es el conector casi blanco"
+            ],
+            "alt": "Imagen térmica de una subestación: los conectores se ven rojos y uno, abajo a la izquierda, casi blanco"
+          }
+        ],
+        "nota": "Las dos primeras son lecturas, no diagnósticos: falta su gemelo.",
+        "rotulo": "Inspecciones reales de DIAPSA, sin los datos de la planta"
+      },
+      "seguridad": {
+        "foto": {
+          "src": "/images/servicios/termografia-infrarroja/termografo-careta.webp",
+          "alt": "Termógrafo con traje, capucha y careta, con la cámara al frente"
+        },
+        "titulo": "Abrir un tablero vivo tiene riesgo.",
+        "texto": "El equipo de protección se elige según el riesgo de cada tablero: traje, careta y guantes.",
+        "enlace": {
+          "texto": "Conoce el estudio de arco eléctrico",
+          "href": "/servicios/monitoreo-condicion/arco-electrico"
+        }
+      },
+      "tambien": {
+        "titulo": "También medimos así",
+        "opciones": [
+          {
+            "texto": "Cámaras térmicas fijas",
+            "href": "/servicios/monitoreo-continuo/camaras-termicas",
+            "para": "para vigilar día y noche"
+          },
+          {
+            "texto": "Termografía con drones",
+            "href": "/servicios/monitoreo-condicion/termografia-con-drones",
+            "para": "para techos, líneas y parques solares"
+          }
+        ]
+      }
+    },
+    "informe": {
+      "titulo": "El más caliente puede esperar.",
+      "resalte": "El informe te dice por qué.",
+      "texto": "Tu estudio termográfico trae cada punto caliente con su foto, su gemelo, su carga y qué hacer primero.",
+      "hoja": "Informe de termografía",
+      "orden": "Primero lo urgente, no lo más caliente",
+      "vistas": [
+        "Foto",
+        "Imagen térmica"
+      ],
+      "columnas": [
+        "Punto",
+        "Contra su gemelo",
+        "Qué hacer"
+      ],
+      "contra": "contra",
+      "diferencia": "de diferencia",
+      "hallazgos": [
+        {
+          "id": "tablero3",
+          "nombre": "Tablero 3, fase B",
+          "dato": "Carga anotada: 80 %",
+          "estado": "Repara de inmediato",
+          "hacer": "Quita energía, limpia o cambia la conexión, aprieta a su par y vuelve a medir."
+        },
+        {
+          "id": "tablero1",
+          "nombre": "Tablero 1, fase B",
+          "estado": "Programa la reparación",
+          "hacer": "En el siguiente paro.",
+          "dato": "Carga anotada: 70 %"
+        },
+        {
+          "id": "motor2",
+          "nombre": "Motor 2",
+          "estado": "Sigue en la ruta",
+          "hacer": "Es el más caliente de la hoja. En motores no se usa la tabla: mandan su gemelo y su historial, y está igual.",
+          "dato": "Misma carga en los dos"
+        }
+      ],
+      "reparado": {
+        "estado": "Ya reparado",
+        "hacer": "Quedó como su gemela, con la misma carga.",
+        "color": "el urgente ya quedó como su gemela."
+      },
+      "botones": {
+        "antes": "Como se encontró",
+        "despues": "Ya reparado",
+        "etiqueta": "Tablero 3"
+      },
+      "color": [
+        "Cada imagen trae su propia escala:",
+        "el urgente es el azul."
+      ],
+      "rotulo": "Ejemplo con datos ilustrativos",
+      "datos": [
+        {
+          "fuerte": "Menos de 2 días hábiles",
+          "texto": "para tener tu informe"
+        },
+        {
+          "fuerte": "Queda en IDAP",
+          "texto": "con el historial de cada equipo",
+          "href": "/servicios/idap"
+        },
+        {
+          "fuerte": "Se vuelve a medir",
+          "texto": "lo que sale con hallazgo"
+        }
+      ],
+      "normas": {
+        "titulo": "Para tu aseguradora o tu auditoría",
+        "textos": [
+          "La NOM-002-STPS pide revisar cada año tus instalaciones eléctricas y considerar los puntos calientes. No dice con qué: la termografía es una forma de encontrarlos.",
+          "La NFPA 70B, que en México es referencia técnica y no ley, pide termografía al menos cada 12 meses, y cada 6 en el equipo en peor condición."
+        ]
+      },
+      "respaldo": [
+        "Registro REPSE vigente",
+        "Termógrafos certificados, ISO 18436-7"
+      ],
+      "curso": {
+        "pregunta": "¿Quieres que tu gente aprenda a hacerlo?",
+        "texto": "",
+        "enlace": {
+          "texto": "Conoce el curso de termografía",
+          "href": "/cursos/termografia-infrarroja-curso-de-certificacion"
+        }
+      },
+      "escala": "Escala de esta imagen: de {piso} a {tope} °C"
+    },
+    "cierre": {
+      "titulo": "Lo que nos",
+      "resalte": "preguntan",
+      "preguntas": "Antes de cotizar un estudio termográfico."
+    },
+    "formulario": {
+      "pregunta": "¿Qué te trajo hasta aquí?",
+      "motivos": [
+        {
+          "boton": "Me lo pide la aseguradora",
+          "mensaje": "Mi aseguradora me pide un estudio de termografía de mis tableros."
+        },
+        {
+          "boton": "Algo ya se quemó",
+          "mensaje": "Se nos quemó una conexión y quiero revisar los demás tableros."
+        },
+        {
+          "boton": "Toca el estudio anual",
+          "mensaje": "Quiero programar el estudio termográfico anual de mi planta."
+        },
+        {
+          "boton": "Un equipo se calienta",
+          "mensaje": "Tengo un equipo que se calienta más que los otros."
+        }
+      ],
+      "equipo": "Me interesa revisar: {equipo}.",
+      "anotado": "Ya lo anotamos en tu mensaje:"
+    }
+  },
   "faq": [
     {
-      "question": "¿Qué incluye el estudio termográfico?",
-      "answer": "La ruta en campo con cámara térmica, con los equipos en operación y con carga; el análisis de cada imagen por un termógrafo certificado, que la compara contra la fase vecina, el ambiente y la carga del momento; el diagnóstico con el componente, la causa probable y la severidad; la recomendación con su urgencia, y el seguimiento de los puntos con hallazgo hasta que se corrigen."
+      "question": "¿Qué es la termografía infrarroja industrial?",
+      "answer": "Es revisar tus equipos con una cámara térmica, que mide el calor de su superficie. Una conexión floja o un rodamiento con problemas suelen calentarse más que su igual, y ese punto caliente se ve sin tocar ni detener nada."
     },
     {
-      "question": "¿Qué entrega el estudio termográfico?",
-      "answer": "Un informe con cada hallazgo: su imagen térmica y su foto visual, la temperatura máxima y la diferencia contra la referencia, el estado del equipo en semáforo, el componente afectado con su causa probable y la acción recomendada con su urgencia. Llega en menos de dos días hábiles y queda en IDAP, con el historial de cada equipo."
+      "question": "¿Qué incluye el estudio termográfico y qué recibo?",
+      "answer": "La ruta en tu planta, el análisis de cada imagen por un termógrafo certificado y un informe con cada hallazgo: imagen térmica, foto, temperatura, diferencia contra su referencia, carga, causa probable y qué hacer. Llega en menos de 2 días hábiles y queda en IDAP."
     },
     {
-      "question": "¿En qué equipos se hace la inspección termográfica?",
-      "answer": "Tableros y centros de carga, subestaciones, transformadores, interruptores y cuchillas, bancos de capacitores, motores, rodamientos y acoplamientos, hornos y refractarios, aislamientos térmicos y trampas de vapor. El servicio también incluye termografía con drones para parques solares, líneas y techos, y cámaras térmicas fijas donde un incendio no da tiempo de reaccionar."
+      "question": "¿Hay que parar la planta?",
+      "answer": "No. Se mide con el equipo trabajando y con carga. Un equipo apagado no muestra sus puntos calientes."
     },
     {
-      "question": "¿Es una inspección puntual o un monitoreo continuo?",
-      "answer": "Las dos. Puntual, con rutas periódicas con cámara térmica y termógrafo certificado; continuo, con cámaras fijas que vigilan las 24 horas donde un incendio no da tiempo de reaccionar. Lo que sale con hallazgo se vuelve a revisar hasta que se corrige."
+      "question": "¿Cada cuánto conviene hacerla?",
+      "answer": "En lo eléctrico, al menos una vez al año, y cada seis meses en el equipo en peor condición. Son los intervalos de la NFPA 70B, que en México es referencia técnica."
     },
     {
-      "question": "¿Tienen registro REPSE y dan servicio en todo México?",
-      "answer": "Sí. Tenemos registro REPSE vigente y damos servicio en todo México."
-    },
-    {
-      "question": "¿Se puede hacer con la planta operando?",
-      "answer": "Sí, y así debe hacerse: con el equipo en operación y con carga, porque un tablero sin carga no muestra sus puntos calientes."
-    },
-    {
-      "question": "¿Cada cuánto conviene inspeccionar?",
-      "answer": "En tableros y subestaciones, al menos una vez al año, como pide NFPA 70B, y cada seis meses con carga alta o ambientes agresivos. Lo que sale con hallazgo se vuelve a revisar hasta que se corrige."
-    },
-    {
-      "question": "¿Qué norma respalda el servicio?",
-      "answer": "Nuestros termógrafos están certificados conforme a ISO 18436-7 y la severidad se evalúa con NFPA 70B, la tabla de la ANSI/NETA y la ISO 18434-1."
+      "question": "¿Tienen REPSE y dan servicio en todo México? ¿Cómo se cotiza?",
+      "answer": "Sí, registro REPSE vigente y servicio en todo México. Para cotizar tu estudio termográfico basta el número aproximado de tableros, subestaciones y equipos, y los documentos que tu planta pide para entrar."
     },
     {
       "question": "¿Con cuánta carga debe estar el equipo?",
-      "answer": "Lo recomendable es al menos 40 % de su carga nominal. Con menos carga los puntos calientes casi no se notan y el estudio pierde valor."
+      "answer": "Con su carga normal de operación. Si no se puede, con al menos 40 % de la nominal. Con menos no conviene calificar: se vuelve a medir."
     },
     {
-      "question": "¿Qué es la termografía infrarroja industrial?",
-      "answer": "Es revisar los equipos con una cámara que ve la temperatura en lugar de la luz. Una conexión floja o un rodamiento sin grasa se calientan antes de fallar, y la cámara lo muestra sin tocar ni detener nada."
+      "question": "¿En qué equipos se hace?",
+      "answer": "La inspección termográfica se hace en tableros y centros de carga, subestaciones, transformadores, interruptores y cuchillas, bancos de capacitores, motores, rodamientos, acoplamientos, hornos, refractario, aislamiento térmico y trampas de vapor. En techos, líneas y parques solares se hace con drones. Donde hace falta vigilar día y noche, con cámaras fijas.",
+      "enlace": {
+        "texto": "Ver Cámaras Térmicas Fijas",
+        "href": "/servicios/monitoreo-continuo/camaras-termicas"
+      }
     },
     {
       "question": "¿Qué fallas detecta la termografía?",
-      "answer": "Conexiones flojas o sulfatadas, desbalance de fases, fusibles y contactores dañados, puntos calientes en transformadores, rodamientos y acoplamientos calientes, refractario dañado, aislamiento perdido y trampas de vapor que no cierran."
+      "answer": "Conexiones flojas o sulfatadas, sobrecarga y desbalance de fases, fusibles y contactores dañados, radiadores de transformador tapados, rodamientos con fricción, acoplamientos desalineados, refractario y aislamiento dañados. La desalineación se confirma con vibraciones. En trampas de vapor muestra si llega vapor; la fuga se confirma con ultrasonido."
     },
     {
-      "question": "¿Cómo se cotiza un estudio termográfico?",
-      "answer": "Con el listado o el número aproximado de tableros, subestaciones y equipos, y con saber si la planta pide documentos de ingreso. Con eso armamos la ruta y te mandamos la propuesta, sin compromiso."
+      "question": "¿Qué no ve la cámara?",
+      "answer": "Lo que no llega a la superficie. No atraviesa puertas, vidrio ni acrílico. Y un metal brillante engaña: refleja el calor de lo que tiene enfrente. Por eso el termógrafo decide desde dónde medir y qué dato vale."
+    },
+    {
+      "question": "¿La termografía es obligatoria en México?",
+      "answer": "Ninguna de las normas que revisamos la pide por su nombre. La NOM-002-STPS sí pide un programa anual de revisión eléctrica que considere los puntos calientes. Tu aseguradora o tu corporativo pueden pedirla aparte: revisa tu póliza."
+    },
+    {
+      "question": "¿Con qué criterio califican un punto caliente?",
+      "answer": "En lo eléctrico, con la tabla de la ANSI/NETA, contra una pieza igual con carga similar. En maquinaria, contra otro equipo igual y su propio historial, con la guía de la ISO 18434-1.",
+      "enlace": {
+        "texto": "Tabla NETA, explicada",
+        "href": "/blog/tabla-neta-termografia-como-se-califica-un-punto-caliente"
+      }
     }
   ],
-  "certificacion": "Termógrafos certificados · ISO 18436-7",
-  "galeria": [
+  "guias": [
     {
-      "src": "/images/servicios/termografia-infrarroja/campo-09.webp",
-      "alt": "Termógrafo de DIAPSA inspeccionando un centro de control de motores con las puertas abiertas y la carga en operación."
+      "slug": "termografia-industrial-una-herramienta-clave-para-el-mantenimiento-predictivo",
+      "titulo": "Termografía industrial",
+      "resumen": "Qué detecta y cómo se lee una imagen térmica.",
+      "portada": "/images/servicios/termografia-infrarroja/campo-73.webp"
     },
     {
-      "src": "/images/servicios/termografia-infrarroja/campo-25.webp",
-      "alt": "Termograma de un motor: el calentamiento se concentra en un costado de la carcasa, a 122 °C."
+      "slug": "termografia-en-tableros-electricos-como-se-hace-y-que-buscar",
+      "titulo": "Tableros eléctricos",
+      "resumen": "Cómo se hace el estudio y qué se busca.",
+      "portada": "/images/blog/termografia-tableros.webp"
     },
     {
-      "src": "/images/servicios/termografia-infrarroja/campo-06.webp",
-      "alt": "Inspección termográfica de interruptores dentro de un tablero de baja tensión."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-02.webp",
-      "alt": "Termograma de un tablero con un punto a 476 °C, el tipo de hallazgo que no se ve a simple vista."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-35.webp",
-      "alt": "Termografía de un equipo de proceso desde la plataforma de mantenimiento."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-12.webp",
-      "alt": "Termograma de conexiones con la temperatura máxima medida en pantalla."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-63.webp",
-      "alt": "Termografía con traje de protección contra arco eléctrico, frente a equipo energizado."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-05.webp",
-      "alt": "Analista con careta y traje de protección, con la cámara térmica lista para abrir el tablero."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-73.webp",
-      "alt": "Inspección termográfica en una mina a cielo abierto."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-26.webp",
-      "alt": "Termografía de líneas y postes de distribución en exterior."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-21.webp",
-      "alt": "Cámara térmica apuntando a un equipo eléctrico tras la reja de protección."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-23.webp",
-      "alt": "Termograma con tres puntos calientes en la pantalla de la cámara."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-49.webp",
-      "alt": "Inspección de un tablero de control junto al motor que alimenta."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-31.webp",
-      "alt": "Termograma de una conexión con 57 °C de máxima, marcada para el informe."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-36.webp",
-      "alt": "Inspección termográfica en la nave de proceso, sobre la tubería elevada."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-46.webp",
-      "alt": "Termografía a ras de piso junto a un equipo de proceso."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-47.webp",
-      "alt": "Inspección termográfica junto a un ventilador industrial."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-48.webp",
-      "alt": "Termograma de un motor con el patrón de calentamiento en la carcasa."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-01.webp",
-      "alt": "Termografía de un tablero exterior en la azotea."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-10.webp",
-      "alt": "Inspección de un tablero de alumbrado con la tapa abierta."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-11.webp",
-      "alt": "Cámara térmica frente a un equipo eléctrico, con la imagen en pantalla."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-13.webp",
-      "alt": "Revisión del termograma en el pasillo de tableros."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-15.webp",
-      "alt": "Termografía de tableros en un cuarto eléctrico."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-18.webp",
-      "alt": "Termograma de un tablero de control con los contactores a la vista."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-19.webp",
-      "alt": "Cámara térmica sobre las clemas y contactores de un tablero."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-20.webp",
-      "alt": "Inspección de interruptores de potencia en un tablero."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-29.webp",
-      "alt": "Termograma de contactores en un centro de control de motores."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-32.webp",
-      "alt": "Termograma de un punto caliente en equipo eléctrico."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-37.webp",
-      "alt": "Analista de DIAPSA con la cámara térmica en ruta por la planta."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-39.webp",
-      "alt": "Cámara térmica en mano sobre la estructura de una banda transportadora."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-41.webp",
-      "alt": "Termografía de un motor eléctrico desde la plataforma."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-42.webp",
-      "alt": "Ruta de termografía en la zona de bombas."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-51.webp",
-      "alt": "Equipo de DIAPSA revisando la subestación desde la barandilla de seguridad."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-52.webp",
-      "alt": "Termografía de cerca sobre una conexión dentro de un gabinete."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-53.webp",
-      "alt": "Termograma de un arrancador en un tablero de control."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-55.webp",
-      "alt": "Inspección termográfica en el interior de un tablero."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-57.webp",
-      "alt": "Termograma en pantalla con la distribución de temperatura del equipo."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-59.webp",
-      "alt": "Termografía de un motor dentro del cuarto de máquinas."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-65.webp",
-      "alt": "Revisión de un tablero de fuerza con la puerta abierta."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-66.webp",
-      "alt": "Termografía de las conexiones en la parte baja de un tablero."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-67.webp",
-      "alt": "Cámara térmica sobre las conexiones de un tablero de fuerza."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-68.webp",
-      "alt": "Termograma con el punto caliente marcado en la pantalla de la cámara."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-69.webp",
-      "alt": "Termografía de las rejillas de ventilación de un cuarto eléctrico."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-71.webp",
-      "alt": "Termografía a nivel de piso durante la ruta de inspección."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-72.webp",
-      "alt": "Inspección de un tablero exterior con la cámara térmica."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-04.webp",
-      "alt": "Cámara térmica en uso sobre una pasarela de planta."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/subestacion.jpg",
-      "alt": "Subestación eléctrica en operación."
-    },
-    {
-      "src": "/images/servicios/termografia-infrarroja/termograma-aislador.jpg",
-      "alt": "Termograma de un aislador con un punto caliente marcado y su temperatura medida."
-    },
-    {
-      "src": "/images/disciplinas/termografia.jpg",
-      "alt": "Analista certificado tomando termogramas durante una ruta de inspección."
-    }
-  ],
-  "cta": {
-    "title": "¿Cuántos tableros y equipos críticos tiene tu planta?",
-    "text": "Mándanos tu listado de tableros, subestaciones y equipos y te armamos la ruta del estudio termográfico con su propuesta, sin compromiso.",
-    "whatsappMessage": "Hola, quiero cotizar termografía infrarroja para mi planta.",
-    "datos": [
-      "Registro REPSE vigente",
-      "Informe en menos de 2 días hábiles",
-      "Servicio en todo México"
-    ]
-  },
-  "relatedProducts": {
-    "title": "LLEVA A CABO ANÁLISIS TERMOGRÁFICOS",
-    "subtitle": "Consigue la cámara termográfica que necesitas",
-    "items": [
-      {
-        "name": "Cámara Termográfica FLIR",
-        "description": "Equipo de alta precisión para análisis térmico",
-        "image": "/images/productos/placeholder.jpg",
-        "link": "#"
-      },
-      {
-        "name": "Software de Análisis",
-        "description": "Herramientas de procesamiento de imágenes térmicas",
-        "image": "/images/productos/placeholder.jpg",
-        "link": "#"
-      }
-    ]
-  },
-  "cobertura": {
-    "etiqueta": "Dónde aplica",
-    "titulo": "¿Dónde aplica y qué detecta?",
-    "equiposTitulo": "Equipos",
-    "equipos": [
-      "Tableros y centros de carga",
-      "Subestaciones",
-      "Transformadores",
-      "Interruptores y cuchillas",
-      "Bancos de capacitores",
-      "Motores",
-      "Rodamientos y acoplamientos",
-      "Hornos y refractarios",
-      "Aislamientos térmicos",
-      "Trampas de vapor"
-    ],
-    "fallasTitulo": "Fallas que detecta",
-    "fallas": [
-      "Conexiones flojas o sulfatadas",
-      "Sobrecarga",
-      "Desbalance de fases",
-      "Fusibles en mal estado",
-      "Componentes dañados",
-      "Rodamientos con fricción",
-      "Acoplamientos desalineados",
-      "Daño en refractario",
-      "Aislamiento térmico dañado",
-      "Trampas de vapor fugando"
-    ],
-    "fotos": [
-      {
-        "nombre": "Tableros y centros de carga",
-        "ilustracion": "tablero-bt"
-      },
-      {
-        "nombre": "Subestaciones",
-        "ilustracion": "subestacion"
-      },
-      {
-        "nombre": "Transformadores",
-        "ilustracion": "transformador"
-      },
-      {
-        "nombre": "Motores",
-        "ilustracion": "motor"
-      },
-      {
-        "nombre": "Hornos y refractarios",
-        "ilustracion": "horno"
-      }
-    ]
-  },
-  "seoTitle": "Termografía infrarroja y estudio termográfico",
-  "introBeneficios": {
-    "beneficios": [
-      {
-        "icono": "rayo",
-        "titulo": "Menos paros por falla eléctrica",
-        "texto": "El punto caliente aparece antes de que la conexión falle."
-      },
-      {
-        "icono": "fuego",
-        "titulo": "Menos riesgo de incendio",
-        "texto": "Una conexión sobrecalentada se ve antes de que se queme."
-      },
-      {
-        "icono": "paro",
-        "titulo": "Motores y procesos bajo control",
-        "texto": "Rodamientos, acoplamientos, hornos y aislamientos también avisan con calor."
-      },
-      {
-        "icono": "documento",
-        "titulo": "Evidencia para NFPA 70B",
-        "texto": "Imagen térmica, foto y severidad de cada hallazgo, para tu programa y tu aseguradora."
-      }
-    ],
-    "modalidades": [
-      {
-        "titulo": "Rutas con termógrafo",
-        "texto": "Cámara térmica en operación y con carga, por un termógrafo certificado."
-      },
-      {
-        "titulo": "Cámaras térmicas fijas",
-        "texto": "Vigilancia las 24 horas donde un incendio no da tiempo de reaccionar.",
-        "enlace": "/servicios/monitoreo-continuo/camaras-termicas"
-      },
-      {
-        "titulo": "Termografía con drones",
-        "texto": "Parques solares, líneas, techos y estructuras altas, desde el aire.",
-        "enlace": "/servicios/monitoreo-condicion/termografia-con-drones"
-      }
-    ],
-    "fotos": [
-      {
-        "src": "/images/servicios/termografia-infrarroja/campo-09.webp",
-        "alt": "Termógrafo de DIAPSA inspeccionando un centro de control de motores con las puertas abiertas y la carga en operación."
-      },
-      {
-        "src": "/images/servicios/termografia-infrarroja/campo-06.webp",
-        "alt": "Inspección termográfica de interruptores dentro de un tablero de baja tensión."
-      },
-      {
-        "src": "/images/servicios/termografia-infrarroja/campo-35.webp",
-        "alt": "Termografía de un equipo de proceso desde la plataforma de mantenimiento."
-      },
-      {
-        "src": "/images/servicios/termografia-infrarroja/campo-63.webp",
-        "alt": "Termografía con traje de protección contra arco eléctrico, frente a equipo energizado."
-      },
-      {
-        "src": "/images/servicios/termografia-infrarroja/campo-05.webp",
-        "alt": "Analista con careta y traje de protección, con la cámara térmica lista para abrir el tablero."
-      },
-      {
-        "src": "/images/servicios/termografia-infrarroja/campo-21.webp",
-        "alt": "Cámara térmica apuntando a un equipo eléctrico tras la reja de protección."
-      }
-    ],
-    "idap": {
-      "titulo": "Tus datos viven en IDAP",
-      "texto": "Cada termograma entra a la ficha del equipo junto con las demás técnicas, y se consulta en línea cuando lo necesites.",
-      "puntos": [
-        "Imagen térmica y visual de cada hallazgo",
-        "Temperatura y diferencia contra la referencia",
-        "Historial y tendencias de cada equipo"
-      ],
-      "video": "/videos/idap/idap-equipo-v2",
-      "descripcionVideo": "Ficha de un equipo en IDAP: gemelo digital, estado por componente y diagnóstico por disciplina",
-      "enlace": "/servicios/idap"
-    }
-  },
-  "videos": [
-    {
-      "lugar": "flujo",
-      "etiqueta": "Cómo trabajamos",
-      "titulo": "Del dato a la decisión",
-      "fondo": "blanco",
-      "bloques": [
-        {
-          "titulo": "Qué incluye el estudio termográfico",
-          "texto": "Comparamos cada punto contra su fase vecina y la carga del momento, y lo calificamos con la tabla NETA. Luego volvemos a medir hasta que la temperatura regresa a lo normal.",
-          "video": "/videos/termografia/term-proceso-v2",
-          "descripcion": "Ejemplo con datos ilustrativos de los cinco pasos de una inspección termográfica: inspección, imagen térmica, diagnóstico con la tabla NETA, recomendación y seguimiento",
-          "pasos": [
-            "Inspección en operación y con carga",
-            "Imagen térmica fase contra fase",
-            "Diagnóstico por diferencia de temperatura",
-            "Recomendación con su urgencia",
-            "Seguimiento hasta que se corrige"
-          ]
-        }
-      ]
-    },
-    {
-      "lugar": "cobertura",
-      "etiqueta": "Dónde aplica",
-      "titulo": "¿Dónde aplica y qué detecta?",
-      "texto": "La inspección termográfica cubre lo eléctrico, en tableros y subestaciones, y lo mecánico, en motores, hornos y procesos.",
-      "fondo": "gris",
-      "bloques": [
-        {
-          "titulo": "Termografía en tableros eléctricos",
-          "texto": "Fase contra fase, con el tablero en operación: conexiones flojas, fusibles, barras, desbalance y sobrecarga.",
-          "video": "/videos/termografia/term-tableros-v2",
-          "descripcion": "Ejemplo con datos ilustrativos: termograma de un tablero con una fase más caliente que sus vecinas"
-        },
-        {
-          "titulo": "Subestaciones y transformadores",
-          "texto": "Conectores, boquillas, aisladores y cuchillas: lo que a simple vista no se ve, a distancia y sin libranza.",
-          "video": "/videos/termografia/term-subestacion-v2",
-          "descripcion": "Foto visual y termograma de una subestación con un conector más caliente que su vecino"
-        },
-        {
-          "titulo": "Motores, mecánica y procesos",
-          "texto": "Rodamientos, acoplamientos, hornos, refractarios, aislamientos y trampas de vapor también avisan con calor.",
-          "video": "/videos/termografia/term-mecanico-v2",
-          "descripcion": "Termograma de un equipo mecánico con una zona muy por encima del resto"
-        }
-      ],
-      "listas": [
-        {
-          "titulo": "Equipos",
-          "items": [
-            "Tableros y centros de carga",
-            "Subestaciones",
-            "Transformadores",
-            "Interruptores y cuchillas",
-            "Bancos de capacitores",
-            "Motores",
-            "Rodamientos y acoplamientos",
-            "Hornos y refractarios",
-            "Aislamientos térmicos",
-            "Trampas de vapor"
-          ]
-        },
-        {
-          "titulo": "Fallas que detecta",
-          "items": [
-            "Conexiones flojas o sulfatadas",
-            "Sobrecarga",
-            "Desbalance de fases",
-            "Fusibles en mal estado",
-            "Componentes dañados",
-            "Rodamientos con fricción",
-            "Acoplamientos desalineados",
-            "Daño en refractario",
-            "Aislamiento térmico dañado",
-            "Trampas de vapor fugando"
-          ]
-        }
-      ]
+      "slug": "tabla-neta-termografia-como-se-califica-un-punto-caliente",
+      "titulo": "Tabla NETA",
+      "resumen": "Cómo se decide qué punto va primero.",
+      "portada": "/images/blog/tabla-neta-termografia.webp"
     }
   ]
 }
