@@ -23,7 +23,7 @@
     ["p", "Es de los lugares más olvidados y de los que más fallan. Una conexión floja en las terminales del motor se ve igual que en un tablero: una fase más caliente que las otras."],
 
     ["h2", "Cómo se interpreta"],
-    ["p", "En motores no hay una tabla única como la de la NETA para tableros. Se trabaja comparando: el rodamiento de un lado contra el otro, el motor contra otros iguales, la lectura de hoy contra la de la ruta anterior. Además, se toma en cuenta la temperatura máxima que permite la clase de aislamiento del motor, que viene en su placa. Un motor que trabaja cerca de ese límite pierde vida útil aunque no falle todavía."],
+    ["p", "En motores no hay una tabla única como la de la NETA para tableros. Se trabaja comparando: el rodamiento de un lado contra el otro, el motor contra otros iguales, la lectura de hoy contra la de la ruta anterior. La clase de aislamiento que viene en la placa habla del devanado, que está adentro y más caliente que la carcasa. La cámara solo ve la carcasa, así que su lectura no se compara directo contra ese límite: sirve para notar que un motor se calienta más que otro igual, o más que antes."],
     ["p", "La carga también importa aquí: un motor al 30 % no se calienta igual que uno al 90 %. Por eso conviene anotar la corriente al momento de medir."],
 
     ["h2", "Cuándo confirmar con otra técnica"],

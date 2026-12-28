@@ -55,6 +55,10 @@
       "En tableros, el criterio contra un componente similar es el que más se usa. Si una fase está a 14 °C de sus vecinas con la misma carga, es una deficiencia probable: se repara en la siguiente ventana de mantenimiento y se vuelve a medir."
     ],
     [
+      "p",
+      "La tabla está en grados enteros y no dice qué hacer con una lectura de 3.5 °C. En ese caso el informe debe llevar la diferencia tal como se midió, y la decisión se apoya en la carga del momento y en el historial del punto. Si se puede, se vuelve a medir con más carga."
+    ],
+    [
       "h2",
       "¿Qué es la NETA?"
     ],
@@ -113,7 +117,7 @@
     ],
     [
       "p",
-      "El calor en una conexión depende de la corriente que pasa por ella. Una misma falla puede dar 5 °C de diferencia con poca carga y 20 °C a plena carga. Por eso se recomienda medir con al menos 40 % de la carga nominal y anotar la carga en el informe. Si se midió con poca carga, conviene ser más estricto con los rangos, porque el problema real es mayor de lo que se ve."
+      "El calor en una conexión depende de la corriente que pasa por ella. Una misma falla puede dar 5 °C de diferencia con poca carga y 20 °C a plena carga. Por eso se mide con la carga normal de operación y, si no se puede, con al menos 40 % de la carga nominal, y se anota la carga en el informe. Si hubo que medir con menos, lo correcto es repetir la medición con más carga antes de calificar el punto, porque el problema real puede ser mayor de lo que se ve."
     ],
     [
       "h2",
@@ -133,7 +137,7 @@
     ],
     [
       "p",
-      "No es una norma mexicana obligatoria, pero es una referencia técnica muy aceptada, y la NFPA 70B pide que las inspecciones termográficas se hagan y se documenten de forma periódica. Lo importante es que el informe diga con qué criterio se calificó cada hallazgo."
+      "No. Es una referencia técnica de Estados Unidos muy usada, igual que la NFPA 70B, que pide inspecciones termográficas periódicas y anotar la diferencia de temperatura, pero no fija los rangos de esta tabla. En México, la NOM-002-STPS-2010 sí pide un programa anual de revisión a las instalaciones eléctricas que considere los puntos calientes (numeral 7.5), aunque no dice con qué técnica buscarlos. Lo importante es que el informe diga con qué criterio se calificó cada hallazgo."
     ],
     [
       "h3",
@@ -149,7 +153,7 @@
     ],
     [
       "p",
-      "La tabla está pensada para equipo eléctrico. En motores y equipo mecánico se usan otros criterios, como los límites de la clase de aislamiento o la comparación entre rodamientos; lo explicamos en la guía de [termografía en motores eléctricos](/blog/termografia-en-motores-electricos-que-revisa-y-como-interpretarla)."
+      "La tabla está pensada para equipo eléctrico. En motores y equipo mecánico se usan otros criterios, como la comparación contra un motor igual, entre rodamientos y contra su propio historial; lo explicamos en la guía de [termografía en motores eléctricos](/blog/termografia-en-motores-electricos-que-revisa-y-como-interpretarla)."
     ],
     [
       "nota",
