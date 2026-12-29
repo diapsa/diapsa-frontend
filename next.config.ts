@@ -1,6 +1,23 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { NextConfig } from "next";
 
+/**
+ * Carpeta con la versión compilada. En el servidor se turnan .next-a y .next-b
+ * para publicar sin tumbar la que está en línea (scripts/desplegar.sh). Sin el
+ * archivo .next-activa, como en local, es la de siempre.
+ */
+function carpetaCompilada(): string {
+  if (process.env.SITIO_COMPILACION) return process.env.SITIO_COMPILACION;
+  try {
+    return readFileSync(join(process.cwd(), ".next-activa"), "utf8").trim() || ".next";
+  } catch {
+    return ".next";
+  }
+}
+
 const nextConfig: NextConfig = {
+  distDir: carpetaCompilada(),
   images: {
     remotePatterns: [
       {
