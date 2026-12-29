@@ -3,13 +3,14 @@ import Cierre from "../sensores/Cierre";
 import DespejaEsquina from "../sensores/DespejaEsquina";
 import Apertura from "./Apertura";
 import { Barra } from "./camara";
+import Carrusel from "./Carrusel";
 import Caso from "./Caso";
 import Clientes from "./Clientes";
 import QueReparas from "./QueReparas";
 import TuEquipo from "./TuEquipo";
 
-/** Sin JavaScript no hay controles: la foto trae media cámara y la hoja del informe se lee completa. */
-const SIN_JS = ".en-js{display:none!important}.tm-ventana{--corte:inset(0 0 0 52%)!important}#tm-hoja{display:block!important}.tm-pieza{pointer-events:none}";
+/** Sin JavaScript no hay controles: la foto trae media cámara y la hoja del informe se lee completa. Las fotos se deslizan con su barra. */
+const SIN_JS = ".en-js{display:none!important}.tm-ventana{--corte:inset(0 0 0 52%)!important}#tm-hoja{display:block!important}.tm-pieza{pointer-events:none}.tm-tira{scrollbar-width:auto!important}";
 
 /**
  * CuerpoTermografia
@@ -30,6 +31,7 @@ export default function CuerpoTermografia({ service, termo }: { service: Servici
       <QueReparas paro={termo.paro}>{service.mostrarClientes && <Clientes titulo={termo.paro.clientes} />}</QueReparas>
       <TuEquipo equipos={termo.equipos} />
       <Caso caso={termo.caso} />
+      <Carrusel carrusel={termo.carrusel} />
       <div data-despeja className="[&_h2]:text-balance">
         <Cierre cierre={termo.cierre} faq={service.faq ?? []} />
       </div>

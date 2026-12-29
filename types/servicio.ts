@@ -1431,6 +1431,15 @@ export interface EquipoTermo {
 
 export type ClaveHallazgoTermo = "tablero3" | "tablero1" | "motor2";
 
+/** Una foto del carrusel. `foto`: la misma escena sin cámara térmica; `esquina`, dónde va en chico para no tapar lo importante. */
+export interface FotoTermo {
+  src: string;
+  /** Lo que se ve, sin diagnóstico. */
+  pie: string;
+  alt: string;
+  foto?: { src: string; alt: string; esquina?: "abajo-izquierda" | "arriba-izquierda" };
+}
+
 /** Termografía Infrarroja, contada desde el problema: qué se repara ya, qué se programa y qué puede esperar. Las temperaturas salen de components/organisms/termografia/hallazgos.tsx. */
 export interface ServiceTermo {
   apertura: {
@@ -1485,6 +1494,19 @@ export interface ServiceTermo {
     /** El que no trae foto va en dibujo. */
     pasos: { src?: string; pie: string; alt: string }[];
     rotulo: string;
+  };
+  carrusel: {
+    titulo: string;
+    resalte: string;
+    /** Nombre del carrusel para quien no lo ve. */
+    etiqueta: string;
+    anterior: string;
+    siguiente: string;
+    de: string;
+    verFoto: string;
+    verTermica: string;
+    rotulo: string;
+    fotos: FotoTermo[];
   };
   cierre: ServiceSensores["cierre"];
   /** Lo que trajo a quien llega: se anota en "Cuéntanos". {equipo} es el que eligió. */
