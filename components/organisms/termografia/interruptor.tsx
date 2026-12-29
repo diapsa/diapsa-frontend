@@ -6,11 +6,10 @@ import { FASES, gris } from "./paleta";
 
 /**
  * Las tres conexiones de un interruptor, de cerca. Es la pieza de toda la
- * demostración: la escala, la carga y el informe usan este mismo dibujo. Las
- * temperaturas son las de plena carga; <Calor carga> las baja.
+ * página: el informe y los equipos usan este mismo dibujo. Las temperaturas
+ * son las de plena carga; <Calor carga> las baja.
  */
 
-export const CUADRO_INTERRUPTOR = "0 0 560 440";
 const O: Ojo = { giro: 17, elevacion: 13, escala: 132, cx: 268, cy: 244 };
 const l = vista(O);
 
@@ -95,14 +94,6 @@ export default function Interruptor({ p, temps = FASES }: Props) {
       {[-0.48, 0.48].map((z) => <Caja key={z} p={p} l={l} t={HIERRO} T={34} x={[-0.12, 0.6]} y={[-0.42, 0.42]} z={[z - 0.03, z + 0.03]} />)}
     </>
   );
-}
-
-/** La orilla de cada pieza en una línea clara y tenue. */
-export function Contorno() {
-  const cables = FASE.map((z) => parado(O, [X, 0, z]).pared(0.2, 0.2, -2.6, -0.24, 24));
-  const conexiones = FASE.flatMap((z) => [frente(-0.04, [-0.24, 0.3], [z - 0.3, z + 0.3]), disco(-0.06, 0.02, z, 0.18)]);
-  const cuerpo = [frente(0.06, [0.36, 1.56], [-1.5, 1.5]), frente(-0.16, [0.56, 1.38], [-1.4, 1.4]), frente(-0.42, [0.94, 1.12], [-0.15, 0.15])];
-  return <path d={[...cuerpo, ...cables, ...conexiones].join("")} fill="none" stroke="#fff" strokeWidth="1.8" strokeLinejoin="round" opacity=".5" />;
 }
 
 /** El cable en calor: sale a la temperatura de su conexión y la pierde con la distancia. */

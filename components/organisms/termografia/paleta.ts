@@ -18,7 +18,7 @@ const BARRA: RGB[] = [
 const entre = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 
 /** Color de un lugar de la escala. Fuera de ella se queda en el extremo. */
-export function rgb(q: number): RGB {
+function rgb(q: number): RGB {
   const v = entre(q) * (BARRA.length - 1);
   const i = Math.min(BARRA.length - 2, Math.floor(v));
   return BARRA[i].map((n, k) => n + (BARRA[i + 1][k] - n) * (v - i)) as RGB;
@@ -35,13 +35,6 @@ export interface Escala {
 /** Dónde cae una temperatura en la escala: 0 es el piso y 1 el tope. */
 export const lugar = (t: number, { piso, tope }: Escala) => (t - piso) / (tope - piso);
 export const color = (t: number, e: Escala) => hex(rgb(lugar(t, e)));
-/** Los mismos lugares sin color: de casi negro a casi blanco. */
-export const grisDe = (q: number): RGB => [0, 1, 2].map(() => 38 + entre(q) * 202) as RGB;
-
-/** Desde aquí la barra ya es roja; arriba del tope se ve casi blanca y también llama la atención. */
-const ROJO = 0.72;
-export const seVeRojo = (t: number, e: Escala) => lugar(t, e) >= ROJO;
-
 /* ---------- el dibujo guarda temperaturas, no colores ---------- */
 
 /**
@@ -55,19 +48,18 @@ export const gris = (t: number) => {
 };
 
 /** El ambiente del ejemplo, en °C. */
-export const AMBIENTE = 30;
+const AMBIENTE = 30;
 
 /**
  * Las tres columnas del filtro. Con `carga` menor a 1, lo que cada pieza está
  * arriba del ambiente baja con el cuadrado de la corriente: el mismo dibujo
  * sirve para cualquier carga.
  */
-export function tablas(e: Escala, carga = 1, sinColor = false): [string, string, string] {
+export function tablas(e: Escala, carga = 1): [string, string, string] {
   const n = 61;
   const filas = Array.from({ length: n }, (_, k) => {
     const t = GRIS.de + ((GRIS.a - GRIS.de) * k) / (n - 1);
-    const q = lugar(AMBIENTE + (t - AMBIENTE) * carga ** 2, e);
-    return sinColor ? grisDe(q) : rgb(q);
+    return rgb(lugar(AMBIENTE + (t - AMBIENTE) * carga ** 2, e));
   });
   return [0, 1, 2].map((c) => filas.map((f) => Math.round((f[c] / 255) * 1e3) / 1e3).join(" ")) as [string, string, string];
 }
@@ -76,22 +68,14 @@ export function tablas(e: Escala, carga = 1, sinColor = false): [string, string,
 
 /** Lo que mide cada fase a plena carga: A, B y C. La B está floja. */
 export const FASES: [number, number, number] = [45, 73, 45];
-/** Las mismas, ya reparada la B. */
-export const REPARADAS: [number, number, number] = [45, 45.6, 45];
-
-export const CARGAS = [25, 40, 60, 80, 100] as const;
-export type Carga = (typeof CARGAS)[number];
-/** Con menos de esto no se califica: se vuelve a medir. */
-export const CARGA_MINIMA = 40;
-
 const un = (v: number) => Math.round(v * 10) / 10;
 /** Temperatura a una carga, si a plena carga mide `t`. El calentamiento crece con el cuadrado de la corriente. */
-export const aCarga = (t: number, carga: number) => un(AMBIENTE + (t - AMBIENTE) * (carga / 100) ** 2);
+const aCarga = (t: number, carga: number) => un(AMBIENTE + (t - AMBIENTE) * (carga / 100) ** 2);
 
 /** Sana, floja y su diferencia. La diferencia se redondea una sola vez. */
 export function medida(carga: number) {
   const c = (carga / 100) ** 2;
-  return { carga, sana: aCarga(FASES[0], carga), floja: aCarga(FASES[1], carga), dif: un((FASES[1] - FASES[0]) * c) };
+  return { sana: aCarga(FASES[0], carga), floja: aCarga(FASES[1], carga), dif: un((FASES[1] - FASES[0]) * c) };
 }
 
 export type Accion = "investiga" | "programa" | "repara";
@@ -106,14 +90,3 @@ export function neta(dif: number): Accion | null {
   if (dif >= 1 && dif <= 3) return "investiga";
   return null;
 }
-
-/* ---------- la escala que mueve el lector ---------- */
-
-export const PISO_ESCALA = 20;
-/** Paradas del tope, en °C: más juntas donde cambia el color. */
-export const TOPES = [36, 38, 40, 41, 44, 47, 50, 53, 55, 60, 70, 80, 95, 120];
-/** En la que arranca: las tres en rojo, aunque dos estén sanas. */
-export const TOPE_INICIAL = 38;
-
-/** Cuántas fases llaman la atención con ese tope. */
-export const enRojo = (temps: number[], tope: number) => temps.filter((t) => seVeRojo(t, { piso: PISO_ESCALA, tope })).length;

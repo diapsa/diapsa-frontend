@@ -1460,23 +1460,18 @@ export interface ServiceEnergia {
 }
 
 export type ClaveEquipoTermo = "tablero" | "subestacion" | "transformador" | "motor" | "horno" | "trampa";
-/** Un equipo que se elige: qué se ve, qué puede ser, qué no se ve y con qué se confirma. */
+/** Un equipo de la planta, con lo que se decide al tener su informe. */
 export interface EquipoTermo {
   id: ClaveEquipoTermo;
-  boton: string;
   nombre: string;
-  ve: string;
-  es: string;
-  /** Con qué se confirma lo que "puede ser". */
-  confirma: string;
-  no: string;
-  /** Se escribe donde `confirma` o `no` dicen {liga}. */
-  liga?: Liga;
-  /** Lo raro es lo frío. */
-  frio?: boolean;
+  decides: string;
+  /** Cómo se anota en el formulario. */
+  mensaje: string;
 }
 
-/** Termografía Infrarroja: el rojo no es la falla, se compara con el gemelo. Las temperaturas salen de components/organisms/termografia/paleta.ts. */
+export type ClaveHallazgoTermo = "tablero3" | "tablero1" | "motor2";
+
+/** Termografía Infrarroja, contada desde el problema: qué se repara ya, qué se programa y qué puede esperar. Las temperaturas salen de components/organisms/termografia/hallazgos.tsx. */
 export interface ServiceTermo {
   apertura: {
     titulo: string;
@@ -1484,7 +1479,8 @@ export interface ServiceTermo {
     frase: [string, string];
     texto: string;
     boton: string;
-    whatsapp: string;
+    /** En celular solo se ve lo segundo. */
+    whatsapp: [string, string];
     datos: string[];
     control: string;
     /** Nombre del control para quien no ve la foto. */
@@ -1493,96 +1489,42 @@ export interface ServiceTermo {
     alt: string;
     rotulo: string;
   };
-  rastro: {
+  paro: {
     titulo: string;
     resalte: string;
     texto: string;
     control: string;
-    vistas: [string, string];
-    /** `alt` es el de la foto y el de su imagen térmica; la válvula solo tiene dibujo. */
-    pasos: { id: "bombas" | "arrancadores" | "valvula"; boton: string; /** Lo que dice el botón antes de llegar, para no contar el final. */ tapado?: string; texto: string; alt?: [string, string] }[];
-    /** El botón que lleva a la parada que sigue, en cada parada. */
-    avanza: [string, string, string];
-    remate: [string, string];
-    este: string;
-    gemelo: string;
-    alt: string;
+    nose: string;
+    /** La decisión y su porqué. {tablero3} y {tablero1} son sus diferencias, en °C. */
+    respuestas: Record<ClaveHallazgoTermo | "nose", [string, string]>;
+    hoja: string;
+    contra: string;
+    /** `seVe` es para quien no ve la imagen. */
+    hallazgos: { id: ClaveHallazgoTermo; boton: string; seVe: string; nombre: string; accion: string; hacer: string; carga: string }[];
+    color: string;
     rotulo: string;
-    dibujo: string;
-    sinFoto: string;
-  };
-  escala: {
-    titulo: string;
-    resalte: string;
-    texto: string;
-    par: (GaleriaFoto & { pie: [string, string] })[];
-    parRotulo: string;
-    control: string;
-    /** {tope} es hasta dónde llega la escala. */
-    valor: string;
-    lee: string;
-    mensajes: Record<"tres" | "una" | "ninguna", string>;
-    fijo: string;
-    botones: Record<"quita" | "pon" | "compara" | "regresa", string>;
-    resultado: string;
-    nombres: [string, string];
-    rangos: Record<"investiga" | "programa" | "repara", [string, string]>;
-    pie: string;
-    enlace: Liga;
-    alt: string;
-    rotulo: string;
-  };
-  carga: {
-    titulo: string;
-    resalte: string;
-    texto: string;
-    control: string;
-    diferencia: string;
-    decisiones: Record<"baja" | "programa" | "repara", [string, string]>;
-    /** {piso} y {tope} son los extremos de la escala. */
-    escala: string;
-    barras: string;
-    regla: string;
-    nota: string;
-    rotulo: string;
+    idap: Liga & { antes: string; sigue: string };
+    quienPide: [string, string];
+    boton: string;
+    clientes: string;
   };
   equipos: {
     titulo: string;
     resalte: string;
     texto: string;
-    este: string;
-    gemelo: string;
-    renglones: Record<"ve" | "es" | "no" | "confirma", string>;
-    frio: string;
-    boton: string;
     lista: EquipoTermo[];
     rotulo: string;
-    lecturas: { titulo: string; fotos: (GaleriaFoto & { pie: [string, string] })[]; nota: string; rotulo: string };
-    seguridad: { foto: GaleriaFoto; titulo: string; texto: string; enlace: Liga };
-    tambien: { titulo: string; opciones: (Liga & { para: string })[] };
+    seguridad: Liga & { antes: string; despues: string };
+    tambien: (Liga & { pregunta: string })[];
   };
-  informe: {
+  caso: {
     titulo: string;
     resalte: string;
     texto: string;
-    hoja: string;
-    orden: string;
-    vistas: [string, string];
-    columnas: [string, string, string];
-    contra: string;
-    diferencia: string;
-    hallazgos: { id: "tablero3" | "tablero1" | "motor2"; nombre: string; dato?: string; estado: string; hacer: string }[];
-    /** El Tablero 3 en la segunda visita. */
-    reparado: { estado: string; hacer: string; color: string };
-    botones: Record<"antes" | "despues" | "etiqueta", string>;
-    color: [string, string];
-    /** {piso} y {tope} son los extremos de cada imagen. */
-    escala: string;
+    resuelve: string;
+    /** El que no trae foto va en dibujo. */
+    pasos: { src?: string; pie: string; alt: string }[];
     rotulo: string;
-    datos: { fuerte: string; texto: string; href?: string }[];
-    normas: { titulo: string; textos: string[] };
-    respaldo: string[];
-    curso: DudaAlPie;
   };
   cierre: ServiceSensores["cierre"];
   /** Lo que trajo a quien llega: se anota en "Cuéntanos". {equipo} es el que eligió. */
