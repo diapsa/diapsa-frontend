@@ -1,0 +1,99 @@
+/* Sensores Acústicos. Nada se mueve solo: lo que cambia es lo que se toca. */
+
+/* ---------- la planta: data-planta="para" o "sigue" afuera ---------- */
+.luz { transition: opacity 0.25s; }
+.uno, .otro { transition: opacity 0.4s, filter 0.4s; }
+.cable { stroke: #fc9f01; transition: stroke 0.3s; }
+.otro { opacity: 0; }
+.hueco { opacity: 0.75; transition: opacity 0.3s; }
+.no { display: none; }
+[data-planta] .uno { filter: brightness(0.5) saturate(0.45); }
+[data-planta="para"] .luz { opacity: 0; transition-delay: calc(0.25s + var(--k) * 0.09s); }
+[data-planta="para"] .falta { display: none; }
+[data-planta="para"] .no { display: inline; }
+[data-planta="sigue"] .otro { opacity: 1; }
+[data-planta="sigue"] :is(.hueco, .letrero) { opacity: 0; }
+
+/* ---------- el año, dos veces ---------- */
+/* --mes va de 2 a 12; hay 13 casillas, de enero a enero */
+.anios { --centro: calc((var(--mes) - 0.5) / 13 * 100%); }
+.mes { left: var(--centro); transform: translateX(-50%); }
+.perilla {
+  --t: 48px;
+  position: absolute;
+  bottom: 0;
+  left: calc(1.5 / 13 * 100% - var(--t) / 2);
+  width: calc(10 / 13 * 100% + var(--t));
+  height: var(--t);
+  margin: 0;
+  appearance: none;
+  background: linear-gradient(#002e46, #002e46) center / calc(100% - var(--t)) 4px no-repeat;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.perilla:active { cursor: grabbing; }
+.perilla:focus-visible { outline: 3px solid #002e46; outline-offset: 2px; }
+.perilla::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--t);
+  height: var(--t);
+  border: 4px solid #002e46;
+  border-radius: 50%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23002e46' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 13l-7 7 7 7M25 13l7 7-7 7'/%3E%3C/svg%3E") center / 100% no-repeat, linear-gradient(#ffc65c, #fc9f01);
+  box-shadow: 0 5px 10px -3px rgb(0 35 56 / 0.5);
+}
+.perilla::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  border: 4px solid #002e46;
+  border-radius: 50%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23002e46' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 13l-7 7 7 7M25 13l7 7-7 7'/%3E%3C/svg%3E") center / 100% no-repeat, linear-gradient(#ffc65c, #fc9f01);
+}
+/* la barra: frente, tapa y, al final, el costado */
+.barra { --f: 0.8rem; display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); padding-top: var(--f); margin-top: 0.4rem; filter: drop-shadow(0 12px 9px rgb(0 35 56 / 0.25)); }
+.casilla { --cara: linear-gradient(#9fd0ea, #7fb6d3); --tapa: #dceef8; --lado: #4d86a8; position: relative; height: 2.6rem; background: var(--cara); box-shadow: inset 1px 0 rgb(0 46 70 / 0.3); }
+.casilla::before { content: ""; position: absolute; inset: calc(var(--f) * -1) 0 100%; background: var(--tapa); box-shadow: inset 1px 0 rgb(0 46 70 / 0.18); transform: skewX(-45deg); transform-origin: bottom; }
+.casilla:last-child::after { content: ""; position: absolute; inset: 0 calc(var(--f) * -1) 0 100%; background: var(--lado); transform: skewY(-45deg); transform-origin: left; }
+.casilla[data-es="prueba"] { --cara: linear-gradient(#2b78a4, #1f6089); --tapa: #6db4da; --lado: #0f4263; color: #fff; }
+.casilla[data-es="despues"] { --cara: repeating-linear-gradient(-55deg, #002338 0 9px, #0b3a54 9px 18px); --tapa: #2c4f64; }
+/* el mes en que cambia ya cuenta: su segunda mitad también se pasa sin saber */
+.casilla[data-es="cambia"] { --cara: linear-gradient(90deg, #f3a21a 50%, transparent 50%), repeating-linear-gradient(-55deg, #002338 0 9px, #0b3a54 9px 18px); --tapa: linear-gradient(90deg, #ffd48a 50%, #2c4f64 50%); }
+[data-aviso] .casilla[data-es="cambia"] { --cara: linear-gradient(#ffb52e, #e88f00); --tapa: #ffd48a; }
+/* después del aviso, en blanco: no es el azul de cuando estaba sano */
+[data-aviso] .casilla[data-es="despues"] { --cara: #fff; --tapa: #fff; box-shadow: inset 1px 0 #002e46, inset 0 -2px #002e46, inset 0 2px #002e46; }
+[data-aviso] .casilla[data-es="despues"]::before { box-shadow: inset 1px 0 #002e46, inset 0 2px #002e46; }
+/* la bandera del aviso, clavada en el mes */
+.bandera { position: absolute; top: -1.55rem; left: calc(var(--centro) + 0.4rem); height: 3rem; border-left: 4px solid #002e46; transform: translateX(-2px); }
+.bandera > span { display: block; white-space: nowrap; background: #fc9f01; border: 2px solid #002e46; border-left: 0; padding: 0.36rem 0.75rem 0.36rem 0.6rem; }
+.bandera[data-lado] > span { position: absolute; right: calc(100% + 4px); border: 2px solid #002e46; border-right: 0; }
+@media (min-width: 64rem) {
+  .casilla { height: 3.6rem; }
+}
+
+/* ---------- la hoja ---------- */
+.hoja { box-shadow: 0 30px 50px -18px rgb(0 0 0 / 0.65); }
+.hoja::before, .hoja::after { content: ""; position: absolute; z-index: -1; inset: 0; background: #cfe0eb; transform: rotate(1.1deg); }
+.hoja { isolation: auto; z-index: 0; }
+.hoja::after { background: #fff; transform: none; }
+.tacha { text-decoration: none; position: relative; white-space: nowrap; }
+.tacha::after { content: ""; position: absolute; left: -4px; right: -4px; top: 54%; height: 2px; background: #e58a00; transform: rotate(-2deg); }
+
+/* ---------- el trazo ---------- */
+.fino path { vector-effect: non-scaling-stroke; }
+/* luz que lo recorre mientras suena: va en cámara lenta */
+.barre { position: absolute; inset: 0 auto 0 0; width: 100%; opacity: 0; pointer-events: none; overflow: hidden; }
+.barre::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, transparent 70%, rgb(0 46 70 / 0.2) 99%, rgb(0 46 70) 99%); transform: translateX(-100%); }
+[data-suena="si"] .barre { opacity: 1; }
+[data-suena="si"] .barre::after { animation: barre 2.4s linear infinite; }
+@keyframes barre { to { transform: none; } }
+
+/* ---------- pastilla ---------- */
+.pastilla { animation: entra 0.2s both; }
+@keyframes entra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .luz, .uno, .otro, .cable, .hueco { transition: none; }
+  .pastilla, [data-suena="si"] .barre::after { animation: none; }
+  [data-suena="si"] .barre { opacity: 0; }
+}

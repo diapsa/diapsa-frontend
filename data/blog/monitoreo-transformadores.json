@@ -20,7 +20,7 @@
     ["h3", "Temperatura"],
     ["p", "La temperatura del aceite en la parte superior y la del punto más caliente de los devanados dicen cuánto se está exigiendo al transformador y cuánto se está consumiendo su vida útil. Comparadas contra la carga, revelan problemas de enfriamiento."],
     ["h3", "Sonido y descargas parciales"],
-    ["p", "Un sensor acústico montado por fuera del tanque escucha las descargas parciales, el aflojamiento del núcleo y los devanados y las fallas del sistema de enfriamiento. Aprende cómo suena el equipo sano y avisa cuando aparece un patrón distinto. Lo detallamos en la guía de [descargas parciales en transformadores](/blog/descargas-parciales-en-transformadores-que-son-y-como-se-detectan)."],
+    ["p", "Un sensor acústico montado por fuera del tanque puede captar descargas parciales, un núcleo o unos devanados que se aflojan y ruidos del sistema de enfriamiento. Se compara contra cómo suena el equipo sano para avisar cuando aparece un patrón distinto. No lo oye todo: una descarga dentro del devanado puede llegar muy débil. Lo detallamos en la guía de [descargas parciales en transformadores](/blog/descargas-parciales-en-transformadores-que-son-y-como-se-detectan)."],
     ["h3", "Boquillas"],
     ["p", "Las boquillas son una de las causas más comunes de falla grave. Hay monitores que vigilan los cambios en su aislamiento con el equipo energizado, y la termografía y el ultrasonido en ruta ayudan a revisar sus conexiones."],
     ["h3", "Cambiador de derivaciones y enfriamiento"],
@@ -34,7 +34,7 @@
     ["numerada", [
       "Hacer una lista de los transformadores y marcar los críticos: los que alimentan toda la operación y los que no tienen respaldo.",
       "Revisar su historial: edad, resultados de aceite y de pruebas, fallas en la red y reparaciones.",
-      "En los críticos, empezar por gases disueltos y sonido en línea, que cubren la mayoría de las fallas internas.",
+      "En los críticos, empezar por gases disueltos en línea y sumar el sonido donde interese escuchar descargas y ubicar de dónde vienen. Ninguno de los dos lo ve todo.",
       "Sumar temperatura, humedad, boquillas y cambiador según la edad y el historial de cada equipo.",
       "Mantener el análisis de aceite de laboratorio y las pruebas del paro en todos, y llevar todo en un mismo historial por equipo."
     ]],
@@ -50,6 +50,6 @@
     ["h3", "¿Hay que abrir el transformador para instalar los sensores?"],
     ["p", "Depende de la variable. Los sensores acústicos se montan por fuera del tanque. Los monitores de gases y humedad se conectan a las válvulas del transformador, lo que se planea con el fabricante del equipo y con los procedimientos de la subestación."],
 
-    ["nota", "Vigilamos transformadores críticos con [sensores acústicos](/servicios/monitoreo-continuo/sensores-acusticos) y [monitoreo de gases disueltos en línea](/servicios/monitoreo-continuo/dga-en-linea), y lo complementamos con [análisis de aceite](/servicios/monitoreo-condicion/analisis-de-aceite) de laboratorio."]
+    ["nota", "Para transformadores críticos diseñamos proyectos con [sensores acústicos](/servicios/monitoreo-continuo/sensores-acusticos) y [monitoreo de gases disueltos en línea](/servicios/monitoreo-continuo/dga-en-linea), y lo complementamos con [análisis de aceite](/servicios/monitoreo-condicion/analisis-de-aceite) de laboratorio."]
   ]
 }

@@ -21,7 +21,7 @@
 
     ["h2", "Inteligencia artificial que reconoce la falla"],
     ["p", "Hoy interpretar la señal depende del oído y la experiencia del analista. Lo que buscan muchos investigadores es que un modelo haga la primera clasificación: si lo que se escucha es una descarga, una fuga o simplemente el ruido de la planta."],
-    ["p", "En subestaciones, Samaitis y su equipo, en 2021, colocaron tres sensores ultrasónicos en forma de L junto a conectores de líneas aéreas y combinaron el procesamiento de la señal con aprendizaje automático. El modelo que mejor separó las descargas del ruido fue una máquina de vectores de soporte, y el arreglo logró ubicar la fuente con un error de unos 10 centímetros."],
+    ["p", "Para conectores de líneas aéreas, Samaitis y su equipo, en 2021, probaron en laboratorio tres sensores ultrasónicos en forma de L y combinaron el procesamiento de la señal con aprendizaje automático. El modelo que mejor separó las descargas del ruido fue una máquina de vectores de soporte, y el arreglo logró ubicar la fuente con un error de unos 10 centímetros."],
     ["p", "En 2024, Maresch y colaboradores propusieron detectar descargas parciales en transformadores de instrumento desde que empiezan, usando ultrasonido y un modelo de bosque aleatorio."],
     ["p", "Y en fugas de aire comprimido, un trabajo de Fraunhofer presentado en INTER-NOISE 2020 entrenó una red neuronal con grabaciones de fugas a distintas presiones y distancias, y concluyó que detectarlas de forma automática y sin contacto es posible y promete mucho."],
 
@@ -41,7 +41,7 @@
       "Pon sensores en línea donde no puedes esperar a la siguiente visita: equipos críticos, fugas de gases caros o tableros de media tensión.",
       "Junta todo en una sola plataforma, para ver tendencias y combinar el ultrasonido con las demás técnicas."
     ]],
-    ["p", "En DIAPSA hacemos las tres cosas: [análisis de ultrasonido](/servicios/monitoreo-condicion/analisis-de-ultrasonido) por rutas, [sensores acústicos](/servicios/monitoreo-continuo/sensores-acusticos) en línea e integración en IDAP."],
+    ["p", "En DIAPSA hacemos [análisis de ultrasonido](/servicios/monitoreo-condicion/analisis-de-ultrasonido) por rutas, diseñamos proyectos con [sensores acústicos](/servicios/monitoreo-continuo/sensores-acusticos) en línea y juntamos los datos en IDAP."],
 
     ["h2", "Fuentes"],
     ["lista", [
