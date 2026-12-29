@@ -36,7 +36,7 @@
       "Corona: la descarga ocurre en el aire alrededor del conductor. Se oye como un zumbido o siseo parejo, al ritmo de la red eléctrica.",
       "Tracking: la descarga corre por la superficie de un aislante sucio o húmedo. Suena más irregular, con chasquidos, y deja marca.",
       "Arco: la descarga salta un espacio de forma intermitente, con estallidos fuertes y sin ritmo. Es la más peligrosa de las tres.",
-      "Descargas parciales: es el nombre general. Incluye las que ocurren dentro del aislamiento, que no se oyen desde afuera y se miden con pruebas eléctricas."
+      "Descargas parciales: es el nombre general. Incluye las que ocurren dentro del aislamiento, que casi nunca se oyen por aire desde afuera y se miden con pruebas eléctricas. En un transformador de aceite, algunas también se captan con un sensor en contacto con el tanque."
     ]],
 
     ["h2", "Qué lo favorece"],
@@ -44,7 +44,7 @@
 
     ["h2", "Cómo se detecta"],
     ["h3", "Con ultrasonido"],
-    ["p", "La ionización produce ultrasonido, un sonido demasiado agudo para el oído humano, alrededor de los 40 kHz. El detector lo capta y lo convierte en algo que sí podemos escuchar. Lo mejor es que se mide con el tablero cerrado, por las rejillas, las juntas y las ventilas, así que es la forma más segura de revisar equipo energizado. Además, el patrón de la señal va al ritmo de los 60 Hz de la red, y eso ayuda a separarlo del ruido de las máquinas. Con la grabación, el analista puede decir si se trata de corona, tracking o arco. Así lo hacemos en el [análisis de ultrasonido](/servicios/monitoreo-condicion/analisis-de-ultrasonido)."],
+    ["p", "La ionización produce sonido en una banda muy ancha, que llega hasta el ultrasonido, demasiado agudo para el oído humano. El detector suele escuchar alrededor de los 40 kHz y lo convierte en algo que sí podemos oír. Lo mejor es que se mide con el tablero cerrado, por las rejillas, las juntas y las ventilas, así que es la forma más segura de revisar equipo energizado. Además, el patrón de la señal va al ritmo de los 60 Hz de la red, y eso ayuda a separarlo del ruido de las máquinas. Con la grabación, el analista puede decir si se trata de corona, tracking o arco. Así lo hacemos en el [análisis de ultrasonido](/servicios/monitoreo-condicion/analisis-de-ultrasonido)."],
     ["h3", "Con cámara acústica"],
     ["p", "Es un arreglo de micrófonos que dibuja sobre la imagen el punto de donde viene el sonido. Resulta muy práctica en subestaciones y líneas, porque ubica la descarga a distancia y en poco tiempo."],
     ["h3", "Con cámara ultravioleta"],
@@ -52,7 +52,7 @@
     ["h3", "¿Y la termografía?"],
     ["p", "La corona casi no genera calor, así que la termografía puede no verla al principio, igual que al tracking. Donde sí brilla es en conexiones flojas y sobrecargas. Por eso lo ideal es usar las dos técnicas juntas; aquí puedes ver cómo trabajamos la [termografía infrarroja](/servicios/monitoreo-condicion/termografia-infrarroja)."],
     ["h3", "Con pruebas de descargas parciales"],
-    ["p", "Sirven para medir lo que pasa dentro del aislamiento, que el ultrasonido no alcanza desde afuera. Son el complemento natural en cables y máquinas de media tensión."],
+    ["p", "Sirven para medir lo que pasa dentro del aislamiento, que el ultrasonido por aire casi nunca alcanza desde afuera. Son el complemento natural en cables y máquinas de media tensión."],
 
     ["h2", "Qué hacer cuando lo encuentras"],
     ["numerada", [

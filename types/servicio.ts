@@ -702,6 +702,8 @@ export interface Servicio {
   energia?: ServiceEnergia;
   /** Cuerpo propio de Termografía Infrarroja (components/organisms/termografia). */
   termo?: ServiceTermo;
+  /** Cuerpo propio de Sensores Acústicos (components/organisms/acusticos). */
+  acusticos?: ServiceAcusticos;
   /** Las guías que cierran la página; sin ellas salen las de data/recursos-relacionados.json. */
   guias?: { slug: string; titulo: string; resumen: string; portada?: string }[];
 }
@@ -1585,4 +1587,72 @@ export interface ServiceTermo {
   cierre: ServiceSensores["cierre"];
   /** Lo que trajo a quien llega: se anota en "Cuéntanos". {equipo} es el que eligió. */
   formulario: { pregunta: string; motivos: { boton: string; mensaje: string }[]; equipo: string; anotado: string };
+}
+
+/** Una respuesta con su liga. */
+interface RespuestaAcustica {
+  titulo: string;
+  texto: string;
+  liga: Liga;
+}
+
+/** Sensores Acústicos, contada desde el problema: si se apaga, cuándo te enteras y con qué llegas a la junta. */
+export interface ServiceAcusticos {
+  /** `mudo`: lo que se lee si el navegador no puede sonar. */
+  sonido: { simulado: string; mudo: string; detener: string };
+  apertura: {
+    titulo: string;
+    resalte: string;
+    frase: [string, string];
+    texto: string;
+    boton: string;
+    whatsapp: string;
+    respaldo: {
+      pregunta: string;
+      opciones: Record<"no" | "si", string>;
+      falta: string;
+      /** Lo que se lee en el lugar vacío, antes de contestar y si no hay otro. */
+      lugar: { falta: string; no: string };
+      respuestas: Record<"no" | "si", RespuestaAcustica>;
+      alt: string;
+      rotulo: string;
+    };
+  };
+  cambio: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    control: string;
+    meses: string[];
+    prueba: string;
+    /** `cuanto`: uno y varios meses. */
+    hoy: { nombre: string; cuanto: [string, string]; dice: string; texto: string };
+    /** `texto`, con {mes}. */
+    oye: { nombre: string; dice: string; texto: string; bandera: string };
+    /** Para lector de pantalla, con {mes} y {cuanto}. */
+    lee: string;
+    limite: [string, string];
+    rotulo: string;
+  };
+  junta: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    /** La hoja que se lleva a la junta. `antes` es lo que hoy se puede contestar; {mes} es el que se movió arriba. */
+    hoja: {
+      nombre: string;
+      desde: { pregunta: string; antes: string; respuesta: string };
+      crece: { pregunta: string; antes: string; respuesta: string; cuenta: string; dias: [string, string]; alt: string };
+      hacemos: { pregunta: string; antes: string; respuesta: string; texto: string };
+      sabes: { pregunta: string; antes: string; botones: [string, string]; nombres: [string, string]; alt: [string, string] };
+      pie: string;
+    };
+    /** La segunda parte habla del sonido: sin botones no se lee. */
+    rotulo: [string, string];
+    quien: RespuestaAcustica;
+    boton: string;
+    seguridad: [string, string];
+  };
+  cierre: ServiceSensores["cierre"];
+  formulario: { pregunta: string; motivos: { boton: string; mensaje: string }[]; anotado: string; urgente: string };
 }

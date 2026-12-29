@@ -22,405 +22,315 @@
   ],
   "header": {
     "title": "Sensores Acústicos",
-    "subtitle": "Huella acústica con IA para transformadores, subestaciones y centros de datos: escucha las 24 horas lo que anuncia una falla eléctrica",
+    "subtitle": "Para la planta que depende de un transformador: saber cómo está entre una prueba y otra, y decidir con información",
     "backgroundImage": "/images/fondo-hero.webp"
   },
-  "seoTitle": "Sensores acústicos para transformadores",
-  "seoDescription": "Monitoreo acústico en línea de transformadores y subestaciones: detecta descargas parciales, núcleo flojo y fallas de enfriamiento a tiempo.",
+  "seoTitle": "Sensores Acústicos para Transformadores",
+  "seoDescription": "¿Tu planta depende de un transformador? Con monitoreo acústico sabes más entre prueba y prueba, pides un paro con evidencia y ves si te basta la ronda.",
   "content": {
-    "title": "Un transformador cambia su sonido antes de fallar",
-    "subtitle": "Una descarga parcial, un núcleo que se afloja o un ventilador de enfriamiento que falla cambian el sonido del equipo mucho antes de dar otra señal. El sensor de huella acústica escucha tus transformadores, subestaciones y la infraestructura eléctrica de tu centro de datos todo el día, y los algoritmos e IA reconocen el sonido de la falla.",
+    "title": null,
+    "subtitle": null,
     "image": "/images/servicios/sensores-acusticos/campo-08.webp",
-    "items": [
-      {
-        "id": "donde-aplica",
-        "title": "Dónde se aplica",
-        "content": "Transformadores de potencia y distribución, subestaciones encapsuladas en gas, reactores, celdas de media tensión y la infraestructura eléctrica de los centros de datos. Equipos de los que depende toda la operación y donde revisar solo en el paro deja meses sin información."
-      },
-      {
-        "id": "que-incluye",
-        "title": "Qué incluye el proyecto",
-        "content": "Selección de los equipos críticos, diseño de cuántos sensores y en qué punto del tanque o la envolvente, instalación por fuera del equipo, aprendizaje de la huella de cada equipo sano y alertas con el patrón detectado, su grabación y qué hacer."
-      },
-      {
-        "id": "beneficios",
-        "title": "Beneficios",
-        "content": "Una descarga parcial o un núcleo que se afloja se detectan antes de la falla, sin abrir ni desenergizar el equipo. La siguiente prueba eléctrica o de aceite se hace cuando hace falta, no a ciegas, y la intervención se programa en una ventana."
-      }
-    ]
-  },
-  "cta": {
-    "title": "¿Qué transformador de tu planta no puede fallar?",
-    "text": "Cuéntanos qué equipos eléctricos son críticos y te proponemos cuántos sensores de huella acústica necesitas, dónde van y cómo se monitorean.",
-    "whatsappMessage": "Hola, quiero información sobre sensores de huella acústica para transformadores y subestaciones.",
-    "datos": [
-      "Para equipo eléctrico crítico",
-      "Huella acústica con algoritmos e IA",
-      "Alertas revisadas por especialistas de DIAPSA"
-    ]
+    "items": []
   },
   "relatedProducts": {
     "title": "Productos Relacionados",
     "subtitle": "Equipos y soluciones complementarias",
     "items": []
   },
-  "cobertura": {
-    "etiqueta": "Dónde aplica",
-    "titulo": "¿Dónde aplica y qué detecta?",
-    "equiposTitulo": "Equipos",
-    "equipos": [
-      "Transformadores de potencia",
-      "Transformadores de distribución",
-      "Subestaciones encapsuladas (GIS)",
-      "Reactores",
-      "Celdas de media tensión",
-      "Centros de datos"
-    ],
-    "fallasTitulo": "Fallas que detecta",
-    "fallas": [
-      "Descargas parciales",
-      "Efecto corona",
-      "Aflojamiento de núcleo y devanados",
-      "Partículas libres en GIS",
-      "Contactos flojos",
-      "Fallas en ventiladores y bombas de enfriamiento",
-      "Fallas del cambiador de derivaciones",
-      "Descargas en la infraestructura eléctrica del centro de datos"
-    ],
-    "fotos": [
-      {
-        "nombre": "Transformadores de potencia",
-        "ilustracion": "transformador"
-      },
-      {
-        "nombre": "Transformadores de distribución",
-        "ilustracion": "transformador-dist"
-      },
-      {
-        "nombre": "Subestaciones encapsuladas (GIS)",
-        "ilustracion": "gis"
-      },
-      {
-        "nombre": "Reactores",
-        "ilustracion": "reactor"
-      },
-      {
-        "nombre": "Celdas de media tensión",
-        "ilustracion": "tablero-mt"
-      },
-      {
-        "nombre": "Centros de datos",
-        "ilustracion": "centro-datos"
-      }
+  "cta": {
+    "title": "Dinos qué transformador te preocupa",
+    "text": "Te decimos si conviene escucharlo o si te bastan la ronda y la muestra de aceite.",
+    "whatsappMessage": "Hola, quiero información sobre sensores acústicos para mi equipo eléctrico",
+    "datos": [
+      "Proyecto a la medida de tu equipo"
     ]
   },
-  "certificacion": "Para equipo eléctrico crítico · Huella acústica con algoritmos e IA · Revisión por especialistas de DIAPSA",
-  "diagramas": [
-    "flujo-servicio"
-  ],
-  "flujoEncabezado": {
-    "titulo": "Del sonido a la alerta, en cinco pasos",
-    "texto": "No vendemos sensores: vendemos enterarte a tiempo de lo que tu transformador ya está diciendo. Así se arma el proyecto."
-  },
-  "flujo": [
-    {
-      "titulo": "Equipos críticos",
-      "texto": "Un especialista define contigo qué transformadores y subestaciones justifican escucha continua: los que alimentan toda la planta y los que no tienen respaldo."
+  "acusticos": {
+    "sonido": {
+      "simulado": "Sonido simulado",
+      "mudo": "Sin sonido",
+      "detener": "Detener"
     },
-    {
-      "titulo": "Diseño",
-      "texto": "Para cada equipo, cuántos sensores y en qué punto del tanque o la envolvente, según su construcción y lo que se quiere escuchar."
+    "apertura": {
+      "titulo": "Sensores",
+      "resalte": "Acústicos",
+      "frase": [
+        "Toda tu planta depende de un transformador.",
+        "Entre prueba y prueba, no sabes cómo está."
+      ],
+      "texto": "Si algo cambia y se oye, te llega un aviso y sabes qué revisar primero.",
+      "boton": "Cotizar",
+      "whatsapp": "WhatsApp",
+      "respaldo": {
+        "pregunta": "Si se apaga, ¿otro toma su lugar?",
+        "opciones": {
+          "no": "No, se para todo",
+          "si": "Sí, hay otro"
+        },
+        "falta": "Contesta y te decimos si vale la pena escucharlo.",
+        "lugar": {
+          "falta": "¿Hay otro?",
+          "no": "No hay otro"
+        },
+        "respuestas": {
+          "no": {
+            "titulo": "Ahí conviene poner la atención.",
+            "texto": "Uno grande, nuevo, puede tardar años en llegar.",
+            "liga": {
+              "texto": "Cuéntanos de ese equipo",
+              "href": "#contacto"
+            }
+          },
+          "si": {
+            "titulo": "Casi siempre te bastan la ronda y tu muestra de aceite.",
+            "texto": "No pagues un sensor donde no hace falta.",
+            "liga": {
+              "texto": "Ver Análisis de Ultrasonido",
+              "href": "/servicios/monitoreo-condicion/analisis-de-ultrasonido"
+            }
+          }
+        },
+        "alt": "Un transformador alimenta toda la planta que está detrás. A su lado, vacío, el lugar donde iría otro.",
+        "rotulo": "Dibujo ilustrativo"
+      }
     },
-    {
-      "titulo": "Instalación",
-      "texto": "Montaje magnético, adhesivo o con tornillo por fuera del equipo, y conexión a la plataforma o a tu sistema de control."
-    },
-    {
-      "titulo": "Algoritmos e IA",
-      "texto": "Con los primeros días de datos, los algoritmos aprenden la huella de cada equipo sano y se fijan los parámetros que reconocen el sonido de una falla."
-    },
-    {
-      "titulo": "Vigilancia y aviso",
-      "texto": "La alerta llega con el patrón detectado, su grabación y qué hacer: revisada por un especialista de DIAPSA o directo a tu sistema."
-    }
-  ],
-  "entregable": {
-    "etiqueta": "Qué recibes",
-    "titulo": "La alerta llega así: qué es y qué hacer",
-    "descripcion": "No un audio para interpretar. La alerta trae el equipo, el patrón que reconoció la IA y la acción. Este es un ejemplo simulado.",
-    "contenido": [
-      "El patrón detectado y dónde está",
-      "Qué tan grave es, en semáforo",
-      "Qué hacer, en orden",
-      "Historial del sonido de cada punto"
-    ],
-    "alerta": {
-      "hora": "05:47",
-      "origen": "DIAPSA · Alerta acústica",
-      "equipo": "Transformador · subestación principal",
-      "estado": {
-        "clave": "precaucion",
-        "etiqueta": "Precaución"
+    "cambio": {
+      "titulo": "Algo cambia.",
+      "resalte": "¿Cuándo te enteras?",
+      "texto": "Algunas fallas cambian el sonido de un transformador.",
+      "control": "Mueve el mes en que cambia tu transformador",
+      "meses": [
+        "enero",
+        "febrero",
+        "marzo",
+        "abril",
+        "mayo",
+        "junio",
+        "julio",
+        "agosto",
+        "septiembre",
+        "octubre",
+        "noviembre",
+        "diciembre"
+      ],
+      "prueba": "Prueba",
+      "hoy": {
+        "nombre": "Como hoy",
+        "cuanto": [
+          "mes",
+          "meses"
+        ],
+        "dice": "sin saberlo",
+        "texto": "Decides con una foto vieja."
       },
-      "tendencia": [
-        22,
-        21,
-        23,
-        22,
-        24,
-        23,
-        25,
-        27,
-        30,
-        34,
-        37,
-        41,
-        44
+      "oye": {
+        "nombre": "Con alguien escuchando",
+        "dice": "Te puede llegar un aviso",
+        "texto": "Decides desde {mes}, no hasta enero.",
+        "bandera": "Aviso, si se oye"
+      },
+      "lee": "Cambia en {mes}. Como hoy, {cuanto} sin saberlo. Con alguien escuchando, si el cambio se oye, te llega un aviso y decides desde {mes}.",
+      "limite": [
+        "No todo se oye.",
+        "Que no haya aviso no quiere decir que esté sano: tu muestra de aceite y tus pruebas siguen."
       ],
-      "que": "La huella acústica del transformador cambió: aparece un patrón de descarga parcial que crece desde hace tres días, del lado de la fase C.",
-      "acciones": [
-        "Confirmar con ultrasonido y termografía en la próxima ronda.",
-        "Tomar muestra de aceite para gases disueltos.",
-        "Programar la revisión de la boquilla de la fase C."
+      "rotulo": "Ejemplo con datos ilustrativos: una prueba al año, en enero."
+    },
+    "junta": {
+      "titulo": "¿Paro o sigo?",
+      "resalte": "Llega con respuestas",
+      "texto": "Esto recibes cuando se oye un cambio. Con esto pides el paro, o explicas por qué seguir.",
+      "hoja": {
+        "nombre": "Lo que llevas a la junta",
+        "desde": {
+          "pregunta": "¿Desde cuándo?",
+          "antes": "No sé",
+          "respuesta": "Desde el 12 de {mes}."
+        },
+        "crece": {
+          "pregunta": "¿Va creciendo?",
+          "antes": "No sé",
+          "respuesta": "Sí, tres días seguidos.",
+          "dias": [
+            "Hace 14 días",
+            "Hoy"
+          ],
+          "alt": "Chasquidos por día en catorce días: once parejos y los últimos tres en aumento",
+          "cuenta": "Chasquidos por día"
+        },
+        "hacemos": {
+          "pregunta": "¿Qué hacemos?",
+          "antes": "Esperar a ver",
+          "respuesta": "Pedir hoy una muestra de aceite.",
+          "texto": "Con ese resultado, y otra prueba si queda duda, se decide si parar o seguir."
+        },
+        "sabes": {
+          "pregunta": "¿Cómo lo sabes?",
+          "antes": "Sonó raro",
+          "botones": [
+            "Así sonaba",
+            "Así suena hoy"
+          ],
+          "nombres": [
+            "Cuando estaba sano",
+            "Hoy"
+          ],
+          "alt": [
+            "Trazo parejo",
+            "El mismo trazo, con un chasquido que se repite"
+          ]
+        },
+        "pie": "No dice cuándo va a fallar. Decide el responsable del equipo."
+      },
+      "rotulo": [
+        "Ejemplo con datos ilustrativos.",
+        "Sonido simulado: el chasquido va más grave y más fuerte que el real."
       ],
-      "firma": "Revisada por un especialista en ultrasonido de DIAPSA",
-      "insignia": "IA",
-      "nota": "Ejemplo simulado: el equipo, el patrón y la hora no corresponden a ningún cliente."
+      "quien": {
+        "titulo": "Sin poner a tu gente a adivinar",
+        "texto": "Puede revisarlo un especialista de DIAPSA y decirte qué sigue.",
+        "liga": {
+          "texto": "Ver Diagnóstico Remoto",
+          "href": "/servicios/monitoreo-continuo/diagnostico-remoto"
+        }
+      },
+      "boton": "Cotizar",
+      "seguridad": [
+        "¿Crujidos o estallidos dentro del tanque?",
+        "No esperes un aviso. No te acerques y llama ya a quien opera la subestación."
+      ]
+    },
+    "cierre": {
+      "titulo": "Antes de",
+      "resalte": "cotizar",
+      "pasos": [],
+      "preguntas": ""
+    },
+    "formulario": {
+      "pregunta": "¿Qué te trajo hasta aquí?",
+      "motivos": [
+        {
+          "boton": "Suena raro",
+          "mensaje": "Mi transformador suena raro."
+        },
+        {
+          "boton": "Salió algo en la prueba",
+          "mensaje": "Salió algo en la última prueba."
+        },
+        {
+          "boton": "Si se apaga, se para todo",
+          "mensaje": "Si ese transformador se apaga, se para todo y no hay otro que lo cubra."
+        },
+        {
+          "boton": "No sé cómo está",
+          "mensaje": "No sé cómo está mi transformador entre una prueba y otra."
+        }
+      ],
+      "anotado": "Ya lo anotamos en tu mensaje:",
+      "urgente": "Si oyes crujidos o estallidos dentro del tanque, no esperes respuesta: avisa ya a quien opera la subestación."
     }
   },
-  "galeria": [
-    {
-      "src": "/images/servicios/sensores-acusticos/campo-08.webp",
-      "alt": "Especialista de DIAPSA frente a las boquillas de una subestación de alta tensión."
-    },
-    {
-      "src": "/images/servicios/sensores-acusticos/campo-00.webp",
-      "alt": "Inspección acústica de las líneas de una subestación."
-    },
-    {
-      "src": "/images/servicios/sensores-acusticos/campo-21.webp",
-      "alt": "Ruta de inspección bajo los marcos de la subestación."
-    },
-    {
-      "src": "/images/servicios/sensores-acusticos/campo-02.webp",
-      "alt": "Inspección de estructuras de alta tensión."
-    },
-    {
-      "src": "/images/servicios/sensores-acusticos/campo-12.webp",
-      "alt": "Especialista de DIAPSA frente a los interruptores de una subestación."
-    },
-    {
-      "src": "/images/servicios/sensores-acusticos/campo-26.webp",
-      "alt": "Inspección de líneas y equipos a lo largo del patio de maniobras."
-    },
-    {
-      "src": "/images/servicios/sensores-acusticos/campo-19.webp",
-      "alt": "Ruta de inspección en el patio de una subestación."
-    },
-    {
-      "src": "/images/servicios/sensores-acusticos/campo-29.webp",
-      "alt": "Especialista de DIAPSA apuntando a los equipos del patio de maniobras."
-    },
-    {
-      "src": "/images/servicios/sensores-acusticos/campo-17.webp",
-      "alt": "Inspección de boquillas y líneas en una subestación."
-    }
-  ],
   "faq": [
     {
-      "question": "¿Qué es la huella acústica?",
-      "answer": "Es el sonido característico de un equipo cuando está sano: el zumbido de un transformador, por ejemplo, tiene un patrón propio según su carga y su construcción. El sensor lo escucha todo el día y la IA aprende ese patrón, para reconocer cuando aparece un sonido que no corresponde, como el de una descarga parcial o un núcleo que se afloja."
+      "question": "¿Para qué equipos conviene y para cuáles no?",
+      "answer": "Para el equipo eléctrico del que depende tu operación y que no tiene respaldo: transformadores de potencia, subestaciones encapsuladas, reactores y algunas celdas de media tensión. En los de distribución rara vez se justifica. Si hay respaldo, casi siempre bastan la ronda y la muestra de aceite."
     },
     {
-      "question": "¿Qué es una descarga parcial y por qué importa?",
-      "answer": "Es una pequeña descarga eléctrica que atraviesa solo una parte del aislamiento, en una burbuja, una grieta o una superficie contaminada. No dispara ninguna protección, pero cada descarga daña un poco más el aislamiento hasta que falla completo. Es una de las primeras señales de que un transformador o una celda van hacia una falla, y produce un sonido que el sensor puede reconocer."
+      "question": "¿Sustituye a la muestra de aceite o a las pruebas?",
+      "answer": "No. Las pruebas en el paro dicen cómo está el aislamiento y el aceite ayuda a saber qué pasa dentro. Escuchar ayuda en el tiempo que queda entre una y otra, a decidir si conviene adelantar la siguiente. Tampoco reemplaza tu plan de respaldo.",
+      "enlace": {
+        "texto": "Ver Análisis de Aceite",
+        "href": "/servicios/monitoreo-condicion/analisis-de-aceite"
+      }
     },
     {
-      "question": "¿Es normal que un transformador zumbe?",
-      "answer": "Sí. El núcleo vibra al doble de la frecuencia de la red, 120 Hz en México, y el zumbido sube con la carga. Lo que no es normal es que cambie su huella: crujidos, chisporroteos, golpeteos o un sonido nuevo en alta frecuencia. Esos cambios son los que aprende a separar la IA."
+      "question": "¿Hay que abrir o apagar el equipo para ponerlo?",
+      "answer": "Para escucharlo no hay que abrirlo: se hace desde fuera. Dónde va el sensor depende del equipo. El montaje se planea con las distancias de seguridad y los procedimientos de tu subestación, y ahí se define si hace falta una ventana."
     },
     {
-      "question": "¿En qué se diferencia del monitoreo de gases disueltos en línea?",
-      "answer": "El monitoreo de gases disueltos mide lo que la falla ya produjo dentro del aceite; el acústico escucha la falla mientras ocurre y ayuda a ubicar de qué lado del tanque viene. En transformadores críticos conviene tener los dos: uno confirma al otro."
-    },
-    {
-      "question": "¿Para qué equipos conviene?",
-      "answer": "Para el equipo eléctrico crítico: transformadores de potencia y distribución, subestaciones encapsuladas en gas, reactores y celdas de media tensión de las que depende la planta o un centro de datos. Son equipos donde una falla es cara y peligrosa, y donde revisar solo en el paro deja meses sin información."
-    },
-    {
-      "question": "¿Sirve para centros de datos?",
-      "answer": "Sí. En un centro de datos un corte eléctrico no se puede permitir, y la infraestructura que lo alimenta, transformadores, celdas de media tensión y subestaciones, puede tener descargas parciales mucho antes de fallar. El sensor de huella acústica las escucha todo el día, sin abrir los equipos ni programar un paro, y la alerta llega con tiempo para intervenir en una ventana."
-    },
-    {
-      "question": "¿Qué fallas eléctricas detecta?",
-      "answer": "Descargas parciales, efecto corona, aflojamiento del núcleo y los devanados, partículas libres y contactos flojos en subestaciones encapsuladas, y fallas en ventiladores y bombas de enfriamiento o en el cambiador de derivaciones. Cada una tiene un sonido distinto, y eso es lo que la IA aprende a separar."
-    },
-    {
-      "question": "¿Sustituye a las pruebas eléctricas o al análisis de aceite?",
-      "answer": "No, los complementa. Las pruebas en el paro dicen en qué estado está el aislamiento, y el análisis de gases disueltos confirma qué pasa dentro del aceite. La huella acústica llena el tiempo entre una prueba y otra: avisa cuando algo cambia para que la siguiente prueba se haga cuando hace falta."
-    },
-    {
-      "question": "¿Hay que abrir o desenergizar el equipo?",
-      "answer": "No para escucharlo: el sensor se fija por fuera, sobre el tanque o la envolvente, con montaje magnético, adhesivo o con tornillo. La instalación se planea con las distancias de seguridad y los procedimientos de cada subestación."
-    },
-    {
-      "question": "¿Quién recibe las alertas?",
-      "answer": "Tú decides. Un especialista de DIAPSA puede revisar cada alerta y avisarte con el diagnóstico y la acción, o las alertas pueden llegar directo a tu sistema de control. También se pueden tener las dos."
+      "question": "¿Quién recibe los avisos?",
+      "answer": "Tú decides. Puede revisarlos un especialista de DIAPSA y decirte qué sigue. Si quieres que lleguen a tu sistema de control, se revisa en el proyecto. Alguien de tu planta tiene que recibirlos y actuar. El horario y la forma de atención se acuerdan en el proyecto."
     },
     {
       "question": "¿Qué necesito para cotizar?",
-      "answer": "La lista de transformadores y subestaciones que te preocupan con sus datos de placa, fotos de cómo están instalados y si tienes un sistema al que deban llegar las alertas."
-    }
-  ],
-  "mostrarClientes": true,
-  "introBeneficios": {
-    "beneficios": [
-      {
-        "icono": "paro",
-        "titulo": "La falla, en su primer escalón",
-        "texto": "Antes de que el transformador salga de servicio."
-      },
-      {
-        "icono": "engrane",
-        "titulo": "La huella de cada equipo",
-        "texto": "Avisa por la falla, no por la carga."
-      },
-      {
-        "icono": "documento",
-        "titulo": "Alertas revisadas",
-        "texto": "Con el patrón, la grabación y qué hacer."
-      },
-      {
-        "icono": "fuego",
-        "titulo": "Sin abrir el equipo",
-        "texto": "Montado por fuera, con el equipo en operación."
-      }
-    ],
-    "modalidades": [
-      {
-        "titulo": "Transformadores y subestaciones",
-        "texto": "De potencia, de distribución y GIS."
-      },
-      {
-        "titulo": "Centros de datos",
-        "texto": "La infraestructura eléctrica que no puede fallar."
-      }
-    ],
-    "fotos": [
-      {
-        "src": "/images/servicios/sensores-acusticos/campo-08.webp",
-        "alt": "Especialista de DIAPSA frente a las boquillas de una subestación de alta tensión"
-      },
-      {
-        "src": "/images/servicios/sensores-acusticos/campo-26.webp",
-        "alt": "Inspección acústica a lo largo del patio de maniobras de una subestación"
-      },
-      {
-        "src": "/images/servicios/sensores-acusticos/campo-44.webp",
-        "alt": "Pantalla de una cámara acústica durante una inspección"
-      },
-      {
-        "src": "/images/servicios/sensores-acusticos/campo-12.webp",
-        "alt": "Especialista de DIAPSA frente a los interruptores de una subestación"
-      },
-      {
-        "src": "/images/servicios/sensores-acusticos/campo-00.webp",
-        "alt": "Inspección acústica de las líneas de una subestación"
-      }
-    ],
-    "idap": {
-      "titulo": "Tus datos viven en IDAP",
-      "texto": "Cada sensor guarda su historial y cada alarma su grabación en IDAP, junto con las pruebas eléctricas, el análisis de aceite y las rutas de ultrasonido y termografía del mismo equipo. La alerta llega con el diagnóstico y queda el seguimiento hasta cerrarla.",
-      "puntos": [
-        "Historial del sonido de cada punto",
-        "Alertas con patrón, grabación y acción",
-        "Junto a las pruebas y el aceite del equipo"
-      ],
-      "video": "/videos/idap/idap-aviso-v2",
-      "descripcionVideo": "Un aviso en IDAP, con datos ilustrativos: tendencia al alza, estado del equipo y acción recomendada",
-      "enlace": "/servicios/idap"
-    }
-  },
-  "videos": [
-    {
-      "lugar": "flujo",
-      "etiqueta": "Cómo trabajamos",
-      "titulo": "Del sonido a la alerta",
-      "fondo": "blanco",
-      "bloques": [
-        {
-          "titulo": "Un proyecto, no solo sensores",
-          "texto": "Un especialista decide qué equipos escuchar y en qué punto del tanque, se instala por fuera con el equipo en operación, la IA aprende la huella de cada equipo sano y la alerta llega con qué hacer.",
-          "video": "/videos/sensores-acusticos/acu-proceso",
-          "descripcion": "Los cinco pasos de un proyecto de sensores acústicos: equipos críticos, diseño de los puntos en el tanque, instalación, huella del transformador sano y la alerta de descarga parcial",
-          "pasos": [
-            "Equipos críticos",
-            "Diseño",
-            "Instalación",
-            "Algoritmos e IA",
-            "Vigilancia y aviso"
-          ]
-        }
-      ]
+      "answer": "La lista de transformadores y subestaciones que te preocupan y si tienen respaldo, sus datos de placa, su última muestra de aceite si la tienes, fotos tomadas desde fuera de la zona de riesgo y si hay un sistema al que deban llegar los avisos."
     },
     {
-      "lugar": "cobertura",
-      "etiqueta": "Dónde aplica",
-      "titulo": "¿Dónde aplica y qué detecta?",
-      "texto": "Por qué la huella importa más que el volumen, y en qué equipos vale la pena escuchar sin parar.",
-      "fondo": "gris",
-      "bloques": [
-        {
-          "titulo": "Un zumbido más fuerte no es una falla",
-          "texto": "Un transformador zumba a 120 Hz y sus múltiplos, y suena más fuerte cuando sube la carga. Eso es normal. La IA compara el sonido contra la huella del equipo sano: cuando aparece un patrón que no corresponde, como el de una descarga parcial, avisa.",
-          "video": "/videos/sensores-acusticos/acu-huella",
-          "descripcion": "Espectro del sonido de un transformador: con más carga el zumbido crece y no hay aviso; cuando aparece un patrón de descarga parcial se genera la alerta"
-        },
-        {
-          "titulo": "Equipo eléctrico que no puede fallar",
-          "texto": "Transformadores, subestaciones, reactores, celdas de media tensión y la infraestructura de los centros de datos. Donde basta revisar cada cierto tiempo, la ruta de ultrasonido sale más barata.",
-          "video": "/videos/sensores-acusticos/acu-aplicaciones",
-          "descripcion": "Aplicaciones de los sensores acústicos: transformadores, subestaciones, reactores y celdas de media tensión, y centros de datos"
-        }
-      ],
-      "listas": [
-        {
-          "titulo": "Equipos",
-          "items": [
-            "Transformadores de potencia",
-            "Transformadores de distribución",
-            "Subestaciones encapsuladas (GIS)",
-            "Reactores",
-            "Celdas de media tensión",
-            "Centros de datos"
-          ]
-        },
-        {
-          "titulo": "Fallas que detecta",
-          "items": [
-            "Descargas parciales",
-            "Efecto corona",
-            "Aflojamiento de núcleo y devanados",
-            "Partículas libres en GIS",
-            "Contactos flojos",
-            "Fallas en ventiladores y bombas de enfriamiento",
-            "Fallas del cambiador de derivaciones",
-            "Descargas en la infraestructura eléctrica del centro de datos"
-          ]
-        }
-      ]
+      "question": "¿Cómo se arma el proyecto?",
+      "answer": "Primero se eligen los equipos que no tienen respaldo. Después se define qué conviene escuchar, con cuántos sensores y en qué punto. Se planea el montaje, se aprende cómo suena sano tu equipo y se acuerda quién recibe el aviso. La idea es que el historial quede junto al aceite y las pruebas del mismo equipo.",
+      "enlace": {
+        "texto": "Conoce IDAP",
+        "href": "/servicios/idap"
+      }
+    },
+    {
+      "question": "¿Qué puede oír un sensor acústico y qué no?",
+      "answer": "Depende del sensor: unos captan el zumbido y otros el ultrasonido, que tu oído no alcanza. Según el caso, pueden dar señales de descargas parciales, efecto corona, núcleo o devanados flojos, partículas libres y contactos flojos en subestaciones encapsuladas, daños en ventiladores y bombas, y cambios en el cambiador de derivaciones. No lo oyen todo: una descarga muy dentro del devanado puede llegar muy débil o no llegar, y tampoco se oyen bien las burbujas dentro de los aisladores sólidos o de la resina. El sonido no mide el tamaño de la descarga en picocoulombs, la unidad de la prueba eléctrica. Siempre se confirma con otra prueba."
+    },
+    {
+      "question": "¿Es normal que un transformador zumbe?",
+      "answer": "Sí. El núcleo vibra al doble de la frecuencia de la red, 120 Hz en México, con solo estar energizado. Con más carga sube un poco, y más si entran los ventiladores. Lo que hay que revisar es un sonido que antes no estaba. Si oyes crujidos o estallidos dentro del tanque, no te acerques y avisa de inmediato a quien opera la subestación.",
+      "enlace": {
+        "texto": "Cuándo el zumbido es normal",
+        "href": "/blog/ruido-en-transformadores-de-potencia-cuando-el-zumbido-es-normal"
+      }
+    },
+    {
+      "question": "¿Qué es una descarga parcial y por qué importa?",
+      "answer": "Es una descarga eléctrica pequeña que cruza solo una parte del aislamiento, por ejemplo en una burbuja, una grieta o una superficie contaminada. Normalmente no dispara ninguna protección, pero va dañando el aislamiento. Se puede buscar por su sonido, por los gases que deja en el aceite y por su señal eléctrica.",
+      "enlace": {
+        "texto": "Descargas parciales en transformadores",
+        "href": "/blog/descargas-parciales-en-transformadores-que-son-y-como-se-detectan"
+      }
+    },
+    {
+      "question": "¿En qué se diferencia del monitoreo de gases disueltos en línea?",
+      "answer": "Los gases muestran lo que la falla ya descompuso en el aceite y ayudan a saber de qué tipo es. El sonido se escucha mientras la falla ocurre y, con varios sensores, puede ayudar a saber de qué zona viene. Cuál avisa primero depende de la falla. En un transformador de aceite crítico se complementan.",
+      "enlace": {
+        "texto": "Ver DGA en Línea",
+        "href": "/servicios/monitoreo-continuo/dga-en-linea"
+      }
+    },
+    {
+      "question": "¿La lluvia o los ventiladores pueden confundir?",
+      "answer": "Sí. La lluvia fuerte, los ventiladores, las bombas y el cambiador de derivaciones también suenan. Por eso primero se aprende la huella acústica de tu equipo: cómo suena sano, con sus cambios de carga y de clima. Lo que no corresponde se confirma con otra prueba."
+    },
+    {
+      "question": "¿Sirve para centros de datos?",
+      "answer": "Depende de qué lo alimenta. En celdas con salida de aire se puede buscar la descarga superficial. En un transformador de aceite aplica lo mismo que en una planta. Muchos centros de datos usan transformadores secos, que no tienen aceite ni tanque: esos se estudian aparte."
+    },
+    {
+      "question": "¿Corona y descarga parcial son lo mismo?",
+      "answer": "Son de la misma familia. La corona ocurre en el aire, alrededor de una punta o un conductor. La superficial corre sobre un aislador sucio o húmedo. La interna ocurre dentro del aislamiento y es la más difícil de oír. Las dos primeras se buscan bien en ronda.",
+      "enlace": {
+        "texto": "Qué es el efecto corona",
+        "href": "/blog/efecto-corona-que-es-y-como-se-detecta"
+      }
+    },
+    {
+      "question": "¿Hay una norma para escuchar transformadores?",
+      "answer": "Existe una guía técnica del IEEE, la C57.127, dedicada a detectar y ubicar descargas por su sonido en transformadores aislados en líquido. Es una referencia, no una obligación."
     }
   ],
-  "servicioRelacionado": {
-    "href": "/servicios/monitoreo-condicion/analisis-de-ultrasonido",
-    "etiqueta": "Se complementa con",
-    "titulo": "Ultrasonido por rutas",
-    "texto": "Los sensores van en los equipos eléctricos que no pueden esperar; el resto de la planta se revisa con ultrasonido y cámara acústica en ruta, que cuesta menos por equipo. Los dos datos terminan en IDAP.",
-    "enlace": "Ver análisis de ultrasonido"
-  },
-  "escena3d": "huella",
-  "escenaFoto": {
-    "src": "/images/servicios/sensores-acusticos/campo-08.webp",
-    "alt": "Especialista de DIAPSA frente a las boquillas de una subestación de alta tensión"
-  }
+  "guias": [
+    {
+      "slug": "descargas-parciales-en-transformadores-que-son-y-como-se-detectan",
+      "titulo": "Descargas parciales en transformadores",
+      "resumen": "Qué son, qué daño hacen y cómo se detectan.",
+      "portada": "/images/blog/descargas-parciales-transformadores.webp"
+    },
+    {
+      "slug": "ruido-en-transformadores-de-potencia-cuando-el-zumbido-es-normal",
+      "titulo": "Ruido en transformadores",
+      "resumen": "Cuándo el zumbido es normal.",
+      "portada": "/images/blog/ruido-transformador.webp"
+    },
+    {
+      "slug": "monitoreo-de-transformadores-de-potencia-que-medir-en-linea",
+      "titulo": "Monitoreo de transformadores de potencia",
+      "resumen": "Qué medir en línea y por dónde empezar.",
+      "portada": "/images/blog/monitoreo-transformadores.webp"
+    }
+  ]
 }
