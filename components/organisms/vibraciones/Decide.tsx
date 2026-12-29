@@ -1,13 +1,12 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import type { ServiceVibraciones } from "@/types/servicio";
-import { useDecision } from "./decision";
 import EnMovimiento from "./EnMovimiento";
 
 /** El motor que suena raro y la pregunta. Con cada respuesta el dibujo reacciona y la historia sigue. */
 export default function Decide({ apertura, children }: { apertura: ServiceVibraciones["apertura"]; children: ReactNode }) {
-  const { elige, decide } = useDecision();
+  const [elige, decide] = useState<"cambia" | "mide">();
   const [caso, pregunta] = apertura.pregunta;
   const dicho = apertura.opciones.find((o) => o.id === elige);
   return (
@@ -40,7 +39,7 @@ export default function Decide({ apertura, children }: { apertura: ServiceVibrac
         <p aria-live="polite" className="inline font-semibold">
           {dicho?.responde}
         </p>{" "}
-        <a href="#pistas" className="inline-block font-bold underline decoration-secondary decoration-2 underline-offset-4 hover:text-secondary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white">
+        <a href="#caso" className="-my-2.75 inline-block py-2.75 font-bold underline decoration-secondary decoration-2 underline-offset-4 hover:text-secondary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white">
           {apertura.sigue}
         </a>
         <span className="block text-sm text-white/80">{apertura.rotulo}</span>

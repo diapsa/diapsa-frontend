@@ -4,7 +4,7 @@ import { ACERO, AZUL, HIERRO, Hueco, MARINO, barrenos, vista, type Ojo } from ".
 import { Rueda } from "../balanceo/Piezas";
 import { tono } from "../refaccion/impulsor";
 import { Bloque, Tubo, parado, type Capa } from "../termicas/trazos";
-import { Chumacera, Motor, puntosMotor } from "../sensores/cuerpos";
+import { Chumacera, Motor } from "../sensores/cuerpos";
 import { BANDA, MOVIDO, type ClaveFalla } from "./espectros";
 import { LUPAS } from "./lupas";
 import { Doble, Flecha3D, Gira, Mece, NARANJA, Plano, r1, sombra } from "./piezas";
@@ -17,14 +17,12 @@ import css from "./vibraciones.module.css";
  * en la dirección real de su falla, exagerada y en cámara lenta; lo que por
  * fuera no se ve va en una lupa.
  *
- * Con data-sana afuera queda la misma máquina ya bien: se quita lo dañado
- * (css.falla) y deja de sacudirse. No hay un dibujo aparte.
- *
  * Los cuerpos quietos se definen una vez en SurtidoMaquinas y se toman con
  * <use>. Todo se calcula en el servidor.
  */
 
-export const CUADRO_MAQUINA = "0 0 600 470";
+/** Las que no llevan lupa arriba bajan su cuadro para quedar centradas. Mide lo mismo en todas. */
+const BAJA: Partial<Record<ClaveFalla, number>> = { desbalance: 52, desalineacion: 52, bandas: 22 };
 
 /* ---------- la vista y las medidas ---------- */
 
@@ -34,10 +32,6 @@ const MOTOR = { o, en: [0, 0, -1.45] as P3, r: 0.54, largo: 1.6, piso: PISO, fle
 const ZV = 0.5;
 const KV = 0.84;
 const CHUMACERAS = [-0.5, 1.36];
-
-/** Los cuatro rodamientos del motor y su ventilador, del lado libre del motor hacia allá. */
-export const PUNTOS: P3[] = [...puntosMotor(MOTOR).map((p) => p.en).reverse(), ...CHUMACERAS.map((z) => [0, 0.27, z] as P3)];
-export const VISTA = o;
 
 const BaseLarga = ({ c, z = [-3.15, 1.75] }: { c: Capa; z?: [number, number] }) => (
   <Bloque c={c} l={vista(o)} t={HIERRO} x={[-0.86, 0.86]} y={[PISO - 0.18, PISO]} z={z} luz={-0.05} />
@@ -124,7 +118,7 @@ const CajaEngranes = ({ c }: { c: Capa }) => {
 /* ---------- los cuerpos, una sola vez en la página ---------- */
 
 const REF = { base: "vb-base", motor: "vb-motor", atras: "vb-ventilador", frente: "vb-chumacera" } as const;
-export const Usa = ({ de }: { de: keyof typeof REF }) => <use href={`#${REF[de]}`} />;
+const Usa = ({ de }: { de: keyof typeof REF }) => <use href={`#${REF[de]}`} />;
 
 /** Va una sola vez en la página, antes de los dibujos. */
 export function SurtidoMaquinas() {
@@ -164,13 +158,13 @@ function BocaQueGira({ material = false }: { material?: boolean }) {
         </Gira>
       </Plano>
       {material && (
-        <g className={css.falla}><Plano l={l} z={0.52}>
+        <Plano l={l} z={0.52}>
           <Gira alReves>
             {/* arriba al arrancar: la rueda jala hacia donde está el material */}
             <path d="M-.44 .9C-.5 1.02 -.38 1.12 -.28 1.08C-.22 1.24 -.02 1.25 .04 1.14C.14 1.22 .32 1.16 .33 1.05C.46 1.04 .5 .9 .4 .84C.3 .72 .16 .78 .1 .76C0 .68 -.12 .72 -.16 .78C-.26 .72 -.42 .78 -.44 .9z" fill={NARANJA} stroke={AZUL} strokeWidth=".024" strokeLinejoin="round" />
             <path d="M-.3 .98q.06 .08 .16 .05M.02 1.02q.1 .08 .2 .01M-.16 .86q.08 .05 .16 0" fill="none" stroke="#fff" strokeWidth=".03" strokeLinecap="round" opacity=".75" />
           </Gira>
-        </Plano></g>
+        </Plano>
       )}
     </>
   );
@@ -207,10 +201,8 @@ function Desbalance() {
       <EnRedondo cuanto={0.075}>
         <Ventilador material />
       </EnRedondo>
-      <g className={css.falla}>
-        <Flecha3D o={o} en={[0, 1.42, ZV]} dir={[0, 0.42, 0]} ancho={12} />
-        <Flecha3D o={o} en={[0.2, -0.1, 2.3]} dir={[0.72, 0, 0]} ancho={12} />
-      </g>
+      <Flecha3D o={o} en={[0, 1.42, ZV]} dir={[0, 0.42, 0]} ancho={12} />
+      <Flecha3D o={o} en={[0.2, -0.1, 2.3]} dir={[0.72, 0, 0]} ancho={12} />
     </>
   );
 }
@@ -230,7 +222,7 @@ function Desalineacion() {
     <>
       <Usa de="base" />
       <Mece o={o} hacia={[0, 0, -0.06]} como="empuja">
-        <g transform={chueco} className={css.chueco}>
+        <g transform={chueco}>
           <Usa de="motor" />
         </g>
       </Mece>
@@ -239,8 +231,8 @@ function Desalineacion() {
       </Mece>
       {/* cada eje por su lado: no se encuentran en línea */}
       {eje(linea(-1.05, 2.35))}
-      <g transform={chueco} className={css.chueco}>{eje(linea(-3.5, 2.2))}</g>
-      <g className={css.falla}><Flecha3D o={o} en={[0, 0.95, -1.05]} dir={[0, 0, 0.82]} ancho={13} /></g>
+      <g transform={chueco}>{eje(linea(-3.5, 2.2))}</g>
+      <Flecha3D o={o} en={[0, 0.95, -1.05]} dir={[0, 0, 0.82]} ancho={13} />
     </>
   );
 }
@@ -277,16 +269,13 @@ function BandasDanadas() {
         <Polea o={v} c={c} id="p" x={XE} r={RE} parte="atras" />
         <Polea o={v} c={c} id="q" x={XM} r={RM} parte="atras" />
         <Bandas o={v} />
-        <g className={css.falla}><TramoDanado o={v} dura={dura} /></g>
+        <TramoDanado o={v} dura={dura} />
         <Polea o={v} c={c} id="p" x={XE} r={RE} parte="frente" />
         <GiroPolea o={v} x={XE} r={RE} dura={Math.round((1 / MOVIDO) * 1e3) / 1e3} />
         <Polea o={v} c={c} id="q" x={XM} r={RM} parte="frente" />
         <GiroPolea o={v} x={XM} r={RM} dura={1} />
       </Mece>
-      {/* corrida a la derecha: a la izquierda va el texto de la carátula */}
-      <g transform="translate(140 -18)" className={css.falla}>
-        <Doble a={l.xy([-0.8, 1.5, -0.2])} b={l.xy([0.8, 1.5, -0.2])} ancho={13} />
-      </g>
+      <Doble a={l.xy([-0.8, 1.5, -0.2])} b={l.xy([0.8, 1.5, -0.2])} ancho={13} />
     </>
   );
 }
@@ -357,20 +346,15 @@ function Lupa({ cual, id }: { cual: keyof typeof LUPAS; id: string }) {
   );
 }
 
-interface MaquinaProps {
-  falla: ClaveFalla;
-  /** Qué se ve, para lector de pantalla. */
-  titulo?: string;
-}
-
 /**
- * La máquina con su falla. Necesita SurtidoMaquinas una vez en la página. Con
- * `data-quieto="si"` en un elemento de afuera, se detiene.
+ * La máquina con su falla. Es decorativa: lo que dice va escrito al lado.
+ * Necesita SurtidoMaquinas una vez en la página. Con `data-quieto="si"` en un
+ * elemento de afuera, se detiene.
  */
-export default function Maquina({ falla, titulo }: MaquinaProps) {
+export default function Maquina({ falla }: { falla: ClaveFalla }) {
   const D = MAQUINAS[falla];
   return (
-    <svg viewBox={CUADRO_MAQUINA} className={`${css.reloj} block h-auto w-full`} role={titulo ? "img" : undefined} aria-label={titulo} aria-hidden={titulo ? undefined : true}>
+    <svg viewBox={`0 ${BAJA[falla] ?? 0} 600 470`} className={`${css.reloj} block h-auto w-full`} aria-hidden="true">
       {falla !== "bandas" && piso}
       <D />
       {tieneLupa(falla) && <Lupa cual={falla} id={`vbl${falla}`} />}

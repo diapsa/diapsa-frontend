@@ -45,6 +45,7 @@ import CuerpoTermicas from "@/components/organisms/termicas/CuerpoTermicas";
 import CuerpoTierras from "@/components/organisms/tierras/CuerpoTierras";
 import CuerpoSensores from "@/components/organisms/sensores/CuerpoSensores";
 import CuerpoVibraciones from "@/components/organisms/vibraciones/CuerpoVibraciones";
+import FormularioVibraciones from "@/components/organisms/vibraciones/Formulario";
 import CuerpoEnergia from "@/components/organisms/energia/CuerpoEnergia";
 import FormularioEnergia from "@/components/organisms/energia/Formulario";
 import CuerpoTermografia from "@/components/organisms/termografia/CuerpoTermografia";
@@ -446,7 +447,7 @@ export default function PaginaServicio({ service, href }: { service: Servicio; h
                 botones y, en celular, dos pantallas y media de cursos antes del
                 formulario (2026-12-25). */}
             <section id="contacto">
-                {service.energia && service.cta ? <FormularioEnergia cta={service.cta} energia={{ formulario: service.energia.formulario, mensaje: service.energia.mensaje, plantas: service.energia.plantas }} /> : service.termo && service.cta ? <FormularioTermo cta={service.cta} formulario={service.termo.formulario} /> : service.acusticos && service.cta ? <FormularioAcusticos cta={service.cta} formulario={service.acusticos.formulario} /> : <ContactForm
+                {service.energia && service.cta ? <FormularioEnergia cta={service.cta} energia={{ formulario: service.energia.formulario, mensaje: service.energia.mensaje, plantas: service.energia.plantas }} /> : service.vibraciones && service.cta ? <FormularioVibraciones cta={service.cta} formulario={service.vibraciones.formulario} /> : service.termo && service.cta ? <FormularioTermo cta={service.cta} formulario={service.termo.formulario} /> : service.acusticos && service.cta ? <FormularioAcusticos cta={service.cta} formulario={service.acusticos.formulario} /> : <ContactForm
                     cierre={
                         service.cta && {
                             titulo: service.cta.title,

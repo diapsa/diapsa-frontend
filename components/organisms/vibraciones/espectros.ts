@@ -1,8 +1,7 @@
 /**
  * Los espectros de Análisis de Vibraciones, calculados. Es un ejemplo con datos
  * ilustrativos: un motor de 75 kW a 1,780 vueltas por minuto sobre base
- * flexible. De aquí salen la gráfica, los botones, la carátula, las barras de
- * dirección, la zona ISO y la hoja del informe.
+ * flexible. De aquí salen las huellas, el nivel y la zona ISO del informe.
  *
  * El eje va en múltiplos del giro: 1X es una vez por vuelta. Cada pico trae su
  * valor RMS. El nivel global nunca se escribe a mano: es la raíz de la suma de
@@ -10,14 +9,13 @@
  */
 
 export type ClaveFalla = "desbalance" | "desalineacion" | "holgura" | "rodamiento" | "bandas" | "engranes" | "cavitacion";
-/** La misma máquina sin falla: motor con ventilador, por bandas, reductor o bomba. */
-export type ClaveSana = "sana" | "sanaBandas" | "sanaEngranes" | "sanaBomba";
-export type ClaveEspectro = ClaveFalla | ClaveSana | "informe";
-/** radial: de lado y de arriba abajo. axial: a lo largo de la flecha. */
-export type Direccion = "radial" | "axial";
+/** La misma máquina sin falla: motor con ventilador (de lado o a lo largo de la flecha), por bandas, reductor o bomba. */
+type ClaveSana = "sana" | "sanaAxial" | "sanaBandas" | "sanaEngranes" | "sanaBomba";
+type ConFalla = ClaveFalla | "informe";
+export type ClaveEspectro = ConFalla | ClaveSana;
 export type Zona = "A" | "B" | "C" | "D";
 
-export const RPM = 1780;
+const RPM = 1780;
 /** Rodamiento de 9 bolas, con bola de 0.2 veces el diámetro de paso. */
 export const BOLAS = 9;
 const RELACION = 0.2;
@@ -38,114 +36,72 @@ export const ALABES = 5;
 type Pico = [number, number];
 
 interface Espectro {
-  radial: Pico[];
-  axial: Pico[];
+  /** En la dirección que más vibra. */
+  picos: Pico[];
   /** Hasta dónde llega el eje, en múltiplos del giro. */
   hasta: number;
-  /** En qué dirección se ve mejor. */
-  dominante: Direccion;
   /** Picos que llevan su nombre en la gráfica. */
   nombra: number[];
   /** Sube el fondo en alta frecuencia. */
   fondo?: number;
-  /** La zona de la ISO 10816-3 no aplica a bombas ni a reductores. */
-  sinZona?: boolean;
-  /** Con cuál se confunde y en qué parte del eje se distinguen. */
-  parecida?: { es: ClaveFalla; en: [number, number] | "alta" };
   /** Contra qué se compara: la misma máquina, sana. */
   sana: ClaveSana;
   /** Un pico que existe aunque la máquina esté bien, y cómo se llama. */
   normal?: [number, string];
 }
 
-const E: Record<ClaveEspectro, Espectro> = {
-  sana: { radial: [[1, 0.9], [2, 0.3], [3, 0.15]], axial: [[1, 0.5], [2, 0.2]], hasta: 12, dominante: "radial", nombra: [1], sana: "sana" },
-  sanaBandas: { radial: [[MOVIDO, 0.45], [2 * BANDA, 0.2], [1, 0.9], [2, 0.3]], axial: [[MOVIDO, 0.2], [1, 0.5], [2, 0.2]], hasta: 4, dominante: "radial", nombra: [], sana: "sanaBandas" },
+const SANAS: Record<ClaveSana, Pico[]> = {
+  sana: [[1, 0.9], [2, 0.3], [3, 0.15]],
+  sanaAxial: [[1, 0.5], [2, 0.2]],
+  sanaBandas: [[MOVIDO, 0.45], [2 * BANDA, 0.2], [1, 0.9], [2, 0.3]],
   /* que haya pico en los dientes es normal; importa cuánto crece y si le salen vecinos */
-  sanaEngranes: { radial: [[1, 0.8], [2, 0.3], [DIENTES - 1, 0.08], [DIENTES, 0.5], [DIENTES + 1, 0.08]], axial: [[1, 0.5], [DIENTES, 0.3]], hasta: 16, dominante: "radial", nombra: [], sinZona: true, sana: "sanaEngranes" },
-  sanaBomba: { radial: [[1, 0.9], [2, 0.3], [ALABES, 0.5]], axial: [[1, 0.6], [ALABES, 0.35]], hasta: 12, dominante: "radial", nombra: [], sinZona: true, sana: "sanaBomba" },
-  desbalance: {
-    radial: [[1, 5.55], [2, 0.45], [3, 0.2]],
-    axial: [[1, 0.95], [2, 0.2]],
-    hasta: 12,
-    dominante: "radial",
-    nombra: [1],
-    parecida: { es: "desalineacion", en: [2, 2] },
-    sana: "sana",
-  },
-  desalineacion: {
-    radial: [[1, 2.4], [2, 2.6], [3, 0.8]],
-    axial: [[1, 4.1], [2, 3.6], [3, 1.2], [4, 0.3]],
-    hasta: 12,
-    dominante: "axial",
-    nombra: [1, 2, 3],
-    parecida: { es: "desbalance", en: [2, 2] },
-    sana: "sana",
-  },
+  sanaEngranes: [[1, 0.8], [2, 0.3], [DIENTES - 1, 0.08], [DIENTES, 0.5], [DIENTES + 1, 0.08]],
+  sanaBomba: [[1, 0.9], [2, 0.3], [ALABES, 0.5]],
+};
+
+const E: Record<ConFalla, Espectro> = {
+  desbalance: { picos: [[1, 5.55], [2, 0.45], [3, 0.2]], hasta: 12, nombra: [1], sana: "sana" },
+  /* ejes en ángulo: a lo largo de la flecha */
+  desalineacion: { picos: [[1, 4.1], [2, 3.6], [3, 1.2], [4, 0.3]], hasta: 12, nombra: [1, 2, 3], sana: "sanaAxial" },
   holgura: {
-    radial: [[0.5, 0.9], [1, 3.15], [1.5, 0.8], [2, 2.6], [2.5, 0.6], [3, 2.2], [4, 1.8], [5, 1.4], [6, 1.1], [7, 0.8], [8, 0.6], [9, 0.5], [10, 0.4]],
-    axial: [[1, 1.2], [2, 0.8], [3, 0.6], [4, 0.4]],
+    picos: [[0.5, 0.9], [1, 3.15], [1.5, 0.8], [2, 2.6], [2.5, 0.6], [3, 2.2], [4, 1.8], [5, 1.4], [6, 1.1], [7, 0.8], [8, 0.6], [9, 0.5], [10, 0.4]],
     hasta: 12,
-    dominante: "radial",
     nombra: [0.5, 1, 2, 3, 4, 5],
-    parecida: { es: "desalineacion", en: [4, 10] },
     sana: "sana",
   },
   rodamiento: {
-    radial: [[1, 1], [2, 0.3], [PISTA_EXTERNA, 1.6], [2 * PISTA_EXTERNA, 1.3], [3 * PISTA_EXTERNA, 0.9]],
-    axial: [[1, 0.5], [2, 0.2], [PISTA_EXTERNA, 0.6], [2 * PISTA_EXTERNA, 0.4]],
+    picos: [[1, 1], [2, 0.3], [PISTA_EXTERNA, 1.6], [2 * PISTA_EXTERNA, 1.3], [3 * PISTA_EXTERNA, 0.9]],
     hasta: 12,
-    dominante: "radial",
     nombra: [PISTA_EXTERNA, 2 * PISTA_EXTERNA, 3 * PISTA_EXTERNA],
-    parecida: { es: "holgura", en: [3, 4] },
     sana: "sana",
   },
   bandas: {
     /* el giro del equipo movido se queda como en la sana: no es de la banda */
-    radial: [[BANDA, 1.6], [MOVIDO, 0.45], [2 * BANDA, 4.5], [1, 2.1], [3 * BANDA, 1.4], [4 * BANDA, 1.3], [2, 0.3]],
-    axial: [[MOVIDO, 0.2], [2 * BANDA, 0.9], [1, 0.9], [2, 0.3]],
+    picos: [[BANDA, 1.6], [MOVIDO, 0.45], [2 * BANDA, 4.5], [1, 2.1], [3 * BANDA, 1.4], [4 * BANDA, 1.3], [2, 0.3]],
     hasta: 4,
-    dominante: "radial",
     nombra: [BANDA, 2 * BANDA],
-    parecida: { es: "holgura", en: [0.3, 0.88] },
     sana: "sanaBandas",
   },
   engranes: {
-    radial: [[1, 0.8], [2, 0.3], [DIENTES - 2, 0.4], [DIENTES - 1, 0.9], [DIENTES, 2], [DIENTES + 1, 0.8], [DIENTES + 2, 0.35]],
-    axial: [[1, 0.5], [DIENTES - 1, 0.5], [DIENTES, 1.3], [DIENTES + 1, 0.5]],
+    picos: [[1, 0.8], [2, 0.3], [DIENTES - 2, 0.4], [DIENTES - 1, 0.9], [DIENTES, 2], [DIENTES + 1, 0.8], [DIENTES + 2, 0.35]],
     hasta: 16,
-    dominante: "radial",
     nombra: [DIENTES],
-    sinZona: true,
-    parecida: { es: "rodamiento", en: [DIENTES, DIENTES] },
     sana: "sanaEngranes",
-    normal: [DIENTES, "los dientes: normal"],
   },
-  cavitacion: {
-    /* el paso de álabes, igual que en la bomba sana */
-    radial: [[1, 0.9], [2, 0.3], [ALABES, 0.5]],
-    axial: [[1, 0.6], [ALABES, 0.35]],
-    hasta: 12,
-    dominante: "radial",
-    nombra: [],
-    fondo: 0.056,
-    sinZona: true,
-    parecida: { es: "rodamiento", en: "alta" },
-    sana: "sanaBomba",
-    normal: [ALABES, "los álabes: normal"],
-  },
+  /* el paso de álabes, igual que en la bomba sana */
+  cavitacion: { picos: SANAS.sanaBomba, hasta: 12, nombra: [], fondo: 0.056, sana: "sanaBomba", normal: [ALABES, "los álabes: normal"] },
   /* el Motor 4 del informe, como se encontró */
   informe: {
-    radial: [[1, 1.2], [2, 0.4], [PISTA_EXTERNA, 4.3], [2 * PISTA_EXTERNA, 2.8], [3 * PISTA_EXTERNA, 1.8]],
-    axial: [[1, 0.6], [PISTA_EXTERNA, 1.4]],
+    picos: [[1, 1.2], [2, 0.4], [PISTA_EXTERNA, 4.3], [2 * PISTA_EXTERNA, 2.8], [3 * PISTA_EXTERNA, 1.8]],
     hasta: 12,
-    dominante: "radial",
     nombra: [PISTA_EXTERNA, 2 * PISTA_EXTERNA, 3 * PISTA_EXTERNA],
     sana: "sana",
   },
 };
 
-export const espectroDe = (id: ClaveEspectro) => E[id];
+const esSana = (id: ClaveEspectro): id is ClaveSana => id in SANAS;
+const picosDe = (id: ClaveEspectro) => (esSana(id) ? SANAS[id] : E[id].picos);
+export const espectroDe = (id: ConFalla) => E[id];
 
 /* ---------- fondo y nivel global ---------- */
 
@@ -162,8 +118,8 @@ const ruido = (x: number) => {
 };
 
 /** El fondo entre picos, en mm/s por línea. Con cavitación sube desde 4X. */
-export function fondo(id: ClaveEspectro, x: number): number {
-  const sube = E[id].fondo ?? 0;
+function fondo(id: ClaveEspectro, x: number): number {
+  const sube = esSana(id) ? 0 : (E[id].fondo ?? 0);
   const rampa = Math.max(0, Math.min(1, (x - 3) / 4));
   return (0.012 + sube * rampa) * (0.6 + 0.8 * ruido(x));
 }
@@ -171,8 +127,8 @@ export function fondo(id: ClaveEspectro, x: number): number {
 const redondo = (v: number) => Math.round(v * 10) / 10;
 
 /** Nivel global en mm/s RMS, ya redondeado a una décima como se lee en pantalla. */
-export function nivel(id: ClaveEspectro, direccion: Direccion = E[id].dominante): number {
-  const picos = E[id][direccion].reduce((s, [, v]) => s + v * v, 0);
+export function nivel(id: ConFalla): number {
+  const picos = picosDe(id).reduce((s, [, v]) => s + v * v, 0);
   let base = 0;
   for (let x = RANGO[0]; x <= RANGO[1]; x += LINEA) base += fondo(id, x) ** 2 / VENTANA;
   return redondo(Math.sqrt(picos + base));
@@ -181,8 +137,6 @@ export function nivel(id: ClaveEspectro, direccion: Direccion = E[id].dominante)
 /** Límites de la ISO 10816-3 para 15 a 300 kW con base flexible, en mm/s. */
 export const LIMITES: [number, number, number] = [2.3, 4.5, 7.1];
 export const zonaDe = (v: number): Zona => (v <= LIMITES[0] ? "A" : v <= LIMITES[1] ? "B" : v <= LIMITES[2] ? "C" : "D");
-/** Zona de una falla, o null si esa máquina se califica con otra norma. */
-export const zona = (id: ClaveEspectro, direccion?: Direccion): Zona | null => (E[id].sinZona ? null : zonaDe(nivel(id, direccion)));
 
 /* ---------- curvas para dibujar ---------- */
 
@@ -197,9 +151,9 @@ const lobulo = (d: number) => {
 };
 
 /** La curva de velocidad de 0 a `hasta`, en [múltiplo, mm/s]. */
-export function curva(id: ClaveEspectro, direccion: Direccion, hasta: number): Pico[] {
+export function curva(id: ClaveEspectro, hasta: number): Pico[] {
   const linea = hasta / 200;
-  const picos = E[id][direccion].filter(([x]) => x < hasta);
+  const picos = picosDe(id).filter(([x]) => x < hasta);
   const xs = new Set<number>();
   for (let x = 0; x <= hasta; x += linea * 4) xs.add(x);
   for (const [x0] of picos) for (const [d] of LOBULO) xs.add(x0 + d * linea);
@@ -236,30 +190,6 @@ export function curvaAlta(id: ClaveEspectro): Pico[] {
   }
   return pts;
 }
-
-/* ---------- la carátula: cuándo empuja en cada vuelta ---------- */
-
-export interface Empujones {
-  /** Lo que se lee al centro. */
-  dice: string;
-  /** En qué momento llega cada uno, contado en vueltas. */
-  golpes: number[];
-  /** Vueltas hasta que se repite. */
-  ciclo: number;
-}
-
-const parejos = (n: number, ciclo: number) => Array.from({ length: Math.round(n * ciclo) }, (_, k) => k / n);
-
-export const EMPUJONES: Record<ClaveFalla | "sana", Empujones> = {
-  sana: { dice: "1", golpes: [0], ciclo: 1 },
-  desbalance: { dice: "1", golpes: [0], ciclo: 1 },
-  desalineacion: { dice: "1 y 2", golpes: [0, 0.5], ciclo: 1 },
-  holgura: { dice: "muchos", golpes: [0, 0.14, 0.33, 0.47, 0.71, 0.86, 1.06, 1.24, 1.4, 1.59, 1.78, 1.93], ciclo: 2 },
-  rodamiento: { dice: redondo(PISTA_EXTERNA).toString(), golpes: parejos(PISTA_EXTERNA, 5), ciclo: 5 },
-  bandas: { dice: redondo(2 * BANDA).toString(), golpes: parejos(11 / 14, 14), ciclo: 14 },
-  engranes: { dice: DIENTES.toString(), golpes: parejos(DIENTES, 1), ciclo: 1 },
-  cavitacion: { dice: "sin ritmo", golpes: Array.from({ length: 46 }, (_, k) => 2 * ruido(k * 2.3 + 5)).sort((a, b) => a - b), ciclo: 2 },
-};
 
 /** "3.6X": cómo se nombra un pico. La mitad se escribe ½X. */
 export const nombrePico = (x: number) => (x === 0.5 ? "½X" : `${redondo(x)}X`);
