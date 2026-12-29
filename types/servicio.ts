@@ -706,7 +706,7 @@ export interface Servicio {
   termo?: ServiceTermo;
   /** Cuerpo propio de Sensores Acústicos (components/organisms/acusticos). */
   acusticos?: ServiceAcusticos;
-  /** Las guías que cierran la página; sin ellas salen las de data/recursos-relacionados.json. */
+  /** Las guías que cierran la página; sin ellas salen las de data/recursos-relacionados.json. `portada` solo si manda sobre la propia de la guía. */
   guias?: { slug: string; titulo: string; resumen: string; portada?: string }[];
 }
 
