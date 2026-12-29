@@ -4,7 +4,7 @@
       "slug": "analisis-de-vibraciones-guia-completa-de-fallas-parametros-y-normas-iso",
       "titulo": "Análisis de vibraciones: guía completa de fallas, parámetros y normas ISO",
       "resumen": "La curva P-F, los ocho modos de falla con su espectro, el criterio de severidad y las normas ISO, explicados a fondo y en gráficos.",
-      "portada": "/images/gallery/campo/vibracion-punto-medicion.webp"
+      "portada": "/images/gallery/campo/vibracion-analizador-mano.webp"
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/vibraciones-mecanicas",
@@ -16,8 +16,7 @@
     "articulo": {
       "slug": "termografia-industrial-una-herramienta-clave-para-el-mantenimiento-predictivo",
       "titulo": "Termografía industrial: qué detecta y cómo leer un termograma",
-      "resumen": "Qué fallas ve la termografía en cada equipo, cómo se lee un termograma con un caso real y cómo se califica un punto caliente.",
-      "portada": "/images/servicios/termografia-infrarroja/campo-09.webp"
+      "resumen": "Qué fallas ve la termografía en cada equipo, cómo se lee un termograma con un caso real y cómo se califica un punto caliente."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/termografia-infrarroja",
@@ -65,8 +64,7 @@
     "articulo": {
       "slug": "fugas-de-aire-comprimido-cuanto-cuestan-y-como-detectarlas",
       "titulo": "Fugas de aire comprimido: cuánto cuestan y cómo detectarlas",
-      "resumen": "Cómo calcular lo que cuesta cada fuga, dónde buscarlas y cómo encontrarlas con ultrasonido con la planta en marcha.",
-      "portada": "/images/blog/compresor-aire.webp"
+      "resumen": "Cómo calcular lo que cuesta cada fuga, dónde buscarlas y cómo encontrarlas con ultrasonido con la planta en marcha."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/analisis-de-ultrasonido",
@@ -78,8 +76,7 @@
     "articulo": {
       "slug": "efecto-corona-que-es-y-como-se-detecta",
       "titulo": "Efecto corona: qué es, dónde aparece y cómo se detecta",
-      "resumen": "Qué es, por qué daña aisladores y tableros, cómo se distingue del tracking y del arco, y cómo se detecta sin abrir el equipo.",
-      "portada": "/images/blog/aisladores-transformador.webp"
+      "resumen": "Qué es, por qué daña aisladores y tableros, cómo se distingue del tracking y del arco, y cómo se detecta sin abrir el equipo."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/analisis-de-ultrasonido",
@@ -91,8 +88,7 @@
     "articulo": {
       "slug": "lubricacion-por-ultrasonido-como-engrasar-rodamientos",
       "titulo": "Lubricación por ultrasonido: cómo engrasar rodamientos en su punto",
-      "resumen": "El procedimiento paso a paso, los criterios en decibeles y las señales de que el rodamiento ya está dañado.",
-      "portada": "/images/servicios/analisis-de-ultrasonido/analista-con-audifonos.jpg"
+      "resumen": "El procedimiento paso a paso, los criterios en decibeles y las señales de que el rodamiento ya está dañado."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/analisis-de-ultrasonido",
@@ -104,8 +100,7 @@
     "articulo": {
       "slug": "futuro-del-ultrasonido-pasivo-en-la-industria",
       "titulo": "El futuro del ultrasonido pasivo en la industria",
-      "resumen": "Monitoreo continuo, inteligencia artificial y arreglos de micrófonos, según la investigación reciente.",
-      "portada": "/images/servicios/analisis-de-ultrasonido/campo-pantalla-espectro.webp"
+      "resumen": "Monitoreo continuo, inteligencia artificial y arreglos de micrófonos, según la investigación reciente."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/analisis-de-ultrasonido",
@@ -117,8 +112,7 @@
     "articulo": {
       "slug": "termografia-en-tableros-electricos-como-se-hace-y-que-buscar",
       "titulo": "Termografía en tableros eléctricos: cómo se hace y qué buscar",
-      "resumen": "Qué detecta, cómo se hace bien el estudio termográfico, qué debe traer el informe y los errores más comunes.",
-      "portada": "/images/servicios/termografia-infrarroja/campo-06.webp"
+      "resumen": "Qué detecta, cómo se hace bien el estudio termográfico, qué debe traer el informe y los errores más comunes."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/termografia-infrarroja",
@@ -130,8 +124,7 @@
     "articulo": {
       "slug": "tabla-neta-termografia-como-se-califica-un-punto-caliente",
       "titulo": "Tabla NETA en termografía: cómo se califica un punto caliente",
-      "resumen": "Los dos criterios de la tabla, por qué importa la carga y cómo pasar de un número a una decisión.",
-      "portada": "/images/servicios/termografia-infrarroja/campo-23.webp"
+      "resumen": "Los dos criterios de la tabla, por qué importa la carga y cómo pasar de un número a una decisión."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/termografia-infrarroja",
@@ -143,8 +136,7 @@
     "articulo": {
       "slug": "termografia-en-motores-electricos-que-revisa-y-como-interpretarla",
       "titulo": "Termografía en motores eléctricos: qué revisa y cómo interpretarla",
-      "resumen": "Rodamientos, acoplamientos, ventilación y caja de conexiones, y cuándo confirmar con otra técnica.",
-      "portada": "/images/servicios/termografia-infrarroja/campo-35.webp"
+      "resumen": "Rodamientos, acoplamientos, ventilación y caja de conexiones, y cuándo confirmar con otra técnica."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/termografia-infrarroja",
@@ -156,8 +148,7 @@
     "articulo": {
       "slug": "tabla-iso-10816-3-y-20816-3-limites-de-vibracion",
       "titulo": "Tabla ISO 10816-3 y 20816-3: cómo leer los límites de vibración",
-      "resumen": "Grupos de máquinas, base rígida o flexible, zonas A a D y qué cambió con la ISO 20816-3.",
-      "portada": "/images/gallery/campo/vibracion-analizador-mano.webp"
+      "resumen": "Grupos de máquinas, base rígida o flexible, zonas A a D y qué cambió con la ISO 20816-3."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/vibraciones-mecanicas",
@@ -169,8 +160,7 @@
     "articulo": {
       "slug": "diferencia-entre-desbalance-y-desalineacion",
       "titulo": "Desbalance y desalineación: en qué se diferencian",
-      "resumen": "Cómo se ven en el espectro, cómo confirmarlo con la fase y cómo se corrigen.",
-      "portada": "/images/gallery/campo/vibracion-bomba-roja.webp"
+      "resumen": "Cómo se ven en el espectro, cómo confirmarlo con la fase y cómo se corrigen."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/vibraciones-mecanicas",
@@ -182,8 +172,7 @@
     "articulo": {
       "slug": "procedimiento-de-alineacion-y-balanceo-industrial-en-sitio",
       "titulo": "Procedimiento de alineación y balanceo en sitio",
-      "resumen": "Qué va primero, qué preparar, la jornada paso a paso y qué debe traer el reporte.",
-      "portada": "/images/blog/alineacion-y-balanceo-en-sitio.webp"
+      "resumen": "Qué va primero, qué preparar, la jornada paso a paso y qué debe traer el reporte."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/alineacion-balanceo",
@@ -195,8 +184,7 @@
     "articulo": {
       "slug": "tension-de-bandas-en-v-como-medirla-y-cuanto-debe-tener",
       "titulo": "Tensión de bandas en V",
-      "resumen": "Cómo medirla, qué daña una banda floja y una apretada, y cuándo volver a tensar.",
-      "portada": "/images/servicios/alineacion-balanceo/campo-analista-equipo.webp"
+      "resumen": "Cómo medirla, qué daña una banda floja y una apretada, y cuándo volver a tensar."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/alineacion-balanceo",
@@ -208,8 +196,7 @@
     "articulo": {
       "slug": "frecuencia-de-banda-en-el-espectro-de-vibraciones-fallas-de-bandas-y-poleas",
       "titulo": "Frecuencia de banda en el espectro",
-      "resumen": "Cómo se ven en vibraciones la banda gastada, la polea excéntrica y la desalineación de poleas.",
-      "portada": "/images/gallery/campo/vibracion-analista-motor.webp"
+      "resumen": "Cómo se ven en vibraciones la banda gastada, la polea excéntrica y la desalineación de poleas."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/vibraciones-mecanicas",
@@ -221,8 +208,7 @@
     "articulo": {
       "slug": "analisis-de-vibraciones-en-motores-y-bombas-centrifugas",
       "titulo": "Vibraciones en motores y bombas centrífugas: dónde medir y qué buscar",
-      "resumen": "Los puntos de medición, las fallas típicas de cada uno y cómo medir para poder comparar.",
-      "portada": "/images/gallery/campo/vibracion-bomba-vertical.webp"
+      "resumen": "Los puntos de medición, las fallas típicas de cada uno y cómo medir para poder comparar."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/vibraciones-mecanicas",
@@ -234,8 +220,7 @@
     "articulo": {
       "slug": "alineacion-de-poleas-y-bandas-tolerancias-y-como-se-corrige",
       "titulo": "Alineación de poleas y bandas",
-      "resumen": "Los tres tipos de desalineación, la tolerancia de referencia y cómo se alinea con láser.",
-      "portada": "/images/blog/alineacion-poleas.jpg"
+      "resumen": "Los tres tipos de desalineación, la tolerancia de referencia y cómo se alinea con láser."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/alineacion-balanceo",
@@ -247,8 +232,7 @@
     "articulo": {
       "slug": "tabla-de-tolerancias-para-alineacion-de-ejes",
       "titulo": "Tabla de tolerancias para alineación de ejes",
-      "resumen": "Cuánta desalineación paralela y angular se acepta según la velocidad del equipo.",
-      "portada": "/images/servicios/alineacion-balanceo/pantalla-tolerancias.webp"
+      "resumen": "Cuánta desalineación paralela y angular se acepta según la velocidad del equipo."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/alineacion-balanceo",
@@ -260,8 +244,7 @@
     "articulo": {
       "slug": "balanceo-dinamico-en-sitio-y-grado-de-balanceo-g",
       "titulo": "Balanceo dinámico en sitio y grado G",
-      "resumen": "Cómo se balancea sin desmontar y qué significan G 6.3 y G 2.5.",
-      "portada": "/images/gallery/campo/vibracion-ventilador-torre.webp"
+      "resumen": "Cómo se balancea sin desmontar y qué significan G 6.3 y G 2.5."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/alineacion-balanceo",
@@ -273,8 +256,7 @@
     "articulo": {
       "slug": "alineacion-de-ejes-motor-bomba-laser-vs-reloj-comparador",
       "titulo": "Alineación motor-bomba: láser o reloj comparador",
-      "resumen": "El orden correcto, la pata coja y los errores que hacen que no dure.",
-      "portada": "/images/servicios/alineacion-balanceo/campo-sensores-acople.webp"
+      "resumen": "El orden correcto, la pata coja y los errores que hacen que no dure."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/alineacion-balanceo",
@@ -286,8 +268,7 @@
     "articulo": {
       "slug": "analisis-de-criticidad-de-equipos-como-hacer-una-matriz",
       "titulo": "Análisis de criticidad: cómo hacer la matriz",
-      "resumen": "Criterios, matriz de frecuencia por consecuencia y un ejemplo con puntajes.",
-      "portada": "/images/diagnostico-situacional/levantamiento-campo.webp"
+      "resumen": "Criterios, matriz de frecuencia por consecuencia y un ejemplo con puntajes."
     },
     "servicio": {
       "href": "/servicios/diagnostico-situacional",
@@ -299,8 +280,7 @@
     "articulo": {
       "slug": "como-hacer-un-programa-de-mantenimiento-predictivo",
       "titulo": "Cómo hacer un programa de mantenimiento predictivo",
-      "resumen": "Los pasos en orden, de inventario a frecuencias, y los errores al empezar.",
-      "portada": "/images/gallery/campo/vibracion-analista-motor.webp"
+      "resumen": "Los pasos en orden, de inventario a frecuencias, y los errores al empezar."
     },
     "servicio": {
       "href": "/servicios/diagnostico-situacional",
@@ -312,8 +292,7 @@
     "articulo": {
       "slug": "costo-de-un-paro-no-programado-como-calcularlo",
       "titulo": "Costo de un paro no programado",
-      "resumen": "Qué incluye, cómo calcularlo con un ejemplo y cómo usarlo para decidir.",
-      "portada": "/images/blog/planta-produccion.webp"
+      "resumen": "Qué incluye, cómo calcularlo con un ejemplo y cómo usarlo para decidir."
     },
     "servicio": {
       "href": "/servicios/diagnostico-situacional",
@@ -325,8 +304,7 @@
     "articulo": {
       "slug": "kpi-de-mantenimiento-predictivo-cuales-medir",
       "titulo": "KPI de mantenimiento predictivo",
-      "resumen": "Los cinco indicadores que dicen si el programa funciona y cómo poner las metas.",
-      "portada": "/images/diapsa-start/medicion-tableros.webp"
+      "resumen": "Los cinco indicadores que dicen si el programa funciona y cómo poner las metas."
     },
     "servicio": {
       "href": "/servicios/diapsa-start",
@@ -338,8 +316,7 @@
     "articulo": {
       "slug": "mtbf-mttr-y-disponibilidad-formulas-y-ejemplos",
       "titulo": "MTBF, MTTR y disponibilidad",
-      "resumen": "Qué mide cada uno, fórmulas y un ejemplo resuelto.",
-      "portada": "/images/blog/ingenieros-planta.webp"
+      "resumen": "Qué mide cada uno, fórmulas y un ejemplo resuelto."
     },
     "servicio": {
       "href": "/servicios/diapsa-start",
@@ -351,8 +328,7 @@
     "articulo": {
       "slug": "certificacion-iso-18436-2-categorias-de-analista-de-vibraciones",
       "titulo": "Certificación ISO 18436-2",
-      "resumen": "Las cuatro categorías de analista de vibraciones y qué nivel necesita tu planta.",
-      "portada": "/images/diapsa-start/aula-capacitacion.webp"
+      "resumen": "Las cuatro categorías de analista de vibraciones y qué nivel necesita tu planta."
     },
     "servicio": {
       "href": "/servicios/diapsa-start",
@@ -364,8 +340,7 @@
     "articulo": {
       "slug": "como-hacer-un-programa-de-mantenimiento-predictivo",
       "titulo": "Cómo hacer un programa de mantenimiento predictivo",
-      "resumen": "Los pasos en orden, de inventario a frecuencias, y los errores al empezar.",
-      "portada": "/images/gallery/campo/vibracion-analista-motor.webp"
+      "resumen": "Los pasos en orden, de inventario a frecuencias, y los errores al empezar."
     },
     "servicio": {
       "href": "/servicios/diapsa-start",
@@ -377,8 +352,7 @@
     "articulo": {
       "slug": "analisis-de-aceite-en-mantenimiento-predictivo-pruebas-y-muestreo",
       "titulo": "Análisis de aceite: pruebas y muestreo",
-      "resumen": "Qué dice cada prueba, cómo tomar la muestra y cada cuánto.",
-      "portada": "/images/blog/aceite-pruebas-muestreo.webp"
+      "resumen": "Qué dice cada prueba, cómo tomar la muestra y cada cuánto."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/analisis-de-aceite",
@@ -390,8 +364,7 @@
     "articulo": {
       "slug": "codigo-iso-4406-como-leer-la-tabla-de-limpieza-del-aceite",
       "titulo": "Código ISO 4406",
-      "resumen": "La tabla de limpieza del aceite y un ejemplo real.",
-      "portada": "/images/blog/codigo-iso-4406.webp"
+      "resumen": "La tabla de limpieza del aceite y un ejemplo real."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/analisis-de-aceite",
@@ -403,8 +376,7 @@
     "articulo": {
       "slug": "analisis-de-gases-disueltos-dga-en-transformadores-y-triangulo-de-duval",
       "titulo": "DGA y triángulo de Duval",
-      "resumen": "Qué indica cada gas y cómo se lee el triángulo.",
-      "portada": "/images/blog/dga-duval.webp"
+      "resumen": "Qué indica cada gas y cómo se lee el triángulo."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/analisis-de-aceite",
@@ -416,8 +388,7 @@
     "articulo": {
       "slug": "nom-022-stps-2015-que-pide-sobre-tierras-fisicas-y-pararrayos",
       "titulo": "NOM-022-STPS-2015: tierras y pararrayos",
-      "resumen": "A quién aplica, qué pide medir y qué revisa la STPS.",
-      "portada": "/images/blog/rayo-tormenta.webp"
+      "resumen": "A quién aplica, qué pide medir y qué revisa la STPS."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/tierras-fisicas",
@@ -429,8 +400,7 @@
     "articulo": {
       "slug": "valor-de-resistencia-de-tierra-fisica-cuanto-debe-medir",
       "titulo": "Valor de resistencia de tierra",
-      "resumen": "Cuánto debe medir y qué hacer si sale alto.",
-      "portada": "/images/servicios/tierras-fisicas/lectura-ohm.webp"
+      "resumen": "Cuánto debe medir y qué hacer si sale alto."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/tierras-fisicas",
@@ -442,8 +412,7 @@
     "articulo": {
       "slug": "metodo-de-caida-de-potencial-como-se-mide-una-tierra-fisica",
       "titulo": "Método de caída de potencial",
-      "resumen": "Cómo se mide una tierra y la regla del 62 %.",
-      "portada": "/images/servicios/tierras-fisicas/electrodo-auxiliar.webp"
+      "resumen": "Cómo se mide una tierra y la regla del 62 %."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/tierras-fisicas",
@@ -455,8 +424,7 @@
     "articulo": {
       "slug": "nom-029-stps-2011-que-pide-sobre-arco-electrico",
       "titulo": "NOM-029-STPS-2011 y arco eléctrico",
-      "resumen": "Qué pide antes de trabajar con equipo energizado y qué revisa la STPS.",
-      "portada": "/images/servicios/termografia-infrarroja/campo-05.webp"
+      "resumen": "Qué pide antes de trabajar con equipo energizado y qué revisa la STPS."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/arco-electrico",
@@ -468,8 +436,7 @@
     "articulo": {
       "slug": "energia-incidente-y-categorias-de-epp-arco-electrico",
       "titulo": "Energía incidente y categorías de EPP",
-      "resumen": "Qué significan las cal/cm² y cómo se baja la energía.",
-      "portada": "/images/servicios/termografia-infrarroja/campo-63.webp"
+      "resumen": "Qué significan las cal/cm² y cómo se baja la energía."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/arco-electrico",
@@ -481,8 +448,7 @@
     "articulo": {
       "slug": "fronteras-de-proteccion-y-etiqueta-de-arco-electrico-como-leerla",
       "titulo": "Fronteras y etiqueta de arco eléctrico",
-      "resumen": "Las tres fronteras y la etiqueta, renglón por renglón.",
-      "portada": "/images/servicios/analisis-de-aceite/dga-gabinete.webp"
+      "resumen": "Las tres fronteras y la etiqueta, renglón por renglón."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/arco-electrico",
@@ -494,8 +460,7 @@
     "articulo": {
       "slug": "tecnicas-de-mantenimiento-predictivo-como-se-complementan",
       "titulo": "Técnicas de mantenimiento predictivo",
-      "resumen": "Qué ve cada una y cómo se confirman entre sí.",
-      "portada": "/images/servicios/diagnostico-integral/campo-equipo-ruta.webp"
+      "resumen": "Qué ve cada una y cómo se confirman entre sí."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/diagnostico-de-maquinaria",
@@ -507,8 +472,7 @@
     "articulo": {
       "slug": "curva-p-f-en-mantenimiento-predictivo-que-es-y-como-usarla",
       "titulo": "Curva P-F",
-      "resumen": "Qué es y cómo se usa para decidir cada cuánto medir.",
-      "portada": "/images/servicios/diagnostico-integral/campo-ruta-bombas.webp"
+      "resumen": "Qué es y cómo se usa para decidir cada cuánto medir."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/diagnostico-de-maquinaria",
@@ -520,8 +484,7 @@
     "articulo": {
       "slug": "falla-de-rodamientos-en-motores-electricos-como-detectarla-a-tiempo",
       "titulo": "Falla de rodamientos en motores",
-      "resumen": "Causas, etapas y qué ve cada técnica.",
-      "portada": "/images/servicios/diagnostico-integral/campo-analista-motor.webp"
+      "resumen": "Causas, etapas y qué ve cada técnica."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/diagnostico-de-maquinaria",
@@ -533,8 +496,7 @@
     "articulo": {
       "slug": "codigo-de-red-que-pide-a-los-centros-de-carga",
       "titulo": "Código de Red",
-      "resumen": "Qué pide a los centros de carga y cómo demostrar que cumples.",
-      "portada": "/images/blog/torres-transmision.webp"
+      "resumen": "Qué pide a los centros de carga y cómo demostrar que cumples."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/calidad-de-energia",
@@ -546,8 +508,7 @@
     "articulo": {
       "slug": "factor-de-potencia-cfe-cargo-y-bonificacion-como-se-calcula",
       "titulo": "Factor de potencia y CFE",
-      "resumen": "Cómo se calcula el cargo o la bonificación en tu recibo.",
-      "portada": "/images/blog/medidores-electricos.webp"
+      "resumen": "Cómo se calcula el cargo o la bonificación en tu recibo."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/calidad-de-energia",
@@ -559,8 +520,7 @@
     "articulo": {
       "slug": "armonicos-electricos-y-thd-que-son-y-limites-ieee-519",
       "titulo": "Armónicos y THD",
-      "resumen": "Qué son, qué los provoca y los límites de IEEE 519.",
-      "portada": "/images/servicios/estudios-electricos/campo-armonicos-pantalla.webp"
+      "resumen": "Qué son, qué los provoca y los límites de IEEE 519."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/calidad-de-energia",
@@ -572,8 +532,7 @@
     "articulo": {
       "slug": "monitoreo-en-linea-o-rutas-cuando-conviene-cada-uno",
       "titulo": "Monitoreo en línea o rutas",
-      "resumen": "Qué equipos justifican un sensor y cómo se combinan.",
-      "portada": "/images/servicios/sensores-vibracion/sensor-motor.webp"
+      "resumen": "Qué equipos justifican un sensor y cómo se combinan."
     },
     "servicio": {
       "href": "/servicios/monitoreo-continuo",
@@ -586,7 +545,7 @@
       "slug": "sensores-inalambricos-de-vibracion-como-elegirlos-e-instalarlos",
       "titulo": "Sensores inalámbricos de vibración",
       "resumen": "Cómo elegirlos e instalarlos para que sirvan.",
-      "portada": "/images/servicios/sensores-vibracion/instalacion-sensor.webp"
+      "portada": "/images/servicios/sensores-vibracion/preparando-sensor.webp"
     },
     "servicio": {
       "href": "/servicios/monitoreo-continuo",
@@ -598,8 +557,7 @@
     "articulo": {
       "slug": "falsas-alarmas-en-monitoreo-con-sensores-iot-como-evitarlas",
       "titulo": "Falsas alarmas con sensores IoT",
-      "resumen": "Por qué pasan y cómo ajustar los umbrales.",
-      "portada": "/images/servicios/sensores-vibracion/sensor-montado.webp"
+      "resumen": "Por qué pasan y cómo ajustar los umbrales."
     },
     "servicio": {
       "href": "/servicios/monitoreo-continuo",
@@ -611,8 +569,7 @@
     "articulo": {
       "slug": "frecuencias-de-falla-de-rodamientos-bpfo-bpfi-bsf-ftf",
       "titulo": "Frecuencias de falla de rodamientos",
-      "resumen": "BPFO, BPFI, BSF y FTF: qué son y cómo se calculan.",
-      "portada": "/images/servicios/sensores-vibracion/sensor-rodamiento.webp"
+      "resumen": "BPFO, BPFI, BSF y FTF: qué son y cómo se calculan."
     },
     "servicio": {
       "href": "/servicios/monitoreo-continuo/sensores-vibracion",
@@ -624,8 +581,7 @@
     "articulo": {
       "slug": "cavitacion-en-bombas-centrifugas-como-detectarla-y-evitarla",
       "titulo": "Cavitación en bombas centrífugas",
-      "resumen": "Cómo se detecta con vibración y cómo evitarla.",
-      "portada": "/images/gallery/campo/vibracion-bomba-verde.webp"
+      "resumen": "Cómo se detecta con vibración y cómo evitarla."
     },
     "servicio": {
       "href": "/servicios/monitoreo-continuo/sensores-vibracion",
@@ -637,8 +593,7 @@
     "articulo": {
       "slug": "holgura-mecanica-tipos-y-como-se-ve-en-el-espectro-de-vibracion",
       "titulo": "Holgura mecánica",
-      "resumen": "Sus tres tipos y cómo se ve en el espectro.",
-      "portada": "/images/gallery/campo/vibracion-motor-grande.webp"
+      "resumen": "Sus tres tipos y cómo se ve en el espectro."
     },
     "servicio": {
       "href": "/servicios/monitoreo-continuo/sensores-vibracion",
@@ -650,8 +605,7 @@
     "articulo": {
       "slug": "sensores-inalambricos-de-vibracion-como-elegirlos-e-instalarlos",
       "titulo": "Sensores inalámbricos de vibración",
-      "resumen": "Cómo elegirlos e instalarlos para que sirvan.",
-      "portada": "/images/servicios/sensores-vibracion/instalacion-sensor.webp"
+      "resumen": "Cómo elegirlos e instalarlos para que sirvan."
     },
     "servicio": {
       "href": "/servicios/monitoreo-continuo/sensores-vibracion",
@@ -663,8 +617,7 @@
     "articulo": {
       "slug": "fallas-en-bandas-transportadoras-como-inspeccionarlas",
       "titulo": "Fallas en bandas transportadoras",
-      "resumen": "Cómo se ve cada falla, una lista para tu ronda y qué método conviene.",
-      "portada": "/images/blog/banda-transportadora-rodillo-caliente.webp"
+      "resumen": "Cómo se ve cada falla, una lista para tu ronda y qué método conviene."
     },
     "servicio": {
       "href": "/servicios/monitoreo-continuo/camaras-termicas",
@@ -676,8 +629,7 @@
     "articulo": {
       "slug": "camara-termica-fija-o-termografia-con-camara-de-mano",
       "titulo": "Cámara fija o de mano",
-      "resumen": "Cuándo conviene vigilar sin parar y qué hace falta.",
-      "portada": "/images/blog/camara-fija-poste.webp"
+      "resumen": "Cuándo conviene vigilar sin parar y qué hace falta."
     },
     "servicio": {
       "href": "/servicios/monitoreo-continuo/camaras-termicas",
@@ -689,8 +641,7 @@
     "articulo": {
       "slug": "deteccion-temprana-de-incendios-con-camaras-termicas-en-plantas",
       "titulo": "Detección temprana de incendios",
-      "resumen": "Cómo una cámara térmica ve antes que el humo.",
-      "portada": "/images/blog/almacen-racks.webp"
+      "resumen": "Cómo una cámara térmica ve antes que el humo."
     },
     "servicio": {
       "href": "/servicios/monitoreo-continuo/camaras-termicas",
@@ -702,8 +653,7 @@
     "articulo": {
       "slug": "monitoreo-termico-en-centros-de-datos-que-vigilar",
       "titulo": "Monitoreo térmico en centros de datos",
-      "resumen": "Qué se calienta y qué revisar primero.",
-      "portada": "/images/blog/rack-servidores.webp"
+      "resumen": "Qué se calienta y qué revisar primero."
     },
     "servicio": {
       "href": "/servicios/monitoreo-continuo/camaras-termicas",
@@ -715,8 +665,7 @@
     "articulo": {
       "slug": "descargas-parciales-en-transformadores-que-son-y-como-se-detectan",
       "titulo": "Descargas parciales en transformadores",
-      "resumen": "Qué son, qué daño hacen y cómo se detectan.",
-      "portada": "/images/blog/descargas-parciales-transformadores.webp"
+      "resumen": "Qué son, qué daño hacen y cómo se detectan."
     },
     "servicio": {
       "href": "/servicios/monitoreo-continuo/sensores-acusticos",
@@ -728,8 +677,7 @@
     "articulo": {
       "slug": "ruido-en-transformadores-de-potencia-cuando-el-zumbido-es-normal",
       "titulo": "Ruido en transformadores",
-      "resumen": "Cuándo el zumbido anuncia una falla.",
-      "portada": "/images/blog/ruido-transformador.webp"
+      "resumen": "Cuándo el zumbido anuncia una falla."
     },
     "servicio": {
       "href": "/servicios/monitoreo-continuo/sensores-acusticos",
@@ -741,8 +689,7 @@
     "articulo": {
       "slug": "monitoreo-de-transformadores-de-potencia-que-medir-en-linea",
       "titulo": "Monitoreo de transformadores de potencia",
-      "resumen": "Qué medir en línea y por dónde empezar.",
-      "portada": "/images/blog/monitoreo-transformadores.webp"
+      "resumen": "Qué medir en línea y por dónde empezar."
     },
     "servicio": {
       "href": "/servicios/monitoreo-continuo/sensores-acusticos",
@@ -754,8 +701,7 @@
     "articulo": {
       "slug": "acetileno-en-transformadores-que-significa-y-que-hacer",
       "titulo": "Acetileno en transformadores",
-      "resumen": "Qué significa y qué hacer cuando aparece.",
-      "portada": "/images/blog/acetileno-transformador.webp"
+      "resumen": "Qué significa y qué hacer cuando aparece."
     },
     "servicio": {
       "href": "/servicios/monitoreo-continuo/dga-en-linea",
@@ -767,8 +713,7 @@
     "articulo": {
       "slug": "hidrogeno-en-el-aceite-del-transformador-de-donde-viene",
       "titulo": "Hidrógeno en el aceite",
-      "resumen": "De dónde viene y cuándo preocuparse.",
-      "portada": "/images/blog/hidrogeno-transformador.webp"
+      "resumen": "De dónde viene y cuándo preocuparse."
     },
     "servicio": {
       "href": "/servicios/monitoreo-continuo/dga-en-linea",
@@ -780,8 +725,7 @@
     "articulo": {
       "slug": "cromatografia-de-gases-en-transformadores-laboratorio-o-monitor-en-linea",
       "titulo": "Cromatografía de gases",
-      "resumen": "Muestra en laboratorio o monitor en línea.",
-      "portada": "/images/blog/cromatografia-transformador.webp"
+      "resumen": "Muestra en laboratorio o monitor en línea."
     },
     "servicio": {
       "href": "/servicios/monitoreo-continuo/dga-en-linea",
@@ -793,8 +737,7 @@
     "articulo": {
       "slug": "camaras-termicas-industriales-para-control-de-calidad-y-plc",
       "titulo": "Control de calidad con cámaras térmicas",
-      "resumen": "Cada pieza medida en la línea y conectada al PLC.",
-      "portada": "/images/blog/camaras-termicas-calidad.webp"
+      "resumen": "Cada pieza medida en la línea y conectada al PLC."
     },
     "servicio": {
       "href": "/servicios/monitoreo-continuo/camaras-termicas",
@@ -807,7 +750,7 @@
       "slug": "monitoreo-de-ductos-como-se-vigila-un-gasoducto-en-linea",
       "titulo": "Monitoreo de ductos",
       "resumen": "Cómo se vigila un gasoducto en línea.",
-      "portada": "/images/blog/monitoreo-ductos.webp"
+      "portada": "/images/deteccion-gas/en-linea/regulacion.webp"
     },
     "servicio": {
       "href": "/servicios/seguridad-de-ductos",
@@ -820,7 +763,7 @@
       "slug": "sistemas-de-deteccion-de-fugas-en-ductos-tipos-y-cual-conviene",
       "titulo": "Detección de fugas en ductos",
       "resumen": "Tipos de sistemas y cuál conviene.",
-      "portada": "/images/blog/deteccion-fugas-ductos.webp"
+      "portada": "/images/servicios/usando-camara-acustica-gas.jpg"
     },
     "servicio": {
       "href": "/servicios/seguridad-de-ductos",
@@ -833,7 +776,7 @@
       "slug": "derecho-de-via-de-ductos-que-es-y-como-vigilarlo",
       "titulo": "Derecho de vía de ductos",
       "resumen": "Qué es y cómo vigilarlo.",
-      "portada": "/images/blog/derecho-de-via.webp"
+      "portada": "/images/industrias/petroleo-y-gas-hero.webp"
     },
     "servicio": {
       "href": "/servicios/seguridad-de-ductos",
@@ -845,8 +788,7 @@
     "articulo": {
       "slug": "importancia-del-ppciem-y-que-pasa-si-no-cumples",
       "titulo": "Importancia del PPCIEM",
-      "resumen": "Qué exige y qué pasa si no se cumple.",
-      "portada": "/images/blog/ppciem-importancia.webp"
+      "resumen": "Qué exige y qué pasa si no se cumple."
     },
     "servicio": {
       "href": "/servicios/deteccion-gas",
@@ -858,8 +800,7 @@
     "articulo": {
       "slug": "emisiones-fugitivas-de-metano-cuanto-afectan",
       "titulo": "Emisiones fugitivas de metano",
-      "resumen": "Cuánto gas, dinero y clima se pierde.",
-      "portada": "/images/blog/emisiones-fugitivas-metano.webp"
+      "resumen": "Cuánto gas, dinero y clima se pierde."
     },
     "servicio": {
       "href": "/servicios/deteccion-gas",
@@ -871,8 +812,7 @@
     "articulo": {
       "slug": "efecto-del-metano-en-el-medio-ambiente",
       "titulo": "El metano y el medio ambiente",
-      "resumen": "Cuánto calienta y cuánto emite México.",
-      "portada": "/images/blog/metano-medio-ambiente.webp"
+      "resumen": "Cuánto calienta y cuánto emite México."
     },
     "servicio": {
       "href": "/servicios/deteccion-gas",
@@ -884,8 +824,7 @@
     "articulo": {
       "slug": "cuantas-empresas-cumplen-con-el-ppciem-en-mexico",
       "titulo": "Quién cumple con el PPCIEM",
-      "resumen": "Lo que dicen los datos públicos.",
-      "portada": "/images/blog/ppciem-cumplimiento-mexico.webp"
+      "resumen": "Lo que dicen los datos públicos."
     },
     "servicio": {
       "href": "/servicios/deteccion-gas",
@@ -897,8 +836,7 @@
     "articulo": {
       "slug": "mantenimiento-predictivo-en-centrales-de-ciclo-combinado",
       "titulo": "Ciclo combinado",
-      "resumen": "Equipos críticos y técnicas para toda la central.",
-      "portada": "/images/blog/ciclo-combinado.webp"
+      "resumen": "Equipos críticos y técnicas para toda la central."
     },
     "servicio": {
       "href": "/industrias/generacion-de-energia",
@@ -910,8 +848,7 @@
     "articulo": {
       "slug": "vibraciones-en-turbinas-de-vapor-gas-e-hidraulicas",
       "titulo": "Vibraciones en turbinas",
-      "resumen": "Qué se mide y con qué criterio.",
-      "portada": "/images/blog/vibraciones-turbinas.webp"
+      "resumen": "Qué se mide y con qué criterio."
     },
     "servicio": {
       "href": "/industrias/generacion-de-energia",
@@ -923,8 +860,7 @@
     "articulo": {
       "slug": "mantenimiento-de-subestaciones-electricas-que-incluye",
       "titulo": "Mantenimiento de subestaciones",
-      "resumen": "Qué incluye y qué se revisa energizado.",
-      "portada": "/images/blog/mantenimiento-subestaciones.webp"
+      "resumen": "Qué incluye y qué se revisa energizado."
     },
     "servicio": {
       "href": "/industrias/generacion-de-energia",
@@ -936,8 +872,7 @@
     "articulo": {
       "slug": "importancia-del-ppciem-y-que-pasa-si-no-cumples",
       "titulo": "Importancia del PPCIEM",
-      "resumen": "Qué exige y qué pasa si no se cumple.",
-      "portada": "/images/blog/ppciem-importancia.webp"
+      "resumen": "Qué exige y qué pasa si no se cumple."
     },
     "servicio": {
       "href": "/industrias/petroleo-y-gas",
@@ -949,8 +884,7 @@
     "articulo": {
       "slug": "emisiones-fugitivas-de-metano-cuanto-afectan",
       "titulo": "Emisiones fugitivas de metano",
-      "resumen": "Cuánto gas, dinero y clima se pierde.",
-      "portada": "/images/blog/emisiones-fugitivas-metano.webp"
+      "resumen": "Cuánto gas, dinero y clima se pierde."
     },
     "servicio": {
       "href": "/industrias/petroleo-y-gas",
@@ -962,8 +896,7 @@
     "articulo": {
       "slug": "monitoreo-de-ductos-como-se-vigila-un-gasoducto-en-linea",
       "titulo": "Monitoreo de ductos",
-      "resumen": "Cómo se vigila un ducto en línea.",
-      "portada": "/images/blog/monitoreo-ductos.webp"
+      "resumen": "Cómo se vigila un ducto en línea."
     },
     "servicio": {
       "href": "/industrias/petroleo-y-gas",
@@ -975,8 +908,7 @@
     "articulo": {
       "slug": "cavitacion-en-bombas-centrifugas-como-detectarla-y-evitarla",
       "titulo": "Cavitación en bombas",
-      "resumen": "Cómo detectarla con vibración y ultrasonido.",
-      "portada": "/images/blog/cavitacion-bombas.webp"
+      "resumen": "Cómo detectarla con vibración y ultrasonido."
     },
     "servicio": {
       "href": "/industrias/petroquimica",
@@ -988,8 +920,7 @@
     "articulo": {
       "slug": "lubricacion-por-ultrasonido-como-engrasar-rodamientos",
       "titulo": "Lubricación por ultrasonido",
-      "resumen": "Cómo engrasar rodamientos en su punto.",
-      "portada": "/images/blog/lubricacion-por-ultrasonido.webp"
+      "resumen": "Cómo engrasar rodamientos en su punto."
     },
     "servicio": {
       "href": "/industrias/petroquimica",
@@ -1001,8 +932,7 @@
     "articulo": {
       "slug": "monitoreo-en-linea-o-rutas-cuando-conviene-cada-uno",
       "titulo": "En línea o rutas",
-      "resumen": "Cuándo conviene cada uno.",
-      "portada": "/images/blog/en-linea-vs-rutas.webp"
+      "resumen": "Cuándo conviene cada uno."
     },
     "servicio": {
       "href": "/industrias/petroquimica",
@@ -1014,8 +944,7 @@
     "articulo": {
       "slug": "fugas-de-aire-comprimido-cuanto-cuestan-y-como-detectarlas",
       "titulo": "Fugas de aire comprimido",
-      "resumen": "Cuánto cuestan y cómo detectarlas.",
-      "portada": "/images/blog/compresor-aire.webp"
+      "resumen": "Cuánto cuestan y cómo detectarlas."
     },
     "servicio": {
       "href": "/industrias/alimentos-y-bebidas",
@@ -1027,8 +956,7 @@
     "articulo": {
       "slug": "termografia-en-tableros-electricos-como-se-hace-y-que-buscar",
       "titulo": "Termografía en tableros",
-      "resumen": "Cómo se hace y qué busca.",
-      "portada": "/images/blog/termografia-tableros.webp"
+      "resumen": "Cómo se hace y qué busca."
     },
     "servicio": {
       "href": "/industrias/alimentos-y-bebidas",
@@ -1040,8 +968,7 @@
     "articulo": {
       "slug": "falla-de-rodamientos-en-motores-electricos-como-detectarla-a-tiempo",
       "titulo": "Falla de rodamientos",
-      "resumen": "Cómo detectarla a tiempo en motores.",
-      "portada": "/images/blog/falla-rodamientos.webp"
+      "resumen": "Cómo detectarla a tiempo en motores."
     },
     "servicio": {
       "href": "/industrias/alimentos-y-bebidas",
@@ -1053,8 +980,7 @@
     "articulo": {
       "slug": "fugas-de-aire-comprimido-cuanto-cuestan-y-como-detectarlas",
       "titulo": "Fugas de aire comprimido",
-      "resumen": "Cuánto cuestan y cómo detectarlas.",
-      "portada": "/images/blog/compresor-aire.webp"
+      "resumen": "Cuánto cuestan y cómo detectarlas."
     },
     "servicio": {
       "href": "/industrias/automotriz",
@@ -1066,8 +992,7 @@
     "articulo": {
       "slug": "costo-de-un-paro-no-programado-como-calcularlo",
       "titulo": "Costo de un paro",
-      "resumen": "Cómo calcularlo y usarlo.",
-      "portada": "/images/blog/planta-produccion.webp"
+      "resumen": "Cómo calcularlo y usarlo."
     },
     "servicio": {
       "href": "/industrias/automotriz",
@@ -1079,8 +1004,7 @@
     "articulo": {
       "slug": "sensores-inalambricos-de-vibracion-como-elegirlos-e-instalarlos",
       "titulo": "Sensores inalámbricos",
-      "resumen": "Cómo elegirlos e instalarlos.",
-      "portada": "/images/blog/sensores-inalambricos.webp"
+      "resumen": "Cómo elegirlos e instalarlos."
     },
     "servicio": {
       "href": "/industrias/automotriz",
@@ -1092,8 +1016,7 @@
     "articulo": {
       "slug": "como-hacer-un-programa-de-mantenimiento-predictivo",
       "titulo": "Programa predictivo",
-      "resumen": "Por dónde empezar.",
-      "portada": "/images/blog/programa-predictivo.webp"
+      "resumen": "Por dónde empezar."
     },
     "servicio": {
       "href": "/industrias/manufactura",
@@ -1105,8 +1028,7 @@
     "articulo": {
       "slug": "analisis-de-criticidad-de-equipos-como-hacer-una-matriz",
       "titulo": "Matriz de criticidad",
-      "resumen": "Cómo calificar cada equipo.",
-      "portada": "/images/blog/matriz-criticidad.webp"
+      "resumen": "Cómo calificar cada equipo."
     },
     "servicio": {
       "href": "/industrias/manufactura",
@@ -1118,8 +1040,7 @@
     "articulo": {
       "slug": "termografia-en-motores-electricos-que-revisa-y-como-interpretarla",
       "titulo": "Termografía en motores",
-      "resumen": "Qué revisa y cómo interpretarla.",
-      "portada": "/images/blog/termografia-motores.webp"
+      "resumen": "Qué revisa y cómo interpretarla."
     },
     "servicio": {
       "href": "/industrias/manufactura",
@@ -1131,8 +1052,7 @@
     "articulo": {
       "slug": "frecuencias-de-falla-de-rodamientos-bpfo-bpfi-bsf-ftf",
       "titulo": "Frecuencias de rodamientos",
-      "resumen": "BPFO, BPFI, BSF y FTF explicadas.",
-      "portada": "/images/blog/frecuencias-rodamientos.webp"
+      "resumen": "BPFO, BPFI, BSF y FTF explicadas."
     },
     "servicio": {
       "href": "/industrias/cemento-y-materiales",
@@ -1144,8 +1064,7 @@
     "articulo": {
       "slug": "analisis-de-aceite-en-mantenimiento-predictivo-pruebas-y-muestreo",
       "titulo": "Análisis de aceite",
-      "resumen": "Qué pruebas y cómo muestrear.",
-      "portada": "/images/blog/aceite-pruebas-muestreo.webp"
+      "resumen": "Qué pruebas y cómo muestrear."
     },
     "servicio": {
       "href": "/industrias/cemento-y-materiales",
@@ -1157,8 +1076,7 @@
     "articulo": {
       "slug": "balanceo-dinamico-en-sitio-y-grado-de-balanceo-g",
       "titulo": "Balanceo en sitio",
-      "resumen": "Qué es el grado G.",
-      "portada": "/images/blog/balanceo-dinamico-grado-g.webp"
+      "resumen": "Qué es el grado G."
     },
     "servicio": {
       "href": "/industrias/cemento-y-materiales",
@@ -1170,8 +1088,7 @@
     "articulo": {
       "slug": "cavitacion-en-bombas-centrifugas-como-detectarla-y-evitarla",
       "titulo": "Cavitación en bombas",
-      "resumen": "Cómo detectarla y evitarla.",
-      "portada": "/images/blog/cavitacion-bombas.webp"
+      "resumen": "Cómo detectarla y evitarla."
     },
     "servicio": {
       "href": "/industrias/tratamiento-de-agua",
@@ -1183,8 +1100,7 @@
     "articulo": {
       "slug": "analisis-de-vibraciones-en-motores-y-bombas-centrifugas",
       "titulo": "Vibraciones en motores y bombas",
-      "resumen": "Dónde medir y qué buscar.",
-      "portada": "/images/blog/vibraciones-motores-bombas.webp"
+      "resumen": "Dónde medir y qué buscar."
     },
     "servicio": {
       "href": "/industrias/tratamiento-de-agua",
@@ -1196,8 +1112,7 @@
     "articulo": {
       "slug": "mtbf-mttr-y-disponibilidad-formulas-y-ejemplos",
       "titulo": "MTBF, MTTR y disponibilidad",
-      "resumen": "Fórmulas y un ejemplo.",
-      "portada": "/images/blog/ingenieros-planta.webp"
+      "resumen": "Fórmulas y un ejemplo."
     },
     "servicio": {
       "href": "/industrias/tratamiento-de-agua",
@@ -1209,8 +1124,7 @@
     "articulo": {
       "slug": "vibraciones-en-turbinas-de-vapor-gas-e-hidraulicas",
       "titulo": "Vibraciones en turbinas",
-      "resumen": "De vapor, de gas e hidráulicas.",
-      "portada": "/images/blog/vibraciones-turbinas.webp"
+      "resumen": "De vapor, de gas e hidráulicas."
     },
     "servicio": {
       "href": "/industrias/energias-renovables",
@@ -1222,8 +1136,7 @@
     "articulo": {
       "slug": "monitoreo-de-transformadores-de-potencia-que-medir-en-linea",
       "titulo": "Monitoreo de transformadores",
-      "resumen": "Qué medir en línea en el colector.",
-      "portada": "/images/blog/monitoreo-transformadores.webp"
+      "resumen": "Qué medir en línea en el colector."
     },
     "servicio": {
       "href": "/industrias/energias-renovables",
@@ -1235,8 +1148,7 @@
     "articulo": {
       "slug": "falla-de-rodamientos-en-motores-electricos-como-detectarla-a-tiempo",
       "titulo": "Falla de rodamientos",
-      "resumen": "Cómo detectarla a tiempo en generadores y motores.",
-      "portada": "/images/blog/falla-rodamientos.webp"
+      "resumen": "Cómo detectarla a tiempo en generadores y motores."
     },
     "servicio": {
       "href": "/industrias/energias-renovables",
@@ -1248,8 +1160,7 @@
     "articulo": {
       "slug": "lubricacion-por-ultrasonido-como-engrasar-rodamientos",
       "titulo": "Lubricación por ultrasonido",
-      "resumen": "Cómo engrasar rodamientos en su punto.",
-      "portada": "/images/blog/lubricacion-por-ultrasonido.webp"
+      "resumen": "Cómo engrasar rodamientos en su punto."
     },
     "servicio": {
       "href": "/industrias/mineria",
@@ -1261,8 +1172,7 @@
     "articulo": {
       "slug": "analisis-de-aceite-en-mantenimiento-predictivo-pruebas-y-muestreo",
       "titulo": "Análisis de aceite",
-      "resumen": "Qué pruebas y cómo muestrear.",
-      "portada": "/images/blog/aceite-pruebas-muestreo.webp"
+      "resumen": "Qué pruebas y cómo muestrear."
     },
     "servicio": {
       "href": "/industrias/mineria",
@@ -1274,8 +1184,7 @@
     "articulo": {
       "slug": "costo-de-un-paro-no-programado-como-calcularlo",
       "titulo": "Costo de un paro",
-      "resumen": "Cómo calcularlo y usarlo.",
-      "portada": "/images/blog/planta-produccion.webp"
+      "resumen": "Cómo calcularlo y usarlo."
     },
     "servicio": {
       "href": "/industrias/mineria",
@@ -1287,8 +1196,7 @@
     "articulo": {
       "slug": "diferencia-entre-desbalance-y-desalineacion",
       "titulo": "Desbalance y desalineación",
-      "resumen": "Qué es cada uno y cómo se corrige.",
-      "portada": "/images/gallery/campo/vibracion-bomba-roja.webp"
+      "resumen": "Qué es cada uno y cómo se corrige."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/alineacion-balanceo",
@@ -1300,8 +1208,7 @@
     "articulo": {
       "slug": "monitoreo-termico-en-centros-de-datos-que-vigilar",
       "titulo": "Monitoreo térmico en centros de datos",
-      "resumen": "Qué vigilar y cómo.",
-      "portada": "/images/blog/rack-servidores.webp"
+      "resumen": "Qué vigilar y cómo."
     },
     "servicio": {
       "href": "/industrias/centros-de-datos",
@@ -1313,8 +1220,7 @@
     "articulo": {
       "slug": "camara-termica-fija-o-termografia-con-camara-de-mano",
       "titulo": "Cámara fija o de mano",
-      "resumen": "Cuándo conviene cada una.",
-      "portada": "/images/blog/camara-fija-poste.webp"
+      "resumen": "Cuándo conviene cada una."
     },
     "servicio": {
       "href": "/industrias/centros-de-datos",
@@ -1326,8 +1232,7 @@
     "articulo": {
       "slug": "deteccion-temprana-de-incendios-con-camaras-termicas-en-plantas",
       "titulo": "Incendios y cámaras térmicas",
-      "resumen": "Detectar antes que el humo.",
-      "portada": "/images/blog/almacen-racks.webp"
+      "resumen": "Detectar antes que el humo."
     },
     "servicio": {
       "href": "/industrias/centros-de-datos",
@@ -1339,8 +1244,7 @@
     "articulo": {
       "slug": "termografia-con-drones-en-parques-solares",
       "titulo": "Drones en parques solares",
-      "resumen": "Qué fallas encuentra y cuándo volar.",
-      "portada": "/images/blog/dron-parques-solares.webp"
+      "resumen": "Qué fallas encuentra y cuándo volar."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/termografia-con-drones",
@@ -1352,8 +1256,7 @@
     "articulo": {
       "slug": "inspeccion-termografica-de-lineas-de-transmision-con-drones",
       "titulo": "Drones en líneas de transmisión",
-      "resumen": "Grapas, empalmes y aisladores, torre por torre.",
-      "portada": "/images/blog/dron-lineas-transmision.webp"
+      "resumen": "Grapas, empalmes y aisladores, torre por torre."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/termografia-con-drones",
@@ -1365,8 +1268,7 @@
     "articulo": {
       "slug": "termografia-con-drones-en-parques-eolicos",
       "titulo": "Drones en parques eólicos",
-      "resumen": "Qué se ve desde afuera y qué no.",
-      "portada": "/images/blog/dron-parques-eolicos.webp"
+      "resumen": "Qué se ve desde afuera y qué no."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/termografia-con-drones",
@@ -1378,8 +1280,7 @@
     "articulo": {
       "slug": "termografia-aerea-de-torres-de-enfriamiento",
       "titulo": "Torres de enfriamiento",
-      "resumen": "Agua, relleno y ventiladores desde arriba.",
-      "portada": "/images/blog/dron-torres-enfriamiento.webp"
+      "resumen": "Agua, relleno y ventiladores desde arriba."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/termografia-con-drones",
@@ -1391,8 +1292,7 @@
     "articulo": {
       "slug": "humedad-en-techos-industriales-con-termografia-aerea",
       "titulo": "Humedad en techos",
-      "resumen": "Encontrarla antes de la gotera.",
-      "portada": "/images/blog/dron-techos-industriales.webp"
+      "resumen": "Encontrarla antes de la gotera."
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/termografia-con-drones",
@@ -1404,8 +1304,7 @@
     "articulo": {
       "slug": "compre-sensores-de-vibracion-quien-analiza-los-datos",
       "titulo": "Compré sensores, ¿quién los analiza?",
-      "resumen": "Lo que queda pendiente después de instalar.",
-      "portada": "/images/servicios/sensores-vibracion/sensor-motor.webp"
+      "resumen": "Lo que queda pendiente después de instalar."
     },
     "servicio": {
       "href": "/servicios/monitoreo-continuo/diagnostico-remoto",
@@ -1417,8 +1316,7 @@
     "articulo": {
       "slug": "inteligencia-artificial-en-monitoreo-de-vibraciones-que-hace-y-que-no",
       "titulo": "Qué hace y qué no hace la IA",
-      "resumen": "Hasta dónde llega la plataforma y dónde entra el analista.",
-      "portada": "/images/servicios/sensores-vibracion/sensor-rodamiento.webp"
+      "resumen": "Hasta dónde llega la plataforma y dónde entra el analista."
     },
     "servicio": {
       "href": "/servicios/monitoreo-continuo/diagnostico-remoto",
@@ -1430,8 +1328,7 @@
     "articulo": {
       "slug": "que-pedirle-a-un-servicio-de-diagnostico-remoto-de-vibraciones",
       "titulo": "Qué pedirle a un diagnóstico remoto",
-      "resumen": "Ocho puntos y la señal de alerta de cada uno.",
-      "portada": "/images/gallery/campo/vibracion-analizador-motor.webp"
+      "resumen": "Ocho puntos y la señal de alerta de cada uno."
     },
     "servicio": {
       "href": "/servicios/monitoreo-continuo/diagnostico-remoto",

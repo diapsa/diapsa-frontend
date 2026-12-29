@@ -29,7 +29,7 @@
   "content": {
     "title": "Saber con qué se abre cada tablero, y poder demostrarlo",
     "subtitle": "La NOM-029-STPS-2011 pide determinar los riesgos y dar el equipo de protección adecuado para el mantenimiento eléctrico, pero no dice cómo calcular un arco. El estudio lo calcula: cuánta energía liberaría en cada tablero, desde qué distancia hay que protegerse y con qué ropa. Te da el sustento técnico; los procedimientos y la capacitación los completa tu centro de trabajo.",
-    "image": "/images/servicios/analisis-de-aceite/dga-gabinete.webp",
+    "image": "/images/servicios/analisis-de-aceite/gabinete-abierto.webp",
     "items": [
       {
         "id": "aplicaciones",
@@ -45,7 +45,7 @@
         "title": "Qué ganas",
         "content": "Saber en qué tableros el riesgo es bajo y en cuáles no. En un ejemplo de 18 tableros, 16 quedan por debajo de 1.2 cal/cm² y solo 2, el interruptor principal y el secundario del transformador principal, llegan a casi 6 cal/cm². Sin el estudio, o todos trabajan con el traje pesado o nadie lo trae donde sí hace falta. Con él, cada tablero lleva su etiqueta.",
         "foto": {
-          "src": "/images/servicios/analisis-de-aceite/dga-gabinete.webp",
+          "src": "/images/servicios/analisis-de-aceite/gabinete-abierto.webp",
           "alt": "Analista con traje contra arco eléctrico frente al gabinete de un transformador"
         }
       },
@@ -405,7 +405,7 @@
       "alt": "Capucha de protección contra arco de 40 cal/cm² en una inspección termográfica de tableros."
     },
     {
-      "src": "/images/servicios/analisis-de-aceite/dga-gabinete.webp",
+      "src": "/images/servicios/analisis-de-aceite/gabinete-abierto.webp",
       "alt": "Trabajo en el gabinete de un transformador con traje contra arco eléctrico."
     },
     {
@@ -475,7 +475,7 @@
         "alt": "Analista de DIAPSA con capucha de protección contra arco eléctrico de 40 cal/cm²"
       },
       {
-        "src": "/images/servicios/analisis-de-aceite/dga-gabinete.webp",
+        "src": "/images/servicios/analisis-de-aceite/gabinete-abierto.webp",
         "alt": "Trabajo en el gabinete de un transformador con traje contra arco eléctrico"
       },
       {

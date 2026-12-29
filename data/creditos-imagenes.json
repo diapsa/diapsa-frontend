@@ -74,16 +74,6 @@
         "cambios": "Recortada y convertida a webp"
       },
       {
-        "src": "/images/blog/aisladores-transformador.webp",
-        "descripcion": "Aisladores de un transformador de potencia",
-        "original": "https://unsplash.com/photos/electrical-insulators-on-power-transformer-dR3Fb6dBEc0",
-        "autor": "American Public Power Association",
-        "licencia": "Licencia de Unsplash",
-        "licenciaUrl": "https://unsplash.com/license",
-        "fuente": "Unsplash",
-        "cambios": "Recortada y convertida a webp"
-      },
-      {
         "src": "/images/blog/compresor-aire.webp",
         "descripcion": "Compresor de aire industrial",
         "original": "https://unsplash.com/photos/weathered-blue-industrial-air-compressor-dKthG-i_aFM",
@@ -98,16 +88,6 @@
         "descripcion": "Rayo durante una tormenta",
         "original": "https://unsplash.com/photos/lightning-bolt-in-dark-storm-3qucB7U2l7I",
         "autor": "Brandon Morgan",
-        "licencia": "Licencia de Unsplash",
-        "licenciaUrl": "https://unsplash.com/license",
-        "fuente": "Unsplash",
-        "cambios": "Recortada y convertida a webp"
-      },
-      {
-        "src": "/images/blog/aceite-pruebas-muestreo.webp",
-        "descripcion": "Tubos de muestra junto a un equipo de laboratorio",
-        "original": "https://unsplash.com/photos/yJn0zZdFIwU",
-        "autor": "Daniel Dan",
         "licencia": "Licencia de Unsplash",
         "licenciaUrl": "https://unsplash.com/license",
         "fuente": "Unsplash",
@@ -344,30 +324,10 @@
         "cambios": "Recortada y convertida a webp"
       },
       {
-        "src": "/images/blog/sensores-inalambricos.webp",
-        "descripcion": "Módulo de sensor electrónico",
-        "original": "https://unsplash.com/photos/zjCc0l9l1cI",
-        "autor": "Denis Nuțiu",
-        "licencia": "Licencia de Unsplash",
-        "licenciaUrl": "https://unsplash.com/license",
-        "fuente": "Unsplash",
-        "cambios": "Recortada y convertida a webp"
-      },
-      {
         "src": "/images/blog/tabla-iso-10816-3.webp",
         "descripcion": "Motor eléctrico en una planta",
         "original": "https://unsplash.com/photos/2MLhOfRL_hI",
         "autor": "Mika Baumeister",
-        "licencia": "Licencia de Unsplash",
-        "licenciaUrl": "https://unsplash.com/license",
-        "fuente": "Unsplash",
-        "cambios": "Recortada y convertida a webp"
-      },
-      {
-        "src": "/images/blog/tabla-neta-termografia.webp",
-        "descripcion": "Imagen térmica con paleta de color",
-        "original": "https://unsplash.com/photos/yHf-0VozpKk",
-        "autor": "Nino Korkelia",
         "licencia": "Licencia de Unsplash",
         "licenciaUrl": "https://unsplash.com/license",
         "fuente": "Unsplash",
@@ -408,16 +368,6 @@
         "descripcion": "Prueba de un tablero eléctrico con guantes",
         "original": "https://unsplash.com/photos/PkHf7BUWbtk",
         "autor": "Toolmash Expo",
-        "licencia": "Licencia de Unsplash",
-        "licenciaUrl": "https://unsplash.com/license",
-        "fuente": "Unsplash",
-        "cambios": "Recortada y convertida a webp"
-      },
-      {
-        "src": "/images/blog/valor-resistencia-tierra.webp",
-        "descripcion": "Multímetro con puntas de prueba",
-        "original": "https://unsplash.com/photos/g8Pr-LbVbjU",
-        "autor": "Nekhil R",
         "licencia": "Licencia de Unsplash",
         "licenciaUrl": "https://unsplash.com/license",
         "fuente": "Unsplash",

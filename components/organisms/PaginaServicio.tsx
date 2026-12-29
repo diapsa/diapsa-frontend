@@ -32,7 +32,7 @@ import ValorParo from "@/components/organisms/ValorParo";
 import EnQueSeTraduce from "@/components/organisms/EnQueSeTraduce";
 import { SITE_CONFIG } from "@/lib/constants";
 import Link from "next/link";
-import { getArticulosPorServicio } from "@/lib/recursos";
+import { conPortadas, getArticulosPorServicio } from "@/lib/recursos";
 import GuiasRelacionadas from "@/components/organisms/GuiasRelacionadas";
 import EscenaMonitoreo from "@/components/organisms/EscenaMonitoreo";
 import EscenaHuella from "@/components/organisms/EscenaHuella";
@@ -81,7 +81,7 @@ export default function PaginaServicio({ service, href }: { service: Servicio; h
     // Solo si el JSON del servicio trae preguntas frecuentes.
     const faqJsonLd = service.faq?.length ? createFaqSchema(service.faq) : null;
     // Artículo del blog que trata el mismo tema, si existe.
-    const articulosRelacionados = service.guias ?? getArticulosPorServicio(href);
+    const articulosRelacionados = service.guias ? conPortadas(service.guias) : getArticulosPorServicio(href);
     const overviewTitle =
         service.content.title || `Servicio especializado de ${service.header.title}`;
     const overviewSubtitle =

@@ -2,7 +2,7 @@
   "slug": "termografia-industrial-una-herramienta-clave-para-el-mantenimiento-predictivo",
   "titulo": "Termografía industrial: qué detecta, cómo se lee un termograma y cuándo actuar",
   "extracto": "Casi todo lo que está por fallar se calienta antes. Qué fallas ve la termografía en cada equipo, en una tabla; cómo se lee un termograma con un caso real de tablero; cómo se califica un punto caliente y cada cuánto inspeccionar.",
-  "portada": "https://diapsa-storage.sfo3.cdn.digitaloceanspaces.com/grupo-diapsa/production/image/blog/drafts/72407fef-c96d-4c10-a2a9-fa0a6fd0a83c/5b1dc889-631c-4659-a1bb-a439018e9bff.jpg",
+  "portada": "/images/blog/termografia-industrial.webp",
   "fecha": "2026-11-02T16:00:00.000000Z",
   "seo": {
     "titulo": "Termografía industrial: qué detecta y cómo leer un termograma",
@@ -76,7 +76,7 @@
     ],
     [
       "img",
-      "https://diapsa-storage.sfo3.cdn.digitaloceanspaces.com/grupo-diapsa/production/image/blog/drafts/72407fef-c96d-4c10-a2a9-fa0a6fd0a83c/5b1dc889-631c-4659-a1bb-a439018e9bff.jpg",
+      "/images/blog/termografia-industrial.webp",
       "Termógrafo inspeccionando un tablero de control de motores energizado con la cámara térmica"
     ],
     [
