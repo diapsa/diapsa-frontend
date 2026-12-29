@@ -1,21 +1,18 @@
 import type { ReactNode } from "react";
+import type { ClaveEquipoTermo } from "@/types/servicio";
 import { tono, type P3 } from "../refaccion/impulsor";
 import { ACERO, AZUL, HIERRO, MARINO, barrenos, rayas, vista, type Ojo } from "../balanceo/solidos";
 import { alFondo, parado } from "../termicas/trazos";
 import { Cable, Caja, Cil, Linea, Mancha, type Piel } from "./solidos";
-import { Anillo, Calor, Fondo, Une, Visor } from "./camara";
+import { Anillo, Calor, Fondo, Visor } from "./camara";
 import { FASES, gris } from "./paleta";
 import Interruptor, { CONEXION } from "./interruptor";
 
 /**
- * Los seis equipos que se pueden elegir. En todos hay dos piezas iguales y la
- * cámara las ve juntas: la del anillo naranja es la rara, aunque a veces lo
- * raro sea que esté fría. Son dibujos: sus temperaturas no se leen.
+ * Los seis equipos de la planta. En todos hay dos piezas iguales y la cámara las
+ * ve juntas: la del anillo naranja es la que se atiende, aunque a veces lo raro
+ * sea que esté fría. Son dibujos: sus temperaturas no se leen.
  */
-
-export const EQUIPOS = ["tablero", "subestacion", "transformador", "motor", "horno", "trampa"] as const;
-export type ClaveEquipo = (typeof EQUIPOS)[number];
-export const CUADRO_EQUIPO = "0 0 560 440";
 
 type Punto = [number, number];
 interface Dibujo {
@@ -23,11 +20,8 @@ interface Dibujo {
   /** Lo que alcanza la cámara: x, y, ancho y alto. */
   cuadro: [number, number, number, number];
   este: Punto;
-  gemelo: Punto;
   r: number;
   ry?: number;
-  /** De qué lado va el letrero de la rara; el del gemelo siempre va abajo. */
-  lado?: "arriba" | "abajo";
   escala: { piso: number; tope: number };
 }
 
@@ -104,7 +98,7 @@ function Subestacion(p: Piel) {
     </>
   );
 }
-const conector = (i: number) => vista(OS).xy([-0.1, PUNTA + 0.09, POSTES[i]]);
+const conector = vista(OS).xy([-0.1, PUNTA + 0.09, POSTES[0]]);
 
 /* ---------- transformador ---------- */
 
@@ -159,7 +153,7 @@ function Transformador(p: Piel) {
     </>
   );
 }
-const radiador = (i: number) => vista(OT).xy([-0.5, -0.06, RADIADORES[i] + 0.02]);
+const radiador = vista(OT).xy([-0.5, -0.06, RADIADORES[FRIO] + 0.02]);
 
 /* ---------- motor ---------- */
 
@@ -214,13 +208,12 @@ const Motores = (p: Piel) => (
     {MOTORES.map((z, i) => <UnMotor key={z} p={p} z={z} caliente={i === 1} />)}
   </>
 );
-const rodamiento = (i: number) => vista(OM).xy([0, 0, MOTORES[i] + 0.76]);
+const rodamiento = vista(OM).xy([0, 0, MOTORES[1] + 0.76]);
 
 /* ---------- horno ---------- */
 
 const OH: Ojo = { giro: 22, elevacion: 13, escala: 100, cx: 262, cy: 236 };
 const FOCO: P3 = [0, -0.02, -1.02];
-const SANA: P3 = [0, -0.02, 0.98];
 
 function Horno(p: Piel) {
   const l = vista(OH);
@@ -293,50 +286,31 @@ function Trampas(p: Piel) {
 function alLargo(o: Ojo, y: number) {
   return vista(o, [0, y, 0]);
 }
-const entrada = (i: number) => vista(OV).xy([-0.2, 0.42, TRAMPAS[i]]);
+const entrada = vista(OV).xy([-0.2, 0.42, TRAMPAS[0]]);
 
 /* ---------- todos con la misma marca ---------- */
 
-const DIBUJOS: Record<ClaveEquipo, Dibujo> = {
-  tablero: { pinta: (p) => <Interruptor p={p} temps={FASES} />, cuadro: [180, 146, 344, 226], este: CONEXION[1], gemelo: CONEXION[2], r: 52, escala: { piso: 24, tope: 78 } },
-  subestacion: { pinta: Subestacion, cuadro: [66, 82, 428, 190], este: conector(0), gemelo: conector(1), r: 50, escala: { piso: 24, tope: 76 } },
-  transformador: { pinta: Transformador, cuadro: [92, 140, 372, 252], este: radiador(1), gemelo: radiador(2), r: 41, ry: 104, lado: "arriba", escala: { piso: 28, tope: 74 } },
-  motor: { pinta: Motores, cuadro: [84, 122, 458, 214], este: rodamiento(1), gemelo: rodamiento(0), r: 44, escala: { piso: 26, tope: 77 } },
-  horno: { pinta: Horno, cuadro: [68, 120, 402, 214], este: vista(OH).xy(FOCO), gemelo: vista(OH).xy(SANA), r: 64, escala: { piso: 26, tope: 78 } },
-  trampa: { pinta: Trampas, cuadro: [72, 100, 416, 236], este: entrada(0), gemelo: entrada(1), r: 54, escala: { piso: 26, tope: 80 } },
+const DIBUJOS: Record<ClaveEquipoTermo, Dibujo> = {
+  tablero: { pinta: (p) => <Interruptor p={p} temps={FASES} />, cuadro: [180, 146, 344, 206], este: CONEXION[1], r: 52, escala: { piso: 24, tope: 78 } },
+  subestacion: { pinta: Subestacion, cuadro: [66, 82, 428, 190], este: conector, r: 50, escala: { piso: 24, tope: 76 } },
+  transformador: { pinta: Transformador, cuadro: [92, 126, 372, 226], este: radiador, r: 41, ry: 100, escala: { piso: 28, tope: 74 } },
+  motor: { pinta: Motores, cuadro: [84, 122, 432, 214], este: rodamiento, r: 44, escala: { piso: 26, tope: 77 } },
+  horno: { pinta: Horno, cuadro: [68, 120, 402, 214], este: vista(OH).xy(FOCO), r: 64, escala: { piso: 26, tope: 78 } },
+  trampa: { pinta: Trampas, cuadro: [72, 100, 416, 236], este: entrada, r: 54, escala: { piso: 26, tope: 80 } },
 };
 
-interface EquipoProps {
-  cual: ClaveEquipo;
-  /** Prefijo para que nada se repita en la página. */
-  id: string;
-  este: string;
-  gemelo: string;
-  titulo?: string;
-}
-
-/** El equipo grande: en acero, y dentro del cuadro, como lo ve la cámara. */
-export default function Equipo({ cual, id, este, gemelo, titulo }: EquipoProps) {
-  const d = DIBUJOS[cual];
-  const [x, y, w, h] = d.cuadro;
+/** El equipo en acero y, dentro del cuadro, como lo ve la cámara. El anillo va en la pieza que se atiende. */
+export function EquipoChico({ cual, id }: { cual: ClaveEquipoTermo; id: string }) {
+  const { pinta, cuadro: [x, y, w, h], este, r, ry, escala } = DIBUJOS[cual];
+  /* si la tarjeta es angosta se corta el lado contrario al anillo */
+  const lado = este[0] > 280 ? "xMax" : "xMin";
   return (
-    <svg viewBox={CUADRO_EQUIPO} className="block h-auto w-full" role={titulo ? "img" : undefined} aria-label={titulo} aria-hidden={titulo ? undefined : true}>
-      {d.pinta({ id: `${id}a` })}
+    <svg viewBox="24 52 512 316" preserveAspectRatio={`${lado}YMid slice`} className="block h-full min-h-full w-full" aria-hidden="true">
+      {pinta({ id: `${id}a` })}
       <clipPath id={`${id}v`}><rect x={x} y={y} width={w} height={h} /></clipPath>
-      <g clipPath={`url(#${id}v)`}><Calor id={`${id}f`} escala={d.escala}>{d.pinta({ id: `${id}c`, calor: true })}</Calor></g>
-      <Visor x={x} y={y} w={w} h={h} />
-      <Une de={d.este} a={d.gemelo} r={d.r} />
-      <Anillo en={d.gemelo} r={d.r} ry={d.ry} cual="gemelo" nombre={gemelo} lado="abajo" letras={[21, 25]} />
-      <Anillo en={d.este} r={d.r} ry={d.ry} cual="este" nombre={este} lado={d.lado ?? "abajo"} letras={[21, 25]} />
-    </svg>
-  );
-}
-
-/** Lo que se ve del equipo en su botón: solo el dibujo en acero, recortado a sus dos gemelos. */
-export function EquipoChico({ cual, id }: { cual: ClaveEquipo; id: string }) {
-  return (
-    <svg viewBox="24 52 512 316" className="block h-auto w-full" aria-hidden="true">
-      {DIBUJOS[cual].pinta({ id })}
+      <g clipPath={`url(#${id}v)`}><Calor id={`${id}f`} escala={escala}>{pinta({ id: `${id}c`, calor: true })}</Calor></g>
+      <Visor x={x} y={y} w={w} h={h} largo={44} ancho={9} />
+      <Anillo en={este} r={r} ry={ry} cual="este" grueso={2.1} />
     </svg>
   );
 }

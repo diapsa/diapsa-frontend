@@ -15,8 +15,6 @@ const DIBUJO: Record<Estado, { fondo: string; forma: string; trazo: string; tint
   bien: { fondo: "#15803d", forma: "M12 1.5a10.5 10.5 0 1 1 0 21a10.5 10.5 0 1 1 0 -21z", trazo: "M7.2 12.4l3.2 3.2l6.4 -7", tinta: "#fff" },
 };
 
-export const COLOR_ESTADO = Object.fromEntries(Object.entries(DIBUJO).map(([k, v]) => [k, v.fondo])) as Record<Estado, string>;
-
 export default function Figura({ cual, className = "h-7 w-7" }: { cual: Estado; className?: string }) {
   const { fondo, forma, trazo, tinta } = DIBUJO[cual];
   return (

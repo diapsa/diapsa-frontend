@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { GRIS, color, grisDe, gris, tablas, type Escala } from "./paleta";
+import { GRIS, color, gris, tablas, type Escala } from "./paleta";
 
 /** Lo que hace la cámara: ponerle color a las temperaturas, y su pantalla. */
 
@@ -8,8 +8,6 @@ interface CalorProps {
   escala: Escala;
   /** De 0 a 1. */
   carga?: number;
-  /** Quita el color y deja las temperaturas en gris. */
-  sinColor?: boolean;
   /** Desenfoque, en medidas del dibujo. */
   suave?: number;
   children: ReactNode;
@@ -19,8 +17,8 @@ interface CalorProps {
  * Pinta lo de adentro con los colores de la escala. Se vuelve a calcular con
  * cada cambio y el dibujo no se toca: por eso las temperaturas no se mueven.
  */
-export function Calor({ id, escala, carga = 1, sinColor, suave = 1.1, children }: CalorProps) {
-  const t = tablas(escala, carga, sinColor);
+export function Calor({ id, escala, carga = 1, suave = 1.1, children }: CalorProps) {
+  const t = tablas(escala, carga);
   return (
     <>
       <filter id={id} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
@@ -39,24 +37,16 @@ export function Calor({ id, escala, carga = 1, sinColor, suave = 1.1, children }
 /** Fondo del cuadro, a una temperatura pareja. */
 export const Fondo = ({ T, x = 0, y = 0, w, h }: { T: number; x?: number; y?: number; w: number; h: number }) => <rect x={x} y={y} width={w} height={h} fill={gris(T)} />;
 
-/** Paradas de la barra de color, de abajo hacia arriba. */
+/** Paradas de la barra de color, de izquierda a derecha. */
 const PARADAS = Array.from({ length: 21 }, (_, k) => k / 20);
 
-interface BarraProps {
-  id: string;
-  /** Acostada, para el corte entre apartados o para celular. */
-  acostada?: boolean;
-  sinColor?: boolean;
-  className?: string;
-}
-
-/** La barra de color sola, como la que trae cada termograma. Los números van en HTML, al lado. */
-export function Barra({ id, acostada, sinColor, className = "" }: BarraProps) {
+/** La barra de color de un termograma, acostada: es el corte entre apartados. */
+export function Barra({ id, className = "" }: { id: string; className?: string }) {
   const e = { piso: GRIS.de, tope: GRIS.a };
   return (
     <svg viewBox="0 0 10 10" preserveAspectRatio="none" className={`block ${className}`} aria-hidden="true">
-      <linearGradient id={id} x1="0" y1={acostada ? 0 : 1} x2={acostada ? 1 : 0} y2="0">
-        {PARADAS.map((q) => <stop key={q} offset={q} stopColor={sinColor ? `rgb(${grisDe(q).map(Math.round).join(" ")})` : color(e.piso + q * (e.tope - e.piso), e)} />)}
+      <linearGradient id={id} x1="0" y1="0" x2="1" y2="0">
+        {PARADAS.map((q) => <stop key={q} offset={q} stopColor={color(e.piso + q * (e.tope - e.piso), e)} />)}
       </linearGradient>
       <rect width="10" height="10" fill={`url(#${id})`} />
     </svg>
@@ -93,55 +83,20 @@ interface AnilloProps {
   r: number;
   /** "este" va en naranja y cerrado; "gemelo", en blanco y a rayas. */
   cual: "este" | "gemelo";
-  /** Lo que dice su letrero. */
-  nombre?: string;
-  /** De qué lado del anillo va el letrero. */
-  lado?: "arriba" | "abajo" | "derecha" | "izquierda";
-  /** Tamaño de la letra, en medidas del dibujo: en computadora y en celular. */
-  letras?: [number, number];
   /** Alarga el anillo hacia abajo. */
   ry?: number;
+  /** Cuántas veces más gruesa va la línea, para los dibujos chicos. */
+  grueso?: number;
 }
 
 /** La marca de toda la página: qué pieza se mira y contra cuál se compara. */
-export function Anillo({ en: [x, y], r, ry = r, cual, nombre, lado = "arriba", letras = [19, 29] }: AnilloProps) {
+export function Anillo({ en: [x, y], r, ry = r, cual, grueso = 1 }: AnilloProps) {
   const este = cual === "este";
-  [x, y] = [Math.round(x), Math.round(y)];
-  const letrero = (letra: number) => {
-    const [w, h] = [(nombre ?? "").length * letra * 0.56 + letra * 1.1, letra * 1.55];
-    const [cx, cy] = { arriba: [x, y - ry - h / 2 - 5], abajo: [x, y + ry + h / 2 + 5], derecha: [x + r + w / 2 + 5, y], izquierda: [x - r - w / 2 - 5, y] }[lado].map((v) => Math.round(v));
-    return (
-      <>
-        <rect x={Math.round(cx - w / 2)} y={Math.round(cy - h / 2)} width={Math.round(w)} height={Math.round(h)} fill={este ? NARANJA : "#fff"} stroke="#002338" strokeWidth="1.6" />
-        <text x={cx} y={Math.round(cy + letra * 0.35)} textAnchor="middle" fontSize={letra} fontWeight="800" fill="#002338">
-          {nombre}
-        </text>
-      </>
-    );
-  };
+  const orilla = { cx: Math.round(x), cy: Math.round(y), rx: r, ry, fill: "none" };
   return (
     <g>
-      <ellipse cx={x} cy={y} rx={r} ry={ry} fill="none" stroke="#002338" strokeWidth="8.4" />
-      <ellipse cx={x} cy={y} rx={r} ry={ry} fill="none" stroke={este ? NARANJA : "#fff"} strokeWidth="4.6" strokeDasharray={este ? undefined : "10 5"} />
-      {nombre && (
-        <>
-          <g className="max-sm:hidden">{letrero(letras[0])}</g>
-          <g className="sm:hidden">{letrero(letras[1])}</g>
-        </>
-      )}
-    </g>
-  );
-}
-
-/** La línea que une a los dos: aquí se compara. */
-export function Une({ de: [x0, y0], a: [x1, y1], r, r2 = r }: { de: [number, number]; a: [number, number]; r: number; r2?: number }) {
-  const n = Math.hypot(x1 - x0, y1 - y0) || 1;
-  const [ux, uy] = [(x1 - x0) / n, (y1 - y0) / n];
-  const d = `M${(x0 + ux * (r + 4)).toFixed(1)} ${(y0 + uy * (r + 4)).toFixed(1)}L${(x1 - ux * (r2 + 4)).toFixed(1)} ${(y1 - uy * (r2 + 4)).toFixed(1)}`;
-  return (
-    <g fill="none">
-      <path d={d} stroke="#002338" strokeWidth="8" />
-      <path d={d} stroke={NARANJA} strokeWidth="4" />
+      <ellipse {...orilla} stroke="#002338" strokeWidth={8.4 * grueso} />
+      <ellipse {...orilla} stroke={este ? NARANJA : "#fff"} strokeWidth={4.6 * grueso} strokeDasharray={este ? undefined : "10 5"} />
     </g>
   );
 }
