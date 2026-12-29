@@ -698,6 +698,8 @@ export interface Servicio {
   sensores?: ServiceSensores;
   /** Cuerpo propio de Análisis de Vibraciones (components/organisms/vibraciones). */
   vibraciones?: ServiceVibraciones;
+  /** Cuerpo propio de Análisis de Aceite (components/organisms/aceite). */
+  aceite?: ServiceAceite;
   /** Cuerpo propio de Calidad de Energía (components/organisms/energia). */
   energia?: ServiceEnergia;
   /** Cuerpo propio de Termografía Infrarroja (components/organisms/termografia). */
@@ -1278,6 +1280,80 @@ export interface ServiceVibraciones {
     quien: string;
     idap: Renglon;
     sensores: Renglon;
+    cotiza: string;
+    clientes: string;
+  };
+  carrusel: CarruselFotos;
+  cierre: ServiceSensores["cierre"];
+}
+
+/** Lo que puede traer el aceite. Cada clave es un dibujo de components/organisms/aceite/Frasco.tsx. */
+export type ClaveAceite = "bien" | "particulas" | "agua" | "metal" | "oxidado" | "otro" | "combustible" | "gases";
+
+/** Análisis de Aceite, contado desde el problema: no tirar aceite que todavía sirve ni seguir con uno que ya no. */
+export interface ServiceAceite {
+  /** Junto al formulario, cuando ya tocó una opción. */
+  formulario: { texto: string };
+  apertura: {
+    titulo: string;
+    resalte: string;
+    frase: string;
+    apoyo: string;
+    /** Lo que dice la etiqueta sobre la foto, en dos renglones. */
+    etiqueta: [string, string];
+    sigue: string;
+    foto: GaleriaFoto;
+  };
+  frasco: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    /** Rótulos de los dos renglones de cada respuesta. */
+    aceite: string;
+    equipo: string;
+    confirma: string;
+    boton: string;
+    rotulo: string;
+    /** `etiqueta` cuelga del frasco; `cambia` es la respuesta grande; `nota` llega al formulario y a WhatsApp. */
+    lista: { id: ClaveAceite; nombre: string; etiqueta: string; cambia: string; aceite: string; equipo: string; enlace?: Liga; alt: string; nota: string }[];
+  };
+  caso: {
+    titulo: string;
+    resalte: string;
+    etiqueta: string;
+    texto: string;
+    /** Una idea por renglón. */
+    resuelve: string[];
+    sirve: string;
+    /** Las barras salen de la segunda columna de `tabla`. {n} es el número de muestra. */
+    grafica: Record<"titulo" | "muestra" | "alarma" | "sube" | "baja" | "alt", string>;
+    rotulo: string;
+    tabla: { abre: string; columnas: string[]; filas: string[][]; pie: string };
+  };
+  informe: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    hoja: string;
+    cuenta: string;
+    /** Lo urgente va primero. */
+    frascos: { caso: ClaveAceite; accion: string; equipo: string; tiene: string; hacer: string }[];
+    rotulo: string;
+    real: {
+      abre: string;
+      equipo: string;
+      condicion: string;
+      diagnostico: string;
+      hacerTitulo: string;
+      hacer: string[];
+      historialTitulo: string;
+      historial: string[];
+      rotulo: string;
+    };
+    foto: GaleriaFoto;
+    quien: string;
+    aviso: string;
+    idap: Renglon;
     cotiza: string;
     clientes: string;
   };

@@ -378,7 +378,7 @@
       "slug": "analisis-de-aceite-en-mantenimiento-predictivo-pruebas-y-muestreo",
       "titulo": "Análisis de aceite: pruebas y muestreo",
       "resumen": "Qué dice cada prueba, cómo tomar la muestra y cada cuánto.",
-      "portada": "/images/servicios/analisis-de-aceite/muestreo-motor-azul.webp"
+      "portada": "/images/blog/aceite-pruebas-muestreo.webp"
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/analisis-de-aceite",
@@ -391,7 +391,7 @@
       "slug": "codigo-iso-4406-como-leer-la-tabla-de-limpieza-del-aceite",
       "titulo": "Código ISO 4406",
       "resumen": "La tabla de limpieza del aceite y un ejemplo real.",
-      "portada": "/images/servicios/analisis-de-aceite/muestreo-cabezal.webp"
+      "portada": "/images/blog/codigo-iso-4406.webp"
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/analisis-de-aceite",
@@ -404,7 +404,7 @@
       "slug": "analisis-de-gases-disueltos-dga-en-transformadores-y-triangulo-de-duval",
       "titulo": "DGA y triángulo de Duval",
       "resumen": "Qué indica cada gas y cómo se lee el triángulo.",
-      "portada": "/images/servicios/analisis-de-aceite/dga-transformador.webp"
+      "portada": "/images/blog/dga-duval.webp"
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/analisis-de-aceite",
