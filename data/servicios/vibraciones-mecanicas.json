@@ -469,19 +469,17 @@
       "slug": "analisis-de-vibraciones-guia-completa-de-fallas-parametros-y-normas-iso",
       "titulo": "Análisis de vibraciones: guía completa",
       "resumen": "Fallas, parámetros y normas ISO, explicados con gráficos.",
-      "portada": "/images/gallery/campo/vibracion-punto-medicion.webp"
+      "portada": "/images/gallery/campo/vibracion-analizador-mano.webp"
     },
     {
       "slug": "frecuencias-de-falla-de-rodamientos-bpfo-bpfi-bsf-ftf",
       "titulo": "Frecuencias de falla de rodamientos",
-      "resumen": "Qué son BPFO, BPFI, BSF y FTF y cómo se calculan.",
-      "portada": "/images/blog/frecuencias-rodamientos.webp"
+      "resumen": "Qué son BPFO, BPFI, BSF y FTF y cómo se calculan."
     },
     {
       "slug": "tabla-iso-10816-3-y-20816-3-limites-de-vibracion",
       "titulo": "Tabla ISO 10816-3",
-      "resumen": "Cómo leer los límites de vibración de tu máquina.",
-      "portada": "/images/gallery/campo/vibracion-analizador-mano.webp"
+      "resumen": "Cómo leer los límites de vibración de tu máquina."
     }
   ]
 }

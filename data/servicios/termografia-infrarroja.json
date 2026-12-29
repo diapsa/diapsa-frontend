@@ -446,20 +446,17 @@
     {
       "slug": "termografia-industrial-una-herramienta-clave-para-el-mantenimiento-predictivo",
       "titulo": "Termografía industrial",
-      "resumen": "Qué detecta y cómo se lee una imagen térmica.",
-      "portada": "/images/servicios/termografia-infrarroja/campo-73.webp"
+      "resumen": "Qué detecta y cómo se lee una imagen térmica."
     },
     {
       "slug": "termografia-en-tableros-electricos-como-se-hace-y-que-buscar",
       "titulo": "Tableros eléctricos",
-      "resumen": "Cómo se hace el estudio y qué se busca.",
-      "portada": "/images/blog/termografia-tableros.webp"
+      "resumen": "Cómo se hace el estudio y qué se busca."
     },
     {
       "slug": "tabla-neta-termografia-como-se-califica-un-punto-caliente",
       "titulo": "Tabla NETA",
-      "resumen": "Cómo se decide qué punto va primero.",
-      "portada": "/images/blog/tabla-neta-termografia.webp"
+      "resumen": "Cómo se decide qué punto va primero."
     }
   ]
 }

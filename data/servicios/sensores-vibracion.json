@@ -620,20 +620,17 @@
     {
       "slug": "compre-sensores-de-vibracion-quien-analiza-los-datos",
       "titulo": "Compré sensores, ¿quién analiza los datos?",
-      "resumen": "Lo que queda pendiente después de instalar.",
-      "portada": "/images/gallery/campo/vibracion-analista-motor.webp"
+      "resumen": "Lo que queda pendiente después de instalar."
     },
     {
       "slug": "falsas-alarmas-en-monitoreo-con-sensores-iot-como-evitarlas",
       "titulo": "Por qué hay tantas falsas alarmas",
-      "resumen": "Por qué pasan y cómo ajustar los límites.",
-      "portada": "/images/gallery/campo/vibracion-analizador-mano.webp"
+      "resumen": "Por qué pasan y cómo ajustar los límites."
     },
     {
       "slug": "sensores-inalambricos-de-vibracion-como-elegirlos-e-instalarlos",
       "titulo": "Sensores inalámbricos: cómo elegirlos e instalarlos",
-      "resumen": "Qué revisar para que sirvan en tu planta.",
-      "portada": "/images/servicios/sensores-vibracion/instalacion-sensor.webp"
+      "resumen": "Qué revisar para que sirvan en tu planta."
     }
   ]
 }

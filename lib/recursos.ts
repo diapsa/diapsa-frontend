@@ -1,4 +1,5 @@
 import recursos from "@/data/recursos-relacionados.json";
+import { BLOGS_LOCALES } from "@/lib/blog-local";
 
 /**
  * Correspondencias entre artículos del blog y páginas de servicio.
@@ -10,13 +11,20 @@ import recursos from "@/data/recursos-relacionados.json";
  *
  * El contenido del blog viene del CMS, por eso la correspondencia se mantiene
  * aquí y no dentro del artículo: agregar un enlace no exige tocar el CMS.
+ *
+ * La foto de cada tarjeta es la portada propia de la guía (data/blog). Solo se
+ * escribe `portada` en el JSON cuando la guía vive en el CMS o cuando esa
+ * portada ya sale en el cuerpo de la página, para no enseñar dos veces la misma
+ * foto. `node scripts/test-tarjetas.js <base>` lo revisa.
+ *
+ * Usar solo desde componentes de servidor: lee las guías completas.
  */
 
 export type ArticuloRelacionado = {
   slug: string;
   titulo: string;
   resumen: string;
-  /** Portada, para mostrarlo como tarjeta cuando un servicio tiene varias guías. */
+  /** Foto de la tarjeta. En los JSON solo va escrita si manda sobre la portada propia. */
   portada?: string;
 };
 
@@ -33,6 +41,13 @@ type Correspondencia = {
 
 const CORRESPONDENCIAS = recursos as Correspondencia[];
 
+const PORTADAS = new Map(BLOGS_LOCALES.map((b) => [b.slug, b.cover_image ?? undefined]));
+
+/** Pone a cada tarjeta la portada propia de su guía, salvo que traiga una escrita. */
+export function conPortadas(articulos: ArticuloRelacionado[]): ArticuloRelacionado[] {
+  return articulos.map((a) => ({ ...a, portada: a.portada ?? PORTADAS.get(a.slug) }));
+}
+
 /** Servicio que corresponde a un artículo del blog, si lo hay. */
 export function getServicioPorArticulo(slug: string): ServicioRelacionado | null {
   return CORRESPONDENCIAS.find((c) => c.articulo.slug === slug)?.servicio ?? null;
@@ -40,12 +55,12 @@ export function getServicioPorArticulo(slug: string): ServicioRelacionado | null
 
 /** Artículo del blog que corresponde a una ruta de servicio, si lo hay. */
 export function getArticuloPorServicio(href: string): ArticuloRelacionado | null {
-  return CORRESPONDENCIAS.find((c) => c.servicio.href === href)?.articulo ?? null;
+  return getArticulosPorServicio(href)[0] ?? null;
 }
 
 /** Todos los artículos del blog que corresponden a una ruta de servicio. */
 export function getArticulosPorServicio(href: string): ArticuloRelacionado[] {
-  return CORRESPONDENCIAS.filter((c) => c.servicio.href === href).map((c) => c.articulo);
+  return conPortadas(CORRESPONDENCIAS.filter((c) => c.servicio.href === href).map((c) => c.articulo));
 }
 
 /**

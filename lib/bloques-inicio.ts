@@ -26,7 +26,7 @@ const FOTOS: Record<string, string> = {
   "calidad-de-energia": "/images/servicios/estudios-electricos/campo-transformador-seco.webp",
   "diagnostico-de-maquinaria": "/images/servicios/diagnostico-integral/campo-bombas-medicion.webp",
   "analisis-de-ultrasonido": "/images/servicios/analisis-de-ultrasonido/acustica-en-planta.webp",
-  "analisis-de-aceite": "/images/servicios/analisis-de-aceite/muestreo-motor-azul.webp",
+  "analisis-de-aceite": "/images/servicios/analisis-de-aceite/carrusel/motor-vertical.webp",
   "tierras-fisicas": "/images/servicios/tierras-fisicas/registro-abierto.webp",
   "arco-electrico": "/images/servicios/termografia-infrarroja/campo-63.webp",
   "camaras-termicas": "/images/servicios/termografia-infrarroja/campo-02.webp",
