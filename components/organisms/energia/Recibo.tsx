@@ -231,26 +231,17 @@ export function Voltea({ frente, reverso, className = "" }: { frente: ReactNode;
 
 const INICIALES = ["L", "M", "M", "J", "V", "S", "D"];
 
-interface SemanaProps {
-  /** Con el punto 1 corregido, las noches se apagan. */
-  corregida?: boolean;
-  forma?: "ancha" | "chica";
-  textos?: { dia: string; noche: string };
-  titulo?: string;
-}
-
 /** Los siete días del registro, con la misma cuadrícula del mes. */
-export function Semana({ corregida, forma = "ancha", textos = { dia: "Día", noche: "Noche" }, titulo }: SemanaProps) {
+export function Semana({ titulo }: { titulo: string }) {
   const id = limpio(useId());
-  const ancha = forma === "ancha";
-  const [w, h, letra] = ancha ? [760, 210, 18] : [350, 176, 16];
+  const [w, h, letra] = [350, 176, 16];
   const x = letra * 3.9;
   const gh = h - letra * 1.6;
   const cw = (w - x) / 7;
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="block h-auto w-full" role={titulo ? "img" : undefined} aria-label={titulo} aria-hidden={titulo ? undefined : true}>
-      <Cuadricula id={id} x={x} y={0} w={w - x} h={gh} dias={7} malas={corregida ? [] : INICIALES.map((_, k) => k)} />
-      <Lados x={x - 9} y={0} h={gh} letra={letra} textos={textos} />
+    <svg viewBox={`0 0 ${w} ${h}`} className="block h-auto w-full" role="img" aria-label={titulo}>
+      <Cuadricula id={id} x={x} y={0} w={w - x} h={gh} dias={7} malas={INICIALES.map((_, k) => k)} />
+      <Lados x={x - 9} y={0} h={gh} letra={letra} textos={{ dia: "Día", noche: "Noche" }} />
       <g fontSize={letra} fontWeight="700" fill={AZUL} textAnchor="middle">
         {INICIALES.map((d, k) => <text key={k} x={r1(x + (k + 0.5) * cw)} y={h - 4}>{d}</text>)}
       </g>

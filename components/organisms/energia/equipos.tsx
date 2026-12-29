@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { tono, type P3, type Tono } from "../refaccion/impulsor";
+import { tono, type P3 } from "../refaccion/impulsor";
 import { ACERO, AZUL, HIERRO, MARINO, vista, type Ojo } from "../balanceo/solidos";
 import { Motor } from "../sensores/cuerpos";
 import { Bloque, Raya, Tubo, alFondo, parado, type Capa } from "../termicas/trazos";
@@ -7,8 +7,7 @@ import { NARANJA, r1 } from "./calculos";
 
 /**
  * Los equipos de la planta en una línea: acometida, medidor, transformador,
- * tablero, variador, motor, banco de capacitores y su reactor. Cada uno se
- * define una sola vez, parado en el origen, en SurtidoEnergia; donde haga falta
+ * tablero, variador y motor. Cada uno se define una sola vez, parado en el origen, en SurtidoEnergia; donde haga falta
  * se toma con <use>. Todos comparten la misma vista, así que caben juntos en
  * cualquier acomodo.
  *
@@ -16,7 +15,6 @@ import { NARANJA, r1 } from "./calculos";
  */
 
 export const OJO: Ojo = { giro: 30, elevacion: 24, escala: 100, cx: 0, cy: 0 };
-const COBRE: Tono = { sombra: [176, 84, 0], claro: [255, 214, 132] };
 const l = vista(OJO);
 const cap = (id: string): Capa => ({ id: `en${id}` });
 type XY = [number, number];
@@ -53,40 +51,6 @@ function Poste() {
       {[2, 1, 0].map((k) => (
         <Tubo key={k} c={c} id={`a${k}`} l={parado(OJO, HILOS[k])} t={HIERRO} r={0.09} r2={0.05} de={k === 1 ? -0.12 : -0.22} a={0.05} />
       ))}
-    </>
-  );
-}
-
-/** Torre de alta tensión: cuatro patas, celosía y tres crucetas. */
-function Torre() {
-  const alto = 3.7;
-  const abre = (y: number) => 0.52 - (0.4 * y) / alto;
-  const esq = (y: number): P3[] => ([[-1, -1], [-1, 1], [1, 1], [1, -1]] as XY[]).map(([a, b]) => [a * abre(y), y, b * abre(y)]);
-  const pisos = [0, 0.95, 1.75, 2.4, 2.95, alto];
-  const lados = [2, 3, 0, 1];
-  const celosia = (k: number) => pisos.slice(1).map((y1, i) => {
-    const [a, b] = [esq(pisos[i]), esq(y1)];
-    const s = (k + 1) % 4;
-    return l.linea([a[k], b[s]]) + l.linea([a[s], b[k]]) + l.linea([b[k], b[s]]);
-  }).join("");
-  const crucetas = [2.4, 2.95, 3.5];
-  const hierro = (d: string, w: number, key: string) => (
-    <g key={key} fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <path d={d} stroke={AZUL} strokeWidth={w + 2.4} />
-      <path d={d} stroke="#d8e6ef" strokeWidth={w} />
-    </g>
-  );
-  return (
-    <>
-      {crucetas.map((y, k) => {
-        const [x, py] = l.xy([-1.05, y - 0.16, 0]);
-        return <path key={k} d={catenaria([x - 130, py - 34], [x, py], 18)} fill="none" stroke="#8fb2c6" strokeWidth="3" strokeLinecap="round" />;
-      })}
-      {esq(0).map(([x, , z], k) => <Bloque key={k} c={cap("w")} l={l} t={HIERRO} x={[x - 0.12, x + 0.12]} y={[0, 0.1]} z={[z - 0.12, z + 0.12]} />)}
-      {lados.slice(0, 2).map((k) => hierro(celosia(k), 1.4, `f${k}`))}
-      {lados.map((k) => hierro(l.linea([esq(0)[k], esq(alto)[k]]), 3.4, `p${k}`))}
-      {lados.slice(2).map((k) => hierro(celosia(k), 1.8, `c${k}`))}
-      {crucetas.map((y, k) => hierro(l.linea([[-1.05, y, 0], [0, y + 0.16, 0], [1.05, y, 0], [-1.05, y, 0], [-1.05, y - 0.16, 0]]) + l.linea([[1.05, y, 0], [1.05, y - 0.16, 0]]), 2.4, `r${k}`))}
     </>
   );
 }
@@ -192,95 +156,28 @@ function MotorEnBase() {
   );
 }
 
-/** Medidas del banco: el hueco punteado y el gabinete son la misma caja. */
-const CAJA = { x: [-0.46, 0.46] as XY, y: [0, 1.36] as XY, z: [-0.8, 0.8] as XY };
-
-/** Banco de capacitores, sin su puerta: seis botes con sus terminales. */
-function BancoCapacitores() {
-  const c = cap("b");
-  const { x, y, z } = CAJA;
-  const [y0, y1] = [0.12, y[1]];
-  return (
-    <>
-      <Bloque c={c} l={l} t={MARINO} x={[x[0] + 0.04, x[1] - 0.02]} y={[0, y0]} z={[z[0] + 0.04, z[1] - 0.04]} />
-      <Bloque c={c} l={l} t={ACERO} x={x} y={[y0, y1]} z={z} luz={0.06} />
-      <path d={frente(x[0], [y0 + 0.08, y1 - 0.08], [z[0] + 0.08, z[1] - 0.08])} fill={tono(MARINO, 0.06)} stroke={AZUL} strokeWidth="1.2" />
-      {[0.72, 0.24].map((base, fila) => [-0.44, 0, 0.44].map((q, k) => {
-        const p = parado(OJO, [x[0] + 0.12, base, q]);
-        return (
-          <g key={`${fila}${k}`}>
-            <Tubo c={c} id={`${fila}${k}`} l={p} t={HIERRO} r={0.15} de={0} a={0.36} />
-            <path d={[-0.06, 0.06].map((d) => { const [a, b] = p.xy([0, d, 0.36]); return `M${r1(a)} ${r1(b)}v-7`; }).join("")} stroke={NARANJA} strokeWidth="3.4" strokeLinecap="round" />
-          </g>
-        );
-      }))}
-    </>
-  );
-}
-
-/** Donde iría el banco. */
-function HuecoBanco() {
-  const { x: [x0, x1], y: [y0, y1], z: [z0, z1] } = CAJA;
-  return (
-    <g fill="none" stroke={NARANJA} strokeWidth="3" strokeDasharray="7 7" strokeLinejoin="round">
-      <path d={frente(x0, [y0, y1], [z0, z1])} />
-      <path d={l.linea([[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1], [x0, y0, z1]]) + l.linea([[x0, y1, z1], [x1, y1, z1]])} />
-    </g>
-  );
-}
-
-/** Reactor: tres bobinas de cobre en su núcleo. */
-function Reactor() {
-  const c = cap("r");
-  return (
-    <>
-      <Bloque c={c} l={l} t={MARINO} x={[-0.26, 0.26]} y={[0, 0.16]} z={[-0.6, 0.6]} />
-      {[-0.38, 0, 0.38].map((z, i) => {
-        const p = parado(OJO, [0, 0.16, z]);
-        return (
-          <g key={z}>
-            <Tubo c={c} id={`${i}`} l={p} t={COBRE} r={0.175} de={0} a={0.56} />
-            <path
-              d={[0.09, 0.18, 0.27, 0.36, 0.45].map((h) => p.linea(Array.from({ length: 13 }, (_, k): P3 => { const g = Math.PI * (5 / 6 + (k - 6) / 12); return [0.175 * Math.cos(g), 0.175 * Math.sin(g), h]; }))).join("")}
-              fill="none"
-              stroke={AZUL}
-              strokeWidth="1.4"
-              opacity=".7"
-            />
-          </g>
-        );
-      })}
-      <Bloque c={c} l={l} t={MARINO} x={[-0.26, 0.26]} y={[0.72, 0.88]} z={[-0.6, 0.6]} />
-    </>
-  );
-}
-
 /* ---------- lo que se usa en la página ---------- */
 
-export type Equipo = "poste" | "torre" | "medidor" | "transformador" | "tablero" | "variador" | "motor" | "banco" | "hueco" | "reactor";
-const CUERPOS: Record<Equipo, () => ReactNode> = { poste: Poste, torre: Torre, medidor: Medidor, transformador: Transformador, tablero: Tablero, variador: Variador, motor: MotorEnBase, banco: BancoCapacitores, hueco: HuecoBanco, reactor: Reactor };
-export const EQUIPOS = Object.keys(CUERPOS) as Equipo[];
+export type Equipo = "poste" | "medidor" | "transformador" | "tablero" | "variador" | "motor";
+const CUERPOS: Record<Equipo, () => ReactNode> = { poste: Poste, medidor: Medidor, transformador: Transformador, tablero: Tablero, variador: Variador, motor: MotorEnBase };
+const EQUIPOS = Object.keys(CUERPOS) as Equipo[];
 
 /** Medio ancho y altura de cada equipo, para poner su sombra y su letrero. */
 export const TALLA: Record<Equipo, { ancho: number; alto: number }> = {
   poste: { ancho: 0.4, alto: 3.1 },
-  torre: { ancho: 0.7, alto: 3.7 },
   medidor: { ancho: 0.45, alto: 1.5 },
   transformador: { ancho: 1.05, alto: 1.9 },
   tablero: { ancho: 0.95, alto: 2.16 },
   variador: { ancho: 0.5, alto: 1.72 },
   motor: { ancho: 0.95, alto: 1.3 },
-  banco: { ancho: 0.85, alto: 1.36 },
-  hueco: { ancho: 0.85, alto: 1.36 },
-  reactor: { ancho: 0.65, alto: 0.9 },
 };
 
 /** Va una sola vez en la página, antes de los dibujos: aquí viven los equipos. */
-export function SurtidoEnergia({ equipos = EQUIPOS }: { equipos?: Equipo[] }) {
+export function SurtidoEnergia() {
   return (
     <svg width="0" height="0" className="absolute" aria-hidden="true" focusable="false">
       <defs>
-        {equipos.map((e) => {
+        {EQUIPOS.map((e) => {
           const Cuerpo = CUERPOS[e];
           return (
             <g key={e} id={`en-${e}`}>

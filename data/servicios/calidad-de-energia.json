@@ -22,11 +22,11 @@
   ],
   "header": {
     "title": "Análisis de Calidad de Energía",
-    "subtitle": "Medimos tu energía una semana, sin paro, contra lo que pide el Código de Red, y te decimos qué corregir",
+    "subtitle": "Medimos tu energía una semana, sin paro, revisamos tus recibos y te decimos qué corregir primero y qué no comprar",
     "backgroundImage": "/images/fondo-hero.webp"
   },
   "seoTitle": "Estudio de calidad de energía y Código de Red",
-  "seoDescription": "Estudio de calidad de energía: medimos una semana, sin paro, factor de potencia, armónicos y desbalance contra el Código de Red, y te decimos qué corregir.",
+  "seoDescription": "Estudio de calidad de energía y Código de Red: medimos una semana, sin paro, revisamos tus recibos y te decimos qué corregir primero y qué no comprar.",
   "content": {
     "title": null,
     "subtitle": null,
@@ -39,7 +39,6 @@
     "items": []
   },
   "mostrarClientes": true,
-  "certificacion": "Registro de una semana, sin paro · Instrumentos calibrados ante laboratorio acreditado por la EMA",
   "cta": {
     "title": "¿Qué dice tu recibo?",
     "text": "Dinos cómo estás conectado, qué factor de potencia trae tu recibo y qué te preocupa. Te proponemos dónde medir.",
@@ -51,7 +50,7 @@
     ]
   },
   "energia": {
-    "mensaje": "Hola. Mi planta está en {planta} y mi recibo trae factor de potencia de {factor}. Quiero saber cómo estoy frente al Código de Red.",
+    "mensaje": "Hola, quiero medir la calidad de energía de mi planta.",
     "plantas": [
       {
         "id": "media",
@@ -82,20 +81,21 @@
       "titulo": "Calidad",
       "resalte": "de energía",
       "frase": "Tu recibo puede salir sin cargo y aun así no cumplir el Código de Red.",
-      "herramienta": "Pon lo que dice el tuyo",
-      "ejemplo": "Ejemplo. Pon los tuyos",
+      "texto": "Medimos una semana, sin paro. Te decimos qué corregir primero y qué no comprar.",
+      "boton": "Cotizar mi estudio",
+      "whatsapp": [
+        "Escríbenos por",
+        "WhatsApp"
+      ],
+      "herramienta": "Pon lo que dice tu recibo",
+      "ejemplo": "Ejemplo",
       "conexion": "¿Cómo está conectada tu planta?",
-      "ayuda": {
-        "pregunta": "¿No sabes cuál?",
-        "texto": "Búscalo en tu recibo. GDMTO y GDMTH son media tensión. DIST y DIT son alta. El MW es tu demanda contratada: 1 MW son 1,000 kW."
-      },
-      "factor": "Factor de potencia de tu recibo",
-      "factorEs": "Qué parte de la energía que circula hace trabajo. 1.00 es lo mejor.",
+      "factor": "Factor de potencia",
       "recibo": {
         "nombre": "Tu recibo",
         "recargo": [
           "Con recargo",
-          "{p} % más"
+          "{p} % más en tu recibo."
         ],
         "igual": [
           "Sin recargo",
@@ -103,9 +103,10 @@
         ],
         "bonificacion": [
           "Con bonificación",
-          "{p} % menos"
+          "{p} % menos en tu recibo."
         ]
       },
+      "minimo": "En las tarifas de 2026, tu mínimo es 0.97.",
       "codigo": {
         "nombre": "Código de Red",
         "mala": [
@@ -117,27 +118,72 @@
           "Tu recibo solo trae el promedio."
         ],
         "noPide": [
-          "No te pide factor de potencia",
-          "Sí te pide otras cosas."
+          "No te lo pide",
+          "Sí te pide desbalance, entre otras cosas."
         ]
       },
-      "verCuales": "Ver cuáles",
-      "aviso": {
-        "fuerte": "¿Te guiabas por 0.90?",
-        "texto": "El mínimo publicado para tu planta es 0.97 desde el 9 de abril de 2026."
-      },
-      "sigue": "Dale vuelta a tu recibo",
-      "rotulo": "Porcentajes ilustrativos, según el acuerdo de tarifas para suministro básico vigente hasta el 31 de diciembre de 2026. Revisa tu tarifa y tu recibo. Requisitos según el Código de Red; consulta el texto oficial."
+      "rotulo": "Porcentajes ilustrativos, con las tarifas de 2026 para suministro básico. Revisa tu recibo.",
+      "ayuda": {
+        "pregunta": "¿Dónde lo veo en mi recibo?",
+        "textos": [
+          "Búscalo en tu recibo. GDMTO y GDMTH son media tensión. DIST y DIT son alta. El MW es tu demanda contratada: 1 MW son 1,000 kW.",
+          "El factor de potencia es qué parte de la energía que circula hace trabajo. Lo mejor es 1.00.",
+          "Los porcentajes usan la regla de factor de potencia de las tarifas de 2026 para suministro básico. Las tarifas cambian cada año: revisa la tuya. Requisitos según el Código de Red; consulta el texto oficial."
+        ]
+      }
+    },
+    "problema": {
+      "titulo": "¿Qué te está",
+      "resalte": "pasando?",
+      "texto": "Toca tu caso antes de comprar.",
+      "decimos": "Te decimos",
+      "lista": [
+        {
+          "id": "potencia",
+          "boton": "Me cobran en el recibo",
+          "espera": "No compres capacitores todavía.",
+          "porque": "Con armónicos, un banco común puede empeorar tu instalación.",
+          "sabes": "a qué horas se cae tu factor de potencia y qué tipo de banco necesitas, si hace falta uno.",
+          "letrero": "Aquí te cobran y aquí medimos",
+          "mensaje": "me cobran por factor de potencia"
+        },
+        {
+          "id": "armonicos",
+          "boton": "Se dispara sin causa",
+          "espera": "No compres otras protecciones todavía.",
+          "porque": "Si las tuyas están sanas, la causa puede estar en la energía.",
+          "sabes": "si viene de tu energía y qué corregir, o si hay que revisar la protección.",
+          "letrero": "Aquí se dispara y aquí medimos",
+          "mensaje": "se dispara sin causa"
+        },
+        {
+          "id": "desbalance",
+          "boton": "Un motor se calienta",
+          "espera": "No compres otro motor todavía.",
+          "porque": "Si el problema es la energía, el nuevo también puede calentarse.",
+          "sabes": "si es tu energía y qué corregir, o si hay que revisar el motor.",
+          "letrero": "Aquí se calienta",
+          "mensaje": "un motor se calienta"
+        },
+        {
+          "id": "caida",
+          "boton": "Se reinicia la línea",
+          "espera": "No compres otro control todavía.",
+          "porque": "Si la tensión baja un momento, el nuevo también puede reiniciarse.",
+          "sabes": "si la tensión baja a esa hora y por dónde empezar a corregir.",
+          "letrero": "Aquí se reinicia",
+          "mensaje": "se reinicia la línea"
+        }
+      ],
+      "medimos": "Aquí medimos",
+      "cotiza": "Quiero medir mi planta",
+      "rotulo": "Dibujo ilustrativo"
     },
     "noches": {
-      "titulo": "Cinco noches malas.",
-      "resalte": "Tu recibo ni se entera",
-      "texto": "El recibo promedia el mes. El Código mide cada cinco minutos y pide estar en 0.97 o más al menos el 95 % del tiempo.",
-      "control": "¿Cuántas noches se te cae?",
-      "voltea": {
-        "frente": "Ver el recibo",
-        "reverso": "Ver el mes"
-      },
+      "titulo": "Tu recibo promedia.",
+      "resalte": "Por eso no te enteras.",
+      "texto": "Con 1 MW o más, o en alta tensión, el Código de Red pide 0.97 o más casi todo el mes, no en promedio.",
+      "control": "¿Cuántas noches se te cae el factor?",
       "recibo": {
         "nombre": "Tu recibo",
         "que": "Promedio del mes",
@@ -145,7 +191,7 @@
       },
       "codigo": {
         "nombre": "Código de Red",
-        "que": "Tiempo dentro del rango",
+        "que": "Tiempo dentro",
         "bien": "Dentro",
         "apenas": "Dentro, apenas",
         "mal": "Fuera"
@@ -155,456 +201,189 @@
         "Con cuatro noches pasas.",
         "Con cinco, ya no."
       ],
-      "dato": "Un mes de 30 días son 8,640 lecturas. Tu recibo trae una.",
-      "ojo": {
-        "fuerte": "Pasarte tampoco sirve.",
-        "texto": "Si dejas capacitores de más conectados, el factor se va en adelanto y también queda fuera del rango."
-      },
-      "menos": {
-        "texto": "Este ejemplo es de una planta de 1 MW o más. A la tuya el Código no le pide factor de potencia.",
-        "enlace": "Mira lo que sí le pide"
-      },
-      "enlace": {
-        "texto": "El Código de Red, explicado",
-        "href": "/blog/codigo-de-red-que-pide-a-los-centros-de-carga"
-      },
-      "rotulo": "Ejemplo con datos ilustrativos: 16 horas al día a 1,200 kW con 0.98 y 8 horas de noche a 200 kW. La noche mala baja a 0.85."
-    },
-    "pide": {
-      "titulo": "Tu recibo trae un número.",
-      "resalte": "El Código pide más",
-      "texto": "Depende de cómo estés conectado.",
-      "columnas": [
-        "Qué pide",
-        "¿Sale en tu recibo?",
-        "En el estudio"
-      ],
-      "requisitos": [
-        {
-          "nombre": "Factor de potencia",
-          "vara": "De 0.97 a 1.00, al menos el 95 % del tiempo del mes.",
-          "recibo": "Solo el promedio",
-          "medimos": true
-        },
-        {
-          "nombre": "Armónicos de corriente",
-          "vara": "Deforman la onda. Su límite se calcula para tu planta.",
-          "recibo": "No sale",
-          "medimos": true
-        },
-        {
-          "nombre": "Desbalance",
-          "vara": "Hasta 2 % en tensión y 15 % en corriente.",
-          "recibo": "No sale",
-          "medimos": true,
-          "siempre": true
-        },
-        {
-          "nombre": "Fluctuaciones de tensión",
-          "vara": "El parpadeo.",
-          "recibo": "No sale",
-          "medimos": false
-        },
-        {
-          "nombre": "Tensión, frecuencia, corto circuito y protecciones",
-          "vara": "",
-          "recibo": "No sale",
-          "medimos": false,
-          "siempre": true
-        }
-      ],
-      "medimos": "Lo medimos",
-      "aparte": "No va en este estudio",
-      "noPide": "No te lo pide",
-      "cuenta": {
-        "media": "A tu planta le pide dos de estas cinco cosas.",
-        "media1mw": "A tu planta le pide las cinco.",
-        "alta": "A tu planta le pide las cinco."
-      },
-      "sinGuion": "En alta tensión, y en media con 1 MW o más, pide las cinco. En media con menos de 1 MW, solo desbalance y la última.",
-      "alt": "La planta en una línea: acometida, medición, transformador, tablero, variador y motor. El Código de Red se revisa en la medición, donde te conectas a la red.",
       "final": {
-        "fuerte": "¿Algo sale fuera?",
-        "texto": "El Código pide entregar un plan de trabajo. El estudio te dice por dónde empezar."
+        "texto": "Si algo sale fuera, el Código pide entregar un plan de trabajo.",
+        "fuerte": "El estudio te dice por dónde empezar."
       },
-      "baja": {
-        "fuerte": "¿Estás en baja tensión?",
-        "texto": "Estos requisitos del Código de Red son para media y alta tensión. Tu recibo y tus armónicos sí se pueden medir."
-      },
-      "rotulo": "Resumen orientativo del Código de Red, expedido por la CRE y hoy a cargo de la CNE. La referencia es el texto oficial."
-    },
-    "onda": {
-      "titulo": "Así se ve tu energía.",
-      "resalte": "¿Qué la ensucia?",
-      "texto": "Debería ser una onda pareja que se repite 60 veces por segundo. Toca lo que te pasa.",
-      "rotulos": {
-        "provoca": "Lo provoca",
-        "sufre": "Lo sufre",
-        "corrige": "Se corrige",
-        "recibo": "¿Sale en tu recibo?"
-      },
-      "problemas": [
-        {
-          "id": "armonicos",
-          "nombre": "Armónicos",
-          "sintoma": "Se dispara sin causa",
-          "es": "Corrientes a múltiplos de 60 Hz, como 300 y 420. Se montan en la tuya y la deforman.",
-          "cifra": "de distorsión",
-          "provoca": "Variadores, UPS, hornos de inducción y fuentes electrónicas.",
-          "sufre": "Motores, transformadores y capacitores: se calientan.",
-          "corrige": "Con filtro o reactor en la carga que los mete.",
-          "ojo": "Con muchas cargas electrónicas monofásicas, el armónico 3 se suma en el neutro.",
-          "recibo": "No.",
-          "enlace": {
-            "texto": "Armónicos y THD",
-            "href": "/blog/armonicos-electricos-y-thd-que-son-y-limites-ieee-519"
-          }
-        },
-        {
-          "id": "potencia",
-          "nombre": "Factor de potencia",
-          "sintoma": "Me cobran en el recibo",
-          "es": "La corriente llega tarde respecto a la tensión. Circula energía que no hace trabajo.",
-          "cifra": "de factor de potencia. Lo mejor es 1.00",
-          "provoca": "Motores y transformadores: la necesitan para magnetizarse.",
-          "sufre": "Tu recibo. Y los cables y el transformador, que cargan de más.",
-          "corrige": "Con capacitores del tamaño correcto.",
-          "ojo": "Los armónicos también lo bajan, y esa parte los capacitores no la corrigen.",
-          "recibo": "Solo el promedio.",
-          "enlace": {
-            "texto": "Cómo se calcula el cargo de CFE",
-            "href": "/blog/factor-de-potencia-cfe-cargo-y-bonificacion-como-se-calcula"
-          }
-        },
-        {
-          "id": "desbalance",
-          "nombre": "Desbalance",
-          "sintoma": "Un motor se calienta",
-          "es": "Las tres fases no llevan la misma corriente, y la tensión también se dispareja.",
-          "cifra": "de desbalance: 100, 80 y 75 A",
-          "provoca": "Cargas monofásicas mal repartidas.",
-          "sufre": "Motores que se calientan y protecciones que disparan.",
-          "corrige": "Repartiendo las cargas entre las tres fases.",
-          "recibo": "No."
-        },
-        {
-          "id": "caida",
-          "nombre": "Caída de tensión",
-          "sintoma": "Se reinicia la línea",
-          "es": "La tensión baja un momento y regresa.",
-          "cifra": "de su altura, durante cinco ciclos",
-          "provoca": "Hay que encontrarlo. Se cruza la hora de cada caída con lo que pasaba en tu planta.",
-          "sufre": "Variadores y controles: se reinician.",
-          "corrige": "Donde nace. Por eso importa la hora exacta.",
-          "recibo": "No."
-        }
-      ],
-      "boton": "Esto le pasa a mi planta",
-      "mensaje": "Hola, quiero medir la calidad de energía de mi planta. Me pasa esto: {sintoma}.",
-      "tambien": {
-        "fuerte": "También se registran:",
-        "texto": "picos de tensión, interrupciones, corriente en el neutro, demanda y consumo."
-      },
-      "rotulo": "Ejemplos con datos ilustrativos. Ondas calculadas a 60 Hz, un problema a la vez.",
-      "pliegue": "causa y arreglo",
-      "sueltos": "Lo que se le montó",
-      "sinSueltos": "Aquí no se le montó nada"
-    },
-    "banco": {
-      "titulo": "¿Vas a poner capacitores?",
-      "resalte": "La onda puede quedar peor",
-      "texto": "Quieres bajar el cargo de tu recibo. Conecta el banco y mira.",
-      "posiciones": [
-        {
-          "id": "sin",
-          "boton": "Sin banco",
-          "frase": [
-            "Llega tarde",
-            "y viene deformada."
-          ]
-        },
-        {
-          "id": "solo",
-          "boton": "Banco sin medir",
-          "frase": [
-            "Menos atraso,",
-            "más distorsión."
-          ]
-        },
-        {
-          "id": "reactor",
-          "boton": "Banco a la medida",
-          "frase": [
-            "El mismo banco,",
-            "con reactor."
-          ]
-        }
-      ],
-      "lecturas": {
-        "atraso": "Atraso",
-        "atrasoEs": "lo que baja tu factor de potencia",
-        "distorsion": "Distorsión",
-        "antes": "La raya es como estaba.",
-        "tarde": "ms tarde",
-        "contra": "Respecto a la tensión."
-      },
-      "alt": "Transformador, tablero, variador y motor. Entre el tablero y el piso, el lugar donde se enchufa el banco de capacitores.",
-      "columpio": {
-        "titulo": "Como un columpio",
-        "texto": "Si lo empujas a su ritmo, sube cada vez más. El banco y tu transformador también tienen su ritmo. Si cae cerca de uno de tus armónicos, lo hacen crecer. Se llama",
-        "fuerte": "resonancia"
-      },
-      "tamano": {
-        "titulo": "¿Y con otro tamaño?",
-        "texto": "Crece otro armónico.",
-        "nota": "En un banco automático se revisa cada paso."
-      },
-      "justicia": "No siempre pasa. Depende de tu transformador, del banco y de tus armónicos.",
-      "remate": [
-        "Primero se mide.",
-        "Luego se compra."
-      ],
-      "ya": {
-        "fuerte": "¿Ya tienes banco?",
-        "texto": "También se revisa.",
-        "enlace": {
-          "texto": "Ver Termografía",
-          "href": "/servicios/monitoreo-condicion/termografia-infrarroja"
-        }
-      },
-      "ingeniero": {
-        "titulo": "Para el ingeniero",
-        "textos": [
-          "25 MVA de corto circuito entre 500 kVAr: raíz de 50, orden 7.07. Queda junto al armónico 7, que aquí crece 5.1 veces.",
-          "El lugar del pico sale de la fórmula. Su altura depende de la carga y las pérdidas: aquí, X/R de 6 y 600 kW que amortiguan.",
-          "Con reactor de 7 % la sintonía baja a 3.78 (227 Hz) y del 5 en adelante ya no crecen. La resonancia no desaparece: baja a cerca del orden 3. Si tu planta tiene mucho armónico 3, el reactor se elige distinto.",
-          "Los capacitores corrigen el atraso, no la distorsión."
-        ]
-      },
-      "rotulo": "Ejemplo con datos ilustrativos, calculado: tablero de 480 V, transformador de 1,500 kVA, 1,200 kW con factor 0.86 y banco de 500 kVAr. Corriente hacia el transformador."
+      "menos": "Este ejemplo es de una planta de 1 MW o más. A la tuya el Código no le pide factor de potencia; sí desbalance.",
+      "rotulo": "Ejemplo ilustrativo: planta de 1 MW o más, tarifas de 2026."
     },
     "informe": {
       "titulo": "Una semana, sin paro.",
-      "resalte": "Y sabes qué corregir",
-      "pasos": [
-        {
-          "fuerte": "Se conecta con tu planta trabajando",
-          "texto": "y con equipo de protección."
-        },
-        {
-          "fuerte": "Se queda siete días:",
-          "texto": "turnos, arranques y fin de semana. ¿Buscas un disparo que se repite? Se queda hasta capturarlo."
-        },
-        {
-          "fuerte": "Trae tus recibos.",
-          "texto": "El Código evalúa el factor de potencia por mes; la semana dice a qué horas se cae."
-        }
-      ],
-      "foto": {
-        "src": "/images/servicios/estudios-electricos/medicion-anillos-y-pinzas.webp",
-        "alt": "Anillos azules y pinzas rojas de medición conectados a los cables de un interruptor, dentro de un tablero"
-      },
-      "letreros": [
-        [
-          "Anillos azules",
-          "leen la corriente"
-        ],
-        [
-          "Pinzas rojas",
-          "leen la tensión"
-        ]
-      ],
+      "resalte": "Y sabes en qué gastar.",
       "hoja": "Informe de calidad de energía",
-      "planta": "Planta de ejemplo, 1 MW o más, 7 días",
-      "botones": {
-        "antes": "Como se encontró",
-        "despues": "Corregido el punto 1"
-      },
-      "recibo": "Tu recibo decía",
-      "semana": "La semana, por hora",
-      "noche": "Fuera del rango",
-      "columnas": [
-        "Qué se midió",
-        "Salió",
-        "Se pide",
-        "Estado"
-      ],
-      "filas": [
-        {
-          "que": "Tiempo con factor de 0.97 o más",
-          "donde": "Punto de conexión",
-          "salio": "66.7 %",
-          "pide": "95 % del mes",
-          "valor": 66.7,
-          "vara": 95,
-          "max": 100,
-          "desde": true,
-          "estado": "Fuera",
-          "despues": {
-            "salio": "100 %",
-            "valor": 100,
-            "estado": "Dentro"
-          }
-        },
-        {
-          "que": "Distorsión de corriente",
-          "donde": "Demanda máxima (TDD)",
-          "salio": "12.5 %",
-          "pide": "15 %",
-          "valor": 12.5,
-          "vara": 15,
-          "max": 20,
-          "estado": "Dentro, cerca"
-        },
-        {
-          "que": "Desbalance de tensión",
-          "donde": "Punto de conexión",
-          "salio": "1.2 %",
-          "pide": "2 %",
-          "valor": 1.2,
-          "vara": 2,
-          "max": 3,
-          "estado": "Dentro"
-        },
-        {
-          "que": "Distorsión de tensión",
-          "donde": "Tablero de 480 V",
-          "salio": "3.7 %",
-          "pide": "Referencia: 8 %",
-          "referencia": true,
-          "valor": 3.7,
-          "vara": 8,
-          "max": 10,
-          "estado": "Dentro"
-        }
-      ],
-      "provoca": {
-        "titulo": "Qué lo provoca",
-        "texto": "Las noches, con poca carga. Y los variadores, que meten los armónicos."
-      },
+      "planta": "Planta de ejemplo, 1 MW o más",
+      "menos": "En la tuya, de esta lista el Código solo pide desbalance. Tu factor de potencia se compara con el mínimo de tu tarifa.",
       "corrige": {
         "titulo": "Qué corregir, en orden",
         "lista": [
           {
-            "fuerte": "El factor de potencia de noche:",
-            "texto": "banco por pasos, con reactor.",
-            "hecho": "Corregido"
+            "fuerte": "Pon un banco automático, con reactor.",
+            "texto": "De noche se cae el factor de potencia."
           },
           {
-            "fuerte": "Los variadores:",
-            "texto": "filtro o reactor antes de conectar más."
+            "fuerte": "Antes de conectar más variadores, pon filtro o reactor.",
+            "texto": "Los armónicos ya van cerca del límite."
           },
           {
-            "fuerte": "Volver a medir.",
-            "texto": "",
-            "hecho": "Medido"
+            "fuerte": "Vuelve a medir.",
+            "texto": "Así compruebas que quedó."
           }
         ]
       },
       "compra": {
         "titulo": "Qué no comprar",
-        "texto": "Un banco común. Con estos armónicos puede resonar."
+        "fuerte": "Un banco de capacitores común.",
+        "texto": "Sin reactor, los armónicos de esta planta pueden crecer y dañarlo."
       },
-      "pie": {
-        "texto": "Es evidencia medida para tu expediente y tus auditorías. No es un certificado de cumplimiento.",
-        "historial": "Cada registro queda en tu historial.",
-        "enlace": {
-          "texto": "Conoce IDAP",
-          "href": "/servicios/idap"
-        }
+      "mediciones": {
+        "abre": "Ver las mediciones",
+        "recibo": "Tu recibo decía",
+        "semana": "La semana, por hora",
+        "noche": "Fuera del rango",
+        "columnas": [
+          "Qué se midió",
+          "Salió",
+          "Se pide",
+          "Estado"
+        ],
+        "filas": [
+          {
+            "que": "Tiempo con factor de 0.97 o más",
+            "donde": "Punto de conexión",
+            "salio": "66.7 %",
+            "pide": "95 % del mes",
+            "valor": 66.7,
+            "vara": 95,
+            "max": 100,
+            "desde": true,
+            "estado": "Fuera"
+          },
+          {
+            "que": "Distorsión de corriente",
+            "donde": "Demanda máxima (TDD)",
+            "salio": "12.5 %",
+            "pide": "15 %",
+            "valor": 12.5,
+            "vara": 15,
+            "max": 20,
+            "estado": "Dentro, cerca"
+          },
+          {
+            "que": "Desbalance de tensión",
+            "donde": "Punto de conexión",
+            "salio": "1.2 %",
+            "pide": "2 %",
+            "valor": 1.2,
+            "vara": 2,
+            "max": 3,
+            "estado": "Dentro"
+          },
+          {
+            "que": "Distorsión de tensión",
+            "donde": "Tablero de 480 V",
+            "salio": "3.7 %",
+            "pide": "Referencia: 8 %",
+            "referencia": true,
+            "valor": 3.7,
+            "vara": 8,
+            "max": 10,
+            "estado": "Dentro"
+          }
+        ],
+        "nota": "Ejemplo con datos ilustrativos: 16 horas a 1,200 kW con factor de 0.98 y 8 de noche a 200 kW con 0.85. Los tres primeros renglones se miden en el punto de conexión. El 15 % vale cuando la corriente de corto circuito es de 100 a menos de 1,000 veces la de tu demanda máxima, en redes de hasta 69 kV; en tu planta se calcula. El Código evalúa el factor de potencia por mes: por eso también se revisan tus recibos."
+      },
+      "rotulo": "Ejemplo con datos ilustrativos",
+      "foto": {
+        "src": "/images/servicios/estudios-electricos/medicion-anillos-y-pinzas.webp",
+        "alt": "Anillos azules y pinzas rojas de medición conectados a los cables de un interruptor, dentro de un tablero"
+      },
+      "semana": "Conectamos el equipo con tu planta trabajando.",
+      "idap": {
+        "antes": "Tu informe ",
+        "texto": "queda en IDAP",
+        "href": "/servicios/idap",
+        "sigue": ". Te sirve de evidencia para tu expediente; no es un certificado."
+      },
+      "arco": {
+        "antes": "¿También necesitas el ",
+        "texto": "estudio de arco eléctrico",
+        "href": "/servicios/monitoreo-condicion/arco-electrico",
+        "sigue": "? Se aprovecha el mismo acceso a tableros."
       },
       "cotiza": "Quiero medir mi planta",
-      "rotulo": "Ejemplo con datos ilustrativos. Los tres primeros renglones se miden en el punto de conexión. El 15 % vale para una red con esta relación entre corto circuito y demanda; en tu planta se calcula.",
-      "reciboDespues": "Tu recibo, ya corregido",
-      "menos": "Este ejemplo es de una planta de 1 MW o más. En la tuya, de esta lista el Código solo pide desbalance. Tu factor de potencia se compara con el mínimo de tu tarifa."
-    },
-    "pie": {
-      "arco": {
-        "titulo": "Se mide junto con",
-        "resalte": "Arco Eléctrico",
-        "texto": "El mismo diagrama unifilar y el mismo acceso a tableros sirven para los dos estudios.",
-        "enlace": {
-          "texto": "Ver Arco Eléctrico",
-          "href": "/servicios/monitoreo-condicion/arco-electrico"
-        }
-      },
-      "dudas": [
-        {
-          "pregunta": "¿Dónde se mide?",
-          "texto": "Tableros generales, subestaciones, centros de control de motores, variadores de velocidad, bancos de capacitores, UPS y centros de datos, y transformadores de distribución."
-        },
-        {
-          "pregunta": "¿Qué encuentra?",
-          "texto": "Armónicos fuera de referencia, bajo factor de potencia, desbalance de fases, caídas y picos de tensión, sobrecarga en el neutro y resonancia en bancos de capacitores."
-        },
-        {
-          "pregunta": "¿Quieres que tu gente aprenda a medir?",
-          "texto": "También enseñamos.",
-          "enlace": {
-            "texto": "Ver cursos",
-            "href": "/cursos#catalogo"
-          }
-        }
-      ]
+      "clientes": "Plantas que ya miden con nosotros"
     },
     "cierre": {
-      "titulo": "Antes de cotizar tu",
-      "resalte": "estudio de calidad de energía",
-      "preguntas": "Lo que más nos preguntan."
+      "titulo": "Lo que nos",
+      "resalte": "preguntan",
+      "preguntas": "Antes de cotizar un estudio de calidad de energía."
     },
     "formulario": {
-      "mensaje": "{planta}. Factor de potencia de mi recibo: {factor}.",
-      "texto": "Ya anotamos cómo estás conectado y tu factor de potencia. Dinos qué te preocupa y te proponemos dónde medir."
+      "texto": "Ya lo anotamos en tu mensaje. Agrega lo que quieras y te proponemos dónde medir.",
+      "notas": {
+        "planta": "Mi planta está en {planta}.",
+        "factor": "Factor de potencia de mi recibo: {factor}.",
+        "problema": "Me pasa esto: {problema}."
+      }
     }
   },
   "faq": [
     {
-      "question": "¿Para qué sirve un estudio de calidad de energía?",
-      "answer": "Para saber cómo está tu planta frente a lo que pide el Código de Red, qué corregir si te cobran por factor de potencia y por qué hay disparos o calentamientos sin causa aparente. Es evidencia medida, no un certificado."
-    },
-    {
-      "question": "¿Hay que parar la planta?",
-      "answer": "No. El analizador se conecta con todo operando, porque interesa ver tu red mientras produces."
-    },
-    {
-      "question": "¿Cuánto tiempo se registra?",
-      "answer": "Normalmente una semana, para cubrir turnos, arranques y fin de semana. Si buscas un evento que se repite, se extiende hasta capturarlo. El Código evalúa el factor de potencia por mes, así que también se revisan tus recibos."
-    },
-    {
       "question": "¿Por qué me cobran por factor de potencia?",
-      "answer": "Porque el promedio del mes quedó abajo del mínimo de tu tarifa. En suministro básico, con el acuerdo vigente hasta el 31 de diciembre de 2026, es 0.90 en media tensión con menos de 1 MW. Con 1 MW o más, y en alta tensión, es el del Código de Red: 0.97 desde el 9 de abril de 2026. Revisa tu tarifa y tu recibo."
+      "answer": "Porque el promedio del mes quedó abajo del mínimo de tu tarifa. En las tarifas de 2026 para suministro básico, ese mínimo es 0.90 en media tensión con menos de 1 MW. Con 1 MW o más, y en alta tensión, es el del Código de Red: 0.97 desde el 9 de abril de 2026. Las tarifas cambian cada año: revisa la tuya y tu recibo.",
+      "enlace": {
+        "texto": "Cómo se calcula el cargo de CFE",
+        "href": "/blog/factor-de-potencia-cfe-cargo-y-bonificacion-como-se-calcula"
+      }
     },
     {
       "question": "¿Por qué no basta con poner capacitores?",
-      "answer": "Porque si hay armónicos, un banco común puede entrar en resonancia: los hace crecer, se calienta y se daña. Primero se mide. Si hay armónicos, se usa un banco desintonizado o un filtro."
+      "answer": "Porque si hay armónicos, un banco común puede entrar en resonancia: los hace crecer, se calienta y se puede dañar. No siempre pasa: depende de tu transformador, del tamaño del banco y de tus armónicos. Por eso primero se mide. Si hay riesgo, se usa un banco con reactor, también llamado desintonizado, o un filtro. Si ya tienes un banco automático, se revisa cada paso."
     },
     {
-      "question": "¿Qué problemas causa una mala calidad de energía?",
-      "answer": "Los armónicos calientan motores y transformadores, y el bajo factor de potencia se paga en el recibo. El desbalance calienta motores y las caídas de tensión reinician variadores y controles."
-    },
-    {
-      "question": "¿El Código de Red aplica a mi planta?",
-      "answer": "Si está conectada en media o alta tensión, sí. En alta, y en media con 1 MW o más, pide factor de potencia, armónicos, desbalance y fluctuaciones de tensión. En media con menos de 1 MW, de esos cuatro solo pide desbalance. A todas les pide también tensión, frecuencia, corto circuito y protecciones. Consulta el texto oficial.",
+      "question": "¿El Código de Red aplica a mi planta? ¿Qué me pide?",
+      "answer": "Sí, si está conectada en media o alta tensión. A todas les pide desbalance de hasta 2 % en tensión y 15 % en corriente, además de requisitos de tensión, frecuencia, corto circuito y protecciones. En alta, y en media con 1 MW o más, también pide factor de potencia de 0.97 a 1.00 al menos el 95 % del tiempo del mes, y límites de armónicos de corriente y de fluctuaciones de tensión. El estudio cubre factor de potencia, armónicos y desbalance; lo demás no va incluido. En baja tensión estos requisitos no aplican, pero tu factor de potencia, tus armónicos y tus caídas de tensión sí se pueden medir. Consulta el texto oficial.",
       "enlace": {
         "texto": "El Código de Red, explicado",
         "href": "/blog/codigo-de-red-que-pide-a-los-centros-de-carga"
       }
     },
     {
-      "question": "¿Qué normas se usan?",
-      "answer": "El Código de Red, expedido por la CRE y hoy a cargo de la CNE. Como referencia técnica, IEEE 519 para armónicos e IEEE 1159 para clasificar los eventos de tensión."
+      "question": "¿Hay que parar la planta? ¿Cuánto tiempo se registra?",
+      "answer": "No se para. El analizador se conecta con todo operando y con equipo de protección, porque interesa ver tu red mientras produces. Normalmente se queda una semana, para cubrir turnos, arranques y fin de semana. Si buscas un disparo que se repite, se queda hasta capturarlo. El Código evalúa el factor de potencia por mes, así que también se revisan tus recibos."
     },
     {
-      "question": "¿Qué es el THD?",
-      "answer": "La distorsión armónica total: qué tanto se aleja la onda de una limpia, en porcentaje. En corriente, el límite se compara contra tu demanda máxima y se llama TDD. IEEE 519 lo fija en el punto de conexión y depende de qué tan fuerte es la red frente a tu carga, así que se calcula para cada planta.",
+      "question": "¿Qué necesito para cotizar?",
+      "answer": "Tus recibos, el diagrama unifilar si lo tienes, qué tableros alimentan las cargas críticas y qué te está pasando. Con eso se define cuántos puntos se registran."
+    },
+    {
+      "question": "Mi recibo sale sin recargo. ¿Ya cumplo el Código de Red?",
+      "answer": "No necesariamente. Si tu planta debe cumplir factor de potencia, se mide cada cinco minutos: en un mes de 30 días son 8,640 lecturas, y tu recibo solo trae el promedio. Pasarte tampoco sirve: si dejas capacitores de más con poca carga, el factor se va en adelanto y también queda fuera del rango. Además, el Código pide cosas que no salen en tu recibo, como el desbalance."
+    },
+    {
+      "question": "¿Qué pasa si no cumplo?",
+      "answer": "El Código pide entregar un plan de trabajo y prevé sanciones. De lo que medimos, te decimos qué está fuera y por dónde empezar. Es evidencia medida para tu expediente, no un certificado de cumplimiento. Consulta el texto oficial."
+    },
+    {
+      "question": "¿Para qué sirve un estudio de calidad de energía?",
+      "answer": "Para saber qué corregir primero y qué no comprar cuando te cobran por factor de potencia, algo se dispara o se calienta sin causa aparente, o se reinicia una línea. Los armónicos calientan motores, transformadores y capacitores. El bajo factor de potencia se paga en el recibo y carga de más los cables. El desbalance calienta motores, y las caídas de tensión pueden reiniciar variadores y controles."
+    },
+    {
+      "question": "¿Qué se mide y dónde?",
+      "answer": "Factor de potencia, armónicos, desbalance, caídas y picos de tensión, interrupciones, corriente en el neutro, demanda y consumo. Para comparar con el Código de Red, en el punto donde te conectas a la red. Para encontrar la causa, en tableros generales, subestaciones, centros de control de motores, variadores de velocidad, bancos de capacitores, UPS, centros de datos y transformadores de distribución."
+    },
+    {
+      "question": "¿Qué son los armónicos y el THD?",
+      "answer": "Los armónicos son corrientes a múltiplos de 60 Hz, como 300 y 420, que se montan en la tuya y la deforman. Los meten variadores, UPS, hornos de inducción y fuentes electrónicas. El THD, o distorsión armónica total, dice en porcentaje qué tanto la deforman. En corriente, el límite se compara contra tu demanda máxima y se llama TDD. Se calcula para cada planta, en el punto de conexión con la red.",
       "enlace": {
         "texto": "Armónicos y THD",
         "href": "/blog/armonicos-electricos-y-thd-que-son-y-limites-ieee-519"
       }
     },
     {
-      "question": "¿Qué necesito para cotizar?",
-      "answer": "Tus recibos, el diagrama unifilar si lo tienes, qué tableros alimentan las cargas críticas y qué te está pasando. Con eso se define cuántos puntos se registran."
+      "question": "¿Qué normas se usan?",
+      "answer": "El Código de Red, expedido por la CRE y hoy a cargo de la CNE. Como referencia técnica, IEEE 519 para armónicos e IEEE 1159 para clasificar los eventos de tensión."
     }
   ],
   "guias": [
