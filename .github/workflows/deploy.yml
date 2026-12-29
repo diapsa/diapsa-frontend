@@ -24,6 +24,8 @@ jobs:
             host: ${{ secrets.SERVER_HOST }}
             username: ${{ secrets.SERVER_USER }}
             key: ${{ secrets.SERVER_SSH_KEY }}
+            # Alcanza para compilar, probar y, si hace falta, regresar.
+            command_timeout: 20m
             script: |
                 set -e
 
@@ -45,16 +47,9 @@ jobs:
                 npm install
 
                 # Compila aparte, prueba la versión nueva y hasta entonces
-                # cambia. Si algo falla, el sitio sigue con la anterior.
+                # cambia. Si algo falla, regresa a la anterior. También limpia
+                # el caché de NGINX.
                 bash scripts/desplegar.sh
-
-                # El hosting (cPanel) pone un caché de NGINX delante de Node y
-                # respeta el s-maxage de un año que Next manda en las páginas
-                # estáticas. Sin esto, tras un deploy las URLs ya visitadas
-                # siguen sirviendo el HTML viejo. Si uapi no existe, avisa y
-                # no tumba el deploy.
-                echo "Clearing NGINX cache (cPanel)"
-                uapi --output=jsonpretty NginxCaching clear_cache || echo "uapi no disponible: limpiar el cache de NGINX a mano en cPanel"
 
 # Pendientes
 # cache de node_modules
