@@ -5,6 +5,11 @@ on:
     branches:
       - main
 
+# Dos publicaciones seguidas no deben compilar al mismo tiempo en el servidor.
+concurrency:
+  group: deploy-produccion
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -19,6 +24,8 @@ jobs:
             host: ${{ secrets.SERVER_HOST }}
             username: ${{ secrets.SERVER_USER }}
             key: ${{ secrets.SERVER_SSH_KEY }}
+            # Alcanza para compilar, probar y, si hace falta, regresar.
+            command_timeout: 20m
             script: |
                 set -e
 
@@ -33,29 +40,17 @@ jobs:
                 # después git pull se niega a pisarlo. El lock bueno es el
                 # del repositorio: se descarta el local antes de traer código.
                 echo "Pulling latest code"
-                git checkout -- package-lock.json || true
+                git checkout -- package-lock.json tsconfig.json || true
                 git pull origin main
 
                 echo "Installing dependencies"
                 npm install
 
-                echo "Building Next.js"
-                rm -rf .next
-                npm run build
-
-                echo "Reloading PM2"
-                pm2 reload ecosystem.config.js --update-env
-
-                # El hosting (cPanel) pone un caché de NGINX delante de Node y
-                # respeta el s-maxage de un año que Next manda en las páginas
-                # estáticas. Sin esto, tras un deploy las URLs ya visitadas
-                # siguen sirviendo el HTML viejo. Si uapi no existe, avisa y
-                # no tumba el deploy.
-                echo "Clearing NGINX cache (cPanel)"
-                uapi --output=jsonpretty NginxCaching clear_cache || echo "uapi no disponible: limpiar el cache de NGINX a mano en cPanel"
+                # Compila aparte, prueba la versión nueva y hasta entonces
+                # cambia. Si algo falla, regresa a la anterior. También limpia
+                # el caché de NGINX.
+                bash scripts/desplegar.sh
 
 # Pendientes
 # cache de node_modules
 # staging branch
-# rollback automático
-# healthcheck post-deploy
