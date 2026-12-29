@@ -1202,26 +1202,26 @@ type Liga = { texto: string; href: string };
 
 export type ClaveFallaVibracion = "desbalance" | "desalineacion" | "holgura" | "rodamiento" | "bandas" | "engranes" | "cavitacion";
 
-/** Una falla que se elige. Sus números salen de components/organisms/vibraciones/espectros.ts. */
+/** Lo que alguien sospecha: si hay que comprar una pieza y qué se hace. Su huella sale de components/organisms/vibraciones/espectros.ts. */
 export interface FallaVibracion {
   id: ClaveFallaVibracion;
   nombre: string;
-  /** Después de "uno de mis equipos tiene". */
+  /** Después de "Sospecho" y de "Espectro con". */
   tiene: string;
-  /** Cuántas veces empuja en cada vuelta. */
-  vuelta: string;
-  ve: string;
-  mueve: string;
-  /** Qué la separa de la falla con la que se confunde. */
-  distingue: string;
-  /** La respuesta corta y lo que se hace. */
-  cambias: [string, string];
-  ojo: string;
+  /** Si hay que comprar una pieza. */
+  compra: string;
+  hace: string;
+  apoyo: string;
   enlace?: Liga;
+  /** Qué deja en el espectro; va plegado. */
+  ve: string;
+  guia?: Liga;
 }
 
-/** Análisis de Vibraciones: un motor que ya iban a cambiar, de la duda al diagnóstico. */
+/** Análisis de Vibraciones, contado desde el problema: no gastar en la pieza que no era y saber si el equipo puede esperar. */
 export interface ServiceVibraciones {
+  /** Cuando ya tocó una falla. {falla} se cambia por `tiene`. */
+  formulario: { texto: string; nota: string };
   apertura: {
     titulo: string;
     resalte: string;
@@ -1235,99 +1235,53 @@ export interface ServiceVibraciones {
     alt: string;
     rotulo: string;
   };
-  fuera: {
+  caso: {
     titulo: string;
     resalte: string;
+    etiqueta: string;
     texto: string;
-    pistas: { id: "ruido" | "calor"; fuerte: string; texto: string }[];
-    podria: string;
-    /** Cada una lleva a Elige la falla con esa falla ya escogida. */
-    nombres: ClaveFallaVibracion[];
+    /** Una idea por renglón. */
+    resuelve: string[];
+    /** Qué lo mostró, en un renglón partido por sus ligas. */
+    pruebas: { texto: string; href?: string }[];
     frase: string;
     credito: string;
+    letreros: Record<"sano" | "falla", string>;
+    alt: string;
     rotulo: string;
   };
   fallas: {
     titulo: string;
     resalte: string;
     texto: string;
-    modos: Record<"falla" | "sana" | "parecida", string>;
-    vuelta: string;
-    /** La misma máquina cuando está bien. */
-    sana: { vuelta: string; cambias: [string, string] };
-    sinZona: string;
-    rotulos: Record<"ve" | "mueve" | "parece" | "cambias", string>;
-    lista: FallaVibracion[];
-    boton: string;
-    /** {falla} se cambia por `tiene`. */
-    mensaje: string;
-    /** Las que dan el mismo número. */
-    iguales: ClaveFallaVibracion[];
-    remate: [string, string];
+    pregunta: string;
     confirma: string;
-    tambien: { fuerte: string; texto: string };
+    boton: string;
     rotulo: string;
-    puente: { texto: string; enlace: string };
-  };
-  medicion: {
-    titulo: string;
-    resalte: string;
-    texto: string;
-    alt: string;
-    cuenta: [string, string];
-    cuidados: { fuerte: string; texto: string }[];
-    fotos: Record<"mide" | "registra" | "lee", GaleriaFoto>;
-    quien: { fuerte: string; texto: string };
-    enlace: Liga;
-    rotulo: string;
-  };
-  caso: {
-    etiqueta: string;
-    titulo: string;
-    resalte: string;
-    /** Según lo que se contestó en la apertura. */
-    segun: Record<"cambia" | "mide" | "nada", string>;
-    pruebas: { nombre: string; dice: string }[];
-    veredicto: [string, string];
-    apoyo: string;
-    enlaces: Liga[];
-    otraVez: string;
-    alt: string;
-    rotulo: string;
+    /** {falla} se cambia por `tiene`. */
+    huella: Record<"abre" | "con" | "sana" | "titulo" | "confirma" | "rotulo", string>;
+    lista: FallaVibracion[];
   };
   informe: {
     titulo: string;
     resalte: string;
     texto: string;
     hoja: string;
-    columnas: string[];
-    filas: { equipo: string; estado: string; clave: "alarma" | "precaucion" | "bien"; valor: string; tiene: string; hacer: string; cuando: string; abierta?: boolean }[];
-    /** Lo que dice la hoja arriba, antes y después de corregir. */
     cuenta: string;
-    cuentaDespues: string;
-    /** La hoja del equipo marcado con `abierta`. */
-    abierta: {
-      equipo: string;
-      nota: string;
-      notaDespues: string;
-      botones: Record<"antes" | "despues", string>;
-      puntos: { fuerte: string; texto: string; resalta?: boolean }[];
-      /** Su renglón y su lista ya corregido; el valor sale de espectros.ts. */
-      despues: { estado: string; clave: "bien"; tiene: string; hacer: string; cuando: string };
-      puntosDespues: { fuerte: string; texto: string; resalta?: boolean }[];
-      corregido: string;
-    };
+    columnas: string[];
+    /** `pieza` marca el único equipo que lleva una. */
+    filas: { equipo: string; tiene: string; clave: "alarma" | "precaucion" | "bien"; estado: string; hacer: string; cuando: string; mientras?: string; pieza?: boolean }[];
+    /** `leyenda`: la máquina medida y la sana. */
+    medicion: { abre: string; titulo: string; leyenda: [string, string]; puntos: Remarcado[]; otros: string; norma: string };
     rotulo: string;
-    pie: { fuerte: string; texto: string; enlace: Liga };
-  };
-  caminos: {
-    titulo: string;
-    resalte: string;
     foto: GaleriaFoto;
-    opciones: { titulo: string; texto: string; enlace?: Liga }[];
-    enlace: Liga;
-    pie: DudaAlPie[];
+    quien: string;
+    idap: Renglon;
+    sensores: Renglon;
+    cotiza: string;
+    clientes: string;
   };
+  carrusel: CarruselFotos;
   cierre: ServiceSensores["cierre"];
 }
 
@@ -1432,12 +1386,27 @@ export interface EquipoTermo {
 export type ClaveHallazgoTermo = "tablero3" | "tablero1" | "motor2";
 
 /** Una foto del carrusel. `foto`: la misma escena sin cámara térmica; `esquina`, dónde va en chico para no tapar lo importante. */
-export interface FotoTermo {
+export interface FotoCarrusel {
   src: string;
   /** Lo que se ve, sin diagnóstico. */
   pie: string;
   alt: string;
   foto?: { src: string; alt: string; esquina?: "abajo-izquierda" | "arriba-izquierda" };
+}
+
+/** Fotos reales de un servicio. `verFoto` y `verTermica` solo hacen falta si alguna trae su pareja térmica. */
+export interface CarruselFotos {
+  titulo: string;
+  resalte: string;
+  /** Nombre del carrusel para quien no lo ve. */
+  etiqueta: string;
+  anterior: string;
+  siguiente: string;
+  de: string;
+  verFoto?: string;
+  verTermica?: string;
+  rotulo: string;
+  fotos: FotoCarrusel[];
 }
 
 /** Termografía Infrarroja, contada desde el problema: qué se repara ya, qué se programa y qué puede esperar. Las temperaturas salen de components/organisms/termografia/hallazgos.tsx. */
@@ -1495,19 +1464,7 @@ export interface ServiceTermo {
     pasos: { src?: string; pie: string; alt: string }[];
     rotulo: string;
   };
-  carrusel: {
-    titulo: string;
-    resalte: string;
-    /** Nombre del carrusel para quien no lo ve. */
-    etiqueta: string;
-    anterior: string;
-    siguiente: string;
-    de: string;
-    verFoto: string;
-    verTermica: string;
-    rotulo: string;
-    fotos: FotoTermo[];
-  };
+  carrusel: CarruselFotos;
   cierre: ServiceSensores["cierre"];
   /** Lo que trajo a quien llega: se anota en "Cuéntanos". {equipo} es el que eligió. */
   formulario: { pregunta: string; motivos: { boton: string; mensaje: string }[]; equipo: string; anotado: string };

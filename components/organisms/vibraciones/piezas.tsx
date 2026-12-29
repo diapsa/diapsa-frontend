@@ -102,18 +102,3 @@ export const Ruido = ({ en: [x, y], k = 1, className }: { en: [number, number]; 
     <path d="M-15 -9q15 -14 30 0M-26 -21q26 -25 52 0M-37 -33q37 -36 74 0" fill="none" stroke={NARANJA} strokeWidth="5" strokeLinecap="round" />
   </g>
 );
-
-/** Mancha de calor: se difumina, como se ve la zona tibia de una máquina. */
-export function Tibio({ id, en: [x, y], rx, ry, className }: { id: string; en: [number, number]; rx: number; ry: number; className?: string }) {
-  return (
-    <g className={className}>
-      <radialGradient id={id}>
-        <stop offset="0" stopColor="#ffd23f" stopOpacity=".95" />
-        <stop offset=".35" stopColor="#ff8a1f" stopOpacity=".85" />
-        <stop offset=".7" stopColor="#e23b2e" stopOpacity=".5" />
-        <stop offset="1" stopColor="#c81e1e" stopOpacity="0" />
-      </radialGradient>
-      <ellipse cx={r1(x)} cy={r1(y)} rx={rx} ry={ry} fill={`url(#${id})`} />
-    </g>
-  );
-}
