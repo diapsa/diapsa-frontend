@@ -231,6 +231,106 @@
       ],
       "rotulo": "Inspección real de DIAPSA, sin los datos de la planta. La válvula va en dibujo."
     },
+    "carrusel": {
+      "titulo": "En plantas",
+      "resalte": "como la tuya",
+      "etiqueta": "Fotos de inspecciones e imágenes térmicas",
+      "anterior": "Foto anterior",
+      "siguiente": "Foto siguiente",
+      "de": "de",
+      "verFoto": "Ver la foto",
+      "verTermica": "Ver la térmica",
+      "rotulo": "Inspecciones reales de DIAPSA, sin los datos de la planta",
+      "fotos": [
+        {
+          "src": "/images/servicios/termografia-infrarroja/carrusel/ventilador.webp",
+          "pie": "Revisión de un ventilador industrial",
+          "alt": "Analista de DIAPSA de espaldas, con casco amarillo, revisando un ventilador industrial con cámara térmica."
+        },
+        {
+          "src": "/images/servicios/termografia-infrarroja/carrusel/transformador-corriente-termica.webp",
+          "pie": "Transformador de corriente en subestación",
+          "alt": "Imagen térmica de un transformador de corriente y sus conectores contra el cielo.",
+          "foto": {
+            "src": "/images/servicios/termografia-infrarroja/carrusel/transformador-corriente-foto.webp",
+            "alt": "El mismo transformador de corriente, en foto."
+          }
+        },
+        {
+          "src": "/images/servicios/termografia-infrarroja/carrusel/ronda-motor.webp",
+          "pie": "Ronda junto a un motor eléctrico",
+          "alt": "Técnico de DIAPSA con careta, guantes y tapones usando la cámara térmica junto a un motor eléctrico."
+        },
+        {
+          "src": "/images/servicios/termografia-infrarroja/carrusel/turbo-diesel-termica.webp",
+          "pie": "Turbo y escape de motor diésel",
+          "alt": "Imagen térmica del turbo y el escape de un motor diésel, muy claros sobre fondo azul.",
+          "foto": {
+            "src": "/images/servicios/termografia-infrarroja/carrusel/turbo-diesel-foto.webp",
+            "alt": "El mismo turbo, en foto.",
+            "esquina": "arriba-izquierda"
+          }
+        },
+        {
+          "src": "/images/servicios/termografia-infrarroja/carrusel/casa-de-maquinas.webp",
+          "pie": "Revisión en casa de máquinas",
+          "alt": "Analista con overol naranja y protección auditiva apuntando la cámara térmica a una máquina verde de gran tamaño."
+        },
+        {
+          "src": "/images/servicios/termografia-infrarroja/carrusel/caja-rodamientos-termica.webp",
+          "pie": "Caja de rodamientos y guarda del eje",
+          "alt": "Imagen térmica de una caja de rodamientos y la guarda perforada de su eje.",
+          "foto": {
+            "src": "/images/servicios/termografia-infrarroja/carrusel/caja-rodamientos-foto.webp",
+            "alt": "La misma caja de rodamientos, pintada de azul, en foto."
+          }
+        },
+        {
+          "src": "/images/servicios/termografia-infrarroja/carrusel/poste-de-distribucion.webp",
+          "pie": "Poste de distribución, a distancia",
+          "alt": "Técnico levantando la cámara térmica hacia un poste de distribución eléctrica."
+        },
+        {
+          "src": "/images/servicios/termografia-infrarroja/carrusel/cables-transformador-termica.webp",
+          "pie": "Cables en la caja de un transformador",
+          "alt": "Imagen térmica de los cables que salen de la caja de conexiones de un transformador.",
+          "foto": {
+            "src": "/images/servicios/termografia-infrarroja/carrusel/cables-transformador-foto.webp",
+            "alt": "Los mismos cables, en foto."
+          }
+        },
+        {
+          "src": "/images/servicios/termografia-infrarroja/carrusel/cuarto-de-tableros.webp",
+          "pie": "Recorrido en cuarto de tableros",
+          "alt": "Técnico de DIAPSA con cámara térmica en un pasillo de tableros cerrados."
+        },
+        {
+          "src": "/images/servicios/termografia-infrarroja/carrusel/motor-electrico-termica.webp",
+          "pie": "Motor eléctrico y tapa del ventilador",
+          "alt": "Imagen térmica de un motor eléctrico con la tapa de su ventilador en verde.",
+          "foto": {
+            "src": "/images/servicios/termografia-infrarroja/carrusel/motor-y-ventilador-foto.webp",
+            "alt": "El mismo motor, en foto.",
+            "esquina": "abajo-izquierda"
+          }
+        },
+        {
+          "src": "/images/servicios/termografia-infrarroja/carrusel/tecnico-traje-arco.webp",
+          "pie": "Con traje contra arco eléctrico",
+          "alt": "Técnico con traje completo contra arco eléctrico y cámara térmica en las manos."
+        },
+        {
+          "src": "/images/servicios/termografia-infrarroja/carrusel/radiadores-transformador-termica.webp",
+          "pie": "Radiadores de un transformador de potencia",
+          "alt": "Imagen térmica de los radiadores de un transformador de potencia."
+        },
+        {
+          "src": "/images/servicios/termografia-infrarroja/carrusel/banco-baterias-termica.webp",
+          "pie": "Banco de baterías",
+          "alt": "Imagen térmica de un banco de baterías industrial."
+        }
+      ]
+    },
     "cierre": {
       "titulo": "Lo que nos",
       "resalte": "preguntan",
