@@ -20,11 +20,9 @@ interface Medidas {
 
 export const PARES = {
   contactor: { foto: "contactor-foto.webp", termica: "contactor-termica.webp", ancho: 1120, alto: 840, lugar: [0, 0, 100, 100] },
-  bombas: { foto: "bombas-foto.webp", termica: "bombas-termica.webp", ancho: 1280, alto: 1120, lugar: [20.16, 23.64, 66.99, 67.56] },
-  arrancadores: { foto: "arrancadores-foto.webp", termica: "arrancadores-termica.webp", ancho: 960, alto: 840, lugar: [18.06, 37.75, 77.37, 55.68] },
 } satisfies Record<string, Medidas>;
 
-export type ClavePar = keyof typeof PARES;
+type ClavePar = keyof typeof PARES;
 
 interface ParProps {
   cual: ClavePar;

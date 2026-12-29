@@ -22,11 +22,11 @@
   ],
   "header": {
     "title": "Termografía Infrarroja Industrial",
-    "subtitle": "Estudio termográfico de tableros, subestaciones y motores con el equipo en operación: cada punto caliente con su imagen, su severidad y qué hacer",
+    "subtitle": "Estudio termográfico de tableros, subestaciones, motores y hornos con la planta trabajando: qué reparar ya, qué programar y qué puede esperar",
     "backgroundImage": "/images/fondo-hero.webp"
   },
   "seoTitle": "Termografía infrarroja industrial: estudio termográfico",
-  "seoDescription": "Estudio de termografía infrarroja en tableros, subestaciones, motores y hornos, con la planta trabajando. Termógrafos certificados e informe en 2 días hábiles.",
+  "seoDescription": "Termografía infrarroja en tableros, subestaciones, motores y hornos, sin parar la planta. Sabes qué reparar ya, qué programar y qué puede esperar.",
   "content": {
     "title": null,
     "subtitle": null,
@@ -39,7 +39,6 @@
     "items": []
   },
   "mostrarClientes": true,
-  "certificacion": "Termógrafos certificados · ISO 18436-7",
   "cta": {
     "title": "Cotiza tu estudio termográfico",
     "text": "Dinos cuántos tableros y equipos tienes. Te proponemos la ruta.",
@@ -55,406 +54,182 @@
       "titulo": "Termografía",
       "resalte": "Infrarroja",
       "frase": [
-        "Más de 200 °C.",
-        "Y seguía trabajando."
+        "¿Qué reparas ya",
+        "y qué puede esperar?"
       ],
-      "texto": "Una de estas tres conexiones se estaba quemando. Pasa la cámara y búscala.",
+      "texto": "Revisamos tus tableros y equipos sin parar la planta. Recibes una lista en orden: lo urgente primero.",
       "boton": "Cotizar mi estudio",
-      "whatsapp": "Escríbenos por WhatsApp",
+      "whatsapp": [
+        "Escríbenos por",
+        "WhatsApp"
+      ],
       "datos": [
-        "Con la planta trabajando",
         "Termógrafos certificados, ISO 18436-7",
         "Informe en menos de 2 días hábiles"
       ],
-      "control": "Mueve la cámara",
+      "control": "Una de estas tres conexiones no puede esperar. Búscala.",
       "mueve": "Mover la cámara térmica de izquierda a derecha",
       "encontrada": [
-        "Aquí.",
-        "Las otras dos se ven frías."
+        "Esta se repara ya.",
+        "Pasaba de 200 °C y seguía trabajando."
       ],
       "alt": "Tres cables conectados a un contactor. El de la derecha tiene el aislamiento quemado y, en la imagen térmica, es el único caliente.",
       "rotulo": "Inspección real de DIAPSA, sin los datos de la planta"
     },
-    "rastro": {
-      "titulo": "Dos bombas iguales.",
-      "resalte": "Una estaba caliente.",
-      "texto": "El calor te dice dónde empezar a buscar, no dónde acaba el problema.",
-      "control": "Sigue el rastro",
-      "vistas": [
-        "A simple vista",
-        "Con la cámara"
-      ],
-      "pasos": [
-        {
-          "id": "bombas",
-          "boton": "El motor",
-          "texto": "Con la cámara, uno está caliente y su gemelo no.",
-          "alt": [
-            "Dos motores iguales junto a su tubería.",
-            "En la imagen térmica el de adelante está rojo al centro y el de atrás, azul."
-          ]
-        },
-        {
-          "id": "arrancadores",
-          "boton": "Su arrancador",
-          "texto": "El arrancador de ese motor también está caliente.",
-          "alt": [
-            "Dos gabinetes abiertos con sus arrancadores.",
-            "En la imagen térmica el de la derecha está caliente y el de la izquierda, frío."
-          ]
-        },
-        {
-          "id": "valvula",
-          "boton": "La válvula",
-          "texto": "La válvula de descarga estaba cerrada de más.",
-          "tapado": "¿Y la causa?"
-        }
-      ],
-      "remate": [
-        "El calor estaba en el motor.",
-        "El rastro terminó en la válvula."
-      ],
-      "este": "Esta",
-      "gemelo": "Su gemela",
-      "alt": "Dibujo de dos bombas con sus arrancadores y sus tubos de descarga. En una está marcada la válvula, casi cerrada.",
-      "rotulo": "Inspección real de DIAPSA, sin los datos de la planta",
-      "dibujo": "Dibujo ilustrativo",
-      "avanza": [
-        "Sigue el cable",
-        "Sigue el tubo",
-        "Volver al motor"
-      ],
-      "sinFoto": "De la válvula no hay foto: por eso va en dibujo."
-    },
-    "escala": {
-      "titulo": "El rojo no es la falla.",
-      "resalte": "La diferencia, sí.",
-      "texto": "En automático, la cámara pinta de rojo lo más caliente del cuadro, aunque todo esté sano. Ahora mueve tú la escala.",
-      "par": [
-        {
-          "src": "/images/servicios/termografia-infrarroja/aislador-conector.webp",
-          "pie": [
-            "Todo rojo:",
-            "47 °C"
-          ],
-          "alt": "Imagen térmica de un aislador y sus cables, rojos y parejos sobre el cielo azul, con las marcas de la cámara"
-        },
-        {
-          "src": "/images/servicios/termografia-infrarroja/contactor-termica.webp",
-          "pie": [
-            "Casi todo azul:",
-            "más de 200 °C"
-          ],
-          "alt": "Imagen térmica de un contactor: todo azul, menos una conexión"
-        }
-      ],
-      "parRotulo": "Inspecciones reales de DIAPSA, sin los datos de la planta",
-      "control": "Mueve la escala",
-      "valor": "Hasta {tope} °C",
-      "lee": "La escala va de 20 a {tope} grados",
-      "mensajes": {
-        "tres": "Parece que todo está mal.",
-        "una": "Aquí atinas, pero de suerte.",
-        "ninguna": "Parece que no pasa nada."
-      },
-      "fijo": "Es el mismo tablero. Las temperaturas no se movieron.",
-      "botones": {
-        "quita": "Quita el color",
-        "pon": "Ponle color",
-        "compara": "Compárala con su gemela",
-        "regresa": "Volver a la escala"
-      },
-      "resultado": "arriba de su gemela",
-      "nombres": [
-        "Fase B",
-        "Fase C"
-      ],
-      "rangos": {
-        "investiga": [
-          "1 a 3 °C",
-          "Investiga"
+    "paro": {
+      "titulo": "Tienes un paro corto.",
+      "resalte": "¿Qué reparas primero?",
+      "texto": "Son tres puntos calientes y solo te da tiempo de uno.",
+      "control": "Toca el que repararías.",
+      "nose": "No sé, dime tú",
+      "respuestas": {
+        "tablero3": [
+          "Ese va primero.",
+          "Se ve azul, pero está {tablero3} °C más caliente que la conexión de junto."
         ],
-        "programa": [
-          "4 a 15 °C",
-          "Programa la reparación"
+        "tablero1": [
+          "Ese se programa.",
+          "Está {tablero1} °C más caliente que la de junto. Primero va el Tablero 3, con {tablero3} °C."
         ],
-        "repara": [
-          "Más de 15 °C",
-          "Repara de inmediato"
+        "motor2": [
+          "Ese puede esperar.",
+          "Está rojo, pero como siempre y como el de junto. Primero va el Tablero 3."
+        ],
+        "nose": [
+          "Primero, el Tablero 3.",
+          "Se ve azul, pero está {tablero3} °C más caliente que la conexión de junto."
         ]
       },
-      "pie": "Tabla ANSI/NETA MTS, contra una pieza igual con carga similar.",
-      "enlace": {
-        "texto": "Cómo se usa la tabla",
-        "href": "/blog/tabla-neta-termografia-como-se-califica-un-punto-caliente"
-      },
-      "alt": "Tablero con tres conexiones: A y C a 35.4 °C, B a 45.5 °C",
-      "rotulo": "Ejemplo con datos ilustrativos"
-    },
-    "carga": {
-      "titulo": "Con poca carga,",
-      "resalte": "la falla se esconde",
-      "texto": "Es la misma conexión floja. Solo cambia cuánto está trabajando el tablero.",
-      "control": "¿Con cuánta carga la medimos?",
-      "diferencia": "de diferencia",
-      "decisiones": {
-        "baja": [
-          "No se califica.",
-          "Con tan poca carga se vuelve a medir."
-        ],
-        "programa": [
-          "Programa la reparación.",
-          ""
-        ],
-        "repara": [
-          "Repara de inmediato.",
-          ""
-        ]
-      },
-      "barras": "La misma falla, a cinco cargas",
-      "regla": "Medimos con tu carga normal. Si no se puede, con al menos 40 % de la nominal. Y la carga queda anotada en el informe.",
-      "nota": "Regla simple: el calentamiento crece con el cuadrado de la corriente.",
-      "rotulo": "Ejemplo con datos ilustrativos",
-      "escala": "Escala fija, de {piso} a {tope} °C. Aquí lo que cambia es el calor."
-    },
-    "equipos": {
-      "titulo": "Elige tu equipo",
-      "resalte": "y busca a su gemelo",
-      "texto": "Ya sabes comparar y con cuánta carga. Ahora, en tu planta: qué se ve, qué puede ser y qué no se ve.",
-      "este": "Este",
-      "gemelo": "Su gemelo",
-      "renglones": {
-        "ve": "Se ve",
-        "es": "Puede ser",
-        "confirma": "Lo confirma",
-        "no": "No se ve"
-      },
-      "frio": "Aquí lo raro es lo frío.",
-      "boton": "Quiero revisar los míos",
-      "lista": [
-        {
-          "id": "tablero",
-          "boton": "Tableros",
-          "nombre": "Tableros y centros de carga",
-          "ve": "Una conexión más caliente que la de junto.",
-          "es": "Floja, sulfatada o con más corriente que las otras.",
-          "confirma": "Medir la corriente de cada fase.",
-          "no": "Lo que tapan una puerta, un vidrio o un acrílico."
-        },
-        {
-          "id": "subestacion",
-          "boton": "Subestación",
-          "nombre": "Subestaciones",
-          "ve": "Un conector más caliente que el de la otra fase.",
-          "es": "Mal contacto en el conector o en la cuchilla.",
-          "confirma": "Medir la resistencia del contacto, sin energía.",
-          "no": "Las descargas en los aisladores: se buscan con {liga}.",
-          "liga": {
-            "texto": "ultrasonido",
-            "href": "/servicios/monitoreo-condicion/analisis-de-ultrasonido"
-          }
-        },
-        {
-          "id": "transformador",
-          "boton": "Transformador",
-          "nombre": "Transformadores",
-          "ve": "Un radiador frío entre los calientes.",
-          "es": "El aceite no pasa por ahí: válvula cerrada, nivel bajo u obstrucción.",
-          "confirma": "Revisar la válvula del radiador y el nivel de aceite.",
-          "no": "Los devanados: lo de adentro se busca con {liga}.",
-          "liga": {
-            "texto": "análisis de aceite",
-            "href": "/servicios/monitoreo-condicion/analisis-de-aceite"
-          },
-          "frio": true
-        },
-        {
-          "id": "motor",
-          "boton": "Motores",
-          "nombre": "Motores, rodamientos y acoplamientos",
-          "ve": "Un rodamiento más caliente que el del motor gemelo.",
-          "es": "Lubricación, desalineación o desgaste.",
-          "confirma": "Un {liga}.",
-          "no": "El devanado: se ve la carcasa.",
-          "liga": {
-            "texto": "análisis de vibraciones",
-            "href": "/servicios/monitoreo-condicion/vibraciones-mecanicas"
-          }
-        },
-        {
-          "id": "horno",
-          "boton": "Hornos",
-          "nombre": "Hornos, refractario y aislamiento térmico",
-          "ve": "Una mancha caliente en una pared pareja.",
-          "es": "El forro perdió espesor o se abrió.",
-          "confirma": "Revisarlo por dentro en el siguiente paro.",
-          "no": "Cuánto forro queda."
-        },
-        {
-          "id": "trampa",
-          "boton": "Trampas de vapor",
-          "nombre": "Trampas de vapor",
-          "ve": "Una trampa fría junto a otra caliente.",
-          "es": "No le llega vapor o se quedó cerrada: línea tapada, válvula cerrada o trampa atorada.",
-          "confirma": "Revisar las válvulas y la línea.",
-          "no": "Si fuga: eso se busca con {liga}.",
-          "liga": {
-            "texto": "ultrasonido",
-            "href": "/servicios/monitoreo-condicion/analisis-de-ultrasonido"
-          },
-          "frio": true
-        }
-      ],
-      "rotulo": "Dibujo ilustrativo",
-      "lecturas": {
-        "titulo": "De nuestras inspecciones",
-        "fotos": [
-          {
-            "src": "/images/servicios/termografia-infrarroja/tablero-lectura.webp",
-            "pie": [
-              "476 °C",
-              "en un tablero"
-            ],
-            "alt": "Imagen térmica de un tablero con la cámara apuntando a la zona más caliente y otras piezas también en rojo"
-          },
-          {
-            "src": "/images/servicios/termografia-infrarroja/motor-termica.webp",
-            "pie": [
-              "122.5 °C",
-              "en la carcasa de un motor"
-            ],
-            "alt": "Imagen térmica de un motor más caliente de un costado"
-          },
-          {
-            "src": "/images/servicios/termografia-infrarroja/conectores-termica.webp",
-            "pie": [
-              "¿Cuál es distinto?",
-              "Aquí sí hay gemelo: es el conector casi blanco"
-            ],
-            "alt": "Imagen térmica de una subestación: los conectores se ven rojos y uno, abajo a la izquierda, casi blanco"
-          }
-        ],
-        "nota": "Las dos primeras son lecturas, no diagnósticos: falta su gemelo.",
-        "rotulo": "Inspecciones reales de DIAPSA, sin los datos de la planta"
-      },
-      "seguridad": {
-        "foto": {
-          "src": "/images/servicios/termografia-infrarroja/termografo-careta.webp",
-          "alt": "Termógrafo con traje, capucha y careta, con la cámara al frente"
-        },
-        "titulo": "Abrir un tablero vivo tiene riesgo.",
-        "texto": "El equipo de protección se elige según el riesgo de cada tablero: traje, careta y guantes.",
-        "enlace": {
-          "texto": "Conoce el estudio de arco eléctrico",
-          "href": "/servicios/monitoreo-condicion/arco-electrico"
-        }
-      },
-      "tambien": {
-        "titulo": "También medimos así",
-        "opciones": [
-          {
-            "texto": "Cámaras térmicas fijas",
-            "href": "/servicios/monitoreo-continuo/camaras-termicas",
-            "para": "para vigilar día y noche"
-          },
-          {
-            "texto": "Termografía con drones",
-            "href": "/servicios/monitoreo-condicion/termografia-con-drones",
-            "para": "para techos, líneas y parques solares"
-          }
-        ]
-      }
-    },
-    "informe": {
-      "titulo": "El más caliente puede esperar.",
-      "resalte": "El informe te dice por qué.",
-      "texto": "Tu estudio termográfico trae cada punto caliente con su foto, su gemelo, su carga y qué hacer primero.",
-      "hoja": "Informe de termografía",
-      "orden": "Primero lo urgente, no lo más caliente",
-      "vistas": [
-        "Foto",
-        "Imagen térmica"
-      ],
-      "columnas": [
-        "Punto",
-        "Contra su gemelo",
-        "Qué hacer"
-      ],
+      "hoja": "Así llega tu informe: lo urgente primero",
       "contra": "contra",
-      "diferencia": "de diferencia",
       "hallazgos": [
         {
           "id": "tablero3",
+          "boton": "Tablero 3",
+          "seVe": "Su imagen se ve casi toda azul.",
           "nombre": "Tablero 3, fase B",
-          "dato": "Carga anotada: 80 %",
-          "estado": "Repara de inmediato",
-          "hacer": "Quita energía, limpia o cambia la conexión, aprieta a su par y vuelve a medir."
+          "accion": "Repara de inmediato",
+          "hacer": "Quita energía, limpia o cambia la conexión y aprieta a su par. Ya con carga, se vuelve a medir.",
+          "carga": "las dos al 80 % de carga"
         },
         {
           "id": "tablero1",
+          "boton": "Tablero 1",
+          "seVe": "Su imagen tiene una conexión amarilla.",
           "nombre": "Tablero 1, fase B",
-          "estado": "Programa la reparación",
+          "accion": "Programa la reparación",
           "hacer": "En el siguiente paro.",
-          "dato": "Carga anotada: 70 %"
+          "carga": "las dos al 70 % de carga"
         },
         {
           "id": "motor2",
+          "boton": "Motor 2",
+          "seVe": "Su imagen se ve casi toda roja.",
           "nombre": "Motor 2",
-          "estado": "Sigue en la ruta",
-          "hacer": "Es el más caliente de la hoja. En motores no se usa la tabla: mandan su gemelo y su historial, y está igual.",
-          "dato": "Misma carga en los dos"
+          "accion": "Puede esperar",
+          "hacer": "Sigue en la ruta: está igual que el de junto y que en su historial.",
+          "carga": "los dos con la misma carga"
         }
       ],
-      "reparado": {
-        "estado": "Ya reparado",
-        "hacer": "Quedó como su gemela, con la misma carga.",
-        "color": "el urgente ya quedó como su gemela."
-      },
-      "botones": {
-        "antes": "Como se encontró",
-        "despues": "Ya reparado",
-        "etiqueta": "Tablero 3"
-      },
-      "color": [
-        "Cada imagen trae su propia escala:",
-        "el urgente es el azul."
-      ],
+      "color": "El color engaña: cada imagen trae su propia escala.",
       "rotulo": "Ejemplo con datos ilustrativos",
-      "datos": [
+      "idap": {
+        "antes": "Tu informe ",
+        "texto": "queda en IDAP",
+        "href": "/servicios/idap",
+        "sigue": ", con el historial de cada equipo."
+      },
+      "quienPide": [
+        "¿Te lo pide tu aseguradora o tu auditoría?",
+        "Con el informe enseñas qué se revisó y qué sigue."
+      ],
+      "boton": "Quiero la lista de mi planta",
+      "clientes": "Plantas que ya miden con nosotros"
+    },
+    "equipos": {
+      "titulo": "¿Qué revisamos",
+      "resalte": "en tu planta?",
+      "texto": "Esto es lo que decides con el informe. Toca tu equipo para cotizarlo.",
+      "lista": [
         {
-          "fuerte": "Menos de 2 días hábiles",
-          "texto": "para tener tu informe"
+          "id": "tablero",
+          "nombre": "Tableros",
+          "decides": "Qué conexión reparas ya y cuál programas.",
+          "mensaje": "tableros y centros de carga"
         },
         {
-          "fuerte": "Queda en IDAP",
-          "texto": "con el historial de cada equipo",
-          "href": "/servicios/idap"
+          "id": "subestacion",
+          "nombre": "Subestación",
+          "decides": "Qué conector no puede esperar al siguiente corte.",
+          "mensaje": "subestaciones"
         },
         {
-          "fuerte": "Se vuelve a medir",
-          "texto": "lo que sale con hallazgo"
+          "id": "transformador",
+          "nombre": "Transformador",
+          "decides": "Qué radiador o conector revisas primero.",
+          "mensaje": "transformadores"
+        },
+        {
+          "id": "motor",
+          "nombre": "Motores",
+          "decides": "Cuál revisas a fondo y cuál puede esperar.",
+          "mensaje": "motores, rodamientos y acoplamientos"
+        },
+        {
+          "id": "horno",
+          "nombre": "Hornos",
+          "decides": "Qué parte del forro revisas en el siguiente paro.",
+          "mensaje": "hornos, refractario y aislamiento térmico"
+        },
+        {
+          "id": "trampa",
+          "nombre": "Trampas de vapor",
+          "decides": "A cuál vas primero y cuál dejas para después.",
+          "mensaje": "trampas de vapor"
         }
       ],
-      "normas": {
-        "titulo": "Para tu aseguradora o tu auditoría",
-        "textos": [
-          "La NOM-002-STPS pide revisar cada año tus instalaciones eléctricas y considerar los puntos calientes. No dice con qué: la termografía es una forma de encontrarlos.",
-          "La NFPA 70B, que en México es referencia técnica y no ley, pide termografía al menos cada 12 meses, y cada 6 en el equipo en peor condición."
-        ]
+      "rotulo": "Dibujos ilustrativos",
+      "seguridad": {
+        "antes": "Abrir un tablero con energía tiene riesgo. El ",
+        "texto": "estudio de arco eléctrico",
+        "href": "/servicios/monitoreo-condicion/arco-electrico",
+        "despues": " te dice qué protección usar."
       },
-      "respaldo": [
-        "Registro REPSE vigente",
-        "Termógrafos certificados, ISO 18436-7"
-      ],
-      "curso": {
-        "pregunta": "¿Quieres que tu gente aprenda a hacerlo?",
-        "texto": "",
-        "enlace": {
-          "texto": "Conoce el curso de termografía",
-          "href": "/cursos/termografia-infrarroja-curso-de-certificacion"
+      "tambien": [
+        {
+          "pregunta": "¿Vigilar día y noche?",
+          "texto": "Cámaras térmicas fijas",
+          "href": "/servicios/monitoreo-continuo/camaras-termicas"
+        },
+        {
+          "pregunta": "¿Techos, líneas o parques solares?",
+          "texto": "Termografía con drones",
+          "href": "/servicios/monitoreo-condicion/termografia-con-drones"
         }
-      },
-      "escala": "Escala de esta imagen: de {piso} a {tope} °C"
+      ]
+    },
+    "caso": {
+      "titulo": "El motor estaba caliente.",
+      "resalte": "La válvula, cerrada de más.",
+      "texto": "Eran dos bombas iguales. Seguimos el rastro del motor a su arrancador.",
+      "resuelve": "Te decimos qué revisar, no solo qué está caliente.",
+      "pasos": [
+        {
+          "src": "/images/servicios/termografia-infrarroja/bombas-termica.webp",
+          "pie": "Un motor, caliente",
+          "alt": "Imagen térmica de dos motores: el de adelante está rojo al centro y el de atrás, azul."
+        },
+        {
+          "src": "/images/servicios/termografia-infrarroja/arrancadores-termica.webp",
+          "pie": "Su arrancador, también",
+          "alt": "Imagen térmica de dos arrancadores: el de la derecha está caliente y el de la izquierda, frío."
+        },
+        {
+          "pie": "La válvula, cerrada de más",
+          "alt": "Dibujo de una válvula en su tubo de descarga, con la palanca casi atravesada."
+        }
+      ],
+      "rotulo": "Inspección real de DIAPSA, sin los datos de la planta. La válvula va en dibujo."
     },
     "cierre": {
       "titulo": "Lo que nos",
@@ -487,28 +262,40 @@
   },
   "faq": [
     {
-      "question": "¿Qué es la termografía infrarroja industrial?",
-      "answer": "Es revisar tus equipos con una cámara térmica, que mide el calor de su superficie. Una conexión floja o un rodamiento con problemas suelen calentarse más que su igual, y ese punto caliente se ve sin tocar ni detener nada."
-    },
-    {
-      "question": "¿Qué incluye el estudio termográfico y qué recibo?",
-      "answer": "La ruta en tu planta, el análisis de cada imagen por un termógrafo certificado y un informe con cada hallazgo: imagen térmica, foto, temperatura, diferencia contra su referencia, carga, causa probable y qué hacer. Llega en menos de 2 días hábiles y queda en IDAP."
+      "question": "¿Rojo quiere decir falla?",
+      "answer": "No siempre. En automático, la cámara pinta de rojo lo más caliente del cuadro, aunque todo esté sano. Si mueves la escala cambia el color, no la temperatura. Por eso cada punto se compara con una pieza igual y con carga similar antes de decirte qué hacer."
     },
     {
       "question": "¿Hay que parar la planta?",
       "answer": "No. Se mide con el equipo trabajando y con carga. Un equipo apagado no muestra sus puntos calientes."
     },
     {
+      "question": "¿Qué incluye el estudio termográfico y qué recibo?",
+      "answer": "La ruta en tu planta, el análisis de cada imagen por un termógrafo certificado y un informe en orden de urgencia. Cada hallazgo trae su imagen térmica, su foto, su temperatura, la diferencia contra su referencia, la carga, la causa probable y qué hacer. Llega en menos de 2 días hábiles y queda en IDAP. Después de reparar conviene volver a medir."
+    },
+    {
       "question": "¿Cada cuánto conviene hacerla?",
-      "answer": "En lo eléctrico, al menos una vez al año, y cada seis meses en el equipo en peor condición. Son los intervalos de la NFPA 70B, que en México es referencia técnica."
+      "answer": "En lo eléctrico, al menos una vez al año, y cada seis meses en el equipo en peor condición. Son los intervalos de la NFPA 70B, que en México es referencia técnica y no ley."
     },
     {
       "question": "¿Tienen REPSE y dan servicio en todo México? ¿Cómo se cotiza?",
       "answer": "Sí, registro REPSE vigente y servicio en todo México. Para cotizar tu estudio termográfico basta el número aproximado de tableros, subestaciones y equipos, y los documentos que tu planta pide para entrar."
     },
     {
+      "question": "¿Qué es la termografía infrarroja industrial?",
+      "answer": "Es revisar tus equipos con una cámara térmica, que mide el calor de su superficie. Una conexión floja o un rodamiento con problemas suelen calentarse más que su igual, y ese punto caliente se ve con el equipo trabajando."
+    },
+    {
+      "question": "¿Cómo deciden qué se repara primero?",
+      "answer": "En lo eléctrico, con la tabla de la ANSI/NETA, contra una pieza igual con carga similar: de 1 a 3 °C arriba se investiga, de 4 a 15 se programa y con más de 15 se repara de inmediato. En motores no se usa esa tabla: se comparan con otro igual y con su propio historial, con la guía de la ISO 18434-1.",
+      "enlace": {
+        "texto": "Tabla NETA, explicada",
+        "href": "/blog/tabla-neta-termografia-como-se-califica-un-punto-caliente"
+      }
+    },
+    {
       "question": "¿Con cuánta carga debe estar el equipo?",
-      "answer": "Con su carga normal de operación. Si no se puede, con al menos 40 % de la nominal. Con menos no conviene calificar: se vuelve a medir."
+      "answer": "Con su carga normal de operación. Si no se puede, con al menos 40 % de la nominal. Con menos no conviene calificar y se vuelve a medir: una falla con poca carga casi no calienta. La carga queda anotada en el informe."
     },
     {
       "question": "¿En qué equipos se hace?",
@@ -520,22 +307,38 @@
     },
     {
       "question": "¿Qué fallas detecta la termografía?",
-      "answer": "Conexiones flojas o sulfatadas, sobrecarga y desbalance de fases, fusibles y contactores dañados, radiadores de transformador tapados, rodamientos con fricción, acoplamientos desalineados, refractario y aislamiento dañados. La desalineación se confirma con vibraciones. En trampas de vapor muestra si llega vapor; la fuga se confirma con ultrasonido."
+      "answer": "Conexiones flojas o sulfatadas, sobrecarga y desbalance de fases, fusibles y contactores dañados, radiadores de transformador tapados, rodamientos con fricción, acoplamientos desalineados, refractario y aislamiento dañados. El calor dice dónde buscar; la causa se confirma. En un motor, por ejemplo, con vibraciones.",
+      "enlace": {
+        "texto": "Ver Análisis de Vibraciones",
+        "href": "/servicios/monitoreo-condicion/vibraciones-mecanicas"
+      }
     },
     {
       "question": "¿Qué no ve la cámara?",
-      "answer": "Lo que no llega a la superficie. No atraviesa puertas, vidrio ni acrílico. Y un metal brillante engaña: refleja el calor de lo que tiene enfrente. Por eso el termógrafo decide desde dónde medir y qué dato vale."
+      "answer": "Lo que no llega a la superficie. No atraviesa puertas, vidrio ni acrílico. En un motor ve la carcasa, no el devanado, y en un horno no dice cuánto forro queda. Un metal brillante engaña: refleja el calor de lo que tiene enfrente. Lo de adentro de un transformador se busca en su aceite, y las descargas en los aisladores de una subestación, con ultrasonido.",
+      "enlace": {
+        "texto": "Ver Análisis de Aceite",
+        "href": "/servicios/monitoreo-condicion/analisis-de-aceite"
+      }
+    },
+    {
+      "question": "¿Sirve para trampas de vapor?",
+      "answer": "Sí, para ver a cuál no le llega vapor. La cámara sola no dice si una trampa fuga: eso se confirma con ultrasonido.",
+      "enlace": {
+        "texto": "Ver Análisis de Ultrasonido",
+        "href": "/servicios/monitoreo-condicion/analisis-de-ultrasonido"
+      }
     },
     {
       "question": "¿La termografía es obligatoria en México?",
-      "answer": "Ninguna de las normas que revisamos la pide por su nombre. La NOM-002-STPS sí pide un programa anual de revisión eléctrica que considere los puntos calientes. Tu aseguradora o tu corporativo pueden pedirla aparte: revisa tu póliza."
+      "answer": "Ninguna de las normas mexicanas que revisamos la pide por su nombre. La NOM-002-STPS sí pide un programa anual de revisión eléctrica que considere los puntos calientes, y no dice con qué: la termografía es una forma de encontrarlos. Tu aseguradora o tu corporativo pueden pedirla aparte: revisa tu póliza."
     },
     {
-      "question": "¿Con qué criterio califican un punto caliente?",
-      "answer": "En lo eléctrico, con la tabla de la ANSI/NETA, contra una pieza igual con carga similar. En maquinaria, contra otro equipo igual y su propio historial, con la guía de la ISO 18434-1.",
+      "question": "¿Mi gente puede aprender a hacerlo?",
+      "answer": "Sí, con el curso de termografía infrarroja.",
       "enlace": {
-        "texto": "Tabla NETA, explicada",
-        "href": "/blog/tabla-neta-termografia-como-se-califica-un-punto-caliente"
+        "texto": "Conoce el curso de termografía",
+        "href": "/cursos/termografia-infrarroja-curso-de-certificacion"
       }
     }
   ],

@@ -97,7 +97,10 @@ export default function PasaCamara({ apertura }: { apertura: ServiceTermo["apert
         </svg>
       </div>
       <figcaption className="mt-2.5">
-        <p aria-live="polite" className="min-h-[1.2em] text-xl font-extrabold leading-tight tracking-tight lg:text-2xl">
+        <noscript>
+          <p className="mb-2 text-xl font-extrabold leading-tight tracking-tight">{apertura.encontrada.join(" ")}</p>
+        </noscript>
+        <p aria-live="polite" className="en-js mb-2 min-h-[2.5em] text-xl font-extrabold leading-tight tracking-tight lg:text-[1.375rem] lg:leading-tight xl:min-h-[1.25em]">
           {encontrada ? (
             <>
               <span className="text-secondary">{apertura.encontrada[0]}</span> {apertura.encontrada[1]}
@@ -107,7 +110,7 @@ export default function PasaCamara({ apertura }: { apertura: ServiceTermo["apert
           )}
         </p>
         <label htmlFor="tm-camara" className="sr-only">{apertura.mueve}</label>
-        <Rango id="tm-camara" valor={Math.round(lugar / PASO)} min={0} max={PARADAS} mueve={(v) => pon(v * PASO)} lee={encontrada ? apertura.encontrada.join(" ") : `Cámara al ${Math.round(lugar / PASO) * PASO} % del recorrido`} menos="Cámara a la izquierda" mas="Cámara a la derecha" />
+        <Rango id="tm-camara" valor={Math.round(lugar / PASO)} min={0} max={PARADAS} mueve={(v) => pon(v * PASO)} lee={`Cámara al ${Math.round(lugar / PASO) * PASO} % del recorrido`} menos="Cámara a la izquierda" mas="Cámara a la derecha" />
         <p className="mt-1 text-sm leading-snug text-white/80">{apertura.rotulo}</p>
       </figcaption>
     </figure>
