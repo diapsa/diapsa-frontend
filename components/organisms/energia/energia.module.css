@@ -1,7 +1,7 @@
 /* Calidad de Energía. Todo se mueve por un toque y se queda quieto; lo único que
-   sigue andando es la energía en los cables y el columpio, y se detienen con
+   sigue andando es la energía en el ducto y el calor, y se detienen con
    data-quieto="si" en un elemento de afuera (pausa o fuera de vista). */
-[data-quieto="si"] :is(.corre, .mece, .empuja, .calienta) { animation-play-state: paused; }
+[data-quieto="si"] :is(.corre, .calienta) { animation-play-state: paused; }
 
 /* la energía corre por el ducto */
 .corre { stroke-dasharray: 16 30; animation: corre 1.6s linear infinite; }
@@ -26,25 +26,15 @@
 .reverso { transform: rotateY(180deg); }
 [data-lado="frente"] .hoja { transform: none; }
 
-/* el banco y el reactor se enchufan: data-banco afuera ("sin", "solo", "reactor") */
-.banco, .reactor, .hueco, .crece { transition: transform 0.55s cubic-bezier(0.3, 0.8, 0.3, 1), opacity 0.3s; }
-.banco, .reactor { opacity: 0; transform: translate(70px, 60px); }
-[data-banco="solo"] .banco, [data-banco="reactor"] :is(.banco, .reactor) { opacity: 1; transform: none; }
-[data-banco="solo"] .hueco, [data-banco="reactor"] .hueco { opacity: 0; }
-.crece { opacity: 0; }
-[data-banco="solo"] .crece { opacity: 1; transition-delay: 0.45s; }
-[data-banco="solo"] .tiembla { animation: tiembla 0.14s linear 0.55s 8; }
-@keyframes tiembla { 0%, 100% { transform: none; } 25% { transform: translate(1.6px, -1.4px); } 50% { transform: translate(-1.6px, 0.6px); } 75% { transform: translate(1px, 1.4px); } }
-
-/* columpio: el empujón cae cada vez que regresa */
-.mece { transform-origin: 0 0; animation: mece 1.1s ease-in-out infinite alternate; }
-@keyframes mece { from { transform: rotate(var(--de)); } to { transform: rotate(var(--a)); } }
-.empuja { animation: empuja 2.2s ease-out infinite; }
-@keyframes empuja { 0% { transform: translateX(0); opacity: 1; } 25% { transform: translateX(12px); opacity: 1; } 50%, 90% { transform: translateX(0); opacity: 0.25; } }
-
 @media (prefers-reduced-motion: reduce) {
-  .corre, .calienta, .llega, .mece, .empuja, [data-banco] .tiembla { animation: none; }
-  .aguja, .llena, .hoja, .banco, .reactor, .hueco, .crece { transition: none; }
+  .corre, .calienta, .llega { animation: none; }
+  .aguja, .llena, .hoja { transition: none; }
+}
+
+/* títulos de dos frases: en celular, cada una empieza su renglón */
+@media (max-width: 39.99rem) {
+  .dosIdeas h2 { font-size: min(2.1rem, 7.2vw); }
+  .dosIdeas h2 > span::before { content: "\A"; white-space: pre; }
 }
 
 /* ---------- controles ---------- */
@@ -58,11 +48,3 @@
 .rango:focus { outline: none; }
 .rango:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--borde); outline-offset: 3px; }
 .rango:focus-visible::-moz-range-thumb { outline: 3px solid var(--borde); outline-offset: 3px; }
-
-/* listas largas: se pliegan en celular; en computadora siempre están abiertas */
-@media (min-width: 64rem) {
-  @supports selector(details::details-content) {
-    .pliega::details-content { content-visibility: visible; }
-    .pliega > summary { pointer-events: none; }
-  }
-}

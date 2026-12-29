@@ -2,12 +2,12 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import type { ServiceEnergia } from "@/types/servicio";
-import { useConRecibo, useRecibo } from "./memoria";
+import { useNota, useRecibo } from "./memoria";
 import css from "./energia.module.css";
 
 const FOCO = "focus-visible:outline-3 focus-visible:outline-offset-2";
 
-/** Cómo está conectada la planta. Sale en la apertura y donde se ve qué pide el Código, y siempre dice lo mismo. */
+/** Cómo está conectada la planta. */
 export function EligePlanta({ plantas, etiqueta }: { plantas: ServiceEnergia["plantas"]; etiqueta: string }) {
   const { planta, ponPlanta } = useRecibo();
   return (
@@ -21,7 +21,7 @@ export function EligePlanta({ plantas, etiqueta }: { plantas: ServiceEnergia["pl
           className={`min-h-13 cursor-pointer rounded-xs border-2 px-1 py-1.5 text-[.9375rem] font-extrabold leading-tight tracking-tight transition-colors focus-visible:outline-white sm:text-base ${FOCO} ${planta === id ? "border-secondary bg-secondary text-primary" : "border-white/60 text-white hover:border-white hover:bg-white/10"}`}
         >
           {arriba}
-          {abajo && <span className="-mx-1 block whitespace-nowrap text-[.875rem] font-semibold max-[379px]:tracking-[-.045em] sm:text-[.9375rem]">{abajo}</span>}
+          {abajo && <span className="block text-[.875rem] font-semibold min-[380px]:-mx-1 min-[380px]:whitespace-nowrap sm:text-[.9375rem]">{abajo}</span>}
         </button>
       ))}
     </div>
@@ -77,11 +77,16 @@ export function Rango({ id, valor, min, max, lee, menos, mas, mueve, sobre = "ma
 }
 
 /** WhatsApp con lo que ya puso en la página; si no ha puesto nada, el mensaje general. */
-export function Escribe({ base, energia, general, className, children }: { base: string; energia: Pick<ServiceEnergia, "mensaje" | "plantas">; general: string; className: string; children: ReactNode }) {
-  const texto = useConRecibo(energia.plantas)(energia.mensaje) ?? general;
+export function Escribe({ base, energia, general, className, children }: { base: string; energia: Pick<ServiceEnergia, "mensaje" | "plantas" | "formulario">; general: string; className: string; children: ReactNode }) {
+  const nota = useNota(energia);
   return (
-    <a href={`${base}?text=${encodeURIComponent(texto)}`} target="_blank" rel="noopener noreferrer" className={className}>
+    <a href={`${base}?text=${encodeURIComponent(nota ? `${energia.mensaje} ${nota}` : general)}`} target="_blank" rel="noopener noreferrer" className={className}>
       {children}
     </a>
   );
+}
+
+/** Un aviso que solo ve quien dijo que su planta está en media tensión con menos de 1 MW. */
+export function SoloMedia({ className, children }: { className: string; children: ReactNode }) {
+  return useRecibo().planta === "media" ? <p className={className}>{children}</p> : null;
 }
