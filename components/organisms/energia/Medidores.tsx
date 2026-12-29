@@ -73,27 +73,23 @@ interface ReglaProps {
   vara: number;
   /** "hasta": bien si no se pasa. "desde": bien si la alcanza. */
   sentido?: "hasta" | "desde";
-  sobre?: "claro" | "marino";
-  /** Sin juicio: ni bien ni mal, en azul. */
-  neutra?: boolean;
 }
 
 /** Un valor contra su vara, para los renglones del informe. */
-export function Regla({ valor, max, vara, sentido = "hasta", sobre = "claro", neutra }: ReglaProps) {
+export function Regla({ valor, max, vara, sentido = "hasta" }: ReglaProps) {
   const bien = sentido === "hasta" ? valor <= vara : valor >= vara;
   const X = (v: number) => r1(6 + (Math.min(v, max) / max) * 288);
   const id = `en${useId().replace(/\W/g, "")}`;
-  const tinta = sobre === "claro" ? AZUL : "#fff";
   return (
     <svg viewBox="0 0 300 34" className="block h-auto w-full" aria-hidden="true">
       <pattern id={id} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
         <path d="M0 0H8V8H0z" fill="#e88" />
         <path d="M0 0V8" stroke={ROJO} strokeWidth="5" />
       </pattern>
-      <rect x="6" y="11" width="288" height="14" fill={sobre === "claro" ? "#d7e2ea" : "#ffffff30"} />
-      <rect x="6" y="11" width="288" height="14" fill={neutra ? "#7fa9c4" : bien ? VERDE : `url(#${id})`} className={css.llena} style={{ "--p": r1((Math.min(valor, max) / max) * 1000) / 1000, transformOrigin: "6px 0" } as CSSProperties} />
-      <path d={`M${X(vara)} 5V31`} stroke={sobre === "claro" ? "#fff" : AZUL} strokeWidth="9" />
-      <path d={`M${X(vara)} 4V32`} stroke={tinta} strokeWidth="4" strokeLinecap="round" />
+      <rect x="6" y="11" width="288" height="14" fill="#d7e2ea" />
+      <rect x="6" y="11" width="288" height="14" fill={bien ? VERDE : `url(#${id})`} className={css.llena} style={{ "--p": r1((Math.min(valor, max) / max) * 1000) / 1000, transformOrigin: "6px 0" } as CSSProperties} />
+      <path d={`M${X(vara)} 5V31`} stroke="#fff" strokeWidth="9" />
+      <path d={`M${X(vara)} 4V32`} stroke={AZUL} strokeWidth="4" strokeLinecap="round" />
     </svg>
   );
 }
