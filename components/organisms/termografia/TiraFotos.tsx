@@ -2,9 +2,7 @@
 
 import { useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import Image from "next/image";
-import type { FotoTermo, ServiceTermo } from "@/types/servicio";
-
-type Textos = ServiceTermo["carrusel"];
+import type { CarruselFotos, FotoCarrusel } from "@/types/servicio";
 
 /** Lado a lado en pantalla ancha; el tope de alto deja ver la foto completa sin bajar la página. */
 const GRANDE = "(min-width: 64rem) 44rem, 82vw";
@@ -17,7 +15,7 @@ const ESQUINAS = {
 };
 
 /** Una foto del carrusel. Si la térmica trae su foto, va en chico encima y al tocar se cambian de lugar. */
-function Cuadro({ foto: f, textos, alFrente }: { foto: FotoTermo; textos: Textos; alFrente: boolean }) {
+function Cuadro({ foto: f, textos, alFrente }: { foto: FotoCarrusel; textos: CarruselFotos; alFrente: boolean }) {
   const [enFoto, setEnFoto] = useState(false);
   const chica = `absolute z-10 w-[36%] border-2 border-white shadow-lg ${ESQUINAS[f.foto?.esquina ?? "abajo-derecha"]}`;
   const grande = "absolute inset-0";
@@ -56,7 +54,7 @@ function Cuadro({ foto: f, textos, alFrente }: { foto: FotoTermo; textos: Textos
 }
 
 /** La tira se desliza sola con el dedo, la rueda o el teclado; las flechas avanzan de una en una. */
-export default function TiraFotos({ carrusel, children }: { carrusel: Textos; children: ReactNode }) {
+export default function TiraFotos({ carrusel, children }: { carrusel: CarruselFotos; children: ReactNode }) {
   const { fotos } = carrusel;
   const tira = useRef<HTMLUListElement>(null);
   /** A dónde va mientras se desliza, para que dos toques seguidos avancen dos. */

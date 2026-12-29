@@ -22,7 +22,7 @@
   ],
   "header": {
     "title": "Análisis de Vibraciones Mecánicas",
-    "subtitle": "Análisis de vibraciones en motores, bombas y equipo rotativo: qué falla es, qué hacer y con qué urgencia",
+    "subtitle": "Análisis de vibraciones en motores, bombas y equipo rotativo: qué cambiar, qué no y si puede esperar al siguiente paro",
     "backgroundImage": "/images/fondo-hero.webp"
   },
   "seoTitle": "Análisis de vibraciones mecánicas en motores y bombas",
@@ -39,7 +39,6 @@
     "items": []
   },
   "mostrarClientes": true,
-  "certificacion": "Analistas Categoría III · ISO 18436-2",
   "cta": {
     "title": "¿Qué motor estás por cambiar?",
     "text": "Dinos qué equipo es y qué le notas. Si son varios, mándanos tu listado y te armamos la ruta.",
@@ -51,11 +50,15 @@
     ]
   },
   "vibraciones": {
+    "formulario": {
+      "texto": "Agrega qué equipo es y qué le notas.",
+      "nota": "Quiero medir un equipo antes de cambiar piezas. Sospecho {falla}."
+    },
     "apertura": {
       "titulo": "Análisis",
       "resalte": "de vibraciones",
       "frase": "Antes de cambiar el motor, confirma que sea el motor.",
-      "apoyo": "Medimos tu equipo trabajando. Un analista te dice qué falla es, qué hacer y con qué urgencia.",
+      "apoyo": "Lo medimos trabajando. Te decimos qué tiene, qué hacer y si puede esperar al siguiente paro.",
       "etiqueta": "Caso real",
       "pregunta": [
         "Este motor suena raro. El nuevo ya está listo.",
@@ -70,81 +73,73 @@
         {
           "id": "mide",
           "boton": "Primero mídelo",
-          "responde": "Bien. Solo sabemos que suena raro."
+          "responde": "Bien. Eso fue lo que se hizo."
         }
       ],
-      "sigue": "Sigue las pistas",
+      "sigue": "Mira qué pasó",
       "alt": "Un motor y un reductor unidos con poleas y bandas. A un lado, el motor nuevo espera en su tarima.",
-      "rotulo": "Ilustración."
+      "rotulo": "Ilustración"
     },
-    "fuera": {
-      "titulo": "Suena raro.",
-      "resalte": "¿Qué tiene?",
-      "texto": "Por fuera, casi todas las fallas se parecen.",
-      "pistas": [
+    "caso": {
+      "titulo": "Se alineó.",
+      "resalte": "No se cambió el motor.",
+      "etiqueta": "Caso real",
+      "texto": "Algo se oía diferente y el encargado creía que eran los rodamientos.",
+      "resuelve": [
+        "El rodamiento estaba bien.",
+        "Motor y reductor, desalineados."
+      ],
+      "pruebas": [
         {
-          "id": "ruido",
-          "fuerte": "El oído",
-          "texto": "avisa que algo cambió. No dice qué."
+          "texto": "Lo primero lo mostró el "
         },
         {
-          "id": "calor",
-          "fuerte": "El calor",
-          "texto": "no basta. Aunque veas dónde se calienta, no sabes por qué."
+          "texto": "ultrasonido",
+          "href": "/servicios/monitoreo-condicion/analisis-de-ultrasonido"
+        },
+        {
+          "texto": ". Lo segundo, la vibración."
         }
-      ],
-      "podria": "Podría ser cualquiera. Toca una.",
-      "nombres": [
-        "rodamiento",
-        "desalineacion",
-        "desbalance",
-        "holgura",
-        "bandas",
-        "engranes"
       ],
       "frase": "El rodamiento no es culpable hasta que se demuestre lo contrario.",
       "credito": "Nos lo enseñó el Ing. Per Arnold Elgqvist",
-      "rotulo": "Ilustración."
+      "letreros": {
+        "sano": "Rodamiento: bien",
+        "falla": "Esto se alineó"
+      },
+      "alt": "Ilustración: motor y reductor con bandas, vistos desde arriba y ya en línea. El rodamiento lleva una palomita verde. Una línea punteada muestra dónde estaba la polea. El motor nuevo sigue en su tarima.",
+      "rotulo": "Ilustración. Muestra una forma de desalineación, exagerada para que se vea."
     },
     "fallas": {
-      "titulo": "Elige la falla",
-      "resalte": "y mira su huella",
-      "texto": "Cada falla empuja distinto en cada vuelta. El espectro lo cuenta.",
-      "modos": {
-        "falla": "Con la falla",
-        "sana": "Sana",
-        "parecida": "Contra su parecida"
-      },
-      "vuelta": "En cada vuelta",
-      "sana": {
-        "vuelta": "Leve y parejo",
-        "cambias": [
-          "Nada.",
-          "Así se ve cuando está bien."
-        ]
-      },
-      "sinZona": "Este equipo se califica con su propia norma.",
-      "rotulos": {
-        "ve": "Se ve",
-        "mueve": "Se mueve",
-        "parece": "Se parece a",
-        "cambias": "¿Cambias algo?"
+      "titulo": "No todo lo que vibra",
+      "resalte": "se cambia",
+      "texto": "Toca lo que sospechas. ¿No sabes cuál es? Para eso se mide.",
+      "pregunta": "¿Hay que comprar una pieza?",
+      "confirma": "Esto te orienta. El analista lo confirma al medir.",
+      "boton": "Quiero medir el mío",
+      "rotulo": "Dibujo ilustrativo. Movimiento exagerado y en cámara lenta.",
+      "huella": {
+        "abre": "Ver la huella",
+        "con": "Con {falla}",
+        "sana": "La misma máquina, sana",
+        "titulo": "Espectro con {falla}, comparado con el de la misma máquina sana",
+        "confirma": "La huella orienta. El analista la confirma con dirección, fase, forma de onda e historial.",
+        "rotulo": "Ejemplo con datos ilustrativos: motor de 75 kW a 1,780 vueltas por minuto. Se toma la dirección que más vibra."
       },
       "lista": [
         {
           "id": "desbalance",
           "nombre": "Desbalance",
           "tiene": "desbalance",
-          "vuelta": "1 empujón",
-          "ve": "Un pico alto en 1X. Lo demás, casi nada.",
-          "mueve": "De lado y de arriba abajo.",
-          "distingue": "Casi no tiene 2X. En una rueda entre dos apoyos, como esta, casi no empuja a lo largo de la flecha.",
-          "cambias": [
-            "Casi nunca.",
-            "Se limpia y se balancea."
-          ],
-          "ojo": "Si la rueda va en voladizo, sí puede empujar a lo largo. Y una base floja puede verse igual. Se confirma con la fase.",
+          "compra": "Casi nunca.",
+          "hace": "Se limpia y se balancea.",
+          "apoyo": "Es peso mal repartido: suciedad pegada o una rueda gastada. Si está en la rueda, otro motor no lo quita.",
           "enlace": {
+            "texto": "También lo hacemos: Alineación y Balanceo",
+            "href": "/servicios/monitoreo-condicion/alineacion-balanceo"
+          },
+          "ve": "Un pico alto a una vez por vuelta (1X). Lo demás, casi nada. Una base floja puede verse igual: se confirma con la fase.",
+          "guia": {
             "texto": "Desbalance o desalineación",
             "href": "/blog/diferencia-entre-desbalance-y-desalineacion"
           }
@@ -153,34 +148,28 @@
           "id": "desalineacion",
           "nombre": "Desalineación",
           "tiene": "desalineación",
-          "vuelta": "1 y 2 empujones",
-          "ve": "Picos en 1X y 2X, a veces en 3X.",
-          "mueve": "A lo largo de la flecha, junto al acople, si los ejes forman ángulo. De lado, con 2X alto, si están corridos.",
-          "distingue": "El pico en 2X y el empuje a lo largo de la flecha.",
-          "cambias": [
-            "Casi nunca.",
-            "Se alinea."
-          ],
-          "ojo": "Con poleas y bandas casi todo se ve a lo largo de la flecha, en 1X.",
+          "compra": "Casi nunca.",
+          "hace": "Se alinea.",
+          "apoyo": "Un rodamiento nuevo no endereza los ejes. Si el de hoy ya se dañó, se cambia y además se alinea.",
           "enlace": {
-            "texto": "Ver Alineación y Balanceo",
+            "texto": "También lo hacemos: Alineación y Balanceo",
             "href": "/servicios/monitoreo-condicion/alineacion-balanceo"
+          },
+          "ve": "Picos a una y dos veces por vuelta (1X y 2X), a veces en 3X. Aquí los ejes forman ángulo y empuja a lo largo de la flecha. Si están corridos, empuja de lado.",
+          "guia": {
+            "texto": "Desbalance o desalineación",
+            "href": "/blog/diferencia-entre-desbalance-y-desalineacion"
           }
         },
         {
           "id": "holgura",
           "nombre": "Holgura",
           "tiene": "holgura",
-          "vuelta": "Muchos, y a veces a la mitad",
-          "ve": "Una fila de picos: 1X, 2X, 3X y más.",
-          "mueve": "Brinca, sin orden.",
-          "distingue": "Los picos siguen después de 3X.",
-          "cambias": [
-            "Depende.",
-            "Si el juego está en la base, se aprieta. Si está en el ajuste del rodamiento, se repara."
-          ],
-          "ojo": "Si lo flojo es la base, puede verse como desbalance. Se mide máquina, base y piso.",
-          "enlace": {
+          "compra": "Depende de dónde.",
+          "hace": "Los pernos flojos se aprietan. La base o el ajuste del rodamiento se reparan.",
+          "apoyo": "Te decimos dónde está lo flojo antes de que compres.",
+          "ve": "Una fila de picos: 1X, 2X, 3X y más. A veces también a la mitad. Si lo flojo es la base, puede verse como desbalance.",
+          "guia": {
             "texto": "Tipos de holgura",
             "href": "/blog/holgura-mecanica-tipos-y-como-se-ve-en-el-espectro-de-vibracion"
           }
@@ -189,16 +178,11 @@
           "id": "rodamiento",
           "nombre": "Rodamiento",
           "tiene": "una falla de rodamiento",
-          "vuelta": "3.6 golpes",
-          "ve": "Picos que no caen en ninguna línea punteada. También crece la alta frecuencia.",
-          "mueve": "Casi no se nota.",
-          "distingue": "Los picos de la holgura siguen al giro. Estos no.",
-          "cambias": [
-            "Sí, el rodamiento.",
-            "Y se busca qué lo dañó."
-          ],
-          "ojo": "El número dice zona B. El espectro ya trae la falla.",
-          "enlace": {
+          "compra": "Solo si se confirma.",
+          "hace": "Se cambia el rodamiento. Si lo demás está bien, el motor se queda.",
+          "apoyo": "Y se busca qué lo dañó. En el caso de arriba también sospechaban de él, y estaba bien.",
+          "ve": "Picos que no son múltiplos exactos del giro: no caen en ninguna línea punteada. También crece la alta frecuencia.",
+          "guia": {
             "texto": "Frecuencias de rodamientos",
             "href": "/blog/frecuencias-de-falla-de-rodamientos-bpfo-bpfi-bsf-ftf"
           }
@@ -207,16 +191,11 @@
           "id": "bandas",
           "nombre": "Bandas",
           "tiene": "fallas en las bandas",
-          "vuelta": "Menos de 1",
-          "ve": "Picos antes de 1X, al ritmo de la banda.",
-          "mueve": "Hacia donde jala la banda.",
-          "distingue": "Los de la banda no caen justo a la mitad.",
-          "cambias": [
-            "La banda, si está gastada.",
-            "Antes se revisan poleas y tensión."
-          ],
-          "ojo": "Si las poleas están desalineadas, se ve distinto: a lo largo de la flecha, en 1X.",
-          "enlace": {
+          "compra": "Si están gastadas.",
+          "hace": "Antes se revisan poleas y tensión.",
+          "apoyo": "Si la causa sigue, las nuevas también pueden fallar.",
+          "ve": "Picos al ritmo de la banda y sus múltiplos. Los primeros salen antes de 1X. Si las poleas están desalineadas se ve distinto: a lo largo de la flecha, en 1X.",
+          "guia": {
             "texto": "Frecuencia de banda",
             "href": "/blog/frecuencia-de-banda-en-el-espectro-de-vibraciones-fallas-de-bandas-y-poleas"
           }
@@ -225,336 +204,236 @@
           "id": "engranes",
           "nombre": "Engranes",
           "tiene": "una falla de engranes",
-          "vuelta": "13, uno por diente",
-          "ve": "El piñón tiene 13 dientes y el pico sale en 13X, con vecinos a los lados.",
-          "mueve": "Una vibración fina, diente por diente.",
-          "distingue": "Este cae justo en el número de dientes.",
-          "cambias": [
-            "Depende del desgaste.",
-            "Se revisan dientes, aceite y alineación."
-          ],
-          "ojo": "Que exista ese pico es normal. Importa si crece y si crecen sus vecinos."
+          "compra": "Según el desgaste.",
+          "hace": "Se revisan dientes, aceite y alineación.",
+          "apoyo": "Que los engranes vibren es normal. Importa si va creciendo.",
+          "ve": "Este piñón tiene 13 dientes y el pico sale en 13X, con vecinos a los lados. Ese pico es normal. Importa si crece y si crecen sus vecinos."
         },
         {
           "id": "cavitacion",
           "nombre": "Cavitación",
           "tiene": "cavitación",
-          "vuelta": "Sin ritmo",
-          "ve": "No deja un pico propio. Sube todo el fondo en alta frecuencia.",
-          "mueve": "Un temblor fino. Suena como grava.",
-          "distingue": "El rodamiento repite sus golpes. Esta no.",
-          "cambias": [
-            "Primero la succión.",
-            "Se revisan filtro, válvula y nivel del tanque."
-          ],
-          "ojo": "El número casi no avisa. El pico de los álabes es normal y puede variar con el flujo.",
-          "enlace": {
+          "compra": "Todavía no.",
+          "hace": "Primero la succión: filtro, válvula y nivel del tanque.",
+          "apoyo": "Si la causa sigue, una bomba nueva también puede cavitar. Si el impulsor ya se gastó, se cambia después de corregirla.",
+          "ve": "No deja un pico propio: sube todo el fondo en alta frecuencia. El pico de los álabes es normal y puede variar con el flujo.",
+          "guia": {
             "texto": "Cavitación en bombas",
             "href": "/blog/cavitacion-en-bombas-centrifugas-como-detectarla-y-evitarla"
           }
         }
-      ],
-      "boton": "Quiero medir el mío",
-      "mensaje": "Hola, quiero medir un equipo antes de cambiar piezas. Sospecho {falla}.",
-      "iguales": [
-        "desbalance",
-        "desalineacion",
-        "holgura",
-        "bandas"
-      ],
-      "remate": [
-        "El número dice cuánto.",
-        "El espectro dice cuál."
-      ],
-      "confirma": "La huella orienta. El analista la confirma con dirección, fase, forma de onda e historial.",
-      "tambien": {
-        "fuerte": "También se revisan:",
-        "texto": "falta de lubricación, resonancia, eje doblado, excentricidad, pata coja y algunas fallas eléctricas, que en México suelen verse en 120 Hz."
-      },
-      "rotulo": "Ejemplo con datos ilustrativos: motor de 75 kW a 1,780 vueltas por minuto, base flexible, zonas de la ISO 10816-3. Se toma la dirección que más vibra. Movimiento exagerado y en cámara lenta. Bombas y reductores se califican con su propia norma.",
-      "puente": {
-        "texto": "¿Y el motor que ya iban a cambiar?",
-        "enlace": "Había que medirlo."
-      }
-    },
-    "medicion": {
-      "titulo": "Una lectura no basta.",
-      "resalte": "Son tres por rodamiento",
-      "texto": "Se mide con la máquina trabajando.",
-      "alt": "Un motor con su ventilador: cuatro rodamientos numerados, cada uno con flechas en vertical, horizontal y axial. De cerca, el acelerómetro sobre el rodamiento, conectado al analizador.",
-      "cuenta": [
-        "4 rodamientos × 3 direcciones",
-        "12 lecturas"
-      ],
-      "cuidados": [
-        {
-          "fuerte": "Sobre metal firme, junto al rodamiento.",
-          "texto": "Nunca en la tapa del ventilador ni en las aletas."
-        },
-        {
-          "fuerte": "Siempre en el mismo punto.",
-          "texto": "Así se compara con la vez pasada."
-        },
-        {
-          "fuerte": "Con carga parecida.",
-          "texto": "Si no, se comparan dos cosas distintas."
-        }
-      ],
-      "fotos": {
-        "mide": {
-          "src": "/images/servicios/vibraciones-mecanicas/lectura-en-motor.webp",
-          "alt": "Persona con casco y lentes de seguridad lee un analizador; el sensor está sujeto al costado de un motor azul, junto al acople"
-        },
-        "registra": {
-          "src": "/images/servicios/vibraciones-mecanicas/registro-en-ruta.webp",
-          "alt": "Analista de espaldas, con chaleco de DIAPSA, revisa la pantalla de un analizador portátil"
-        },
-        "lee": {
-          "src": "/images/servicios/vibraciones-mecanicas/forma-de-onda.webp",
-          "alt": "Analista con casco y guantes lee la forma de onda en un analizador"
-        }
-      },
-      "quien": {
-        "fuerte": "Un analista Categoría III",
-        "texto": "revisa dirección, fase, forma de onda e historial antes de decirte qué es."
-      },
-      "enlace": {
-        "texto": "Dónde medir en motores y bombas",
-        "href": "/blog/analisis-de-vibraciones-en-motores-y-bombas-centrifugas"
-      },
-      "rotulo": "Ilustración."
-    },
-    "caso": {
-      "etiqueta": "Caso real",
-      "titulo": "¿Era el rodamiento?",
-      "resalte": "Tres pruebas contestan",
-      "segun": {
-        "cambia": "Tú lo ibas a cambiar. En esa planta también.",
-        "mide": "Tú pediste medir. Eso fue lo que se hizo.",
-        "nada": "En esa planta ya tenían listo el nuevo."
-      },
-      "pruebas": [
-        {
-          "nombre": "Termografía",
-          "dice": "caliente la zona del rodamiento."
-        },
-        {
-          "nombre": "Vibración",
-          "dice": "motor y reductor, desalineados."
-        },
-        {
-          "nombre": "Ultrasonido",
-          "dice": "el rodamiento, bien."
-        }
-      ],
-      "veredicto": [
-        "Se alineó.",
-        "No se cambió el motor."
-      ],
-      "apoyo": "Al encargado “se le escuchaba algo diferente” y creía que eran los rodamientos. El calor estaba ahí. La causa, en otro lado.",
-      "enlaces": [
-        {
-          "texto": "Ver Alineación y Balanceo",
-          "href": "/servicios/monitoreo-condicion/alineacion-balanceo"
-        },
-        {
-          "texto": "Ver Termografía",
-          "href": "/servicios/monitoreo-condicion/termografia-infrarroja"
-        },
-        {
-          "texto": "Ver Ultrasonido",
-          "href": "/servicios/monitoreo-condicion/analisis-de-ultrasonido"
-        }
-      ],
-      "otraVez": "Ver otra vez",
-      "alt": "Ilustración: motor y reductor con bandas, vistos desde arriba, primero desalineados y después en línea.",
-      "rotulo": "Ilustración. Muestra una forma de desalineación, exagerada para que se vea."
+      ]
     },
     "informe": {
       "titulo": "Te decimos qué cambiar",
       "resalte": "y qué no",
-      "texto": "Cada equipo con su estado, su causa y qué hacer. Lo urgente, primero.",
+      "texto": "Y cuál puede seguir trabajando hasta el siguiente paro.",
       "hoja": "Informe de vibraciones",
+      "cuenta": "De cuatro equipos, uno necesita pieza.",
       "columnas": [
         "Equipo",
-        "Estado",
-        "mm/s",
-        "Qué tiene",
         "Qué hacer",
-        "Cuándo"
+        "Para cuándo"
       ],
       "filas": [
         {
           "equipo": "Ventilador 5",
-          "estado": "Peligro",
-          "clave": "alarma",
-          "valor": "7.8",
           "tiene": "Desbalance",
+          "clave": "alarma",
+          "estado": "Peligro",
           "hacer": "Limpiar y balancear",
-          "cuando": "Atender ya"
+          "cuando": "Atender ya",
+          "mientras": "No esperes al siguiente paro."
         },
         {
           "equipo": "Motor 4",
-          "estado": "Precaución",
+          "tiene": "Rodamiento dañado",
           "clave": "precaucion",
-          "valor": "5.6",
-          "tiene": "Rodamiento, pista externa",
-          "hacer": "Cambiar el rodamiento",
-          "cuando": "Siguiente paro programado",
-          "abierta": true
+          "estado": "Precaución",
+          "hacer": "Cambiar el rodamiento. El motor, no.",
+          "cuando": "En el siguiente paro programado",
+          "mientras": "Mientras, se mide cada semana. Si sube, se adelanta.",
+          "pieza": true
         },
         {
           "equipo": "Motor 1",
-          "estado": "Precaución",
-          "clave": "precaucion",
-          "valor": "4.8",
           "tiene": "Desalineación",
+          "clave": "precaucion",
+          "estado": "Precaución",
           "hacer": "Alinear",
-          "cuando": "Siguiente paro programado"
+          "cuando": "En el siguiente paro programado"
         },
         {
           "equipo": "Motor 7",
-          "estado": "Bien",
-          "clave": "bien",
-          "valor": "1.0",
           "tiene": "Sin falla",
-          "hacer": "Seguir en ruta",
-          "cuando": "Siguiente ruta"
+          "clave": "bien",
+          "estado": "Bien",
+          "hacer": "Nada. Que siga trabajando.",
+          "cuando": "Se mide en la siguiente ruta"
         }
       ],
-      "cuenta": "De cuatro equipos, uno necesita pieza.",
-      "abierta": {
-        "equipo": "Motor 4",
-        "nota": "Aquí sí es el rodamiento.",
-        "notaDespues": "Aquí sí era el rodamiento.",
-        "botones": {
-          "antes": "Como se encontró",
-          "despues": "Después de corregir"
-        },
+      "medicion": {
+        "abre": "Ver la medición del Motor 4",
+        "titulo": "Espectro del Motor 4: picos a 3.6 veces por vuelta y sus múltiplos.",
+        "leyenda": [
+          "Motor 4",
+          "Un motor igual, sano"
+        ],
         "puntos": [
           {
             "fuerte": "La prueba:",
             "texto": "picos a 3.6 veces por vuelta y sus múltiplos. Coinciden con la pista externa de su rodamiento."
           },
           {
-            "fuerte": "Qué cambiar:",
-            "texto": "el rodamiento. Y revisar qué lo dañó."
+            "fuerte": "También:",
+            "texto": "revisar qué lo dañó."
           },
           {
-            "fuerte": "Qué no cambiar:",
-            "texto": "el motor.",
-            "resalta": true
-          },
-          {
-            "fuerte": "Mientras tanto:",
-            "texto": "medir cada semana."
+            "fuerte": "Al terminar:",
+            "texto": "se vuelve a medir, para comprobar que quedó."
           }
         ],
-        "corregido": "Se volvió a medir: los picos del rodamiento ya no están.",
-        "despues": {
-          "estado": "Bien",
-          "clave": "bien",
-          "tiene": "Sin falla",
-          "hacer": "Seguir en ruta",
-          "cuando": "Siguiente ruta"
-        },
-        "puntosDespues": [
-          {
-            "fuerte": "Se cambió:",
-            "texto": "el rodamiento."
-          },
-          {
-            "fuerte": "No se cambió:",
-            "texto": "el motor.",
-            "resalta": true
-          },
-          {
-            "fuerte": "Sigue:",
-            "texto": "en ruta, para comparar."
-          }
-        ]
+        "otros": "Ventilador 5: 7.8 mm/s. Motor 1: 4.8 mm/s. Motor 7: 1.0 mm/s.",
+        "norma": "Límites de la ISO 10816-3, de 15 a 300 kW con base flexible: 2.3, 4.5 y 7.1 mm/s."
       },
-      "rotulo": "Ejemplo con datos ilustrativos. ISO 10816-3, de 15 a 300 kW con base flexible: 2.3, 4.5 y 7.1 mm/s.",
-      "pie": {
-        "fuerte": "Informe en menos de 2 días hábiles.",
-        "texto": "Todo queda en el historial de tu equipo.",
-        "enlace": {
-          "texto": "Conoce IDAP",
-          "href": "/servicios/idap"
-        }
-      },
-      "cuentaDespues": "Quedó corregido el que necesitaba pieza."
-    },
-    "caminos": {
-      "titulo": "¿Ruta",
-      "resalte": "o sensores?",
-      "opciones": [
-        {
-          "titulo": "En ruta",
-          "texto": "Un analista recorre tu planta y mide cada equipo. Los críticos, cada mes; el resto, cada dos o tres meses."
-        },
-        {
-          "titulo": "En línea",
-          "texto": "Sensores las 24 horas donde una falla avanza rápido.",
-          "enlace": {
-            "texto": "Ver Sensores de Vibración",
-            "href": "/servicios/monitoreo-continuo/sensores-vibracion"
-          }
-        }
-      ],
-      "enlace": {
-        "texto": "Cuándo conviene cada uno",
-        "href": "/blog/monitoreo-en-linea-o-rutas-cuando-conviene-cada-uno"
-      },
-      "pie": [
-        {
-          "pregunta": "¿Está el tuyo?",
-          "texto": "Motores eléctricos, bombas, ventiladores y extractores, compresores, reductores y cajas de engranes, sopladores, turbinas, generadores, molinos, agitadores y mezcladoras, torres de enfriamiento y transportadores."
-        },
-        {
-          "pregunta": "¿Quieres que tu gente lo diagnostique?",
-          "texto": "También enseñamos.",
-          "enlace": {
-            "texto": "Ver cursos de vibraciones",
-            "href": "/cursos#catalogo"
-          }
-        }
-      ],
+      "rotulo": "Ejemplo con datos ilustrativos",
       "foto": {
         "src": "/images/servicios/vibraciones-mecanicas/analista-en-ruta.webp",
         "alt": "Persona con casco, lentes, chaleco y tapones, en cuclillas, sujeta el sensor contra un motor azul y lee el analizador"
-      }
+      },
+      "quien": "Se mide sin parar tu equipo. Un analista Categoría III te dice qué hacer.",
+      "idap": {
+        "antes": "Tu informe ",
+        "texto": "queda en IDAP",
+        "href": "/servicios/idap",
+        "sigue": ", con el historial de cada equipo."
+      },
+      "sensores": {
+        "antes": "¿Quieres vigilar un equipo crítico todo el día? Ponle ",
+        "texto": "sensores de vibración",
+        "href": "/servicios/monitoreo-continuo/sensores-vibracion",
+        "sigue": "."
+      },
+      "cotiza": "Cotizar mi análisis",
+      "clientes": "Plantas que ya miden con nosotros"
+    },
+    "carrusel": {
+      "titulo": "Medimos tu máquina",
+      "resalte": "donde esté",
+      "etiqueta": "Fotos de mediciones de vibración en planta",
+      "anterior": "Foto anterior",
+      "siguiente": "Foto siguiente",
+      "de": "de",
+      "rotulo": "Trabajo real de DIAPSA, sin los datos de la planta",
+      "fotos": [
+        {
+          "src": "/images/servicios/vibraciones-mecanicas/carrusel/torre-de-enfriamiento.webp",
+          "pie": "Motor de una torre de enfriamiento",
+          "alt": "Analista de DIAPSA con casco y chaleco midiendo un motor azul junto al anillo de una torre de enfriamiento."
+        },
+        {
+          "src": "/images/servicios/vibraciones-mecanicas/carrusel/motor-grande.webp",
+          "pie": "Lectura en un motor eléctrico",
+          "alt": "Analista con casco rojo lee el analizador frente a un motor azul de gran tamaño, con el sensor puesto encima."
+        },
+        {
+          "src": "/images/servicios/vibraciones-mecanicas/carrusel/motor-en-altura.webp",
+          "pie": "Medición en lo alto de una máquina",
+          "alt": "Analista con arnés y careta, en una canastilla elevada, midiendo junto a la parte alta de una máquina."
+        },
+        {
+          "src": "/images/servicios/vibraciones-mecanicas/carrusel/sensor-en-motor.webp",
+          "pie": "Instalación de un sensor en un motor",
+          "alt": "Técnico con cofia, cubrebocas y guantes colocando un sensor sobre un motor con bandas."
+        },
+        {
+          "src": "/images/servicios/vibraciones-mecanicas/carrusel/reductor-de-torre.webp",
+          "pie": "Dentro de una torre de enfriamiento",
+          "alt": "Analista de espaldas, con arnés y línea de vida, al final de una pasarela y bajo las aspas del ventilador de la torre."
+        },
+        {
+          "src": "/images/servicios/vibraciones-mecanicas/carrusel/bomba-vertical.webp",
+          "pie": "Motor de una bomba vertical",
+          "alt": "Analista con careta acerca el sensor a la base del motor de una bomba vertical."
+        },
+        {
+          "src": "/images/servicios/vibraciones-mecanicas/carrusel/trabajo-en-ventilador.webp",
+          "pie": "Trabajo en la base de un ventilador",
+          "alt": "Un analista de DIAPSA de pie y tres técnicos trabajando junto a la base de un ventilador industrial y su motor."
+        },
+        {
+          "src": "/images/servicios/vibraciones-mecanicas/carrusel/motor-vertical.webp",
+          "pie": "Lectura en un motor vertical",
+          "alt": "Analista en cuclillas con el analizador en las manos, junto a un motor vertical azul."
+        },
+        {
+          "src": "/images/servicios/vibraciones-mecanicas/carrusel/bomba-roja.webp",
+          "pie": "Medición en una bomba",
+          "alt": "Analista en cuclillas con el analizador, junto a una bomba roja con motor dorado."
+        },
+        {
+          "src": "/images/servicios/vibraciones-mecanicas/carrusel/acelerometro-en-motor.webp",
+          "pie": "Sensor sobre el motor de una bomba",
+          "alt": "Analista con el analizador conectado por cable a un sensor puesto sobre el motor de una bomba."
+        },
+        {
+          "src": "/images/servicios/vibraciones-mecanicas/carrusel/generador.webp",
+          "pie": "Medición en un generador",
+          "alt": "Analista con overol naranja lee el analizador junto a un generador verde."
+        },
+        {
+          "src": "/images/servicios/vibraciones-mecanicas/carrusel/transmision.webp",
+          "pie": "Entre las bandas de una máquina",
+          "alt": "Analista con casco verde lee la pantalla del analizador junto a las poleas y bandas de una máquina."
+        }
+      ]
     },
     "cierre": {
-      "titulo": "Antes de cotizar",
-      "resalte": "tu análisis de vibraciones",
-      "preguntas": "Lo que más nos preguntan."
+      "titulo": "Lo que nos",
+      "resalte": "preguntan",
+      "preguntas": "Antes de cotizar un análisis de vibraciones."
     }
   },
   "faq": [
     {
-      "question": "¿Qué es el análisis de vibraciones?",
-      "answer": "Es medir la vibración mecánica de la maquinaria rotativa, la que gira, para saber si tiene una falla y cuál es. Cada falla deja una huella distinta en el espectro, la gráfica que separa la vibración por frecuencias."
+      "question": "¿Puedo seguir trabajando si mi equipo vibra?",
+      "answer": "Depende de cuánto vibre y de qué falla sea. La ISO 10816-3, por ejemplo, lo divide en zonas: en A o B puede operar; en C, solo mientras programas la corrección; en D se atiende ya, porque puede dañarse. Pero el número no basta: un rodamiento dañado puede dar uno bajo al principio. Por eso revisamos las dos cosas antes de decirte si puede esperar."
     },
     {
       "question": "¿Cómo sé si es el rodamiento o la alineación?",
       "answer": "Por fuera es difícil: las dos hacen ruido y pueden calentar la misma zona. En el espectro, el rodamiento da picos que no son múltiplos exactos del giro. La desalineación da picos a una y dos veces por vuelta, muchas veces a lo largo de la flecha. El analista lo confirma con la fase, la forma de onda y, si hace falta, ultrasonido."
     },
     {
-      "question": "¿Cómo se hace un análisis de vibraciones?",
-      "answer": "Se eligen los equipos rotativos y los puntos. Se mide en cada rodamiento con la máquina trabajando. El analista revisa el nivel contra la ISO 10816 o 20816 y lee el espectro y la forma de onda. Recibes cada equipo en semáforo, con su diagnóstico y qué hacer. Después de corregir, se vuelve a medir."
+      "question": "¿Cómo se hace un análisis de vibraciones? ¿Hay que parar?",
+      "answer": "No se para: se mide con la máquina trabajando. Se eligen los equipos rotativos y los puntos, y se mide en cada rodamiento. El analista revisa el nivel contra la ISO 10816 o 20816 y lee el espectro y la forma de onda. Recibes cada equipo en semáforo, con su diagnóstico, qué hacer y para cuándo. Después de corregir, se vuelve a medir."
     },
     {
-      "question": "¿Qué fallas detecta el análisis de vibraciones?",
-      "answer": "Desbalance, desalineación, holgura, rodamientos, falta de lubricación, engranes, bandas, cavitación, resonancia, eje doblado, excentricidad, pata coja y algunas fallas eléctricas en motores."
+      "question": "¿Cada cuánto se debe medir la vibración de un equipo? ¿Ruta o sensores?",
+      "answer": "Depende de lo crítico que sea. En ruta, los críticos cada mes y el resto cada dos o tres meses. Donde una falla avanza en horas conviene medir en línea, con sensores las 24 horas.",
+      "enlace": {
+        "texto": "Cuándo conviene cada uno",
+        "href": "/blog/monitoreo-en-linea-o-rutas-cuando-conviene-cada-uno"
+      }
     },
     {
       "question": "¿Cuánto cuesta y qué necesito para cotizar?",
       "answer": "Depende de cuántos equipos son, dónde están y si se combina con termografía o ultrasonido. Mándanos tu listado con nombre, tipo de máquina, potencia aproximada y ubicación. Si no lo tienes, lo armamos contigo en una llamada."
     },
     {
-      "question": "¿Cada cuánto se debe medir la vibración de un equipo?",
-      "answer": "Depende de lo crítico que sea. Los críticos, cada mes; el resto, cada dos o tres meses. Donde una falla avanza en horas, con sensores en línea."
+      "question": "¿Qué es el análisis de vibraciones?",
+      "answer": "Es medir la vibración mecánica de la maquinaria rotativa, la que gira, para saber si tiene una falla, cuál es y qué hacer. Cada falla deja una huella distinta en el espectro, la gráfica que separa la vibración por frecuencias."
+    },
+    {
+      "question": "¿Qué fallas detecta el análisis de vibraciones?",
+      "answer": "Desbalance, desalineación, holgura, rodamientos, falta de lubricación, engranes, bandas, cavitación, resonancia, eje doblado, excentricidad, pata coja y algunas fallas eléctricas en motores, que en México suelen verse en 120 Hz."
+    },
+    {
+      "question": "¿En qué equipos se hace?",
+      "answer": "En motores eléctricos, bombas, ventiladores y extractores, compresores, reductores y cajas de engranes, sopladores, turbinas, generadores, molinos, agitadores y mezcladoras, torres de enfriamiento y transportadores.",
+      "enlace": {
+        "texto": "Dónde medir en motores y bombas",
+        "href": "/blog/analisis-de-vibraciones-en-motores-y-bombas-centrifugas"
+      }
     },
     {
       "question": "¿Cuál es la diferencia entre desbalance y desalineación?",
@@ -562,7 +441,7 @@
     },
     {
       "question": "¿Dónde se mide la vibración en un motor?",
-      "answer": "En cada rodamiento, en horizontal, vertical y axial, sobre metal firme y siempre en el mismo punto. No en la tapa del ventilador ni en las aletas."
+      "answer": "En cada rodamiento, en horizontal, vertical y axial, sobre metal firme, siempre en el mismo punto y con carga parecida, para poder comparar. No en la tapa del ventilador ni en las aletas. Un motor acoplado a su ventilador suele tener cuatro rodamientos: son 12 lecturas."
     },
     {
       "question": "¿Qué equipo se usa para medir vibraciones?",
@@ -578,7 +457,7 @@
     },
     {
       "question": "¿Qué dice la tabla de la ISO 10816-3?",
-      "answer": "Divide la vibración en cuatro zonas. A, como máquina nueva. B, puede operar sin restricción. C, puede seguir mientras se programa la corrección. D, puede dañar la máquina. De 15 a 300 kW con base flexible, los límites son 2.3, 4.5 y 7.1 mm/s. Dice qué tan grave es, no qué falla es.",
+      "answer": "Divide la vibración en cuatro zonas. A, como máquina nueva. B, puede operar sin restricción. C, puede seguir solo mientras se programa la corrección. D, puede dañar la máquina. De 15 a 300 kW con base flexible, los límites son 2.3, 4.5 y 7.1 mm/s. Dice qué tan grave es, no qué falla es: fallas distintas pueden dar la misma lectura. Bombas y reductores se califican con su propia norma.",
       "enlace": {
         "texto": "Ver la tabla ISO 10816-3",
         "href": "/blog/tabla-iso-10816-3-y-20816-3-limites-de-vibracion"
@@ -590,7 +469,7 @@
       "slug": "analisis-de-vibraciones-guia-completa-de-fallas-parametros-y-normas-iso",
       "titulo": "Análisis de vibraciones: guía completa",
       "resumen": "Fallas, parámetros y normas ISO, explicados con gráficos.",
-      "portada": "/images/gallery/campo/vibracion-ventilador-torre.webp"
+      "portada": "/images/gallery/campo/vibracion-punto-medicion.webp"
     },
     {
       "slug": "frecuencias-de-falla-de-rodamientos-bpfo-bpfi-bsf-ftf",
@@ -602,7 +481,7 @@
       "slug": "tabla-iso-10816-3-y-20816-3-limites-de-vibracion",
       "titulo": "Tabla ISO 10816-3",
       "resumen": "Cómo leer los límites de vibración de tu máquina.",
-      "portada": "/images/gallery/campo/vibracion-motor-vertical.webp"
+      "portada": "/images/gallery/campo/vibracion-analizador-mano.webp"
     }
   ]
 }

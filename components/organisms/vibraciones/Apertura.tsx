@@ -6,14 +6,14 @@ import Decide from "./Decide";
 
 /**
  * Apertura
- * Un motor suena raro y el nuevo ya está en su tarima. Quien llega decide; su
- * respuesta vuelve en el desenlace.
+ * Un motor suena raro y el nuevo ya está en su tarima. Quien llega decide y
+ * abajo ve qué pasó.
  */
 export default function Apertura({ service, apertura }: { service: Servicio; apertura: ServiceVibraciones["apertura"] }) {
-  const { breadcrumbs, cta, certificacion } = service;
+  const { breadcrumbs, cta } = service;
   return (
     <header className="relative w-full overflow-hidden bg-primary text-white">
-      <div className="mx-auto max-w-7xl px-5 pb-6 pt-30 sm:px-6 lg:grid lg:min-h-[min(100svh,47rem)] lg:grid-cols-[minmax(0,1fr)_30rem] lg:items-center lg:gap-8 lg:pb-4 lg:pt-34 xl:grid-cols-[minmax(0,1fr)_35rem]">
+      <div className="mx-auto max-w-7xl px-5 pb-6 pt-30 sm:px-6 md:pt-34 lg:grid lg:min-h-[min(100svh,47rem)] lg:grid-cols-[minmax(0,1fr)_30rem] lg:items-center lg:gap-8 lg:pb-4 xl:grid-cols-[minmax(0,1fr)_35rem]">
         <div className="relative z-10">
           <nav aria-label="Migas de pan">
             <ol className="flex flex-wrap gap-x-2 text-sm font-medium text-white/90">
@@ -54,7 +54,6 @@ export default function Apertura({ service, apertura }: { service: Servicio; ape
               </a>
             </div>
           )}
-          <p className="mt-4 text-sm font-semibold leading-snug lg:mt-5 lg:text-base">{certificacion}</p>
         </div>
         <Decide apertura={apertura}>
           <EscenaCaso titulo={apertura.alt} />

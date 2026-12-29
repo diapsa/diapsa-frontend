@@ -3,26 +3,23 @@ import type { P3 } from "../refaccion/impulsor";
 import { AZUL, HIERRO, vista, type Ojo } from "../balanceo/solidos";
 import { Bloque, Raya, Tubo, type Capa } from "../termicas/trazos";
 import { Motor } from "../sensores/cuerpos";
-import { TrazoSello } from "../sensores/sellos";
-import { Acelerometro, Flecha3D, NARANJA, Ruido, Tibio, conector, r1, sombra } from "./piezas";
+import { TrazoSello, VERDE } from "../sensores/sellos";
+import { Acelerometro, NARANJA, Ruido, conector, r1, sombra } from "./piezas";
 import { Bandas, Base, CARA, DetalleReductor, GiroPolea, MotorConPoleas, PISO, Polea, RE, RM, RODAMIENTO, Reductor, XE, XM } from "./transmision";
 import css from "./vibraciones.module.css";
 
 /**
- * El caso que abre y cierra la página: un motor y su reductor unidos con poleas
- * y bandas, y el motor nuevo ya en su tarima. De frente, el desfase de las
- * poleas casi no se nota; desde arriba, en el desenlace, salta a la vista. Es
- * la misma máquina, con las mismas medidas. Ilustración: el desfase va
- * exagerado y no hay ninguna medida.
+ * El caso de la página: un motor y su reductor unidos con poleas y bandas, y el
+ * motor nuevo ya en su tarima. De frente, el desfase de las poleas casi no se
+ * nota; desde arriba salta a la vista. Es la misma máquina, con las mismas
+ * medidas. Ilustración: el desfase va exagerado y no hay ninguna medida.
  */
 
 /** Lo que se corre hacia atrás la polea del reductor. */
 const DESFASE = -0.3;
 
 const FRENTE: Ojo = { giro: 60, elevacion: 14, escala: 98, cx: 440, cy: 212 };
-export const CUADRO_CASO = "0 0 640 400";
-/** Solo la máquina, para el síntoma. */
-const CUADRO_SINTOMA = "206 62 434 288";
+const CUADRO_CASO = "0 0 640 400";
 const REF = "vb-caso";
 
 /** Va una sola vez en la página, antes de los dibujos del caso. */
@@ -91,7 +88,7 @@ function Tarima({ o, c }: { o: Ojo; c: Capa }) {
   );
 }
 
-/** Con su etiqueta colgada y una eslinga que solo sale cuando lo levantan. */
+/** Con su etiqueta colgada y una eslinga que solo sale cuando lo levantan. `fijo`: no se levanta y va sobre blanco. */
 function MotorNuevo({ o, c, fijo = false }: { o: Ojo; c: Capa; fijo?: boolean }) {
   const l = vista(o);
   const [x, y, z] = NUEVO.en;
@@ -104,7 +101,7 @@ function MotorNuevo({ o, c, fijo = false }: { o: Ojo; c: Capa; fijo?: boolean })
       <Tubo c={c} id="no" l={vista(o, [x, y + NUEVO.r + 0.07, z - 0.8])} t={HIERRO} r={0.1} de={-0.03} a={0.03} />
       <Raya c={c} d={l.linea([[x - 0.09, y + 0.05, z + 0.12], [x - 0.09, y + 0.05, z + 0.28]])} ancho={3} />
       <g transform={`translate(${r1(cuelga[0])} ${r1(cuelga[1])}) rotate(-7)`}>
-        <path d="M0 0C-4 12 -10 16 -14 24" fill="none" stroke="#fff" strokeWidth="2.4" />
+        <path d="M0 0C-4 12 -10 16 -14 24" fill="none" stroke={fijo ? AZUL : "#fff"} strokeWidth="2.4" />
         <path d="M-68 20H36V68H-68L-83 44z" fill={NARANJA} stroke={AZUL} strokeWidth="2" strokeLinejoin="round" />
         <circle cx="-66" cy="44" r="4" fill={AZUL} />
         <text x="-13" y="54" textAnchor="middle" fontSize="28.5" fontWeight="800" fill={AZUL}>Nuevo</text>
@@ -115,22 +112,16 @@ function MotorNuevo({ o, c, fijo = false }: { o: Ojo; c: Capa; fijo?: boolean })
 
 /* ---------- apertura ---------- */
 
-interface EscenaProps {
-  titulo?: string;
-  /** Color del piso: claro sobre marino, marino sobre blanco. */
-  sobre?: "marino" | "blanco";
-}
-
 /**
  * El motor que ya iban a cambiar. Afuera, `data-elige="cambia"` levanta el
  * nuevo y `data-elige="mide"` baja el acelerómetro. Necesita SurtidoCaso.
  */
-export function EscenaCaso({ titulo, sobre = "marino" }: EscenaProps) {
+export function EscenaCaso({ titulo }: { titulo: string }) {
   const o = FRENTE;
   const l = vista(o);
   const suena = l.xy([RODAMIENTO[0], RODAMIENTO[1] + 0.12, RODAMIENTO[2]]);
   const cable = conector(o, RODAMIENTO, 1.15);
-  const tinta = sobre === "marino" ? "#7fb0cd" : AZUL;
+  const tinta = "#7fb0cd";
   return (
     <svg viewBox={CUADRO_CASO} className={`${css.reloj} block h-auto w-full`} role={titulo ? "img" : undefined} aria-label={titulo} aria-hidden={titulo ? undefined : true}>
       {sombra(o, [0, PISO - 0.2, -0.7], 226, 70, tinta, 0.2)}
@@ -143,7 +134,7 @@ export function EscenaCaso({ titulo, sobre = "marino" }: EscenaProps) {
         <Ruido en={suena} k={0.92} />
       </g>
       <g className={css.mide}>
-        <path d={`M${r1(cable[0])} ${r1(cable[1])}C${r1(cable[0])} ${r1(cable[1] - 60)} ${r1(cable[0] - 60)} ${r1(cable[1] - 44)} ${r1(cable[0] - 84)} ${r1(cable[1] - 130)}`} fill="none" stroke={sobre === "marino" ? "#fff" : AZUL} strokeWidth="4" strokeLinecap="round" />
+        <path d={`M${r1(cable[0])} ${r1(cable[1])}C${r1(cable[0])} ${r1(cable[1] - 60)} ${r1(cable[0] - 60)} ${r1(cable[1] - 44)} ${r1(cable[0] - 84)} ${r1(cable[1] - 130)}`} fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" />
         <Acelerometro c={{ id: "vbka" }} id="s" o={o} en={RODAMIENTO} k={1.15} />
       </g>
       <Tarima o={o} c={{ id: "vbkt" }} />
@@ -152,35 +143,28 @@ export function EscenaCaso({ titulo, sobre = "marino" }: EscenaProps) {
   );
 }
 
-/* ---------- por fuera ---------- */
+/* ---------- ya corregido, visto desde arriba ---------- */
 
-/**
- * La máquina y su ruido. Se repite igual con el nombre de cada falla, porque
- * por fuera se ve igual. El calor no se pinta: en el caso lo encuentra la
- * termografía.
- */
-export function Sintoma() {
-  const [x, y] = vista(FRENTE).xy(RODAMIENTO);
+const ARRIBA: Ojo = { giro: 72, elevacion: 52, escala: 100, cx: 426, cy: 214 };
+const CUADRO_ARRIBA = "0 0 640 440";
+
+/** Un letrero con su hilo hacia lo que nombra. `x`, `y`: su esquina; `de`: por dónde sale el hilo. */
+function Letrero({ x, y, de, a, tono, children }: { x: number; y: number; de: number; a: [number, number]; tono: string; children: string }) {
+  const [ancho, alto] = [children.length * 14.1 + 28, 42];
   return (
-    <svg viewBox={CUADRO_SINTOMA} className="block h-auto w-full" aria-hidden="true">
-      {sombra(FRENTE, [0, PISO - 0.2, -0.7], 206, 66)}
-      <use href={`#${REF}`} />
-      <Ruido en={[x, y - 10]} k={1.15} />
-    </svg>
+    <>
+      <path d={`M${de} ${a[1] > y ? y + alto : y}L${a.join(" ")}`} stroke={AZUL} strokeWidth="3" />
+      <rect x={x} y={y} width={r1(ancho)} height={alto} fill="#fff" stroke={tono} strokeWidth="3" />
+      <text x={r1(x + ancho / 2)} y={y + 30} textAnchor="middle" fontSize="27" fontWeight="800" fill={AZUL}>{children}</text>
+    </>
   );
 }
 
-/* ---------- desenlace, visto desde arriba ---------- */
-
-const ARRIBA: Ojo = { giro: 72, elevacion: 52, escala: 100, cx: 426, cy: 214 };
-export const CUADRO_ARRIBA = "0 0 640 440";
-
 /**
- * La misma máquina desde arriba. `data-paso`, afuera, va de 1 a 4: el calor, la
- * desalineación, el rodamiento sano y ya alineada. Sin él se ve corregida, con
- * la huella de dónde estaba la polea y las marcas de las tres pruebas.
+ * La misma máquina desde arriba, ya en línea y con la huella de dónde estaba la
+ * polea. Con `data-antes` afuera se ve como se encontró: corrida y temblando.
  */
-export function EscenaCasoArriba({ titulo, sobre = "marino" }: EscenaProps) {
+export function EscenaCasoArriba({ titulo, letreros }: { titulo: string; letreros: { sano: string; falla: string } }) {
   const o = ARRIBA;
   const c: Capa = { id: "vbu" };
   const l = vista(o);
@@ -188,26 +172,26 @@ export function EscenaCasoArriba({ titulo, sobre = "marino" }: EscenaProps) {
   const [a, b] = [l.xy([0, 0, 0]), l.xy([0, 0, DESFASE - 0.06])];
   const mover = { "--corre": `${r1(b[0] - a[0])}px ${r1(b[1] - a[1])}px` } as CSSProperties;
   const huella = `translate(${r1(b[0] - a[0])} ${r1(b[1] - a[1])})`;
-  const laser = l.linea([[XM + 0.1, 0.1, CARA + 0.1], [XE + RE + 0.35, 0.1, CARA + 0.1]]);
+  const laser = l.linea([[XM + 0.1, 0.1, CARA + 0.1], [XE + RE + 0.2, 0.1, CARA + 0.1]]);
   const cara = l.xy([XE + RE * 0.72, 0.1, CARA + DESFASE - 0.06]);
   const plano = l.xy([XE + RE * 0.72, 0.1, CARA + 0.1]);
+  const falta = `M${r1(cara[0])} ${r1(cara[1])}L${r1(plano[0])} ${r1(plano[1])}`;
   const rod = l.xy([RODAMIENTO[0], RODAMIENTO[1] - 0.02, RODAMIENTO[2]]);
-  const tinta = sobre === "marino" ? "#7fb0cd" : AZUL;
   const contorno = `${e.linea(e.circulo(RE, CARA, 44), true)}${e.linea(e.circulo(RE, 0, 44), true)}`;
   return (
-    <svg viewBox={CUADRO_ARRIBA} className={`${css.reloj} block h-auto w-full`} role={titulo ? "img" : undefined} aria-label={titulo} aria-hidden={titulo ? undefined : true}>
-      {sombra(o, [0, PISO - 0.2, -0.7], 214, 172, tinta, 0.16)}
-      {sombra(o, [NUEVO.en[0], PISO - 0.2, -1.1], 104, 112, tinta, 0.16)}
+    <svg viewBox={CUADRO_ARRIBA} className="block h-auto w-full" role="img" aria-label={titulo}>
+      {/* juntas, para que donde se enciman no se oscurezca */}
+      <g opacity=".18">
+        {sombra(o, [0, PISO - 0.2, -0.7], 214, 172, "#7fb0cd", 1)}
+        {sombra(o, [NUEVO.en[0], PISO - 0.2, -1.1], 104, 112, "#7fb0cd", 1)}
+      </g>
       <Base o={o} c={c} />
-      <g className={css.tiemblaPaso}>
+      <g className={css.encontrada}>
         <Reductor o={o} c={c} />
         <g className={css.corre} style={mover}>
           <Polea o={o} c={c} id="p" x={XE} r={RE} parte="atras" />
         </g>
         <MotorConPoleas o={o} c={c} />
-        <g className={css.calor}>
-          <Tibio id="vbucalor" en={rod} rx={58} ry={34} />
-        </g>
         <Polea o={o} c={c} id="q" x={XM} r={RM} parte="atras" />
         <Bandas o={o} dz={DESFASE - 0.06} className={css.desviada} />
         <Bandas o={o} className={css.enLinea} />
@@ -217,25 +201,21 @@ export function EscenaCasoArriba({ titulo, sobre = "marino" }: EscenaProps) {
         <Polea o={o} c={c} id="q" x={XM} r={RM} parte="frente" />
       </g>
       {/* de dónde venía */}
-      <path className={css.antes} d={contorno} transform={huella} fill="none" stroke={NARANJA} strokeWidth="2.6" strokeDasharray="7 6" />
-      {/* la línea que deben seguir las dos poleas, y cuánto le falta */}
-      <g className={css.laser}>
-        <path d={laser} stroke={AZUL} strokeWidth="8" strokeLinecap="round" />
-        <path d={laser} stroke={NARANJA} strokeWidth="4.4" strokeLinecap="round" />
-        <g className={css.desviada}>
-          <path d={`M${r1(cara[0])} ${r1(cara[1])}L${r1(plano[0])} ${r1(plano[1])}`} stroke="#fff" strokeWidth="9" strokeLinecap="round" />
-          <path d={`M${r1(cara[0])} ${r1(cara[1])}L${r1(plano[0])} ${r1(plano[1])}`} stroke="#c81e1e" strokeWidth="5" strokeLinecap="round" />
-        </g>
-      </g>
-      <g className={css.axial}>
-        <Flecha3D o={o} en={[XM - 0.95, 0.2, -1.1]} dir={[0, 0, 0.62]} ancho={14} />
-      </g>
-      <g className={css.sano} transform={`translate(${r1(rod[0])} ${r1(rod[1])}) scale(1.15)`}>
-        <TrazoSello clase="bien" />
+      <path className={css.enLinea} d={contorno} transform={huella} fill="none" stroke={NARANJA} strokeWidth="2.6" strokeDasharray="7 6" />
+      {/* la línea que deben seguir las dos poleas, y cuánto le faltaba */}
+      <path d={laser} stroke={AZUL} strokeWidth="8" strokeLinecap="round" />
+      <path d={laser} stroke={NARANJA} strokeWidth="4.4" strokeLinecap="round" />
+      <g className={css.desviada}>
+        <path d={falta} stroke="#fff" strokeWidth="9" strokeLinecap="round" />
+        <path d={falta} stroke="#c81e1e" strokeWidth="5" strokeLinecap="round" />
       </g>
       <Tarima o={o} c={{ id: "vbut" }} />
       <MotorNuevo o={o} c={{ id: "vbun" }} fijo />
+      <Letrero x={4} y={8} de={190} a={[296, 152]} tono={VERDE}>{letreros.sano}</Letrero>
+      <Letrero x={392} y={392} de={470} a={[470, 244]} tono={NARANJA}>{letreros.falla}</Letrero>
+      <g transform={`translate(${r1(rod[0])} ${r1(rod[1])}) scale(1.15)`}>
+        <TrazoSello clase="bien" />
+      </g>
     </svg>
   );
 }
-

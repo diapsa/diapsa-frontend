@@ -7,7 +7,7 @@ import css from "./vibraciones.module.css";
 /**
  * Lo que no se ve por fuera, en corte y de frente. Cada lupa se dibuja en un
  * círculo de radio 100 centrado en el origen y lleva el mismo reloj que la
- * máquina: lo que golpea adentro es lo que se cuenta en la carátula.
+ * máquina.
  */
 
 const RAD = Math.PI / 180;
@@ -83,7 +83,7 @@ export function LupaRodamiento({ id }: { id: string }) {
       <g>
         <path d={`M${ext} 0A${ext} ${ext} 0 1 1 ${-ext} 0A${ext} ${ext} 0 1 1 ${ext} 0zM${pista} 0A${pista} ${pista} 0 1 0 ${-pista} 0A${pista} ${pista} 0 1 0 ${pista} 0z`} fill={`url(#${id}acero)`} fillRule="evenodd" {...linea} />
         <circle r={pista} fill="#0d3247" />
-        <path className={css.falla} d={`M${m0}L${m1}L${m2}z`} fill={NARANJA} stroke="#c2410c" strokeWidth="2.6" strokeLinejoin="round" />
+        <path d={`M${m0}L${m1}L${m2}z`} fill={NARANJA} stroke="#c2410c" strokeWidth="2.6" strokeLinejoin="round" />
         {/* arranca con una bola justo en el daño */}
         <g className={css.gira} style={{ "--dura": r1(1 / JAULA) } as CSSProperties}>
           <circle r={paso} fill="none" stroke="#6d93aa" strokeWidth="5" />
@@ -94,7 +94,7 @@ export function LupaRodamiento({ id }: { id: string }) {
         </g>
         <circle r={int} fill={`url(#${id}acero)`} {...linea} />
         <Eje id={id} r={33} />
-        <g className={`${css.destella} ${css.falla}`} style={{ "--cada": Math.round((1 / PISTA_EXTERNA) * 1e4) / 1e4 } as CSSProperties}>
+        <g className={css.destella} style={{ "--cada": Math.round((1 / PISTA_EXTERNA) * 1e4) / 1e4 } as CSSProperties}>
           <Rayos x={0} y={pista - 4} hacia={[-28, 0, 180, 208]} r={18} largo={15} />
         </g>
       </g>
@@ -113,17 +113,16 @@ export function LupaHolgura({ id }: { id: string }) {
       <path clipPath={`url(#${id}boca)`} d="M-100 100V46H-78L-70 -10A72 72 0 0 1 70 -10L78 46H100V100z" fill={`url(#${id}acero)`} {...linea} />
       <circle r="55" fill="#0d3247" {...linea} />
       {/* el hueco que no debería existir */}
-      <circle className={css.falla} r="52" fill="none" stroke={NARANJA} strokeWidth="4" strokeDasharray="7 6" />
+      <circle r="52" fill="none" stroke={NARANJA} strokeWidth="4" strokeDasharray="7 6" />
       <g className={css.brinca}>
-        {/* en la sana la flecha llena su alojamiento */}
-        <g transform="translate(0 13)" className={css.ajusta}>
+        <g transform="translate(0 13)">
           <Eje id={id} r={41} />
         </g>
       </g>
-      <g className={`${css.destella} ${css.falla}`} style={{ "--cada": 0.47 } as CSSProperties}>
+      <g className={css.destella} style={{ "--cada": 0.47 } as CSSProperties}>
         <Chispa x={-34} y={48} />
       </g>
-      <g className={`${css.destella} ${css.falla}`} style={{ "--cada": 0.8, "--desfase": -0.33 } as CSSProperties}>
+      <g className={css.destella} style={{ "--cada": 0.8, "--desfase": -0.33 } as CSSProperties}>
         <Chispa x={38} y={44} k={0.85} />
       </g>
     </>
@@ -168,12 +167,12 @@ export function LupaEngranes({ id }: { id: string }) {
           <g className={css.gira} style={{ "--dura": 1 } as CSSProperties}>
             <path d={rueda(DIENTES)} fill={`url(#${id}marino)`} {...linea} />
             {/* no arranca en el contacto: así se ve cuál es */}
-            <path className={css.falla} d={`M${gastado}z`} transform={`rotate(${r1(-2 * g)})`} fill={NARANJA} {...linea} />
+            <path d={`M${gastado}z`} transform={`rotate(${r1(-2 * g)})`} fill={NARANJA} {...linea} />
             <circle r="26" fill={`url(#${id}acero)`} {...linea} />
             <path d="M-5 -26V-17H5V-26" fill={AZUL} />
           </g>
         </g>
-        <g className={`${css.destella} ${css.falla}`} style={{ "--cada": Math.round(1e4 / DIENTES) / 1e4 } as CSSProperties}>
+        <g className={css.destella} style={{ "--cada": Math.round(1e4 / DIENTES) / 1e4 } as CSSProperties}>
           <Rayos x={r1(cx + rp)} y={0} hacia={[-90, 90]} r={15} largo={9} />
         </g>
       </g>
@@ -208,7 +207,7 @@ export function LupaCavitacion({ id }: { id: string }) {
         {burbujas.map((b, k) => {
           const reloj = { "--dura": b.dura, "--desde": b.desde } as CSSProperties;
           return (
-            <g key={k} className={css.falla} transform={`translate(${b.x} ${b.y})`} style={reloj}>
+            <g key={k} transform={`translate(${b.x} ${b.y})`} style={reloj}>
               <circle className={css.burbuja} r={b.r} fill="#e9f7ff" stroke="#fff" strokeWidth="1.6" fillOpacity=".85" />
               {k % 3 === 0 && (
                 <g className={css.revienta}>
