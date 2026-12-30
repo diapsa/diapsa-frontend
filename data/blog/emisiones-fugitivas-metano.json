@@ -41,10 +41,10 @@
     ["h3", "¿Las emisiones fugitivas cuentan en el PPCIEM?"],
     ["p", "Sí. El programa de detección y reparación de fugas que exige el PPCIEM es precisamente para controlarlas."],
     ["h3", "¿Cómo sé cuánto pierde mi instalación?"],
-    ["p", "Con una ronda completa de detección. Las cámaras acústicas estiman la tasa de cada fuga, y con eso se calcula la pérdida anual de toda la instalación."],
+    ["p", "Con una ronda completa de detección. Se estima cuánto gas sale en cada fuga y con eso se calcula la pérdida anual de toda la instalación."],
     ["h3", "¿Vale la pena si no soy del sector hidrocarburos?"],
     ["p", "Sí. Cualquier planta con gas natural o gas LP pierde dinero por sus fugas, aunque no tenga que presentar un PPCIEM."],
 
-    ["nota", "Encontramos las fugas de tu instalación con [cámara OGI o con láser TDLAS, la alternativa más económica](/servicios/deteccion-gas), y las vigilamos en línea con cámaras fijas y sensores de PPM. Para saber qué pide la ASEA, revisa la [guía del PPCIEM](/servicios/deteccion-gas/guia-ppciem)."]
+    ["nota", "Encontramos las fugas de tu instalación con [cámara OGI o, si es gas natural, con láser TDLAS, que cuesta menos](/servicios/deteccion-gas), y las vigilamos en línea con cámaras fijas y sensores de ppm. Para saber qué pide la ASEA, revisa la [guía del PPCIEM](/servicios/deteccion-gas/guia-ppciem)."]
   ]
 }

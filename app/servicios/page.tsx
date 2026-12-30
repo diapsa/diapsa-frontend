@@ -174,17 +174,17 @@ const services = [
     category: "Sector Hidrocarburos",
     categoryColor: "bg-orange-500/10 text-orange-600 border-orange-400/30",
     title: "Detección de Gas",
-    tagline: "Protegemos su operación y el medio ambiente.",
+    tagline: "Encuentra la fuga antes de que te cueste.",
     description:
-      "Servicio especializado de detección de fugas de gas (LDAR) para el sector hidrocarburos. Cumplimiento regulatorio PPCIEM ante la ASEA, reducción de emisiones de metano y mitigación de riesgos operativos. Detectamos lo que el ojo no puede ver.",
+      "Buscamos las fugas sin parar tu instalación, con cámara OGI o con láser TDLAS, la alternativa más económica. Te decimos cuál cerrar primero y comprobamos si ya cerró.",
     features: [
-      "Cumplimiento PPCIEM / ASEA",
-      "Reducción de emisiones de metano",
-      "Tecnología LDAR especializada",
-      "Reportes regulatorios",
+      "Cámara OGI o láser TDLAS",
+      "Qué fuga cerrar primero",
+      "Comprobación de que cerró",
+      "Evidencia para tu PPCIEM",
     ],
     image: "/images/servicios/usando-camara-acustica-gas.jpg",
-    imageAlt: "Técnico con cámara acústica realizando detección de fugas de gas LDAR",
+    imageAlt: "Analista de DIAPSA revisando una línea de gas natural con una cámara",
     featured: false,
     icon: (
       <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
