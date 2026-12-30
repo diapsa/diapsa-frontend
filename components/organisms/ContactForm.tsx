@@ -77,6 +77,8 @@ const Flecha = () => (
 type Props = {
   /** Variante de la página de detección de gas. */
   gas?: boolean;
+  /** Con `gas`: el PPCIEM que la persona ya dijo en la página. Lo que elija en el selector manda. */
+  ppciem?: string;
   /** En la página de un curso: el asunto y el curso ya van marcados. */
   curso?: string;
   /** Sustituye el título general por el cierre de la página. */
@@ -104,7 +106,7 @@ function estadoInicial(gas: boolean, curso?: string): ContactFormMain {
   };
 }
 
-export default function ContactForm({ gas = false, curso, cierre, mensaje }: Props) {
+export default function ContactForm({ gas = false, ppciem: ppciemDicho = "", curso, cierre, mensaje }: Props) {
   const ruta = usePathname() ?? "";
   const whatsapp = enlaceWhatsApp(cierre?.whatsapp ?? mensajeWhatsApp(ruta) ?? MENSAJE_WHATSAPP);
   const {
@@ -121,6 +123,7 @@ export default function ContactForm({ gas = false, curso, cierre, mensaje }: Pro
 
   const [formData, setFormData] = useState<ContactFormMain>(() => estadoInicial(gas, curso));
   const [perfil, setPerfil] = useState({ area: "", ppciem: "" });
+  const ppciem = perfil.ppciem || ppciemDicho;
 
   // Fichas del motivo elegido (Emiliano, 2026-10-06): en lugar de listas de
   // casillas, opciones del motivo que se marcan con un toque. Las listas
@@ -277,7 +280,7 @@ export default function ContactForm({ gas = false, curso, cierre, mensaje }: Pro
     // Al cambiar de motivo el tope puede bajar con el mensaje ya escrito
     if (escritos > tope) newErrors.message = `Tu mensaje pasa del máximo: deja ${tope} caracteres o menos.`;
     if (gas && !perfil.area) newErrors.area = "Elige tu área";
-    if (gas && !perfil.ppciem) newErrors.ppciem = "Dinos si ya tienen un PPCIEM";
+    if (gas && !ppciem) newErrors.ppciem = "Dinos si ya tienen un PPCIEM";
 
     if (Object.keys(newErrors).length > 0) {
       setFieldErrors(newErrors);
@@ -293,7 +296,7 @@ export default function ContactForm({ gas = false, curso, cierre, mensaje }: Pro
         motivo,
         intereses,
         mensaje: comentario,
-        perfil: gas ? perfilDeGas(perfil.area, perfil.ppciem) : undefined,
+        perfil: gas ? perfilDeGas(perfil.area, ppciem) : undefined,
       }),
     };
 
@@ -603,7 +606,7 @@ export default function ContactForm({ gas = false, curso, cierre, mensaje }: Pro
                     <select
                       id="ppciem"
                       name="ppciem"
-                      value={perfil.ppciem}
+                      value={ppciem}
                       onChange={(e) => { setPerfil((p) => ({ ...p, ppciem: e.target.value })); quitarError("ppciem"); }}
                       required
                       disabled={loading}

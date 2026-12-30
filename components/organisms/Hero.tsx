@@ -97,11 +97,11 @@ const PUERTAS: Puerta[] = [
   {
     id: "gas",
     pestana: "Fugas de gas",
-    detalle: "Cámara OGI, acústica y LDAR",
+    detalle: "Cámara OGI o láser TDLAS",
     title: "VE LA FUGA",
     titleHighlight: "ANTES QUE LA MULTA",
     description:
-      "Cámara OGI o cámara acústica con láser TDLAS para encontrar fugas invisibles, y programas LDAR para el cumplimiento del PPCIEM ante la ASEA.",
+      "Buscamos fugas de gas con cámara OGI o con láser TDLAS, la alternativa más económica, y te ayudamos con las rondas de tu PPCIEM.",
     cta: { label: "Ver detección de gas", href: "/servicios/deteccion-gas" },
     ctaSecondary: { label: "Cotizar inspección", href: "/contacto" },
     image: { src: "/images/deteccion-gas/campo/inspeccion-planta.webp", alt: "Analista de DIAPSA inspeccionando fugas de gas en una planta" },

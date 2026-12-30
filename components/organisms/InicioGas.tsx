@@ -22,7 +22,7 @@ const RETICULA = {
 
 const PASOS = [
   { n: "01", titulo: "Inventario", texto: "Cada válvula, brida y sello de la instalación, clasificado por familia." },
-  { n: "02", titulo: "Detección", texto: "Cámara OGI o cámara acústica con láser TDLAS, las dos que permite la norma." },
+  { n: "02", titulo: "Detección", texto: "Con cámara OGI o con láser TDLAS, la alternativa más económica." },
   { n: "03", titulo: "Reparación", texto: "Fugas priorizadas, reparadas y vueltas a inspeccionar para confirmarlo." },
   { n: "04", titulo: "Cumplimiento", texto: "El expediente del trimestre listo para la ASEA." },
 ];
