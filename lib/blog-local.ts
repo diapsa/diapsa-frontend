@@ -73,6 +73,10 @@ import dronesTechos from "@/data/blog/drones-techos-industriales.json";
 import sensoresQuienAnaliza from "@/data/blog/sensores-quien-analiza.json";
 import iaMonitoreoVibraciones from "@/data/blog/ia-monitoreo-vibraciones.json";
 import quePedirDiagnosticoRemoto from "@/data/blog/que-pedir-diagnostico-remoto.json";
+import alarmaSensorVibracion from "@/data/blog/alarma-sensor-vibracion.json";
+import limitesAlarmaVibracion from "@/data/blog/limites-alarma-vibracion.json";
+import comprobarReparacion from "@/data/blog/comprobar-reparacion.json";
+import accesoRemotoSensores from "@/data/blog/acceso-remoto-sensores.json";
 import inspeccionBandas from "@/data/blog/inspeccion-bandas-transportadoras.json";
 import alineacionBalanceoSitio from "@/data/blog/alineacion-y-balanceo-en-sitio.json";
 
@@ -163,7 +167,7 @@ function aBlog(a: ArticuloLocal, i: number): Blog {
   };
 }
 
-export const BLOGS_LOCALES: Blog[] = ([efectoCorona, fugasAire, lubricacion, futuroUltrasonido, termografiaTableros, tablaNeta, termografiaMotores, tablaIso, desbalanceDesalineacion, vibracionesMotoresBombas, tablaTolerancias, balanceoGrado, alineacionMotorBomba, matrizCriticidad, programaPredictivo, costoParo, mtbfMttr, kpiPredictivo, certificacionIso, codigoIso4406, dgaDuval, aceitePruebas, nom022Tierras, valorResistencia, caidaPotencial, nom029Arco, energiaIncidente, fronterasEtiqueta, curvaPF, tecnicasComplementan, fallaRodamientos, codigoDeRed, factorPotencia, armonicosThd, enLineaRutas, sensoresInalambricos, falsasAlarmas, cavitacionBombas, holguraMecanica, frecuenciasRodamientos, camaraFijaMano, incendiosCamaras, centrosDeDatos, camarasCalidad, descargasParciales, ruidoTransformador, monitoreoTransformadores, acetilenoTransformador, hidrogenoTransformador, cromatografiaTransformador, monitoreoDuctos, deteccionFugasDuctos, derechoDeVia, ppciemImportancia, emisionesFugitivas, metanoAmbiente, ppciemCumplimiento, vibracionesTurbinas, mantenimientoSubestaciones, cicloCombinado, dronesSolares, dronesLineas, dronesEolicos, dronesTorres, dronesTechos, termografiaIndustrial, tiposMantenimiento, mantenimientoPredictivo, alineacionPoleas, tensionBandas, frecuenciaBandas, sensoresQuienAnaliza, iaMonitoreoVibraciones, quePedirDiagnosticoRemoto, inspeccionBandas, alineacionBalanceoSitio] as ArticuloLocal[]).map(aBlog);
+export const BLOGS_LOCALES: Blog[] = ([efectoCorona, fugasAire, lubricacion, futuroUltrasonido, termografiaTableros, tablaNeta, termografiaMotores, tablaIso, desbalanceDesalineacion, vibracionesMotoresBombas, tablaTolerancias, balanceoGrado, alineacionMotorBomba, matrizCriticidad, programaPredictivo, costoParo, mtbfMttr, kpiPredictivo, certificacionIso, codigoIso4406, dgaDuval, aceitePruebas, nom022Tierras, valorResistencia, caidaPotencial, nom029Arco, energiaIncidente, fronterasEtiqueta, curvaPF, tecnicasComplementan, fallaRodamientos, codigoDeRed, factorPotencia, armonicosThd, enLineaRutas, sensoresInalambricos, falsasAlarmas, cavitacionBombas, holguraMecanica, frecuenciasRodamientos, camaraFijaMano, incendiosCamaras, centrosDeDatos, camarasCalidad, descargasParciales, ruidoTransformador, monitoreoTransformadores, acetilenoTransformador, hidrogenoTransformador, cromatografiaTransformador, monitoreoDuctos, deteccionFugasDuctos, derechoDeVia, ppciemImportancia, emisionesFugitivas, metanoAmbiente, ppciemCumplimiento, vibracionesTurbinas, mantenimientoSubestaciones, cicloCombinado, dronesSolares, dronesLineas, dronesEolicos, dronesTorres, dronesTechos, termografiaIndustrial, tiposMantenimiento, mantenimientoPredictivo, alineacionPoleas, tensionBandas, frecuenciaBandas, sensoresQuienAnaliza, iaMonitoreoVibraciones, quePedirDiagnosticoRemoto, alarmaSensorVibracion, limitesAlarmaVibracion, comprobarReparacion, accesoRemotoSensores, inspeccionBandas, alineacionBalanceoSitio] as ArticuloLocal[]).map(aBlog);
 
 export function getBlogLocal(slug: string): Blog | null {
   return BLOGS_LOCALES.find((b) => b.slug === slug) ?? null;

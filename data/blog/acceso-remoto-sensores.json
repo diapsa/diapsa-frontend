@@ -1,0 +1,67 @@
+{
+  "slug": "acceso-remoto-a-los-datos-de-sensores-sin-arriesgar-la-red-de-la-planta",
+  "titulo": "Cómo dar acceso remoto a los datos de tus sensores sin arriesgar la red de la planta",
+  "extracto": "Mantenimiento quiere que un especialista vea los datos y sistemas pregunta por dónde va a entrar. Cinco caminos para lograrlo, las siete preguntas que te van a hacer y lo que conviene dejar por escrito.",
+  "portada": "/images/blog/acceso-remoto-sensores.webp",
+  "fecha": "2026-12-30T15:00:00.000000Z",
+  "seo": {
+    "titulo": "Acceso remoto a sensores sin arriesgar tu red",
+    "descripcion": "Cómo dar acceso remoto a los datos de tus sensores sin abrir la red de la planta: cinco caminos, las preguntas de sistemas y qué dejar por escrito."
+  },
+  "bloques": [
+    ["p", "La planta ya decidió que alguien de fuera revise los datos de sus sensores. Entonces entra sistemas y hace la pregunta correcta: ¿por dónde va a entrar? Si nadie la contesta, el proyecto se queda semanas en una bandeja de correo."],
+    ["p", "Casi siempre tiene salida, porque para diagnosticar una máquina hay que leer datos. No hace falta entrar a la red de la planta, ni mucho menos a su control."],
+
+    ["h2", "Qué necesita ver el especialista, y qué no"],
+    ["lista", [
+      "Sí: las alarmas, las tendencias, los espectros y el estado de cada sensor.",
+      "Sí: la lista de equipos y su operación normal. Eso se puede mandar en un archivo.",
+      "No: el control de las máquinas, el PLC o las pantallas de operación.",
+      "No: las computadoras de la planta ni sus carpetas.",
+      "No: la contraseña de otra persona."
+    ]],
+    ["p", "Con esa lista cambia la conversación. Ya no se pide entrar a la planta, se pide leer una copia de ciertos datos."],
+
+    ["h2", "Cinco caminos, del más simple al más cerrado"],
+    ["p", "El que te toca depende de cómo salen hoy los datos de tus sensores:"],
+    ["p", "En muchas plantas los datos ya salen a la plataforma del fabricante desde el primer día. En ese caso basta con crear un usuario y revisar que esa salida esté bien hecha."],
+
+    ["h2", "Lo que te va a preguntar sistemas"],
+    ["numerada", [
+      "¿Qué datos salen? Vibración, temperatura y nombres de equipos. Si los nombres dicen de más, usa claves.",
+      "¿A dónde van y por dónde? Pide al fabricante la lista de direcciones y puertos que usa la estación base.",
+      "¿Algo entra desde fuera? Lo ideal es que la conexión siempre la inicie la planta y que no quede ninguna entrada abierta.",
+      "¿Quién se conecta? Personas con nombre y cuenta propia, no un usuario compartido.",
+      "¿Qué puede cambiar? Para revisar, basta con leer. Si además va a ajustar límites de alarma, que sea un permiso aparte.",
+      "¿Quién actualiza la estación base y le cambia la clave de fábrica?",
+      "¿Cómo se corta? Alguien de la planta debe poder quitar el acceso en ese momento, sin pedirle permiso a nadie."
+    ]],
+    ["p", "Lleva estas respuestas a la primera reunión y te ahorras varias vueltas."],
+
+    ["h2", "Lo que conviene cuidar siempre"],
+    ["lista", [
+      "Segundo factor para entrar, no solo contraseña.",
+      "La red de los sensores separada de la red de control y de la de oficinas.",
+      "Permiso solo para lo que se va a usar.",
+      "Registro de quién entró y cuándo.",
+      "Fecha de revisión: las cuentas de quien ya no participa se dan de baja.",
+      "Protecciones y paros que funcionen igual, con internet o sin él."
+    ]],
+    ["p", "Van en la misma línea que la guía NIST SP 800-82 y que los principios de conexión segura para sistemas industriales que publicaron en 2026 las agencias de ciberseguridad de varios países. Cómo se aplican en tu planta lo decide tu equipo de sistemas."],
+
+    ["h2", "Déjalo en una hoja"],
+    ["p", "Antes de dar el primer acceso, escribe qué datos se comparten, quién entra, para qué, hasta cuándo, a quién se avisa si algo falla y de quién es el historial. Los datos son de la planta y deben seguir siéndolo si cambias de proveedor. Si apenas estás comparando servicios, la guía de [qué pedirle a un diagnóstico remoto](/blog/que-pedirle-a-un-servicio-de-diagnostico-remoto-de-vibraciones) trae el resto de lo que conviene pedir."],
+
+    ["h2", "Preguntas frecuentes"],
+    ["h3", "¿Alguien podría parar mi máquina desde lejos?"],
+    ["p", "Con un acceso de solo lectura a los datos del sensor, no: se ven gráficas y alarmas. El riesgo aparece cuando los sensores comparten red con el control sin nada en medio. Por eso se separan."],
+    ["h3", "¿Hace falta una VPN?"],
+    ["p", "Si los datos ya están en la plataforma del fabricante, normalmente no. Si viven en un servidor dentro de la planta, sí es lo habitual, con segundo factor y con un equipo intermedio que evite llegar directo a la red de control."],
+    ["h3", "¿Qué pasa si se cae el internet?"],
+    ["p", "El especialista deja de ver los datos hasta que vuelva. Algunos equipos guardan las lecturas y las mandan después; pregúntalo antes. Mientras tanto, la planta sigue con sus rondas y con sus protecciones."],
+    ["h3", "¿Con las cámaras térmicas fijas es igual?"],
+    ["p", "El camino es el mismo, con una pregunta más: qué alcanza a ver la imagen. Si salen personas o partes del proceso que no quieres compartir, acota el encuadre o manda solo las temperaturas."],
+
+    ["nota", "Nuestro [Diagnóstico Remoto 24/7](/servicios/monitoreo-continuo/diagnostico-remoto) trabaja con el acceso que tú nos das, sobre la plataforma que ya tienes. Tus sensores y tus datos siguen siendo tuyos."]
+  ]
+}

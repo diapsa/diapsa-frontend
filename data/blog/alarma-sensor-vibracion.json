@@ -1,0 +1,71 @@
+{
+  "slug": "que-hacer-cuando-suena-la-alarma-de-un-sensor-de-vibracion",
+  "titulo": "Sonó la alarma de un sensor de vibración: qué hacer en los primeros minutos",
+  "extracto": "Llega la alarma y no hay analista en planta. Qué revisar desde la pantalla, cuándo se puede esperar, cuándo hay que llamar aunque sea de madrugada y qué decir en esa llamada.",
+  "portada": "/images/blog/medicion-en-motor-de-ventilador.webp",
+  "fecha": "2026-12-30T15:30:00.000000Z",
+  "seo": {
+    "titulo": "Alarma de un sensor de vibración: qué hacer",
+    "descripcion": "Qué revisar en los primeros minutos cuando suena la alarma de un sensor de vibración, cuándo esperar, cuándo llamar de madrugada y qué decir en la llamada."
+  },
+  "bloques": [
+    ["p", "Son las tres de la mañana y el teléfono del turno marca una alarma: vibración alta en un ventilador. Quien la recibe no es analista y tiene dos salidas malas a la mano. Parar todo por si acaso, o silenciarla y esperar a que alguien la vea el lunes."],
+    ["p", "Hay una tercera: hacer unas cuantas preguntas, en orden, y saber a quién llamar. Esta guía es para esa persona. No hace falta leer un espectro."],
+
+    ["h2", "Antes que nada, tu seguridad"],
+    ["p", "Una alarma de vibración puede ser un arranque o un rodamiento a punto de trabarse, y desde la pantalla no siempre se distingue. Por eso:"],
+    ["lista", [
+      "No te acerques a tocar el equipo ni quites guardas para ver mejor.",
+      "No abras tableros ni metas la mano a nada que esté girando o energizado.",
+      "Si hay humo, olor a quemado, chispas, golpeteo fuerte o algo que se mueve de más, aléjate y sigue el procedimiento de emergencia de tu planta. Ahí ya no se revisa la alarma."
+    ]],
+
+    ["h2", "Cinco preguntas que se contestan desde la pantalla"],
+    ["numerada", [
+      "¿El equipo está arrancando o parando? En un arranque la vibración sube unos momentos. Espera la siguiente lectura con el equipo ya estable.",
+      "¿Cambió algo en la operación? Otra velocidad, otra carga u otro producto mueven la lectura sin que haya falla. Pregúntale a producción.",
+      "¿Es una lectura o ya son varias? Una sola pudo ser un golpe. Varias seguidas hacia arriba son otra cosa. Si tu plataforma lo permite, pide una medición nueva.",
+      "¿Subió un punto o todos? Si solo uno cambió, casi siempre es algo cerca de ese punto o el propio sensor. Si subieron todos, busca algo en común, como la operación o la base.",
+      "¿El sensor está bien? Revisa cuándo mandó su último dato, la batería y la temperatura. Una lectura casi en cero con el equipo trabajando, o un salto imposible, suele ser un sensor desprendido."
+    ]],
+    ["p", "La temperatura ayuda a decidir. Si sube junto con la vibración, la alarma pesa más. Si no sube, no quiere decir que todo esté bien: muchos daños de rodamiento vibran antes de calentar."],
+
+    ["h2", "¿Espero, aviso o llamo ya?"],
+    ["p", "Con esas respuestas casi siempre caes en uno de estos casos:"],
+    ["p", "Si no sabes en cuál estás, trátalo como el más serio y llama. Una llamada de más cuesta menos que una de menos."],
+
+    ["h2", "Qué decir en la llamada"],
+    ["p", "Quien contesta va a decidir con lo que tú le digas. Ten esto a la mano:"],
+    ["lista", [
+      "Qué equipo es y qué punto dio la alarma, con el nombre que usa la planta.",
+      "A qué hora empezó y cuántas lecturas van.",
+      "Cuánto marca ahora y cuánto marcaba en un día normal.",
+      "Si hubo un arranque, un cambio de velocidad, de carga o de producto.",
+      "Qué se nota desde el pasillo, sin acercarse: ruido, olor, humo o movimiento.",
+      "Qué se detiene si ese equipo para, y si hay uno de respaldo."
+    ]],
+
+    ["h2", "Lo que no conviene hacer"],
+    ["lista", [
+      "Subir el límite para que deje de sonar. El equipo sigue igual y ya nadie se entera.",
+      "Reconocer la alarma y no contarle a nadie. En la pantalla queda como atendida y no lo está.",
+      "Engrasar por si acaso. Si el problema no era ese, la lectura cambia un rato y tapa la señal. El exceso de grasa también daña; lo explicamos en la guía de [lubricación por ultrasonido](/blog/lubricacion-por-ultrasonido-como-engrasar-rodamientos).",
+      "Parar y volver a arrancar para ver si se quita. Cada arranque castiga a un equipo que quizá ya viene dañado."
+    ]],
+
+    ["h2", "Déjalo resuelto antes de la próxima"],
+    ["p", "A las tres de la mañana nadie debería estar buscando un teléfono. Pon en una hoja, por cada equipo crítico, quién recibe la alarma, a quién se llama primero y quién contesta si esa persona no puede. Anota también quién autoriza parar, quién arranca el respaldo y dónde queda escrito lo que se decidió. Si todavía no sabes cuáles son tus equipos críticos, empieza por la [matriz de criticidad](/blog/analisis-de-criticidad-de-equipos-como-hacer-una-matriz)."],
+
+    ["h2", "Preguntas frecuentes"],
+    ["h3", "¿Hay que parar la máquina cada vez que suena?"],
+    ["p", "No. Muchas alarmas son arranques o cambios de operación. Parar lo decide la planta, con su procedimiento y con lo que diga quien revisó los datos. Si hay riesgo para las personas, no se espera ningún diagnóstico."],
+    ["h3", "¿El sensor para el equipo solo?"],
+    ["p", "Lo normal es que un sensor inalámbrico avise y no pare nada. Las protecciones que disparan un equipo son otro sistema, y el sensor no las sustituye."],
+    ["h3", "¿Y si la alarma viene de una cámara térmica fija?"],
+    ["p", "Las preguntas cambian poco. Revisa si pasó algo caliente frente a la cámara, si le pegaba el sol, si subió la carga y si el punto está más caliente que sus vecinos. No abras el tablero para confirmar: eso lo hace personal calificado, con su procedimiento."],
+    ["h3", "¿Y si suena a cada rato y nunca es nada?"],
+    ["p", "Muchas veces es un límite que no va con el equipo. En la guía de [límites de alarma de vibración](/blog/como-poner-los-limites-de-alarma-de-vibracion) está cómo ponerlo."],
+
+    ["nota", "Si en tu planta nadie puede contestar esas preguntas a las tres de la mañana, nuestro [Diagnóstico Remoto 24/7](/servicios/monitoreo-continuo/diagnostico-remoto) lo hace con los sensores que ya tienes: un especialista revisa cada alarma, te dice qué es y qué hacer, y si es crítica llama a la persona que tú designes."]
+  ]
+}
