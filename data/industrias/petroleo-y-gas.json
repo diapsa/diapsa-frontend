@@ -16,7 +16,7 @@
     }
   ],
   "seoTitle": "Mantenimiento predictivo para petróleo y gas",
-  "seoDescription": "Compresores, bombas, estaciones de regulación y ductos, más detección de fugas con cámara OGI, programa LDAR para el PPCIEM y vigilancia de ductos.",
+  "seoDescription": "Compresores, bombas, estaciones de regulación y ductos, más detección de fugas con cámara OGI o láser TDLAS, programa LDAR para el PPCIEM y vigilancia de ductos.",
   "hero": {
     "etiqueta": "Industria / Petróleo y gas",
     "titulo": "Tus activos trabajan a presión. La vigilancia también debería.",
@@ -90,14 +90,14 @@
       "id": "gas",
       "nombre": "Fugas y emisiones",
       "titulo": "Encuentra cada fuga y documéntala.",
-      "texto": "Bridas, válvulas, sellos y conexiones fugan sin que nadie lo note. El programa de detección y reparación de fugas que pide el PPCIEM las encuentra con cámara OGI o acústica, las repara por prioridad y deja la evidencia para el reporte anual ante la ASEA.",
+      "texto": "Bridas, válvulas, sellos y conexiones fugan sin que nadie lo note. El programa de detección y reparación de fugas que pide el PPCIEM las encuentra con cámara OGI o con láser TDLAS, según lo que acepte tu programa. Tu personal las repara por prioridad y a ti te queda la evidencia para el reporte anual ante la ASEA.",
       "foto": {
         "src": "/images/deteccion-gas/campo/inspeccion-planta.webp",
         "alt": "Analista de DIAPSA inspeccionando líneas de gas en una planta"
       },
       "prioridades": [
-        "Programa LDAR con cámara OGI y acústica",
-        "Cámaras fijas y sensores de PPM en línea",
+        "Programa LDAR con cámara OGI o láser TDLAS",
+        "Cámaras fijas y sensores de ppm en línea",
         "Expediente para el PPCIEM",
         "Fugas de aire y vapor en servicios"
       ],
@@ -285,7 +285,7 @@
     },
     {
       "question": "¿Hacen el programa de fugas que pide el PPCIEM?",
-      "answer": "Sí. Hacemos la detección con cámara OGI o acústica, el registro de cada fuga, el seguimiento hasta la reparación y la evidencia para el reporte anual ante la ASEA."
+      "answer": "Sí. Hacemos la detección con cámara OGI o con láser TDLAS, la alternativa más económica, según lo que acepte tu programa. También el registro de cada fuga, el seguimiento hasta la reparación y la evidencia para el reporte anual ante la ASEA."
     },
     {
       "question": "¿Trabajan en instalaciones con área clasificada?",

@@ -31,7 +31,7 @@
     ["h2", "Qué puede hacer una instalación"],
     ["lista", [
       "Inventariar los componentes que pueden fugar.",
-      "Buscar las fugas cada tres meses con cámara OGI o acústica.",
+      "Buscar las fugas cada tres meses con cámara OGI o, si es gas natural, con láser TDLAS, que cuesta menos.",
       "Reparar por prioridad y comprobar que la fuga quedó cerrada.",
       "Vigilar en línea los equipos más críticos.",
       "Documentar todo para el reporte ante la autoridad."
@@ -43,6 +43,6 @@
     ["h3", "¿Quemar el metano es mejor que liberarlo?"],
     ["p", "Para el clima, sí, porque al quemarse se convierte en CO2, que calienta mucho menos por tonelada. Pero lo mejor es no perderlo: aprovecharlo o evitar que fugue."],
 
-    ["nota", "Ayudamos a las instalaciones de gas a encontrar y cerrar sus fugas con un [programa de detección y reparación](/servicios/deteccion-gas) y monitoreo en línea. Para ver cuánto le cuesta una fuga a tu planta, revisa la guía de [emisiones fugitivas de metano](/blog/emisiones-fugitivas-de-metano-cuanto-afectan)."]
+    ["nota", "Ayudamos a las instalaciones de gas a encontrar sus fugas y a comprobar que quedaron cerradas con un [programa de detección y reparación](/servicios/deteccion-gas) y monitoreo en línea. Para ver cuánto le cuesta una fuga a tu planta, revisa la guía de [emisiones fugitivas de metano](/blog/emisiones-fugitivas-de-metano-cuanto-afectan)."]
   ]
 }
