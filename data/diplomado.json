@@ -49,7 +49,6 @@
   ],
   "ponentes": [
     { "nombre": "Jorge Mancha", "pais": "México", "tema": "Confiabilidad y monitoreo de condición" },
-    { "nombre": "Elimar Rojas", "pais": "Venezuela", "tema": "Confiabilidad, integridad y riesgo" },
     { "nombre": "José Briseño", "pais": "Venezuela", "tema": "Confiabilidad de sistemas industriales" },
     { "nombre": "Luis Felipe Sexto", "pais": "Italia / Cuba", "tema": "Confiabilidad de sistemas industriales" },
     { "nombre": "Michelle Leccese", "pais": "Venezuela", "tema": "Protección de activos" },
