@@ -327,11 +327,6 @@
       "rotulo": "Trabajo real de DIAPSA, sin los datos de la planta",
       "fotos": [
         {
-          "src": "/images/servicios/analisis-de-aceite/carrusel/jeringa-en-transformador.webp",
-          "pie": "Muestra con jeringa en transformador",
-          "alt": "Técnico con traje azul de protección y guantes sostiene una jeringa con aceite ámbar frente al gabinete abierto de un transformador."
-        },
-        {
           "src": "/images/servicios/analisis-de-aceite/carrusel/aceite-en-la-cubeta.webp",
           "pie": "El aceite recién salido",
           "alt": "Técnico de DIAPSA con casco y chaleco sostiene una cubeta blanca con aceite oscuro junto a tuberías de proceso."
@@ -345,11 +340,6 @@
           "src": "/images/servicios/analisis-de-aceite/carrusel/entre-las-tuberias.webp",
           "pie": "Entre las tuberías del equipo",
           "alt": "Técnico con casco y lentes abre una válvula entre tuberías para llenar un recipiente, junto a una mirilla con aceite."
-        },
-        {
-          "src": "/images/servicios/analisis-de-aceite/carrusel/gabinete-de-transformador.webp",
-          "pie": "Dentro del gabinete del transformador",
-          "alt": "Técnico con traje azul de protección trabaja de rodillas dentro del gabinete abierto de un transformador, con cables a un lado."
         },
         {
           "src": "/images/servicios/analisis-de-aceite/carrusel/al-pie-del-equipo.webp",
