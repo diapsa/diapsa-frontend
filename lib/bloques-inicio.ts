@@ -32,7 +32,7 @@ const FOTOS: Record<string, string> = {
   "camaras-termicas": "/images/servicios/termografia-infrarroja/campo-02.webp",
   "sensores-vibracion": "/images/servicios/sensores-vibracion/sensor-motor.webp",
   "sensores-acusticos": "/images/servicios/sensores-acusticos/campo-08.webp",
-  "dga-en-linea": "/images/servicios/analisis-de-aceite/dga-transformador.webp",
+  "dga-en-linea": "/images/servicios/dga-en-linea/transformador-entre-muros.webp",
   "diagnostico-remoto": "/images/gallery/campo/vibracion-aplicando-recomendaciones.webp",
   "diapsa-start": "/images/diapsa-start/medicion-tableros.webp",
   idap: "/images/idap/capturas/inspeccion-vibraciones.jpg",
