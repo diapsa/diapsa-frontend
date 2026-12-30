@@ -35,7 +35,7 @@
 
     ["h2", "Cuánto se puede reducir"],
     ["p", "La Agencia Internacional de Energía estima que los combustibles fósiles emitieron alrededor de 124 millones de toneladas de metano en 2025. Calcula que cerca del 70 por ciento se puede evitar con tecnología que ya existe, y que más de 35 millones de toneladas se podrían evitar sin costo neto, porque el gas recuperado paga la inversión."],
-    ["p", "En una planta, la herramienta para lograrlo es el ciclo de detección y reparación: inventariar los componentes, revisarlos con cámara OGI o acústica, reparar lo que fuga, comprobar que quedó cerrado y repetir."],
+    ["p", "En una planta, la herramienta para lograrlo es el ciclo de detección y reparación: inventariar los componentes, revisarlos con cámara OGI o con láser TDLAS, reparar lo que fuga, comprobar que quedó cerrado y repetir."],
 
     ["h2", "Preguntas frecuentes"],
     ["h3", "¿Las emisiones fugitivas cuentan en el PPCIEM?"],
@@ -45,6 +45,6 @@
     ["h3", "¿Vale la pena si no soy del sector hidrocarburos?"],
     ["p", "Sí. Cualquier planta con gas natural o gas LP pierde dinero por sus fugas, aunque no tenga que presentar un PPCIEM."],
 
-    ["nota", "Encontramos y medimos las fugas de tu instalación con [cámara OGI y cámara acústica](/servicios/deteccion-gas), y las vigilamos en línea con cámaras fijas y sensores de PPM. Para saber qué pide la ASEA, revisa la [guía del PPCIEM](/servicios/deteccion-gas/guia-ppciem)."]
+    ["nota", "Encontramos las fugas de tu instalación con [cámara OGI o con láser TDLAS, la alternativa más económica](/servicios/deteccion-gas), y las vigilamos en línea con cámaras fijas y sensores de PPM. Para saber qué pide la ASEA, revisa la [guía del PPCIEM](/servicios/deteccion-gas/guia-ppciem)."]
   ]
 }

@@ -142,6 +142,8 @@ if ! revisa "http://127.0.0.1:$PUERTO_PRUEBA" "$VERSION"; then
   echo "ERROR: la versión nueva no pasó la prueba. El sitio sigue con la anterior."
   exit 1
 fi
+# Las páginas del CMS quedan guardadas en $NUEVA antes de salir en línea.
+bash scripts/calentar.sh "http://127.0.0.1:$PUERTO_PRUEBA" || true
 termina_prueba
 
 echo "Cambio a $NUEVA"

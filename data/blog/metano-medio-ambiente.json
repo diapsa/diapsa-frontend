@@ -31,7 +31,7 @@
     ["h2", "Qué puede hacer una instalación"],
     ["lista", [
       "Inventariar los componentes que pueden fugar.",
-      "Buscar las fugas cada tres meses con cámara OGI o acústica.",
+      "Buscar las fugas cada tres meses con cámara OGI o, si es gas natural, con láser TDLAS, que cuesta menos.",
       "Reparar por prioridad y comprobar que la fuga quedó cerrada.",
       "Vigilar en línea los equipos más críticos.",
       "Documentar todo para el reporte ante la autoridad."

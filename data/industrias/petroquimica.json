@@ -289,7 +289,7 @@
     },
     {
       "question": "¿Detectan fugas de gas y de vapor?",
-      "answer": "Sí. Las fugas de gas se encuentran con cámara OGI o acústica, y las de vapor y aire comprimido con ultrasonido, con su estimación de pérdida para priorizar la reparación."
+      "answer": "Sí. Las fugas de gas se encuentran con cámara OGI o, si es gas natural, con láser TDLAS, que cuesta menos. Las de vapor y aire comprimido, con ultrasonido, con su estimación de pérdida para priorizar la reparación."
     }
   ],
   "cta": {
