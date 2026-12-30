@@ -22,32 +22,16 @@
   ],
   "header": {
     "title": "Análisis de Gases Disueltos en Línea",
-    "subtitle": "Los gases del aceite de tus transformadores críticos, medidos todo el día: la falla interna se anuncia antes de ocurrir",
+    "subtitle": "Los gases del aceite de tus transformadores críticos, medidos cada hora: si suben, te enteras sin esperar a la siguiente muestra",
     "backgroundImage": "/images/fondo-hero.webp"
   },
   "seoTitle": "DGA en línea para transformadores de potencia",
-  "seoDescription": "Monitor de gases disueltos en línea para transformadores: gases y humedad del aceite cada hora, con cada alerta revisada por un especialista.",
+  "seoDescription": "Monitoreo de gases disueltos en línea (DGA) para transformadores de potencia: mide cada hora y avisa si suben, sin esperar a la siguiente muestra.",
   "content": {
-    "title": "Un transformador avisa en sus gases antes de fallar",
-    "subtitle": "Un arco interno, una descarga o un punto caliente descomponen el aceite y el papel, y dejan gases disueltos. Con muestras una o dos veces al año, una falla rápida pasa entre dos análisis. El monitor en línea mide esos gases cada hora, y los algoritmos e IA reconocen el patrón de la falla.",
-    "image": "/images/servicios/analisis-de-aceite/dga-transformador.webp",
-    "items": [
-      {
-        "id": "donde-aplica",
-        "title": "Dónde se aplica",
-        "content": "Transformadores de potencia que alimentan toda la planta, transformadores de generación y de horno, reactores, transformadores de distribución críticos y cualquier transformador que ya mostró gases en una muestra de laboratorio."
-      },
-      {
-        "id": "que-incluye",
-        "title": "Qué incluye el proyecto",
-        "content": "Selección de los transformadores críticos, elección del monitor esencial o avanzado, conexión a las válvulas del tanque, aprendizaje del nivel normal de cada gas y alertas con el gas que cambió, qué tan rápido y qué tipo de falla indica."
-      },
-      {
-        "id": "beneficios",
-        "title": "Beneficios",
-        "content": "Una falla interna que empieza entre dos muestras se detecta el mismo día y no meses después. La muestra de laboratorio se toma cuando hace falta para confirmar, y la intervención se programa antes de que el transformador salga de servicio."
-      }
-    ]
+    "title": null,
+    "subtitle": null,
+    "image": "/images/servicios/dga-en-linea/transformador-entre-muros.webp",
+    "items": []
   },
   "cta": {
     "title": "¿Qué transformador de tu planta no puede fallar?",
@@ -64,337 +48,490 @@
     "subtitle": "Equipos y soluciones complementarias",
     "items": []
   },
-  "cobertura": {
-    "etiqueta": "Dónde aplica",
-    "titulo": "¿Dónde aplica y qué detecta?",
-    "equiposTitulo": "Equipos",
-    "equipos": [
-      "Transformadores de potencia",
-      "Transformadores de distribución críticos",
-      "Transformadores de generación",
-      "Transformadores de horno",
-      "Reactores"
-    ],
-    "fallasTitulo": "Fallas que detecta",
-    "fallas": [
-      "Arco interno",
-      "Descargas parciales",
-      "Sobrecalentamiento del aceite",
-      "Sobrecalentamiento del papel aislante",
-      "Humedad en el aislamiento",
-      "Degradación de la celulosa"
-    ],
-    "fotos": [
-      {
-        "nombre": "Transformadores de potencia",
-        "ilustracion": "transformador"
-      },
-      {
-        "nombre": "Transformadores de distribución críticos",
-        "ilustracion": "transformador-dist"
-      },
-      {
-        "nombre": "Transformadores de generación",
-        "ilustracion": "transformador-generacion"
-      },
-      {
-        "nombre": "Transformadores de horno",
-        "ilustracion": "transformador-horno"
-      },
-      {
-        "nombre": "Reactores",
-        "ilustracion": "reactor"
-      }
-    ]
-  },
-  "certificacion": "Para transformadores críticos · Interpretación con Duval, IEEE C57.104 e IEC 60599 · Algoritmos e IA · Revisión por especialistas de DIAPSA",
-  "diagramas": [
-    "flujo-servicio"
-  ],
-  "flujoEncabezado": {
-    "titulo": "Del gas a la alerta, en cinco pasos",
-    "texto": "No vendemos monitores: vendemos enterarte a tiempo de lo que pasa dentro de tu transformador. Así se arma el proyecto."
-  },
-  "flujo": [
-    {
-      "titulo": "Transformadores críticos",
-      "texto": "Un especialista define contigo qué transformadores justifican medición continua, con su historial de gases, su carga y su importancia."
+  "mostrarClientes": true,
+  "gases": {
+    "formulario": {
+      "texto": "Agrega su capacidad y voltaje y, si lo tienes, su último análisis de gases."
     },
-    {
-      "titulo": "Diseño",
-      "texto": "Para cada transformador, el monitor adecuado: esencial de cinco gases o avanzado de nueve, y el punto de conexión a sus válvulas."
-    },
-    {
-      "titulo": "Instalación",
-      "texto": "Conexión a las válvulas del tanque y a la plataforma, en un paro programado o con el procedimiento que permita cada subestación."
-    },
-    {
-      "titulo": "Algoritmos e IA",
-      "texto": "Con los primeros días de datos se fija el nivel normal de cada gas y su velocidad de cambio, y los parámetros que reconocen el patrón de una falla."
-    },
-    {
-      "titulo": "Vigilancia y aviso",
-      "texto": "La alerta llega con el gas que cambió, qué tan rápido y qué tipo de falla indica: revisada por un especialista de DIAPSA o directo a tu sistema."
-    }
-  ],
-  "entregable": {
-    "etiqueta": "Qué recibes",
-    "titulo": "La alerta llega así: qué es y qué hacer",
-    "descripcion": "No una tabla de gases para interpretar. La alerta trae el gas que cambió, qué tan rápido y qué tipo de falla indica. Este es un ejemplo simulado.",
-    "contenido": [
-      "El gas que cambió y su velocidad de generación",
-      "El tipo de falla probable",
-      "Qué hacer, en orden",
-      "Historial de cada gas por transformador"
-    ],
-    "alerta": {
-      "hora": "04:18",
-      "origen": "DIAPSA · Alerta de gases",
-      "equipo": "Transformador principal · 13.8 kV",
-      "estado": {
-        "clave": "alarma",
-        "etiqueta": "Crítico"
+    "apertura": {
+      "titulo": "Análisis de gases disueltos",
+      "resalte": "en línea",
+      "frase": "Tu última muestra salió bien. ¿Y desde entonces?",
+      "apoyo": "El monitoreo DGA mide cada hora los gases de tus transformadores de potencia. Si suben, te enteras.",
+      "hojas": {
+        "etiqueta": "Ver cómo está el transformador del ejemplo en cada mes",
+        "invita": "Toca un mes",
+        "rotulo": "Ejemplo ilustrativo",
+        "sabes": "Bien",
+        "noSabes": "¿?",
+        "sr": {
+          "sabes": "la muestra salió bien",
+          "noSabes": "no sabes cómo está"
+        }
       },
-      "tendencia": [
-        3,
-        3,
-        4,
-        3,
-        4,
-        4,
-        5,
-        7,
-        10,
-        14,
-        19,
-        25,
-        32
+      "alt": "Transformador de potencia con el tanque cerrado. Al frente cuelgan cuatro hojas de calendario: julio dice Bien y las tres siguientes traen un signo de interrogación."
+    },
+    "calendario": {
+      "titulo": "Entérate cuando empieza,",
+      "resalte": "no en la siguiente muestra",
+      "texto": "Mueve el calendario y mira adentro.",
+      "control": "Mes que quieres ver",
+      "anterior": "Mes anterior",
+      "siguiente": "Mes siguiente",
+      "marcas": {
+        "muestra": "Muestra",
+        "aviso": "Aviso"
+      },
+      "margen": "En este ejemplo, el monitor te avisa cuatro meses antes",
+      "tanque": "Adentro, si nadie hace nada",
+      "gases": {
+        "etileno": "Etileno",
+        "acetileno": "Acetileno",
+        "unidad": "ppm"
+      },
+      "sin": "Sin monitor",
+      "con": "Con monitor",
+      "abre": 2,
+      "meses": [
+        {
+          "nombre": "Julio",
+          "corto": "Jul",
+          "marca": "muestra",
+          "etileno": 6,
+          "acetileno": 0,
+          "puntos": 4,
+          "calor": 0,
+          "grande": [
+            "La muestra salió bien.",
+            "Hoy sí sabes cómo está."
+          ],
+          "sin": {
+            "papel": "Muestra de julio",
+            "sello": "bien",
+            "dice": "Bien",
+            "texto": "Te la acaban de entregar."
+          },
+          "con": {
+            "sello": "bien",
+            "dice": "Normal",
+            "texto": "Midió hace una hora."
+          },
+          "alt": "Aceite claro con muy poco gas. Las bobinas y sus conexiones están frías."
+        },
+        {
+          "nombre": "Agosto",
+          "corto": "Ago",
+          "etileno": 6,
+          "acetileno": 0,
+          "puntos": 4,
+          "calor": 0,
+          "grande": [
+            "Sigue bien.",
+            "Sin monitor, solo lo supones."
+          ],
+          "sin": {
+            "papel": "Muestra de julio",
+            "sello": "bien",
+            "dice": "Bien",
+            "texto": "Ya tiene un mes."
+          },
+          "con": {
+            "sello": "bien",
+            "dice": "Normal",
+            "texto": "Midió hace una hora."
+          },
+          "alt": "Igual que en julio: aceite claro, muy poco gas y conexiones frías."
+        },
+        {
+          "nombre": "Septiembre",
+          "corto": "Sep",
+          "marca": "aviso",
+          "etileno": 11,
+          "acetileno": 0,
+          "puntos": 10,
+          "calor": 1,
+          "grande": [
+            "Una conexión empezó a calentarse.",
+            "Faltan cuatro meses para la muestra."
+          ],
+          "sin": {
+            "papel": "Muestra de julio",
+            "sello": "bien",
+            "dice": "Bien",
+            "texto": "Para ti, todo sigue bien."
+          },
+          "con": {
+            "sello": "precaucion",
+            "dice": "Aviso",
+            "texto": "Te llegó ayer. Ya pediste otra muestra."
+          },
+          "alt": "Una conexión, arriba de la bobina de en medio, empieza a calentarse. A su alrededor aparece más gas en el aceite."
+        },
+        {
+          "nombre": "Octubre",
+          "corto": "Oct",
+          "etileno": 33,
+          "acetileno": 0,
+          "puntos": 24,
+          "calor": 2,
+          "grande": [
+            "El gas ya se triplicó.",
+            "Faltan tres meses para la muestra."
+          ],
+          "sin": {
+            "papel": "Muestra de julio",
+            "sello": "bien",
+            "dice": "Bien",
+            "texto": "Para ti, todo sigue bien."
+          },
+          "con": {
+            "sello": "precaucion",
+            "dice": "Confirmado",
+            "texto": "Bajaste la carga y el gas se frenó. Ya hay fecha de paro."
+          },
+          "alt": "La conexión está más caliente y el gas se reparte por la mitad de arriba del tanque."
+        },
+        {
+          "nombre": "Noviembre",
+          "corto": "Nov",
+          "etileno": 75,
+          "acetileno": 0,
+          "puntos": 42,
+          "calor": 3,
+          "grande": [
+            "Sigue subiendo.",
+            "Faltan dos meses para la muestra."
+          ],
+          "sin": {
+            "papel": "Muestra de julio",
+            "sello": "bien",
+            "dice": "Bien",
+            "texto": "Para ti, todo sigue bien."
+          },
+          "con": {
+            "sello": "observacion",
+            "dice": "En paro programado",
+            "texto": "En tu fecha. Se revisa por dentro."
+          },
+          "alt": "La conexión está muy caliente, el papel que la cubre se ve oscuro y hay gas en todo el tanque."
+        },
+        {
+          "nombre": "Diciembre",
+          "corto": "Dic",
+          "etileno": 135,
+          "acetileno": 2,
+          "puntos": 62,
+          "calor": 4,
+          "grande": [
+            "Apareció acetileno.",
+            "Esto ya no espera a enero."
+          ],
+          "sin": {
+            "papel": "Muestra de julio",
+            "sello": "bien",
+            "dice": "Bien",
+            "texto": "Para ti, todo sigue bien."
+          },
+          "con": {
+            "sello": "bien",
+            "dice": "Ya revisado",
+            "texto": "Se abrió en noviembre. Sigue midiendo."
+          },
+          "alt": "La conexión está al rojo. Hay gas en todo el tanque y, junto a ella, aparece otro gas: acetileno."
+        },
+        {
+          "nombre": "Enero",
+          "corto": "Ene",
+          "marca": "muestra",
+          "etileno": 220,
+          "acetileno": 6,
+          "puntos": 80,
+          "calor": 4,
+          "grande": [
+            "La muestra lo encuentra.",
+            "Llevaba cuatro meses."
+          ],
+          "sin": {
+            "papel": "Muestra de enero",
+            "sello": "alarma",
+            "dice": "Falla",
+            "texto": "Te enteras hoy, si aguantó."
+          },
+          "con": {
+            "sello": "bien",
+            "dice": "Ya revisado",
+            "texto": "Lo supiste en septiembre."
+          },
+          "alt": "La conexión está al rojo, el tanque está lleno de gas y hay más acetileno que en diciembre."
+        }
       ],
-      "que": "Apareció acetileno y el hidrógeno sube 40 ppm por día. El patrón indica descargas de baja energía dentro del transformador.",
-      "acciones": [
-        "Tomar muestra para laboratorio y confirmar.",
-        "Reducir la carga si el acetileno sigue subiendo.",
-        "Programar pruebas eléctricas e inspección interna."
+      "lee": "{nombre}. {grande} Sin monitor: {papel}, {diceSin}. {textoSin} Con monitor: {diceCon}. {textoCon}",
+      "limite": [
+        "No avisa de todo.",
+        "Un rayo, un corto o una falla de segundos no dan tiempo: ahí actúan tus protecciones."
       ],
-      "firma": "Revisada por un especialista de DIAPSA",
-      "insignia": "IA",
-      "nota": "Ejemplo simulado: el transformador, los valores y la hora no corresponden a ningún cliente."
+      "rotulo": "Datos ilustrativos. El gas disuelto no se ve. En el tuyo puede haber menos tiempo."
+    },
+    "aviso": {
+      "titulo": "El aviso te dice",
+      "resalte": "qué hacer",
+      "barra": {
+        "que": "Aviso",
+        "cuando": "14 de septiembre, 04:18",
+        "equipo": "Transformador principal",
+        "estado": "Precaución"
+      },
+      "cambio": {
+        "titulo": "Qué cambió",
+        "grande": "El etileno lleva una semana subiendo.",
+        "serie": [
+          6,
+          7,
+          7,
+          8,
+          8,
+          9,
+          9,
+          10
+        ],
+        "dias": [
+          "7 sep: 6 ppm",
+          "14 sep: 10 ppm"
+        ],
+        "alt": "Ocho barras, una por día, del 7 al 14 de septiembre. El etileno sube poco a poco, de 6 a 10 partes por millón."
+      },
+      "puede": {
+        "titulo": "Qué puede ser",
+        "grande": "Una conexión que se calienta.",
+        "texto": "Todavía no hay acetileno, que sería más grave.",
+        "alt": "Acercamiento a la conexión caliente, arriba de la bobina de en medio."
+      },
+      "hacer": {
+        "titulo": "Qué hacer",
+        "pasos": [
+          "Pide hoy una muestra para el laboratorio.",
+          "Revisa a distancia su carga y su temperatura. Si el gas sigue subiendo, baja la carga ya.",
+          "Si se confirma, programa el paro."
+        ]
+      },
+      "confirma": {
+        "fuerte": "La muestra lo confirma.",
+        "texto": "El aviso lo revisa un especialista de DIAPSA o llega directo a tu sistema: tú decides."
+      },
+      "urge": {
+        "fuerte": "¿El gas se acelera o no cede al bajar la carga? ¿Aparece o crece el acetileno?",
+        "texto": "Avisa ya a quien opera la subestación, confírmalo de inmediato con el especialista y valoren sacarlo de servicio. Que nadie se acerque ni lo abra por su cuenta."
+      },
+      "rotulo": "Datos ilustrativos."
+    },
+    "cual": {
+      "titulo": "¿Cuál transformador",
+      "resalte": "lo necesita?",
+      "texto": "Toca lo que sea cierto del tuyo.",
+      "opciones": [
+        {
+          "id": "planta",
+          "boton": "Alimenta toda la planta",
+          "nota": "alimenta toda la planta"
+        },
+        {
+          "id": "solo",
+          "boton": "No tiene respaldo",
+          "nota": "no tiene respaldo"
+        },
+        {
+          "id": "gases",
+          "boton": "Ya mostró gases",
+          "nota": "ya mostró gases"
+        },
+        {
+          "id": "horno",
+          "boton": "Es de horno o generación",
+          "nota": "es de horno o de generación"
+        },
+        {
+          "id": "seco",
+          "boton": "Es seco, sin aceite",
+          "sola": true
+        },
+        {
+          "id": "nada",
+          "boton": "Nada de esto",
+          "sola": true
+        }
+      ],
+      "razones": {
+        "gases": "Ya mostró gases: falta saber si siguen subiendo.",
+        "planta": "Si se apaga, se para todo.",
+        "horno": "Si se apaga, se detiene el horno o la generación.",
+        "solo": "No hay otro que lo cubra, y un reemplazo puede tardar meses."
+      },
+      "respuestas": {
+        "vacio": {
+          "grande": "¿Monitor o muestra?",
+          "texto": "A veces te basta la muestra. También te lo decimos.",
+          "boton": "Cotizar",
+          "dibujo": "vacio"
+        },
+        "monitor": {
+          "grande": "Conviene un monitor.",
+          "boton": "Cotizar monitor",
+          "dibujo": "monitor"
+        },
+        "primero": {
+          "grande": "Este sí lo necesita.",
+          "boton": "Cotizar monitor",
+          "dibujo": "monitor"
+        },
+        "otra": {
+          "grande": "Otra muestra, y pronto.",
+          "texto": "Si el gas sube, se busca la causa y conviene un monitor. Si no, muestras más seguidas.",
+          "boton": "Cotizar la muestra",
+          "dibujo": "muestra"
+        },
+        "ambos": {
+          "grande": "Otra muestra ya, y un monitor.",
+          "boton": "Cotizar los dos",
+          "dibujo": "ambos"
+        },
+        "nada": {
+          "grande": "Te basta la muestra.",
+          "texto": "Una o dos veces al año. Es más económica y para este alcanza, mientras no muestre gases.",
+          "boton": "Cotizar la muestra",
+          "dibujo": "muestra",
+          "enlace": {
+            "texto": "Ver Análisis de Aceite",
+            "href": "/servicios/monitoreo-condicion/analisis-de-aceite"
+          }
+        },
+        "seco": {
+          "grande": "A este no le sirve.",
+          "texto": "No lleva aceite, así que no hay gases que medir. Se revisa con termografía y pruebas eléctricas.",
+          "boton": "Preguntar por el mío",
+          "dibujo": "seco",
+          "enlace": {
+            "texto": "Ver Termografía",
+            "href": "/servicios/monitoreo-condicion/termografia-infrarroja"
+          }
+        }
+      },
+      "salvo": {
+        "cubre": "Si otro lo cubre, puede bastarte la muestra.",
+        "espera": "Si lo que alimenta puede esperar, puede bastarte la muestra."
+      },
+      "urge": "Si el gas sube rápido, o si aparece o crece el acetileno, no esperes la cotización: avisa ya a quien opera la subestación y valora con el especialista sacarlo de servicio. Que nadie se acerque.",
+      "notas": {
+        "base": "Tengo un transformador que {lista}.",
+        "monitor": "Me interesa un monitor de gases en línea.",
+        "otra": "Me interesa otra muestra y saber si le conviene un monitor.",
+        "ambos": "Me interesa otra muestra y un monitor de gases en línea.",
+        "nada": "Tengo un transformador que no es crítico. Me interesa su muestra de aceite y gases.",
+        "seco": "Tengo un transformador seco. Quiero saber cómo conviene revisarlo."
+      },
+      "alt": {
+        "vacio": "Transformador sin nada conectado.",
+        "monitor": "Transformador con un monitor conectado a sus válvulas.",
+        "muestra": "Transformador con una jeringa de muestra en su válvula.",
+        "ambos": "Transformador con un monitor conectado, que marca precaución, y una jeringa de muestra en su válvula.",
+        "seco": "Transformador seco: tres bobinas a la vista, sin tanque ni aceite."
+      },
+      "confirma": [
+        "La muestra sigue, con monitor o sin él.",
+        "Un especialista lo revisa contigo."
+      ],
+      "idap": {
+        "antes": "Cada lectura queda en ",
+        "texto": "IDAP",
+        "href": "/servicios/idap",
+        "sigue": ", junto a tus muestras."
+      },
+      "clientes": "Plantas que ya miden con nosotros"
+    },
+    "fotos": {
+      "titulo": "Por fuera no se nota,",
+      "resalte": "en el aceite sí",
+      "lista": [
+        {
+          "src": "/images/servicios/dga-en-linea/transformador-entre-muros.webp",
+          "alt": "Transformador de potencia color crema entre dos muros de concreto, con sus radiadores, sus boquillas y su tanque de aceite, detrás de una malla"
+        },
+        {
+          "src": "/images/servicios/dga-en-linea/tanque-de-aceite-del-transformador.webp",
+          "alt": "Parte alta de un transformador azul con su tanque conservador de aceite, visto desde abajo contra el cielo"
+        }
+      ]
+    },
+    "cierre": {
+      "titulo": "Antes de",
+      "resalte": "cotizar",
+      "pasos": [],
+      "preguntas": ""
     }
   },
-  "galeria": [
-    {
-      "src": "/images/servicios/analisis-de-aceite/dga-transformador.webp",
-      "alt": "Transformador de potencia muestreado por DIAPSA a plena carga."
-    },
-    {
-      "src": "/images/servicios/analisis-de-aceite/dga-jeringa.webp",
-      "alt": "Toma de muestra con jeringa para análisis de gases disueltos."
-    },
-    {
-      "src": "/images/servicios/analisis-de-aceite/gabinete-abierto.webp",
-      "alt": "Gabinete de control del transformador."
-    },
-    {
-      "src": "/images/servicios/sensores-acusticos/campo-08.webp",
-      "alt": "Especialista de DIAPSA frente a las boquillas de una subestación de alta tensión."
-    },
-    {
-      "src": "/images/servicios/sensores-acusticos/campo-12.webp",
-      "alt": "Especialista de DIAPSA frente a los interruptores de una subestación."
-    },
-    {
-      "src": "/images/servicios/sensores-acusticos/campo-21.webp",
-      "alt": "Ruta de inspección bajo los marcos de la subestación."
-    }
-  ],
   "faq": [
     {
       "question": "¿Qué es el DGA en línea?",
-      "answer": "Es el análisis de gases disueltos en el aceite del transformador, hecho por un monitor instalado en el propio transformador en lugar de un laboratorio. Toma aceite, extrae los gases al vacío, los mide y devuelve el aceite, cada hora y con el transformador en servicio."
-    },
-    {
-      "question": "¿Para qué transformadores conviene?",
-      "answer": "Para los críticos: los que alimentan toda la planta, los que no tienen respaldo, los de generación y horno, y los que ya mostraron gases en una muestra. Para el resto, el análisis por muestra una o dos veces al año es más económico."
-    },
-    {
-      "question": "¿Qué gases mide?",
-      "answer": "El monitor esencial mide cinco gases de falla, hidrógeno, monóxido de carbono, metano, acetileno y etileno, más la humedad del aceite. El avanzado mide nueve: agrega etano, dióxido de carbono y oxígeno, y calcula el total de gases combustibles y su velocidad de cambio, que permiten saber qué tipo de falla es."
-    },
-    {
-      "question": "¿Qué significa que aparezca acetileno en el aceite?",
-      "answer": "El acetileno se forma a temperaturas muy altas, típicas de un arco o de descargas de energía. Por eso, aun en cantidades pequeñas, es de los gases que más atención piden. Una causa que conviene descartar primero es una fuga de aceite del compartimento del cambiador de derivaciones hacia el tanque principal. Lo explicamos en la guía de acetileno en transformadores."
-    },
-    {
-      "question": "¿Por qué importa más qué tan rápido crece un gas que su valor?",
-      "answer": "Porque un transformador con muchos años puede tener niveles altos y estables de algunos gases sin estar fallando, y uno nuevo puede tener niveles bajos que crecen rápido por una falla activa. La velocidad de generación dice si hay una falla en curso, y con una lectura cada hora se ve en días y no en meses."
+      "answer": "Es el análisis de gases disueltos en el aceite del transformador, hecho por un monitor instalado en el propio equipo. Toma aceite, extrae los gases al vacío, los mide y devuelve el aceite, cada hora y con el transformador en servicio."
     },
     {
       "question": "¿Sustituye al análisis de gases por muestra?",
-      "answer": "No, lo complementa. El monitor vigila todo el día y avisa cuando algo cambia; la muestra en laboratorio acreditado confirma el diagnóstico con el detalle completo y cubre los transformadores que no tienen monitor."
+      "answer": "No, lo complementa. El monitor avisa cuando algo cambia; la muestra en laboratorio acreditado confirma el diagnóstico con el detalle completo y cubre los transformadores que no tienen monitor. Una muestra buena sigue siendo cierta: solo dice cómo estaba ese día.",
+      "enlace": {
+        "texto": "Muestra o monitor: cuándo conviene cada uno",
+        "href": "/blog/cromatografia-de-gases-en-transformadores-laboratorio-o-monitor-en-linea"
+      }
     },
     {
-      "question": "¿Necesita mantenimiento o consumibles?",
-      "answer": "Muy poco. Mide por espectroscopia fotoacústica, así que no usa gas portador ni gas de calibración, y se calibra solo. Está hecho para operar sin atención a la intemperie, de -40 a 70 °C, y funciona con aceite mineral o con líquidos éster."
+      "question": "¿Avisa de cualquier falla?",
+      "answer": "No. Avisa de las que van descomponiendo el aceite o el papel, como un sobrecalentamiento, descargas parciales o un arqueo que empieza, y de la humedad que entra. Un rayo, un cortocircuito o una falla que ocurre en segundos no da tiempo: para eso están las protecciones. No ve lo que pasa dentro de las boquillas, ni en el cambiador de derivaciones cuando lleva su propio aceite: esos se revisan aparte. Tampoco dice cuándo va a fallar. Que no haya aviso no quiere decir que esté sano: tu muestra de aceite y tus pruebas del paro siguen."
     },
     {
-      "question": "¿Cómo se usan los algoritmos y la IA?",
-      "answer": "Siguen el nivel normal de cada gas y, sobre todo, qué tan rápido aumenta. Con la combinación de gases reconocen el patrón de una falla, como un arco, una descarga o un sobrecalentamiento, con criterios como el triángulo de Duval, IEEE C57.104 e IEC 60599. Cada alerta la puede confirmar un especialista de DIAPSA."
-    },
-    {
-      "question": "¿Quién recibe las alertas?",
-      "answer": "Tú decides. Un especialista de DIAPSA puede revisar cada alerta y avisarte con el diagnóstico y la acción, o las alertas pueden llegar directo a tu sistema de control. También se pueden tener las dos."
+      "question": "¿Hay que apagar el transformador para instalarlo?",
+      "answer": "Depende de tu subestación. El monitor se conecta a las válvulas del tanque, en un paro programado o con el procedimiento que cada subestación permita. Los primeros días de datos sirven para fijar el nivel normal de cada gas."
     },
     {
       "question": "¿Qué necesito para cotizar?",
-      "answer": "La lista de transformadores críticos con sus datos de placa, los últimos análisis de gases si los tienes, fotos de sus válvulas y si hay un sistema al que deban llegar las alertas."
-    }
-  ],
-  "mostrarClientes": true,
-  "escena3d": "dga",
-  "escenaFoto": {
-    "src": "/images/servicios/analisis-de-aceite/dga-transformador.webp",
-    "alt": "Transformador de potencia en operación, con sus válvulas de muestreo"
-  },
-  "introBeneficios": {
-    "beneficios": [
-      {
-        "icono": "paro",
-        "titulo": "La falla entre dos muestras",
-        "texto": "Se ve el mismo día, no en la siguiente muestra."
-      },
-      {
-        "icono": "engrane",
-        "titulo": "Qué tan rápido crece",
-        "texto": "La velocidad de cada gas dice más que su valor."
-      },
-      {
-        "icono": "documento",
-        "titulo": "Alertas revisadas",
-        "texto": "Con el gas, el tipo de falla y qué hacer."
-      },
-      {
-        "icono": "fuego",
-        "titulo": "Sin consumibles",
-        "texto": "Sin gas portador ni de calibración."
-      }
-    ],
-    "modalidades": [
-      {
-        "titulo": "Monitor esencial",
-        "texto": "Cinco gases y humedad, para distribución crítica."
-      },
-      {
-        "titulo": "Monitor avanzado",
-        "texto": "Nueve gases y humedad, para potencia y subestaciones."
-      }
-    ],
-    "fotos": [
-      {
-        "src": "/images/servicios/analisis-de-aceite/dga-transformador.webp",
-        "alt": "Transformador de potencia muestreado por DIAPSA a plena carga"
-      },
-      {
-        "src": "/images/servicios/analisis-de-aceite/dga-jeringa.webp",
-        "alt": "Toma de muestra con jeringa para análisis de gases disueltos"
-      },
-      {
-        "src": "/images/servicios/analisis-de-aceite/gabinete-abierto.webp",
-        "alt": "Gabinete de control del transformador"
-      },
-      {
-        "src": "/images/servicios/sensores-acusticos/campo-08.webp",
-        "alt": "Especialista de DIAPSA frente a las boquillas de una subestación de alta tensión"
-      },
-      {
-        "src": "/images/servicios/sensores-acusticos/campo-12.webp",
-        "alt": "Especialista de DIAPSA frente a los interruptores de una subestación"
-      }
-    ],
-    "idap": {
-      "titulo": "Tus datos viven en IDAP",
-      "texto": "Cada gas guarda su historial hora por hora en IDAP, junto con los análisis de laboratorio, las pruebas eléctricas y el monitoreo acústico del mismo transformador. La alerta llega con el diagnóstico y queda el seguimiento hasta cerrarla.",
-      "puntos": [
-        "Historial de cada gas, hora por hora",
-        "Alertas con tipo de falla y acción",
-        "Junto al laboratorio y las pruebas"
-      ],
-      "video": "/videos/idap/idap-aviso-v2",
-      "descripcionVideo": "Un aviso en IDAP, con datos ilustrativos: tendencia al alza, estado del equipo y acción recomendada",
-      "enlace": "/servicios/idap"
-    }
-  },
-  "videos": [
-    {
-      "lugar": "flujo",
-      "etiqueta": "Cómo trabajamos",
-      "titulo": "Del gas a la alerta",
-      "fondo": "blanco",
-      "bloques": [
-        {
-          "titulo": "Un proyecto, no solo un monitor",
-          "texto": "Un especialista elige qué transformadores medir y con qué monitor, se conecta a las válvulas del tanque, los algoritmos aprenden el nivel normal de cada gas y la alerta llega con qué hacer.",
-          "video": "/videos/dga-en-linea/dga-proceso",
-          "descripcion": "Los cinco pasos del análisis de gases disueltos en línea: transformadores críticos, monitor esencial o avanzado, instalación, nivel normal de cada gas y la alerta de acetileno",
-          "pasos": [
-            "Transformadores críticos",
-            "Diseño",
-            "Instalación",
-            "Algoritmos e IA",
-            "Vigilancia y aviso"
-          ]
-        }
-      ]
+      "answer": "La lista de transformadores críticos con sus datos de placa, los últimos análisis de gases si los tienes, fotos de sus válvulas tomadas desde fuera de la zona de riesgo y si hay un sistema al que deban llegar las alertas."
     },
     {
-      "lugar": "cobertura",
-      "etiqueta": "Dónde aplica",
-      "titulo": "¿Dónde aplica y qué detecta?",
-      "texto": "Por qué medir cada hora, y en qué transformadores vale la pena.",
-      "fondo": "gris",
-      "bloques": [
-        {
-          "titulo": "La falla que pasa entre dos muestras",
-          "texto": "Con una o dos muestras al año, una falla que empieza y avanza en semanas puede quedar entre una y otra. El monitor mide cada hora y avisa el día que aparece el gas.",
-          "video": "/videos/dga-en-linea/dga-entre-muestras",
-          "descripcion": "Un año de acetileno en un transformador: las muestras de enero y julio salen bien, en septiembre aparece el gas y el monitor avisa ese día, meses antes de la siguiente muestra"
-        },
-        {
-          "titulo": "Transformadores que no pueden fallar",
-          "texto": "Los de potencia que alimentan la planta, las subestaciones sin respaldo, la distribución crítica y los que ya mostraron gases. El resto sigue con su muestra de laboratorio, que es más económica por equipo.",
-          "video": "/videos/dga-en-linea/dga-aplicaciones",
-          "descripcion": "Aplicaciones del análisis de gases disueltos en línea: transformadores de potencia, subestaciones críticas, distribución crítica y transformadores con gases en la última muestra"
-        }
-      ],
-      "listas": [
-        {
-          "titulo": "Equipos",
-          "items": [
-            "Transformadores de potencia",
-            "Transformadores de distribución críticos",
-            "Transformadores de generación",
-            "Transformadores de horno",
-            "Reactores"
-          ]
-        },
-        {
-          "titulo": "Fallas que detecta",
-          "items": [
-            "Arco interno",
-            "Descargas parciales",
-            "Sobrecalentamiento del aceite",
-            "Sobrecalentamiento del papel aislante",
-            "Humedad en el aislamiento",
-            "Degradación de la celulosa"
-          ]
-        }
-      ]
+      "question": "¿Para qué transformadores conviene?",
+      "answer": "Para los críticos: los de potencia que alimentan toda la planta, los que no tienen respaldo, los de generación y horno, los reactores y los de distribución críticos. Si ya mostró gases, primero se repite la muestra, y pronto. Si suben, se busca la causa y conviene el monitor; si suben rápido, o si aparece o crece el acetileno, no se espera: se avisa a quien opera la subestación. Si no suben, muestras más seguidas. Para el resto, el análisis por muestra una o dos veces al año es más económico.",
+      "enlace": {
+        "texto": "Qué medir en línea y por dónde empezar",
+        "href": "/blog/monitoreo-de-transformadores-de-potencia-que-medir-en-linea"
+      }
+    },
+    {
+      "question": "¿Qué gases mide un monitor en línea?",
+      "answer": "El monitor esencial mide hidrógeno, monóxido de carbono, metano, acetileno y etileno, más la humedad del aceite. El avanzado agrega etano, dióxido de carbono y oxígeno, y calcula el total de gases combustibles y qué tan rápido cambia. Se elige según el transformador."
+    },
+    {
+      "question": "¿Qué significa que aparezca acetileno en el aceite?",
+      "answer": "Se forma a temperaturas muy altas, típicas de un arco o de descargas de energía. Aun en poca cantidad pide atención. Lo primero que se descarta es una fuga del compartimento del cambiador de derivaciones, que puede pasar acetileno al tanque sin que haya falla. Si crece, no se espera a saber la causa: se confirma de inmediato, se avisa a quien opera la subestación y se valora con el especialista sacar el transformador de servicio.",
+      "enlace": {
+        "texto": "Qué hacer cuando aparece acetileno",
+        "href": "/blog/acetileno-en-transformadores-que-significa-y-que-hacer"
+      }
+    },
+    {
+      "question": "¿Por qué importa más qué tan rápido crece un gas que su valor?",
+      "answer": "Un transformador con muchos años puede tener niveles altos y estables sin estar fallando, y uno nuevo puede tener niveles bajos que crecen rápido por una falla activa. La velocidad dice si hay una falla en curso, y con una lectura cada hora se ve en días y no en meses."
+    },
+    {
+      "question": "¿Cómo se usan los algoritmos y la IA?",
+      "answer": "Siguen el nivel normal de cada gas y qué tan rápido aumenta. Con la combinación de gases reconocen el patrón de una falla, con criterios como el triángulo de Duval, IEEE C57.104 e IEC 60599. Cada alerta la puede confirmar un especialista de DIAPSA.",
+      "enlace": {
+        "texto": "Cómo se lee el triángulo de Duval",
+        "href": "/blog/analisis-de-gases-disueltos-dga-en-transformadores-y-triangulo-de-duval"
+      }
+    },
+    {
+      "question": "¿Quién recibe las alertas?",
+      "answer": "Tú decides. Un especialista de DIAPSA puede revisar cada alerta y avisarte con el diagnóstico y la acción, o pueden llegar directo a tu sistema de control. También se pueden tener las dos."
+    },
+    {
+      "question": "¿Necesita mantenimiento o consumibles?",
+      "answer": "Muy poco. Mide por espectroscopia fotoacústica, así que no usa gas portador ni gas de calibración, y se calibra solo. Está hecho para operar a la intemperie, de -40 a 70 °C, con aceite mineral o con líquidos éster."
     }
-  ],
-  "servicioRelacionado": {
-    "href": "/servicios/monitoreo-condicion/analisis-de-aceite",
-    "etiqueta": "Se complementa con",
-    "titulo": "Análisis de aceite y gases disueltos por muestra",
-    "texto": "El monitor en línea vigila los transformadores críticos todo el día; el análisis por muestra en laboratorio acreditado cubre el resto y confirma cada alerta con el detalle completo.",
-    "enlace": "Ver análisis de aceite"
-  }
+  ]
 }
