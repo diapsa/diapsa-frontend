@@ -79,6 +79,7 @@ regresa() {
 }
 
 PRUEBA_PID=""
+CALENTAR_PID=""
 REGISTRO="$(mktemp)"
 termina_prueba() {
   if [ -n "$PRUEBA_PID" ]; then
@@ -91,6 +92,7 @@ al_salir() {
   # Si se perdió la conexión, escribir en ella mataría el regreso: va a un archivo.
   trap '' HUP INT TERM PIPE
   if [ -n "$CAMBIANDO" ]; then regresa > .next-regreso.log 2>&1; fi
+  if [ -n "$CALENTAR_PID" ]; then kill "$CALENTAR_PID" 2>/dev/null || true; fi
   termina_prueba
   rm -f "$REGISTRO"
 }
@@ -142,6 +144,12 @@ if ! revisa "http://127.0.0.1:$PUERTO_PRUEBA" "$VERSION"; then
   echo "ERROR: la versión nueva no pasó la prueba. El sitio sigue con la anterior."
   exit 1
 fi
+# Las páginas del CMS quedan guardadas en $NUEVA antes de salir en línea.
+# Aparte y esperándolo: si la publicación se corta, todo se suelta de inmediato.
+bash scripts/calentar.sh "http://127.0.0.1:$PUERTO_PRUEBA" 9>&- &
+CALENTAR_PID=$!
+wait "$CALENTAR_PID" || true
+CALENTAR_PID=""
 termina_prueba
 
 echo "Cambio a $NUEVA"

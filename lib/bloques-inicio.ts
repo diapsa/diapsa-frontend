@@ -75,8 +75,8 @@ const INFO: Record<string, { descripcion: string; puntos: string[] }> = {
   },
   mas: {
     descripcion:
-      "Lo que completa el programa: arrancar el monitoreo desde cero con DIAPSA START, la plataforma IDAP, la detección de fugas de gas para la ASEA y el diagnóstico situacional de toda la planta.",
-    puntos: ["Arranque paso a paso", "Cumplimiento del PPCIEM", "Una referencia del estado de tus activos"],
+      "Lo que completa el programa: arrancar el monitoreo desde cero con DIAPSA START, la plataforma IDAP, la detección de fugas de gas y el diagnóstico situacional de toda la planta.",
+    puntos: ["Arranque paso a paso", "Evidencia de fugas para tu PPCIEM", "Una referencia del estado de tus activos"],
   },
   "Vibraciones mecánicas": {
     descripcion:

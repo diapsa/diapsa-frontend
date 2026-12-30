@@ -330,7 +330,7 @@
     "href": "/servicios/deteccion-gas",
     "etiqueta": "Se complementa con",
     "titulo": "Detección de fugas de gas",
-    "texto": "El monitoreo en línea vigila el trazo y las estaciones todo el día; la detección de fugas en campo, con cámaras acústicas y ópticas, revisa a detalle las instalaciones y confirma cada hallazgo.",
+    "texto": "El monitoreo en línea vigila el trazo y las estaciones todo el día; la detección de fugas en campo, con cámara OGI o láser TDLAS, revisa a detalle las instalaciones y confirma cada hallazgo.",
     "enlace": "Ver detección de gas"
   }
 }
