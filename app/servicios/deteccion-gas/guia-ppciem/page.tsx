@@ -68,7 +68,7 @@ const SECCIONES = [
   {
     titulo: "Qué te pide la ASEA, punto por punto",
     parrafos: [
-      "Un programa por escrito, registrado ante la ASEA, que diga qué instalación cubre, qué componentes pueden emitir metano y cómo los vas a inspeccionar. Un inventario de esos componentes con su ubicación. Inspecciones de detección de fugas con la frecuencia que fije el programa, normalmente trimestral, hechas con un método reconocido: cámara OGI o cámara acústica con láser TDLAS.",
+      "Un programa por escrito, registrado ante la ASEA, que diga qué instalación cubre, qué componentes pueden emitir metano y cómo los vas a inspeccionar. Un inventario de esos componentes con su ubicación. Inspecciones de detección de fugas con la frecuencia que fije el programa, normalmente trimestral, hechas con cámara OGI, que es la que nombra la regulación, o con otro instrumento equivalente, calibrado para metano.",
       "Por cada fuga, el registro de cuándo se detectó, con qué lectura, qué reparación se hizo y la reinspección que confirma que quedó cerrada. Un reporte anual de cumplimiento con las emisiones estimadas y las acciones del año. Y la evidencia de todo lo anterior disponible cuando la ASEA la pida en una inspección o auditoría.",
     ],
   },
@@ -76,14 +76,14 @@ const SECCIONES = [
     titulo: "Cómo funciona un programa LDAR trimestral",
     parrafos: [
       "LDAR viene del inglés leak detection and repair: detección y reparación de fugas. Es el método con el que se cumple la parte operativa del PPCIEM, y se repite cada trimestre.",
-      "Primero se levanta el inventario de componentes con su ubicación. Después se detectan las fugas con uno de los dos métodos que permite la regulación: una cámara de imagen óptica de gas (OGI), que hace visible la nube de metano, o una cámara acústica con láser TDLAS, que ubica cada fuga por el ultrasonido que produce y confirma que es metano. Cada fuga se registra y se ordena por tamaño y riesgo, se entrega un plan de reparación por prioridad y, al final, cada fuga reparada se vuelve a revisar antes de cerrarla.",
+      "Primero se levanta el inventario de componentes con su ubicación. Después se buscan las fugas con una cámara de imagen óptica de gas (OGI), que hace visible la nube de metano. La regulación acepta otro instrumento equivalente, calibrado para metano. Si quieres usar una cámara con láser TDLAS, que ubica la fuga por su sonido y revisa si es metano, se confirma antes con tu programa y con quien lo dictamina. Cada fuga se registra y se ordena por tamaño y riesgo, se entrega un plan de reparación por prioridad y, al final, cada fuga reparada se vuelve a revisar antes de cerrarla.",
     ],
   },
   {
     titulo: "Qué evidencia hay que guardar",
     parrafos: [
       "Lo que se revisa en una auditoría es la trazabilidad: que cada fuga tenga un número, la fecha en que se detectó, el componente y su ubicación, la lectura con la que se confirmó, la reparación que se hizo y la reinspección que comprueba que quedó cerrada.",
-      "La mejor evidencia es la que se genera en campo en el momento: el video de la cámara OGI o la imagen y la lectura de la cámara acústica, y la foto de la reparación. Un registro sin evidencia, o una fuga reparada sin reinspección, es difícil de defender.",
+      "La mejor evidencia es la que se genera en campo en el momento: el video de la cámara OGI o la imagen y la lectura de la cámara con láser, y la foto de la reparación. Un registro sin evidencia, o una fuga reparada sin reinspección, es difícil de defender.",
     ],
   },
   {
@@ -99,7 +99,7 @@ const FAQ = [
   { question: "¿Qué revisa la ASEA en una inspección del PPCIEM?", answer: "Que el programa esté registrado y vigente, que el inventario de componentes exista, que las inspecciones se hayan hecho con la frecuencia y el método declarados, y que cada fuga tenga su registro con evidencia: fecha, lectura, reparación y reinspección. Lo que más falla es la trazabilidad, no la detección." },
   { question: "¿Cada cuánto se inspecciona en un programa LDAR?", answer: "El esquema más común es trimestral: cuatro inspecciones al año, cada una con su reparación y su reinspección. La frecuencia exacta depende de lo que establezca tu PPCIEM y de las disposiciones vigentes." },
   { question: "¿Qué pasa si no tengo PPCIEM?", answer: "Si tu instalación es del sector hidrocarburos, la ASEA puede pedirlo en cualquier inspección o auditoría. Lo recomendable es armarlo cuanto antes y empezar el primer ciclo de detección y reparación de fugas." },
-  { question: "¿Puedo hacer el LDAR con personal propio?", answer: "Sí, si cuentas con el equipo (cámara OGI o cámara acústica con láser TDLAS) y con un método que genere evidencia trazable. Muchas empresas lo contratan con un tercero para no comprar el equipo y para tener un registro independiente." },
+  { question: "¿Puedo hacer el LDAR con personal propio?", answer: "Sí, si cuentas con el equipo (cámara OGI u otro instrumento equivalente, calibrado para metano) y con un método que genere evidencia trazable. Muchas empresas lo contratan con un tercero para no comprar el equipo y para tener un registro independiente." },
 ];
 
 export default function GuiaPpciem() {
@@ -154,8 +154,8 @@ export default function GuiaPpciem() {
 
           <aside className="mt-12 rounded-sm bg-primary p-6 text-white lg:p-8">
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-secondary">Lo resolvemos</p>
-            <p className="mt-2 text-2xl font-extrabold leading-snug">Programa LDAR trimestral con cámara OGI o cámara acústica con láser TDLAS</p>
-            <p className="mt-2 text-justify text-base leading-relaxed text-white/75">Inventario, detección, plan de reparación, reinspección y el expediente de cada fuga, listo para tu reporte anual ante la ASEA.</p>
+            <p className="mt-2 text-2xl font-extrabold leading-snug">Programa LDAR trimestral para tu PPCIEM</p>
+            <p className="mt-2 text-justify text-base leading-relaxed text-white/75">Inventario, detección, plan de reparación, reinspección y el expediente de cada fuga para tu reporte anual ante la ASEA, que lleva además el dictamen de un Tercero Autorizado. Antes de empezar vemos contigo qué cámara acepta tu programa.</p>
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <Link href="/servicios/deteccion-gas" className="inline-flex items-center justify-center rounded-xs bg-secondary px-6 py-3 font-bold text-primary transition-colors hover:bg-white">
                 Ver el servicio
