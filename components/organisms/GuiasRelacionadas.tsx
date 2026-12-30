@@ -18,11 +18,13 @@ function Flecha() {
   );
 }
 
-export default function GuiasRelacionadas({ articulos: todas }: { articulos: ArticuloRelacionado[] }) {
+export default function GuiasRelacionadas({ articulos: todas, mas }: { articulos: ArticuloRelacionado[]; mas?: string }) {
   if (todas.length === 0) return null;
   // Tres guías en un renglón (Emiliano, 2026-10-09: con cinco o más la
   // sección se alargaba); las demás se encuentran en el blog y desde cada guía.
   const articulos = todas.slice(0, 3);
+  // Con `mas`, las que sobran van debajo en renglones de solo título.
+  const demas = mas ? todas.slice(3) : [];
 
   if (articulos.length === 1) {
     const a = articulos[0];
@@ -81,6 +83,20 @@ export default function GuiasRelacionadas({ articulos: todas }: { articulos: Art
             </li>
           ))}
         </ul>
+        {demas.length > 0 && (
+          <div className="mt-8 lg:mt-10">
+            <h3 className="text-xl font-extrabold leading-tight text-primary">{mas}</h3>
+            <ul className="mt-2 grid border-t border-primary/20 md:grid-cols-2 md:gap-x-10">
+              {demas.map((a) => (
+                <li key={a.slug} className="border-b border-primary/20">
+                  <Link href={`/blog/${a.slug}`} className="flex min-h-12 items-center justify-between gap-4 py-2 text-base font-bold leading-snug text-primary transition-colors hover:text-secondary-dark focus-visible:outline-3 focus-visible:outline-primary lg:text-lg">
+                    {a.titulo} <span className="shrink-0"><Flecha /></span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   );

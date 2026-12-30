@@ -1,0 +1,64 @@
+{
+  "slug": "como-comprobar-con-datos-que-una-reparacion-funciono",
+  "titulo": "Cómo comprobar con datos que una reparación funcionó",
+  "extracto": "El equipo arrancó, pero eso no prueba que haya quedado bien. Qué medir antes y después, cómo comparar sin engañarte y qué hacer si la vibración no bajó o volvió a subir.",
+  "portada": "/images/blog/comprobar-reparacion.webp",
+  "fecha": "2026-12-30T15:10:00.000000Z",
+  "seo": {
+    "titulo": "Cómo comprobar que una reparación funcionó",
+    "descripcion": "Qué medir antes y después de reparar un equipo, cómo comparar la vibración sin engañarte y qué hacer si no bajó o volvió a subir. Con tabla de resultados."
+  },
+  "bloques": [
+    ["p", "Se cambió el rodamiento, el equipo arrancó y la orden se cerró. Tres semanas después vuelve la misma alarma. Alguien pregunta si la pieza salió mala, y nadie puede contestar, porque nadie midió al terminar."],
+    ["p", "Que arranque solo dice que arranca. Si ya tienes un sensor en ese equipo, la prueba de que quedó bien está en los datos y casi no cuesta trabajo sacarla."],
+
+    ["h2", "Antes de reparar, guarda cómo estaba"],
+    ["p", "Es lo que más se olvida, y después ya no se puede recuperar. Guarda:"],
+    ["lista", [
+      "La vibración de cada punto y dirección en los días previos, no solo la del punto que avisó.",
+      "El espectro, si tu sensor lo da, con la señal que hizo sospechar de esa pieza.",
+      "La temperatura, la velocidad y la carga con que se midió.",
+      "Una foto del sensor en su lugar, para regresarlo al mismo punto."
+    ]],
+
+    ["h2", "Compara lo mismo con lo mismo"],
+    ["p", "Un equipo que ayer trabajaba a plena carga y hoy gira en vacío va a vibrar menos, con reparación o sin ella. Para que la comparación valga, mide en el mismo punto, en la misma dirección y con la velocidad y la carga de antes. Si hubo que quitar el sensor, revisa que haya quedado firme y con la misma orientación: un sensor flojo puede hacer ver mal una buena reparación, o al revés."],
+
+    ["h2", "Cuándo medir"],
+    ["numerada", [
+      "Al arrancar, para ver que nada esté peor que antes. Si algo suena mal o vibra mucho más, avisa sin esperar a la siguiente lectura.",
+      "Con el equipo ya caliente y estable. En las primeras horas la grasa nueva se reparte y la temperatura puede subir un poco antes de asentarse.",
+      "A los pocos días, en operación normal. Esta es la que se compara con el antes.",
+      "Durante las semanas siguientes. Con un sensor en línea sale sola, basta con que alguien la vea."
+    ]],
+
+    ["h2", "Qué te está diciendo el resultado"],
+    ["p", "No basta con que el número baje. Mira también cómo se mueve en los días que siguen:"],
+    ["p", "Toda revisión en la máquina se hace con el equipo parado y bloqueado. Si después de arrancar algo empeora, parar lo decide la planta."],
+
+    ["h2", "La pieza que sale también cuenta"],
+    ["p", "No la tires. Las marcas del rodamiento viejo ayudan a saber por qué falló: falta de grasa, polvo, carga mal repartida, un golpe al montarlo o paso de corriente. Si la causa sigue ahí, la pieza nueva va por el mismo camino. Las más comunes están en la guía de [falla de rodamientos en motores](/blog/falla-de-rodamientos-en-motores-electricos-como-detectarla-a-tiempo)."],
+
+    ["h2", "Qué debe quedar escrito para cerrar"],
+    ["lista", [
+      "La lectura de antes y la de después, con sus fechas y con la misma operación.",
+      "Qué se cambió o se ajustó, y qué se encontró al abrir.",
+      "La causa, o que todavía no se sabe.",
+      "La nueva línea base y los límites ajustados.",
+      "Quién revisó los datos y dio el caso por cerrado."
+    ]],
+    ["p", "Los límites importan. Si el equipo quedó vibrando la mitad y dejas la alarma donde estaba, va a tardar mucho más en avisarte la próxima vez. En la guía de [límites de alarma](/blog/como-poner-los-limites-de-alarma-de-vibracion) está la cuenta."],
+
+    ["h2", "Preguntas frecuentes"],
+    ["h3", "¿Cuánto tiene que bajar la vibración?"],
+    ["p", "No hay un porcentaje que sirva para todos. La mejor referencia es lo que marcaba ese equipo cuando estaba sano. Si no la tienes, usa la [tabla ISO 10816-3](/blog/tabla-iso-10816-3-y-20816-3-limites-de-vibracion): una máquina recién reparada suele quedar en zona A. Si quedó en B puede trabajar, pero conviene saber por qué."],
+    ["h3", "¿Sirve si mi sensor solo da un valor general?"],
+    ["p", "Sirve para ver que bajó y que se mantiene. No alcanza para asegurar que la señal de la falla desapareció. En un equipo crítico, pide una medición con espectro después de reparar."],
+    ["h3", "¿Y si el equipo no tiene sensor?"],
+    ["p", "Se hace igual, con un analizador portátil: una medición antes y otra después, en los mismos puntos."],
+    ["h3", "¿Quién debe revisar el resultado?"],
+    ["p", "Alguien que sepa leer los datos y, de preferencia, que no sea quien hizo la reparación."],
+
+    ["nota", "En nuestro [Diagnóstico Remoto 24/7](/servicios/monitoreo-continuo/diagnostico-remoto) una alarma no se cierra al avisar. Seguimos el caso hasta que tu planta hace la corrección y la comprobamos con los datos de los sensores que ya tienes."]
+  ]
+}

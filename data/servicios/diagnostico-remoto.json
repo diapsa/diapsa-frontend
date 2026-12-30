@@ -22,441 +22,438 @@
   ],
   "header": {
     "title": "Diagnóstico Remoto 24/7",
-    "subtitle": "¿Ya tienes sensores o cámaras térmicas fijas? Expertos 24/7 revisan cada alarma y te acompañan hasta la corrección",
+    "subtitle": "Un especialista revisa cada alarma, a la hora que sea, con los sensores o cámaras que ya tienes.",
     "backgroundImage": "/images/fondo-hero.webp"
   },
-  "seoTitle": "Diagnóstico remoto 24/7 para tus sensores de vibración",
-  "seoDescription": "Analistas de vibraciones Categoría 3 revisan las 24 horas las alarmas de tus sensores y cámaras térmicas fijas. Hoy monitoreamos 3,000 sensores instalados.",
+  "seoTitle": "Diagnóstico remoto 24/7 de sensores de vibración",
+  "seoDescription": "Suena una alarma a las 2:40. ¿Quién la abre? Un especialista revisa 24/7 las alarmas de tus sensores de vibración y cámaras térmicas, y te dice qué hacer.",
   "content": {
-    "title": "El sensor avisa. Nosotros hacemos que cada alarma termine en una corrección",
-    "subtitle": "Comprar sensores no evita las fallas: las evita quien actúa sobre cada aviso. Alguien tiene que decidir si la alarma es real, qué la causa, si el equipo se interviene hoy o llega al paro programado, y comprobar que la reparación funcionó. Si tu planta ya tiene los sensores pero no a ese especialista, lo ponemos nosotros, las 24 horas. Hoy monitoreamos 3,000 sensores instalados en plantas, con analistas de vibraciones certificados Categoría 3.",
-    "image": "/images/gallery/campo/vibracion-aplicando-recomendaciones.webp",
-    "items": [
-      {
-        "id": "para-quien",
-        "title": "Para quién es",
-        "content": "Plantas que ya compraron sensores de vibración en línea o cámaras térmicas fijas, de la marca que sea, y no tienen quién interprete las alarmas ni quién les dé seguimiento."
-      },
-      {
-        "id": "que-incluye",
-        "title": "Qué incluye",
-        "content": "Vigilancia de las alarmas las 24 horas, diagnóstico de cada falla por un especialista, diagnóstico en sitio cuando hace falta, seguimiento hasta la corrección, cuidado de los sensores y reporte mensual."
-      },
-      {
-        "id": "que-no-cambia",
-        "title": "Qué no cambia",
-        "content": "Tus sensores, tus cámaras, tu plataforma y tus datos siguen siendo tuyos. No hay que comprar equipo ni cambiar de marca."
-      }
-    ]
+    "title": "Diagnóstico remoto 24/7",
+    "subtitle": "Un especialista revisa cada alarma, a la hora que sea, con los sensores o cámaras que ya tienes.",
+    "image": "/images/servicios/diagnostico-remoto/analista-junto-al-motor.webp",
+    "items": []
   },
   "relatedProducts": {
     "title": "",
     "subtitle": "",
     "items": []
   },
-  "certificacion": "Expertos 24/7 · 3,000 sensores monitoreados hoy · Analistas de vibraciones Categoría 3 (ISO 18436-2)",
-  "introBeneficios": {
-    "beneficiosTitulo": "Qué ganas",
-    "beneficios": [
-      {
-        "icono": "paro",
-        "titulo": "Con lo que ya tienes",
-        "texto": "Sin comprar equipo ni cambiar de marca.",
-        "paso": 0
-      },
-      {
-        "icono": "calendario",
-        "titulo": "Expertos 24/7",
-        "texto": "Cada alarma la revisa un especialista, a la hora que sea.",
-        "paso": 1
-      },
-      {
-        "icono": "documento",
-        "titulo": "Qué es y qué hacer",
-        "texto": "Diagnóstico, severidad y acción, no una gráfica.",
-        "paso": 2
-      },
-      {
-        "icono": "engrane",
-        "titulo": "Hasta la corrección",
-        "texto": "Seguimiento hasta que el equipo queda bien.",
-        "paso": 3
-      }
-    ],
-    "modalidades": [
-      {
-        "titulo": "Ya tienes sensores de vibración",
-        "texto": "Trabajamos sobre tu plataforma, con el acceso que nos das."
-      },
-      {
-        "titulo": "Ya tienes cámaras térmicas fijas",
-        "texto": "Un termógrafo revisa cada alerta de temperatura y te dice qué hacer."
-      },
-      {
-        "titulo": "Todavía no tienes sensores",
-        "texto": "Te proponemos cuáles, dónde y cuántos.",
-        "enlace": "/servicios/monitoreo-continuo/sensores-vibracion"
-      },
-      {
-        "titulo": "Todavía no tienes cámaras",
-        "texto": "Te decimos qué puntos justifican una cámara fija.",
-        "enlace": "/servicios/monitoreo-continuo/camaras-termicas"
-      }
-    ],
-    "fotos": [],
-    "ilustracion": "alarma-a-correccion",
-    "idap": {
-      "titulo": "El seguimiento vive en IDAP",
-      "texto": "Cada alarma atendida queda en IDAP con su diagnóstico, la acción acordada y la evidencia del antes y el después. Tu historial no depende de la plataforma del sensor.",
-      "puntos": [
-        "Alarmas con diagnóstico y acción",
-        "Seguimiento hasta el cierre",
-        "Historial de cada equipo"
-      ],
-      "video": "/videos/idap/idap-aviso-v2",
-      "descripcionVideo": "Un aviso en IDAP, con datos ilustrativos: tendencia al alza, estado del equipo y acción recomendada",
-      "enlace": "/servicios/idap"
-    }
-  },
-  "diagramas": [
-    "flujo-servicio"
-  ],
-  "flujoEncabezado": {
-    "titulo": "De la alarma a la corrección, en cinco pasos",
-    "texto": "La inteligencia artificial de tu plataforma detecta y avisa. Esto es lo que pasa después, para que el aviso no se quede en la pantalla."
-  },
-  "flujo": [
-    {
-      "titulo": "Revisión de la alarma",
-      "texto": "Un especialista certificado ISO 18436-2 revisa cada alarma, a cualquier hora, descarta los cambios de operación y define causa, severidad y prioridad.",
-      "ilustracion": "revision"
-    },
-    {
-      "titulo": "Aviso con diagnóstico",
-      "texto": "Te llega qué es, qué tan grave y qué hacer. Lo crítico se avisa de inmediato por llamada y mensaje.",
-      "ilustracion": "aviso"
-    },
-    {
-      "titulo": "Diagnóstico en sitio",
-      "texto": "Cuando la vibración no basta para definir la causa, vamos a la máquina y fortalecemos el diagnóstico con ultrasonido o termografía.",
-      "ilustracion": "sitio"
-    },
-    {
-      "titulo": "Seguimiento",
-      "texto": "Se acuerda la acción con mantenimiento y se asesora su ejecución, hasta que se hace.",
-      "ilustracion": "seguimiento"
-    },
-    {
-      "titulo": "Verificación y cierre",
-      "texto": "Con los datos del sensor se comprueba que el equipo quedó corregido, y el caso se cierra con la evidencia del antes y el después.",
-      "ilustracion": "cierre"
-    }
-  ],
-  "videos": [
-    {
-      "lugar": "tras-flujo",
-      "etiqueta": "A cualquier hora",
-      "titulo": "Una noche de guardia",
-      "fondo": "gris",
-      "bloques": [
-        {
-          "titulo": "Cada alarma, revisada antes de llegarte",
-          "texto": "Las alarmas no esperan al turno de día. El especialista abre cada una, la compara contra la operación y decide qué se hace. Lo que no es falla se queda con nosotros; lo urgente te llega por llamada.",
-          "video": "/videos/diagnostico-remoto/rem-guardia",
-          "descripcion": "Ejemplo ilustrativo de una noche de guardia: cinco alarmas de sensores de vibración y de una cámara térmica fija entre las 22:00 y las 04:05; dos descartadas, una visita al sensor, un aviso en la mañana y una llamada inmediata por un rodamiento dañado",
-          "pasos": [
-            "Se descartan los cambios de operación",
-            "Se detecta el sensor que dejó de medir",
-            "Lo que puede esperar, llega en la mañana",
-            "Lo urgente, por llamada en el momento"
-          ]
-        }
-      ]
-    }
-  ],
-  "tendenciaIntervencion": {
-    "etiqueta": "Ejemplo",
-    "titulo": "Se cambió el rodamiento, y el mismo sensor dijo cuánto sirvió",
-    "texto": "El motor de un ventilador de extracción entró en alarma. El cambio del rodamiento se programó para el siguiente paro y, al arrancar, el sensor mostró el resultado.",
-    "punto": "El motor, día por día",
-    "medida": "Vibración promedio, mm/s",
-    "eje": "Días",
-    "base": 2.6,
-    "banda": 0.2,
-    "serie": [
-      {
-        "dia": "01",
-        "valor": 2.5
-      },
-      {
-        "dia": "02",
-        "valor": 2.7
-      },
-      {
-        "dia": "03",
-        "valor": 2.6
-      },
-      {
-        "dia": "04",
-        "valor": 2.8
-      },
-      {
-        "dia": "05",
-        "valor": 3.3
-      },
-      {
-        "dia": "06",
-        "valor": 3.9
-      },
-      {
-        "dia": "07",
-        "valor": 4.6
-      },
-      {
-        "dia": "08",
-        "valor": 5.2
-      },
-      {
-        "dia": "09",
-        "valor": 5.8
-      },
-      {
-        "dia": "10",
-        "valor": 6.1
-      },
-      {
-        "dia": "11",
-        "valor": 6.3
-      },
-      {
-        "dia": "12",
-        "valor": 6.4
-      },
-      {
-        "dia": "13",
-        "valor": null
-      },
-      {
-        "dia": "14",
-        "valor": 2.4
-      },
-      {
-        "dia": "15",
-        "valor": 2.5
-      },
-      {
-        "dia": "16",
-        "valor": 2.4
-      },
-      {
-        "dia": "17",
-        "valor": 2.5
-      }
-    ],
-    "intervencion": {
-      "dia": "13",
-      "etiqueta": "Día 13",
-      "texto": "Cambio del rodamiento del lado acople, en paro programado."
-    },
-    "antes": 6.4,
-    "despues": 2.5,
-    "canales": [],
-    "resultados": [
-      {
-        "cifra": "−61 %",
-        "texto": "bajó la vibración del motor después del cambio.",
-        "tono": "bien"
-      },
-      {
-        "cifra": "8 días",
-        "texto": "de aviso entre la primera alerta y el paro programado."
-      },
-      {
-        "cifra": "0 paros",
-        "texto": "de emergencia: el cambio entró en un paro que ya estaba en el calendario.",
-        "tono": "bien"
-      }
-    ],
-    "lectura": "",
-    "nota": "Ejemplo ilustrativo de cómo se ve una intervención en los datos del sensor. No corresponde a la medición de un cliente."
-  },
-  "entregable": {
-    "etiqueta": "Qué recibes",
-    "titulo": "Una alerta que ya dice qué hacer",
-    "descripcion": "No una gráfica para interpretar. Cada alarma llega revisada por un especialista, con la causa y las acciones, sea de día o de madrugada. Así se ve.",
-    "contenido": [
-      "Alerta revisada, a cualquier hora",
-      "Reporte de diagnóstico por falla",
-      "Evaluación después de la reparación",
-      "Reporte mensual de salud de los equipos"
-    ],
-    "alerta": {
-      "hora": "02:40",
-      "origen": "DIAPSA · Diagnóstico remoto",
-      "equipo": "Ventilador de extracción · motor, lado acople",
-      "estado": {
-        "clave": "alarma",
-        "etiqueta": "Alarma"
-      },
-      "tendencia": [
-        30,
-        32,
-        29,
-        33,
-        31,
-        34,
-        33,
-        36,
-        35,
-        38,
-        44,
-        52,
-        61
-      ],
-      "que": "La vibración del rodamiento subió a más del doble en ocho días. El patrón es de daño en la pista exterior, no de desbalance.",
-      "acciones": [
-        "Relubricar hoy y vigilar cómo responde la vibración.",
-        "Programar el cambio del rodamiento en el próximo paro.",
-        "Al montar el nuevo, verificar la alineación del motor."
-      ],
-      "firma": "Revisada por un especialista en vibraciones Categoría III",
-      "nota": "Ejemplo ilustrativo de una alerta del servicio. No corresponde a la medición de un cliente."
-    }
-  },
-  "cobertura": {
-    "etiqueta": "Dónde aplica",
-    "titulo": "¿Sirve para lo que ya tienes instalado?",
-    "equiposTitulo": "Equipos",
-    "equipos": [
-      "Motores eléctricos",
-      "Bombas centrífugas",
-      "Bombas de desplazamiento positivo",
-      "Homogeneizadores",
-      "Compresores",
-      "Ventiladores",
-      "Sopladores",
-      "Reductores y cajas de engranes",
-      "Torres de enfriamiento",
-      "Transportadores",
-      "Mezcladoras",
-      "Molinos",
-      "Tuberías de proceso",
-      "Tableros y centros de control de motores",
-      "Subestaciones y transformadores"
-    ],
-    "fallasTitulo": "Modos de falla",
-    "fallas": [
-      "Desgaste de rodamientos",
-      "Falla de lubricación",
-      "Desbalance",
-      "Desalineación",
-      "Holgura mecánica",
-      "Holgura estructural",
-      "Resonancia",
-      "Pulsación",
-      "Cavitación",
-      "Desgaste de engranes",
-      "Desgaste de bandas",
-      "Excentricidad",
-      "Soltura de base",
-      "Conexión floja o caliente",
-      "Sobrecarga y desbalance de fases"
-    ],
-    "fotos": [
-      {
-        "nombre": "Motores eléctricos",
-        "ilustracion": "motor"
-      },
-      {
-        "nombre": "Bombas centrífugas",
-        "ilustracion": "bomba"
-      },
-      {
-        "nombre": "Compresores",
-        "ilustracion": "compresor"
-      },
-      {
-        "nombre": "Ventiladores",
-        "ilustracion": "ventilador"
-      },
-      {
-        "nombre": "Torres de enfriamiento",
-        "ilustracion": "torre-enfriamiento"
-      }
-    ]
-  },
-  "galeria": [
-    {
-      "src": "/images/gallery/campo/vibracion-aplicando-recomendaciones.webp",
-      "alt": "Personal de la planta aplicando las recomendaciones del diagnóstico."
-    },
-    {
-      "src": "/images/servicios/sensores-vibracion/sensor-instalado.webp",
-      "alt": "Sensor inalámbrico montado sobre una estructura."
-    },
-    {
-      "src": "/images/gallery/campo/vibracion-analista-motor.webp",
-      "alt": "Diagnóstico en sitio sobre un motor eléctrico."
-    },
-    {
-      "src": "/images/servicios/sensores-vibracion/instalacion-tuberia.webp",
-      "alt": "Técnica de DIAPSA revisando sensores en la línea de proceso."
-    }
-  ],
   "mostrarClientes": true,
-  "servicioRelacionado": {
-    "href": "/servicios/monitoreo-continuo/sensores-vibracion",
-    "etiqueta": "¿Todavía no tienes sensores?",
-    "titulo": "Sensores de Vibración en línea",
-    "texto": "Si apenas vas a sensorizar, te proponemos qué equipos lo justifican, cuántos sensores hacen falta y dónde van, con el mismo diagnóstico detrás.",
-    "enlace": "Ver sensores de vibración"
+  "remoto": {
+    "apertura": {
+      "titulo": "Diagnóstico remoto",
+      "resalte": "24/7",
+      "frase": [
+        "Son las 2:40. Suena una alarma.",
+        "¿Quién la abre?"
+      ],
+      "apoyo": "Un especialista, a la hora que sea, con los sensores o cámaras que ya tienes.",
+      "dato": "Hoy monitoreamos 3,000 sensores instalados, con analistas de vibraciones Categoría III.",
+      "botones": {
+        "cotizar": "Cotizar",
+        "whatsapp": "WhatsApp"
+      },
+      "whatsappMessage": "Hola, ya tengo sensores o cámaras instalados y quiero información del diagnóstico remoto 24/7.",
+      "rotulo": "Dibujo ilustrativo",
+      "lector": "Una planta de noche. En primer plano, un escritorio con la pantalla encendida que dice Alarma 02:40 y la silla vacía. Al fondo, a oscuras, un ventilador con una luz de aviso encendida y nadie cerca."
+    },
+    "guardia": {
+      "titulo": "Una noche,",
+      "resalte": "cinco alarmas",
+      "texto": "Decide tú primero. Luego te decimos qué era.",
+      "rotulo": "Ejemplo ilustrativo",
+      "horas": "Alarmas de la noche",
+      "pregunta": "¿Despiertas a alguien?",
+      "si": "Sí",
+      "no": "No",
+      "siguiente": "Siguiente:",
+      "cierre": "Cómo terminó la noche",
+      "repetir": "Volver a empezar",
+      "etiquetas": {
+        "como": "Cómo lo supimos",
+        "hizo": "Qué se hizo"
+      },
+      "alarmas": [
+        {
+          "id": "arranque",
+          "hora": "22:14",
+          "equipo": "Bomba de agua",
+          "origen": "Sensor de vibración",
+          "midio": "La vibración subió de golpe.",
+          "si": "Te habrían contestado: todo bien.",
+          "no": "Bien. Nadie se levantó.",
+          "grande": "Apenas arrancaba.",
+          "como": "Subió justo al encender y la siguiente lectura ya salió normal.",
+          "hizo": "Se descarta y queda anotada.",
+          "sello": "Descartada",
+          "tono": "nadie",
+          "lector": "La bomba de agua, de noche, trabajando normal.",
+          "trazo": {
+            "mide": "Vibración",
+            "marcas": [
+              "Arranca"
+            ]
+          }
+        },
+        {
+          "id": "despegado",
+          "hora": "23:50",
+          "equipo": "Banda transportadora",
+          "origen": "Sensor de vibración",
+          "midio": "La señal cayó casi a cero.",
+          "si": "Sí hay que ir, pero no a esta hora.",
+          "no": "Cierto, aunque sí hay que ir.",
+          "grande": "Se despegó el sensor.",
+          "como": "La banda trabaja y su otro sensor marca normal. Este ya no la toca.",
+          "hizo": "Se avisa en la mañana y vamos a fijarlo, con la banda parada. Mientras, ese punto no se vigila.",
+          "sello": "Visita",
+          "tono": "visita",
+          "lector": "El motor y el reductor de la banda. El sensor del reductor quedó tirado en la base, un aro marca su lugar vacío y el del motor sigue en su lugar.",
+          "trazo": {
+            "mide": "Vibración",
+            "marcas": [
+              "Se suelta"
+            ]
+          }
+        },
+        {
+          "id": "tablero",
+          "hora": "01:32",
+          "equipo": "Tablero principal",
+          "origen": "Cámara térmica fija",
+          "midio": "Una fase marca 53 °C.",
+          "si": "Se entiende: suena a mucho.",
+          "no": "De acuerdo, con alguien al pendiente.",
+          "grande": "Puede esperar a la mañana.",
+          "como": "Parece una conexión floja. Un termógrafo la siguió dos horas: 11 °C más que las otras, sin subir.",
+          "hizo": "Se avisa antes de que suba la carga, para corregirla sin energía. Si empeora, se llama.",
+          "sello": "En la mañana",
+          "tono": "manana",
+          "lector": "El tablero visto por la cámara térmica. De tres fases, la de en medio está más caliente: 42, 53 y 42 grados.",
+          "trazo": {
+            "mide": "Temperatura",
+            "marcas": []
+          },
+          "fases": [
+            "42",
+            "53 °C",
+            "42"
+          ]
+        },
+        {
+          "id": "ventilador",
+          "hora": "02:40",
+          "equipo": "Ventilador de extracción",
+          "origen": "Sensor de vibración",
+          "midio": "La vibración va al doble de lo normal.",
+          "si": "Sí. Esta es.",
+          "no": "Sonó igual que las otras. Esta llamada no espera.",
+          "grande": "Hay que llamar ya.",
+          "como": "Trae los golpes de un rodamiento dañado, lleva días subiendo y no hay ventilador de respaldo.",
+          "hizo": "Llamamos a la persona que tu planta eligió. Parar o no lo decide tu planta.",
+          "sello": "Llamada",
+          "tono": "llamada",
+          "lector": "El ventilador de extracción con la luz de aviso encendida en el rodamiento del motor.",
+          "trazo": {
+            "mide": "Vibración",
+            "marcas": []
+          },
+          "telefono": "Llamando"
+        },
+        {
+          "id": "par",
+          "hora": "04:05",
+          "equipo": "Par de bombas",
+          "origen": "Sensor de vibración",
+          "midio": "La vibración subió y ahí se quedó.",
+          "si": "Se entiende: esta no se quita sola.",
+          "no": "Bien. Esta no ameritaba otra llamada.",
+          "grande": "Entró la otra bomba.",
+          "como": "La segunda arrancó a esa hora y, juntas, siempre miden así. Cambió el proceso, no la máquina.",
+          "hizo": "Se descarta. Te decimos qué límite le va cuando trabajan las dos.",
+          "sello": "Descartada",
+          "tono": "nadie",
+          "lector": "Dos bombas iguales sobre la misma tubería. Las dos están trabajando.",
+          "trazo": {
+            "mide": "Vibración",
+            "marcas": [
+              "1 bomba",
+              "2 bombas"
+            ]
+          }
+        }
+      ],
+      "final": {
+        "grande": "Cinco alarmas. Una sola llamada.",
+        "texto": "Sin nadie que las abra, la de las 2:40 suena igual que las otras cuatro.",
+        "boton": "Cotizar",
+        "enlace": {
+          "texto": "Mira cómo terminó",
+          "href": "#caso"
+        },
+        "lector": "La planta completa de noche. Solo el ventilador tiene la luz de aviso encendida."
+      },
+      "anuncio": {
+        "elegida": "{hora}, {equipo}. {origen}. {midio} ¿Despiertas a alguien?",
+        "respuesta": "{reaccion} {grande} {como} {hizo}"
+      }
+    },
+    "caso": {
+      "titulo": "La de las 2:40,",
+      "resalte": "hasta que quedó",
+      "rotulo": "Ejemplo ilustrativo",
+      "pasos": [
+        {
+          "dia": "Día 8, de madrugada",
+          "titulo": "Llamamos.",
+          "texto": "Avisamos desde el día 6 y ya va al doble. La planta decide que siga mientras se confirma."
+        },
+        {
+          "dia": "Antes del cambio",
+          "titulo": "Vamos a la máquina.",
+          "texto": "Hay un rodamiento dañado que todavía no calienta. La planta pone una condición: si llega al límite o se calienta, para."
+        },
+        {
+          "dia": "Día 13",
+          "titulo": "La planta cambia la pieza.",
+          "texto": "En un paro programado, con el equipo bloqueado."
+        },
+        {
+          "dia": "Día 14 en adelante",
+          "titulo": "El mismo sensor lo comprueba.",
+          "texto": "Volvió a lo normal, con la misma carga."
+        }
+      ],
+      "espera": "¿Por qué el cambio sí pudo esperar? Se confirmó en la máquina, la planta fijó cuándo parar y se revisó cada lectura.",
+      "resultado": {
+        "antes": "6.4",
+        "despues": "2.5",
+        "unidad": "mm/s",
+        "lector": "De 6.4 a 2.5 milímetros por segundo"
+      },
+      "grafica": {
+        "normal": "Lo normal",
+        "limite": "Aquí se para",
+        "aviso": "Aviso",
+        "llamada": "Llamada",
+        "cambio": "Cambio",
+        "unidad": "Vibración, mm/s",
+        "dia": "Día",
+        "base": 2.6,
+        "banda": [
+          2.1,
+          3.1
+        ],
+        "tope": 7.1,
+        "serie": [
+          2.5,
+          2.7,
+          2.6,
+          2.8,
+          3.3,
+          3.9,
+          4.6,
+          5.2,
+          5.8,
+          6.1,
+          6.3,
+          6.4,
+          null,
+          2.4,
+          2.5,
+          2.4,
+          2.5
+        ],
+        "hitos": {
+          "aviso": 6,
+          "llamada": 8,
+          "cambio": 13,
+          "comprueba": 14
+        },
+        "lector": "Vibración del ventilador durante 17 días. Empieza en 2.5 milímetros por segundo, sube desde el día 5 y el día 6 se da el primer aviso. Llega a 5.2 el día 8, cuando se llama, y a 6.4 el día 12. Nunca llega al límite de paro, de 7.1. El día 13 se cambia el rodamiento y desde el 14 queda entre 2.4 y 2.5."
+      },
+      "nota": "Ningún sensor avisa de toda falla. Tus protecciones y rutas se quedan."
+    },
+    "oferta": {
+      "titulo": "Con lo que",
+      "resalte": "ya tienes",
+      "columnas": [
+        {
+          "titulo": "Lo tuyo se queda",
+          "texto": "Tus sensores o cámaras, de la marca que sean. Tu plataforma y tus datos.",
+          "foto": {
+            "src": "/images/servicios/diagnostico-remoto/dos-sensores-una-maquina.webp",
+            "alt": "Dos sensores de vibración de distinto tipo, uno con cable y otro inalámbrico, montados en la misma máquina"
+          }
+        },
+        {
+          "titulo": "Lo ponemos nosotros",
+          "texto": "Quien revise cada alarma, vaya a la máquina si el dato no basta y siga el caso hasta comprobarlo.",
+          "foto": {
+            "src": "/images/servicios/diagnostico-remoto/analista-junto-al-motor.webp",
+            "alt": "Analista de DIAPSA con casco y lentes revisa la pantalla de su analizador junto a un motor, en una zona con poca luz"
+          }
+        },
+        {
+          "titulo": "Lo pone tu planta",
+          "texto": "El acceso a los datos, una persona que conteste y mueva la orden, y la corrección.",
+          "foto": {
+            "src": "/images/servicios/diagnostico-remoto/la-planta-corrige-el-ventilador.webp",
+            "alt": "Tres trabajadores corrigen el montaje del motor de un ventilador mientras un analista de DIAPSA los acompaña"
+          }
+        }
+      ],
+      "idap": {
+        "texto": "Cada caso queda en IDAP.",
+        "enlace": "Conoce IDAP",
+        "href": "/servicios/idap"
+      },
+      "tienes": {
+        "pregunta": "¿Qué tienes instalado?",
+        "grupo": "Lo que tienes instalado",
+        "opciones": [
+          {
+            "id": "sensores",
+            "nombre": "Sensores de vibración",
+            "grande": "Con eso empezamos.",
+            "texto": "Los revisa un analista de vibraciones. Primero comprobamos que tus datos lleguen bien.",
+            "boton": "Cotizar mis sensores",
+            "mensaje": "Tengo sensores de vibración instalados y quiero cotizar el diagnóstico remoto 24/7.\nCuántos puntos:\nEn qué equipos:",
+            "whatsapp": "Hola, tengo sensores de vibración instalados y quiero cotizar el diagnóstico remoto 24/7."
+          },
+          {
+            "id": "camaras",
+            "nombre": "Cámaras térmicas fijas",
+            "grande": "Con eso empezamos.",
+            "texto": "Las revisa un termógrafo. Primero comprobamos que tus datos lleguen bien.",
+            "boton": "Cotizar mis cámaras",
+            "mensaje": "Tengo cámaras térmicas fijas y quiero cotizar el diagnóstico remoto 24/7.\nCuántas cámaras:\nQué equipos ven:",
+            "whatsapp": "Hola, tengo cámaras térmicas fijas y quiero cotizar el diagnóstico remoto 24/7."
+          },
+          {
+            "id": "dos",
+            "nombre": "Los dos",
+            "grande": "Se revisan juntos.",
+            "texto": "Un analista de vibraciones y un termógrafo, con un solo seguimiento de cada caso.",
+            "boton": "Cotizar los dos",
+            "mensaje": "Tengo sensores de vibración y cámaras térmicas fijas, y quiero cotizar el diagnóstico remoto 24/7.\nCuántos puntos y cámaras:\nEn qué equipos:",
+            "whatsapp": "Hola, tengo sensores de vibración y cámaras térmicas fijas, y quiero cotizar el diagnóstico remoto 24/7."
+          },
+          {
+            "id": "nada",
+            "nombre": "Todavía nada",
+            "grande": "Primero, con qué medir.",
+            "texto": "Te decimos qué equipo lo necesita y a cuál le basta la ruta.",
+            "enlaces": [
+              {
+                "texto": "Sensores de vibración",
+                "href": "/servicios/monitoreo-continuo/sensores-vibracion"
+              },
+              {
+                "texto": "Cámaras térmicas fijas",
+                "href": "/servicios/monitoreo-continuo/camaras-termicas"
+              }
+            ],
+            "mensaje": "Todavía no tengo sensores ni cámaras y quiero saber qué equipos los necesitan.\nQué equipos me preocupan:",
+            "whatsapp": "Hola, todavía no tengo sensores ni cámaras y quiero saber qué equipos de mi planta los necesitan."
+          }
+        ]
+      },
+      "clientes": "Plantas que ya miden con nosotros"
+    },
+    "cierre": {
+      "titulo": "Antes de",
+      "resalte": "cotizar",
+      "preguntas": "Lo que más nos preguntan."
+    },
+    "sinJs": "Estas son las cinco alarmas de la noche y lo que se hizo con cada una."
   },
   "faq": [
     {
-      "question": "¿No basta con la inteligencia artificial de la plataforma?",
-      "answer": "La inteligencia artificial detecta bien y avisa a tiempo, y por eso la usamos como primer filtro. Lo que no hace es decidir si la línea se para hoy o llega al paro programado, ir a la máquina, medir con otra técnica ni comprobar que la reparación funcionó. Eso lo hace un especialista, y es lo que convierte un aviso en una falla evitada."
-    },
-    {
-      "question": "¿Con qué marcas de sensores trabajan?",
-      "answer": "Con la que ya tengas instalada. Trabajamos sobre la plataforma de tu sensor, con el acceso que nos das, así que no hay que cambiar de equipo ni de proveedor. En la primera llamada revisamos tu sistema y te decimos qué podemos ver en él."
-    },
-    {
-      "question": "¿También atienden cámaras térmicas fijas?",
-      "answer": "Sí. Las alertas de temperatura de tus cámaras fijas las revisa un termógrafo de DIAPSA, que descarta el calor del proceso o del día y te dice qué punto es, qué tan grave y qué hacer. Funciona igual que con los sensores de vibración: sobre el sistema que ya tienes y hasta la corrección."
-    },
-    {
-      "question": "¿Qué significa expertos 24/7?",
-      "answer": "Que las alarmas de tus sensores las revisa un especialista en vibraciones a cualquier hora, todos los días, no solo en horario de oficina. Si la alarma es crítica, se avisa de inmediato a la persona que tu planta designe."
-    },
-    {
       "question": "¿Tengo que comprar algo?",
-      "answer": "No. El servicio es una cuota mensual por punto monitoreado y no incluye equipo. Tus sensores, tu plataforma y tus datos siguen siendo tuyos."
+      "answer": "No. Trabajamos sobre los sensores o cámaras que ya tienes, con una cuota mensual por punto que no incluye equipo."
+    },
+    {
+      "question": "¿Con qué marcas trabajan?",
+      "answer": "Con la que tengas, si nos das acceso a los datos. Tu plataforma se queda y la información sigue siendo tuya. Si tu sensor solo da un número general, vemos que algo cambió, pero qué es se confirma en la máquina."
+    },
+    {
+      "question": "¿Me van a llamar por todo?",
+      "answer": "No. Lo crítico se avisa por llamada, a la hora que sea, a la persona que tu planta elija. Conviene elegir también quién contesta si ella no puede. Lo que puede esperar se avisa en la mañana y lo que no era falla se descarta y queda anotado."
+    },
+    {
+      "question": "¿No basta con la inteligencia artificial de mi plataforma?",
+      "answer": "Ayuda a separar lo raro de lo normal. Pero no siempre distingue un arranque de una falla, no sabe si el equipo tiene respaldo y no va a la máquina. Eso lo hace una persona.",
+      "enlace": {
+        "texto": "Qué hace y qué no hace la IA",
+        "href": "/blog/inteligencia-artificial-en-monitoreo-de-vibraciones-que-hace-y-que-no"
+      }
     },
     {
       "question": "¿Quién hace las correcciones?",
-      "answer": "Tu personal de mantenimiento o el proveedor que tú elijas. Nosotros acordamos la acción, asesoramos su ejecución y comprobamos con los datos que funcionó. Si quieres que DIAPSA haga la corrección, por ejemplo una alineación o un balanceo, se cotiza aparte."
+      "answer": "Tu planta. Si quieres que las hagamos nosotros, se cotizan aparte. En los dos casos se comprueban con los datos."
     },
     {
-      "question": "¿También cuidan los sensores?",
-      "answer": "Sí. Un sensor desprendido, una batería agotada o una estación base sin señal dejan a un equipo sin vigilancia y nadie lo nota. Revisamos la salud del sistema y lo atendemos en planta."
+      "question": "¿Y si el sensor es el que falla?",
+      "answer": "También se revisa. Si se despegó, se quedó sin batería o perdió la señal, te lo decimos y lo atendemos en tu planta, porque mientras tanto ese punto no se está vigilando."
     },
     {
-      "question": "¿Y si todavía no tengo sensores?",
-      "answer": "Te proponemos qué equipos conviene vigilar en línea, cuántos sensores hacen falta y dónde van, y el diagnóstico queda incluido desde el arranque."
+      "question": "¿Puedo quitar mis rutas o mis protecciones?",
+      "answer": "No. Un sensor vigila el punto donde está puesto. Tus protecciones, tus detectores y las rutas de los demás equipos se quedan."
     },
     {
-      "question": "¿Qué necesito para cotizar?",
-      "answer": "Saber qué sensores tienes, cuántos puntos y en qué equipos están. Con eso te mandamos la propuesta de cuota mensual."
+      "question": "¿Quién decide si se para una máquina?",
+      "answer": "Tu planta, siempre. Nosotros te decimos qué es, qué tan grave se ve y qué conviene hacer. Si hay humo, chispas o golpeteo fuerte, no esperes nuestra llamada: aléjate y sigue el procedimiento de emergencia de tu planta. No abras ni toques un equipo en movimiento o con energía por lo que leas aquí."
+    },
+    {
+      "question": "¿Qué necesitan para cotizar?",
+      "answer": "Qué sensores o cámaras tienes, cuántos puntos son y en qué equipos están."
     }
   ],
   "cta": {
-    "title": "¿Qué sensores tienes instalados?",
-    "text": "Cuéntanos qué sensores o cámaras tienes, cuántos puntos y en qué equipos están, y te proponemos cómo atenderlos.",
-    "whatsappMessage": "Hola, ya tengo sensores de vibración instalados y quiero información del diagnóstico remoto 24/7.",
+    "title": "¿Quién abre hoy tus alarmas?",
+    "text": "Dinos qué tienes, cuántos puntos y en qué equipos.",
+    "whatsappMessage": "Hola, ya tengo sensores o cámaras instalados y quiero información del diagnóstico remoto 24/7.",
     "datos": [
-      "Expertos 24/7",
-      "Sin comprar equipo",
-      "Seguimiento hasta la corrección"
+      "Registro REPSE vigente"
     ]
-  }
+  },
+  "guias": [
+    {
+      "slug": "que-hacer-cuando-suena-la-alarma-de-un-sensor-de-vibracion",
+      "titulo": "Sonó la alarma: qué hacer primero",
+      "resumen": "Cuándo esperar, cuándo llamar y qué decir."
+    },
+    {
+      "slug": "compre-sensores-de-vibracion-quien-analiza-los-datos",
+      "titulo": "Compré sensores, ¿quién los analiza?",
+      "resumen": "Lo que queda pendiente después de instalar."
+    },
+    {
+      "slug": "que-pedirle-a-un-servicio-de-diagnostico-remoto-de-vibraciones",
+      "titulo": "Qué pedirle a un diagnóstico remoto",
+      "resumen": "Ocho puntos para pedir por escrito."
+    },
+    {
+      "slug": "como-poner-los-limites-de-alarma-de-vibracion",
+      "titulo": "Cómo poner los límites de alarma",
+      "resumen": "La cuenta para cada equipo, con tres ejemplos."
+    },
+    {
+      "slug": "como-comprobar-con-datos-que-una-reparacion-funciono",
+      "titulo": "¿La reparación funcionó?",
+      "resumen": "Qué medir antes y después para saberlo."
+    },
+    {
+      "slug": "acceso-remoto-a-los-datos-de-sensores-sin-arriesgar-la-red-de-la-planta",
+      "titulo": "Acceso remoto sin arriesgar tu red",
+      "resumen": "Lo que va a preguntar sistemas, contestado."
+    },
+    {
+      "slug": "inteligencia-artificial-en-monitoreo-de-vibraciones-que-hace-y-que-no",
+      "titulo": "Qué hace y qué no hace la IA",
+      "resumen": "Hasta dónde llega la plataforma y dónde entra el analista."
+    }
+  ],
+  "guiasMas": "Más del tema"
 }

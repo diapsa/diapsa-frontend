@@ -1,0 +1,68 @@
+/* Diagnóstico Remoto. Lo que se mueve responde a un toque o entra una sola vez
+   y se queda quieto: por eso no lleva pausa. */
+
+/* ---------- la planta de noche ---------- */
+/* los letreros y el cuadro de la señal se miden contra el dibujo, no contra la ventana */
+.lienzo { container-type: inline-size; }
+/* las orillas se funden con el fondo del apartado */
+.orilla { mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 6%, #000 93%, transparent); mask-composite: intersect; }
+.aparece { animation: aparece 0.35s ease-out backwards; }
+@keyframes aparece { from { opacity: 0; } }
+
+/* el aviso encendido sobre la imagen fija; en la escena es una luz de verdad */
+.luz {
+  position: absolute; width: 14%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; mix-blend-mode: screen;
+  background: radial-gradient(circle, #ffc06a 0, rgba(255, 138, 22, 0.75) 14%, rgba(240, 104, 0, 0.25) 42%, transparent 70%);
+}
+
+/* las horas salen cuando la cámara ya regresó */
+.llegan { animation: aparece 0.25s ease-out 0.55s backwards; }
+.zona:focus { outline: none; }
+/* arriba de todas las zonas: la de otra máquina no puede taparlos */
+.letrero {
+  position: absolute; z-index: 1; display: inline-flex; align-items: center; gap: 0.35rem; transform: translate(-50%, -50%);
+  padding: 0.3rem 0.4rem; border-radius: 0.25rem; background: #002338; color: #fff; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.55);
+  font-size: 0.875rem; font-weight: 800; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; transition: background-color 0.15s, color 0.15s;
+}
+.zona:hover .letrero { background: #fff; color: var(--primary); }
+.letrero[data-esta], .zona:hover .letrero[data-esta] { background: var(--secondary); color: var(--primary); box-shadow: none; }
+.letrero[data-esta] { z-index: 2; }
+@container (max-width: 21rem) { .letrero { padding: 0.15rem; } }
+@container (max-width: 44.99rem) { .sello { display: none; } }
+@media (min-width: 64rem) { .letrero { padding: 0.45rem 0.65rem; font-size: 1.125rem; } }
+
+/* ---------- lo que se rotula sobre la máquina ---------- */
+.trazo { width: 7.5rem; animation: aparece 0.3s ease-out 0.35s backwards; }
+.linea { stroke-dasharray: 1; animation: traza 0.9s ease-out 0.45s backwards; }
+@keyframes traza { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.punta { animation: aparece 0.2s ease-out 1.25s backwards; }
+/* la letra crece cuando el cuadro se achica, para no bajar de 14 px */
+.mide { font-size: 24.5px; }
+.marca { display: none; font-size: 19.5px; animation: aparece 0.2s ease-out 0.9s backwards; }
+@container (min-width: 28rem) { .trazo { width: 9.5rem; } .mide { font-size: 20px; } .marca { display: inline; } }
+@container (min-width: 40rem) { .trazo { width: 12rem; } .mide { font-size: 17px; } .marca { font-size: 15.5px; } }
+@container (min-width: 45rem) { .trazo { width: 14.5rem; } .mide { font-size: 16px; } .marca { font-size: 15px; } }
+
+.fase {
+  position: absolute; transform: translate(-50%, -50%); border-radius: 0.2rem; padding-block: 0.25rem;
+  font-weight: 800; line-height: 1; white-space: nowrap; animation: aparece 0.25s ease-out 0.7s backwards;
+}
+.telefono { position: absolute; right: 4%; top: 9%; animation: aparece 0.25s ease-out 0.6s backwards; }
+
+/* ---------- lo que contesta la página ---------- */
+.entra { animation: entra 0.25s ease-out backwards; }
+@keyframes entra { from { opacity: 0; transform: translateY(6px); } }
+
+/* ---------- el caso ---------- */
+/* la línea sube, se corta el día del cambio y termina abajo */
+.sube, .baja { stroke-dasharray: 1; }
+[data-visto="no"] .sube, [data-visto="no"] .baja { stroke-dashoffset: 1; }
+[data-visto="si"] .sube { animation: traza 1s ease-in-out backwards; }
+[data-visto="si"] .baja { animation: traza 0.3s ease-out 1.2s backwards; }
+[data-visto="no"] .hito { opacity: 0; }
+[data-visto="si"] .hito { animation: aparece 0.2s ease-out var(--cuando, 0s) backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .aparece, .llegan, .trazo, .linea, .punta, .marca, .fase, .telefono, .entra, [data-visto="si"] .sube, [data-visto="si"] .baja, [data-visto="si"] .hito { animation: none; }
+  .letrero { transition: none; }
+}

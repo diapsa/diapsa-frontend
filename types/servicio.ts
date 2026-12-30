@@ -544,8 +544,12 @@ export interface Servicio {
   gases?: ServiceGases;
   /** Cuerpo propio de Monitoreo Continuo, la portada de sus cinco páginas (components/organisms/continuo). */
   continuo?: ServiceContinuo;
+  /** Cuerpo propio de Diagnóstico Remoto (components/organisms/remoto). */
+  remoto?: ServiceRemoto;
   /** Las guías que cierran la página; sin ellas salen las de data/recursos-relacionados.json. `portada` solo si manda sobre la propia de la guía. */
   guias?: { slug: string; titulo: string; resumen: string; portada?: string }[];
+  /** Si viene, las guías que sobran de las tres tarjetas salen debajo en una lista con este título. */
+  guiasMas?: string;
 }
 
 export interface BloqueVideo {
@@ -1950,4 +1954,110 @@ export interface CasoContinuo {
   grave: string;
   hacer: string;
   quien: string;
+}
+
+/** Las cinco alarmas de la noche, por el equipo que avisa. */
+export type AlarmaRemoto = "arranque" | "despegado" | "tablero" | "ventilador" | "par";
+/** Lo que quien lee ya tiene instalado. */
+export type TieneRemoto = "sensores" | "camaras" | "dos" | "nada";
+
+export interface AlarmaNoche {
+  id: AlarmaRemoto;
+  hora: string;
+  equipo: string;
+  origen: string;
+  midio: string;
+  /** Primera línea de la respuesta, según lo que haya elegido. */
+  si: string;
+  no: string;
+  grande: string;
+  como: string;
+  hizo: string;
+  sello: string;
+  tono: "nadie" | "visita" | "manana" | "llamada";
+  lector: string;
+  /** Lo que se rotula en la gráfica chica sobre el dibujo. */
+  trazo: { mide: string; marcas: string[] };
+  /** Las tres fases del tablero, como las ve la cámara. */
+  fases?: string[];
+  telefono?: string;
+}
+
+export interface OpcionTiene {
+  id: TieneRemoto;
+  nombre: string;
+  grande: string;
+  texto: string;
+  boton?: string;
+  enlaces?: { texto: string; href: string }[];
+  /** Lo que llega escrito al formulario y a WhatsApp. */
+  mensaje: string;
+  whatsapp: string;
+}
+
+/** Diagnóstico Remoto, contado como una noche de guardia: quién abre cada alarma y qué se hace con ella. Los ejemplos son ilustrativos. */
+export interface ServiceRemoto {
+  apertura: {
+    titulo: string;
+    resalte: string;
+    frase: string[];
+    apoyo: string;
+    dato: string;
+    botones: { cotizar: string; whatsapp: string };
+    whatsappMessage: string;
+    rotulo: string;
+    lector: string;
+  };
+  guardia: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    rotulo: string;
+    horas: string;
+    pregunta: string;
+    si: string;
+    no: string;
+    siguiente: string;
+    cierre: string;
+    repetir: string;
+    etiquetas: { como: string; hizo: string };
+    alarmas: AlarmaNoche[];
+    final: { grande: string; texto: string; boton: string; enlace: { texto: string; href: string }; lector: string };
+    anuncio: { elegida: string; respuesta: string };
+  };
+  caso: {
+    titulo: string;
+    resalte: string;
+    rotulo: string;
+    pasos: { dia: string; titulo: string; texto: string }[];
+    espera: string;
+    resultado: { antes: string; despues: string; unidad: string; lector: string };
+    grafica: {
+      normal: string;
+      limite: string;
+      aviso: string;
+      llamada: string;
+      cambio: string;
+      unidad: string;
+      dia: string;
+      base: number;
+      banda: number[];
+      tope: number;
+      /** Un valor por día; `null` el día del cambio, sin dato. */
+      serie: (number | null)[];
+      hitos: { aviso: number; llamada: number; cambio: number; comprueba: number };
+      lector: string;
+    };
+    nota: string;
+  };
+  oferta: {
+    titulo: string;
+    resalte: string;
+    columnas: { titulo: string; texto: string; foto: { src: string; alt: string } }[];
+    idap: { texto: string; enlace: string; href: string };
+    tienes: { pregunta: string; grupo: string; opciones: OpcionTiene[] };
+    clientes: string;
+  };
+  cierre: ServiceSensores["cierre"];
+  sinJs: string;
 }

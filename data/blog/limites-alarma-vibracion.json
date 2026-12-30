@@ -1,0 +1,66 @@
+{
+  "slug": "como-poner-los-limites-de-alarma-de-vibracion",
+  "titulo": "Cómo poner los límites de alarma de vibración en cada equipo",
+  "extracto": "Un mismo límite para toda la planta avisa de más en unos equipos y se queda callado en otros. Cómo sacar el de cada uno con la norma y su propia línea base, con tres ejemplos resueltos.",
+  "portada": "/images/blog/limites-alarma-vibracion.webp",
+  "fecha": "2026-12-30T15:20:00.000000Z",
+  "seo": {
+    "titulo": "Límites de alarma de vibración: cómo ponerlos",
+    "descripcion": "Cómo calcular los límites de alarma de vibración de cada equipo con la ISO 10816, la 20816 y su línea base, con tres ejemplos en mm/s y cuándo ajustarlos."
+  },
+  "bloques": [
+    ["p", "Muchos sensores llegan con un límite de fábrica, y ahí se queda. Entonces el ventilador grande avisa a diario sin tener nada, y la bomba chica se va dañando sin que suene una sola alarma."],
+    ["p", "El límite útil sale de dos datos: lo que dice la norma para una máquina de ese tamaño y lo que esa máquina marca cuando está sana. Aquí está la cuenta, paso por paso."],
+
+    ["h2", "Dos avisos, no uno"],
+    ["p", "Con un solo límite tienes que escoger entre enterarte tarde o que suene siempre. Con dos, cada uno pide algo distinto:"],
+    ["lista", [
+      "Alerta: el equipo cambió. Alguien lo revisa en horas o en días. Solo si viene subiendo rápido se llama de una vez.",
+      "Peligro: a ese nivel la vibración ya puede dañar la máquina. Se llama a la hora que sea y la planta decide si para."
+    ]],
+    ["p", "Si las dos hacen sonar el mismo teléfono, pronto nadie va a distinguirlas."],
+
+    ["h2", "Paso 1. Ubica tu equipo en la norma"],
+    ["p", "La ISO 10816-3 separa las máquinas industriales de más de 15 kW por tamaño y por tipo de base, y da los límites entre las zonas A, B, C y D. La ISO 20816-3, que la reemplaza, conserva esas zonas. Para poner alarmas te sirven dos: el límite B/C, donde deja de ser recomendable operar por mucho tiempo, y el C/D, donde ya puede haber daño. Los valores están en la guía de la [tabla ISO 10816-3](/blog/tabla-iso-10816-3-y-20816-3-limites-de-vibracion)."],
+
+    ["h2", "Paso 2. Saca la línea base"],
+    ["p", "Es lo que marca tu equipo cuando está sano y trabaja como siempre. Para que sirva:"],
+    ["lista", [
+      "Confirma primero que esté sano. Si ya traía un rodamiento dañado, vas a guardar la falla como si fuera lo normal.",
+      "Usa lecturas con la máquina ya estable, no las del arranque.",
+      "Junta varias semanas, con la carga y la velocidad de todos los días.",
+      "Hazlo por cada punto y dirección. El lado acople y el lado libre rara vez marcan igual."
+    ]],
+
+    ["h2", "Paso 3. Haz la cuenta"],
+    ["p", "La regla más usada, que viene de la propia norma, es sumar a la línea base una cuarta parte del límite B/C, sin que la alerta pase de 1.25 veces ese límite. Para el peligro, el límite C/D es un buen punto de partida. Así queda en tres motores:"],
+    ["p", "En el primero, el límite B/C es 4.5 y su cuarta parte, 1.1. Se la sumas a 1.6, que es lo que marca sano, y la alerta queda en 2.7. En la tabla seguiría en zona B hasta 4.5, pero para ese motor pasar de 1.6 a 2.7 ya es un cambio que hay que explicar."],
+
+    ["h2", "Paso 4. Cubre lo que los mm/s no ven a tiempo"],
+    ["p", "La velocidad en mm/s ve bien el desbalance, la desalineación y las holguras. Un rodamiento que apenas empieza a dañarse casi no la mueve. Si tu sensor también da aceleración o envolvente, ponle su propia alerta. Ahí esta tabla no aplica: se compara contra la línea base de ese mismo punto."],
+    ["p", "Agrega una de tendencia, si tu plataforma la tiene. Varias lecturas seguidas hacia arriba dicen más que un pico aislado, aunque ninguna haya llegado al límite."],
+
+    ["h2", "Paso 5. Quita lo que suena sin razón"],
+    ["lista", [
+      "Si el equipo trabaja a varias velocidades o cargas, saca una línea base para cada una.",
+      "Deja fuera los arranques y los paros.",
+      "Pide que la alerta se confirme con más de una lectura. En el peligro, cuida que esa espera no te haga llegar tarde."
+    ]],
+    ["p", "Si ya vives con decenas de avisos falsos, el rescate completo está en la guía de [falsas alarmas con sensores IoT](/blog/falsas-alarmas-en-monitoreo-con-sensores-iot-como-evitarlas)."],
+
+    ["h2", "Cuándo se vale mover un límite"],
+    ["p", "Se vale después de una reparación, de un cambio de velocidad o de proceso, o cuando ya tienes meses de historial y conoces mejor al equipo. Lo que no se vale es subirlo porque molesta. Una forma sencilla de cuidarlo es que cada cambio lleve fecha, el valor anterior, el nuevo, la razón y quién lo autorizó."],
+
+    ["h2", "Preguntas frecuentes"],
+    ["h3", "¿Puedo poner el mismo límite a dos motores iguales?"],
+    ["p", "El de la norma sí, si los dos tienen el mismo tipo de base. La línea base casi nunca es igual, porque cambian el montaje, la tubería y la carga. Calcula la alerta de cada uno por separado."],
+    ["h3", "¿Y si mi equipo es de menos de 15 kW?"],
+    ["p", "Queda fuera de la ISO 10816-3. Trabaja con su línea base y con lo que diga el fabricante. También hay máquinas con su propia parte de la norma, como las bombas centrífugas."],
+    ["h3", "¿Qué hago si todavía no tengo historial?"],
+    ["p", "Empieza con los límites de la norma para no quedarte sin aviso, y cámbialos por los propios cuando juntes unas semanas de operación normal."],
+    ["h3", "¿Estos límites sirven para que la máquina se pare sola?"],
+    ["p", "No los uses para eso sin más. El disparo automático es una protección, lleva su propio sistema y se define con el fabricante y con ingeniería. Aquí hablamos de avisar a una persona."],
+
+    ["nota", "En nuestro [Diagnóstico Remoto 24/7](/servicios/monitoreo-continuo/diagnostico-remoto) un especialista revisa cada alarma de los sensores que ya tienes y te dice si es una falla o un cambio de operación. Si el límite no va con el equipo, también te lo dice."]
+  ]
+}
