@@ -1,0 +1,60 @@
+/* Análisis de Ultrasonido. Todo se mueve al tocar, dura segundo y medio o menos
+   y se queda quieto: por eso no lleva botón de pausa. */
+
+/* ---------- lo que se oye ---------- */
+/* al hallarlo late dos veces y se queda */
+.arcos { opacity: 0; }
+.arcos[data-ve] { opacity: 1; }
+.arcos[data-ve] .arco { animation: late 0.7s ease-out calc(var(--i) * 0.07s) 2 backwards; }
+@keyframes late { from { opacity: 0; transform: scale(0.7); } 60% { opacity: 1; } }
+
+/* ---------- el rodamiento ---------- */
+.grasa { transition: stroke-dasharray 0.5s ease-out; }
+.rueda { transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1); }
+.chispa path { transform: scale(var(--k)); transition: transform 0.4s 0.15s; }
+.sale { transition: opacity 0.4s 0.2s; }
+.porcion { opacity: 0; }
+/* un disparo: baja la palanca y entra una porción */
+.palanca { transition: transform 0.25s ease-out; }
+[data-aprieta] .palanca { transform: rotate(8deg); }
+[data-aprieta] .porcion { animation: porcion 0.45s ease-in 0.15s both; }
+@keyframes porcion { from { transform: none; opacity: 1; } 90% { opacity: 1; } to { transform: translateY(52px); opacity: 0; } }
+
+/* ---------- el tablero ---------- */
+/* sin energía ya se puede ver de cerca */
+.cerca { transition: transform 0.5s ease-in-out; }
+[data-libranza] .cerca { transform: scale(1.28); }
+/* primero baja la palanca, luego el candado, luego las tierras y al final se abre */
+.manija { transition: transform 0.3s ease-in; }
+[data-libranza] .manija { transform: rotate(180deg); }
+.candado { animation: entra 0.3s ease-out 0.3s backwards; }
+.tierra { animation: entra 0.35s ease-out 0.6s backwards; }
+@keyframes entra { from { transform: translateY(-16px); opacity: 0; } }
+.abre { animation: abre 0.45s ease-out 1s backwards; }
+@keyframes abre { from { transform: scaleX(-2.4); visibility: hidden; } }
+.cerrada { visibility: hidden; animation: cerrada 1s step-end; }
+@keyframes cerrada { from { visibility: visible; } }
+.polvo { opacity: 0; animation: polvo 0.6s ease-in 1.6s backwards; }
+@keyframes polvo { from { opacity: 1; } }
+[data-libranza] .luz { fill: #b9cad5; }
+
+/* ---------- la apertura ---------- */
+.ruido { transform-box: fill-box; transform-origin: center; transition: transform 0.6s cubic-bezier(0.5, 0, 0.2, 1); }
+.ruido[data-listo] { transform: scaleY(0.045); }
+
+/* ---------- lo que deja cada opción ---------- */
+/* las fugas cambian de lugar en la lista conforme se oyen */
+.renglon { transform: translateY(calc(var(--lugar) * 100%)); transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1); }
+.columna { transition: height 0.5s ease-out; }
+
+/* ---------- la lista ---------- */
+/* al volver a medir, las ondas se aplanan y se tachan de arriba abajo */
+.onda { transform-box: fill-box; transform-origin: center; transition: transform 0.3s ease-out, stroke 0.3s; transition-delay: calc(var(--i) * 0.12s); }
+[data-listo] > * > .onda { transform: scaleY(0.07); stroke: #5b7284; }
+.raya { background: linear-gradient(currentColor, currentColor) 0 56% / 0 2px no-repeat; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background-size 0.3s ease-out calc(var(--i) * 0.12s); }
+[data-listo] .raya { background-size: 100% 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .arcos[data-ve] .arco, .candado, .tierra, .abre, .cerrada, .polvo, [data-aprieta] .porcion { animation: none; }
+  .grasa, .rueda, .chispa path, .sale, .palanca, .manija, .cerca, .ruido, .renglon, .columna, .onda, .raya { transition: none; }
+}
