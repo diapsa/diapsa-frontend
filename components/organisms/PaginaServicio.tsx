@@ -14,7 +14,6 @@ import ComparadorTermico from "@/components/organisms/ComparadorTermico";
 import MapaPuntos from "@/components/organisms/MapaPuntos";
 import ApartadoFotos from "@/components/organisms/ApartadoFotos";
 import TecnicasElectricas from "@/components/organisms/TecnicasElectricas";
-import HojaIntegral from "@/components/organisms/HojaIntegral";
 import DiagramaServicio from "@/components/organisms/DiagramaServicio";
 import ServicePuntos from "@/components/organisms/ServicePuntos";
 import PorQueMuestrear from "@/components/organisms/PorQueMuestrear";
@@ -50,6 +49,8 @@ import CuerpoArco from "@/components/organisms/arco/CuerpoArco";
 import FormularioArco from "@/components/organisms/arco/Formulario";
 import CuerpoUltrasonido from "@/components/organisms/ultrasonido/CuerpoUltrasonido";
 import FormularioUltrasonido from "@/components/organisms/ultrasonido/Formulario";
+import CuerpoIntegral from "@/components/organisms/integral/CuerpoIntegral";
+import FormularioIntegral from "@/components/organisms/integral/Formulario";
 import CuerpoEnergia from "@/components/organisms/energia/CuerpoEnergia";
 import FormularioEnergia from "@/components/organisms/energia/Formulario";
 import CuerpoTermografia from "@/components/organisms/termografia/CuerpoTermografia";
@@ -112,9 +113,9 @@ export default function PaginaServicio({ service, href }: { service: Servicio; h
             <JsonLd data={serviceJsonLd} />
             <JsonLd data={breadcrumbJsonLd} />
             {faqJsonLd && <JsonLd data={faqJsonLd} />}
-            {/* Drones, Alineación y Balanceo, Cámaras Térmicas, Tierras Físicas, Sensores de Vibración, Análisis de Vibraciones, Análisis de Aceite, Arco Eléctrico, Análisis de Ultrasonido, Calidad de Energía, Termografía Infrarroja y Sensores Acústicos traen su propio cuerpo.
+            {/* Drones, Alineación y Balanceo, Cámaras Térmicas, Tierras Físicas, Sensores de Vibración, Análisis de Vibraciones, Análisis de Aceite, Arco Eléctrico, Análisis de Ultrasonido, Diagnóstico Integral, Calidad de Energía, Termografía Infrarroja y Sensores Acústicos traen su propio cuerpo.
                 Los demás servicios siguen con las secciones de abajo, hasta el FAQ. */}
-            {service.dron ? <CuerpoDron service={service} dron={service.dron} /> : service.balanceo ? <CuerpoBalanceo service={service} balanceo={service.balanceo} /> : service.camaras ? <CuerpoTermicas service={service} camaras={service.camaras} /> : service.tierras ? <CuerpoTierras service={service} tierras={service.tierras} /> : service.sensores ? <CuerpoSensores service={service} sensores={service.sensores} /> : service.vibraciones ? <CuerpoVibraciones service={service} vibraciones={service.vibraciones} /> : service.aceite ? <CuerpoAceite service={service} aceite={service.aceite} /> : service.arcoElectrico ? <CuerpoArco service={service} arco={service.arcoElectrico} /> : service.ultrasonido ? <CuerpoUltrasonido service={service} ultrasonido={service.ultrasonido} /> : service.energia ? <CuerpoEnergia service={service} energia={service.energia} /> : service.termo ? <CuerpoTermografia service={service} termo={service.termo} /> : service.acusticos ? <CuerpoAcusticos service={service} acusticos={service.acusticos} /> : (<>
+            {service.dron ? <CuerpoDron service={service} dron={service.dron} /> : service.balanceo ? <CuerpoBalanceo service={service} balanceo={service.balanceo} /> : service.camaras ? <CuerpoTermicas service={service} camaras={service.camaras} /> : service.tierras ? <CuerpoTierras service={service} tierras={service.tierras} /> : service.sensores ? <CuerpoSensores service={service} sensores={service.sensores} /> : service.vibraciones ? <CuerpoVibraciones service={service} vibraciones={service.vibraciones} /> : service.aceite ? <CuerpoAceite service={service} aceite={service.aceite} /> : service.arcoElectrico ? <CuerpoArco service={service} arco={service.arcoElectrico} /> : service.ultrasonido ? <CuerpoUltrasonido service={service} ultrasonido={service.ultrasonido} /> : service.integral ? <CuerpoIntegral service={service} integral={service.integral} /> : service.energia ? <CuerpoEnergia service={service} energia={service.energia} /> : service.termo ? <CuerpoTermografia service={service} termo={service.termo} /> : service.acusticos ? <CuerpoAcusticos service={service} acusticos={service.acusticos} /> : (<>
             {/* Page Header with Breadcrumb */}
             <PageHeader
                 title={service.header.title}
@@ -220,27 +221,6 @@ export default function PaginaServicio({ service, href }: { service: Servicio; h
             {/* Estudios eléctricos: el programa por técnicas, con un
                 hallazgo de ejemplo en cada una. */}
             {service.tecnicas && <TecnicasElectricas tecnicas={service.tecnicas} paso={paso()} />}
-
-            {/* Diagnóstico integral: la hoja de una máquina tal como la
-                genera IDAP, con las disciplinas como renglones de una ficha. */}
-            {service.hojaIntegral && <HojaIntegral hoja={service.hojaIntegral} paso={paso()} />}
-
-            {/* Diagnóstico integral: el motor en corte con las cuatro técnicas en
-                órbita. Era la apertura; al llegar la escena 3D pasó aquí. */}
-            {service.motor360 && (
-                <section className="w-full bg-white py-12 lg:py-20">
-                    <div className="max-w-7xl mx-auto px-6">
-                        <div className="mb-10 max-w-3xl">
-                            <Antetitulo paso={paso()}>{service.motor360.etiqueta}</Antetitulo>
-                            <h2 className="mt-2 text-3xl lg:text-[2.75rem] font-extrabold text-primary leading-tight">
-                                {service.motor360.titulo}
-                            </h2>
-                            <p className="mt-3 text-tertiary text-lg leading-relaxed text-justify">{service.motor360.texto}</p>
-                        </div>
-                        <PorQueMuestrear porQue={service.motor360.porQue} />
-                    </div>
-                </section>
-            )}
 
             <ServiceProof certificacion={service.certificacion} />
 
@@ -441,7 +421,7 @@ export default function PaginaServicio({ service, href }: { service: Servicio; h
                 botones y, en celular, dos pantallas y media de cursos antes del
                 formulario (2026-12-25). */}
             <section id="contacto">
-                {service.energia && service.cta ? <FormularioEnergia cta={service.cta} energia={{ formulario: service.energia.formulario, mensaje: service.energia.mensaje, plantas: service.energia.plantas }} /> : service.vibraciones && service.cta ? <FormularioVibraciones cta={service.cta} formulario={service.vibraciones.formulario} /> : service.aceite && service.cta ? <FormularioAceite cta={service.cta} formulario={service.aceite.formulario} /> : service.arcoElectrico && service.cta ? <FormularioArco cta={service.cta} formulario={service.arcoElectrico.formulario} /> : service.ultrasonido && service.cta ? <FormularioUltrasonido cta={service.cta} formulario={service.ultrasonido.formulario} /> : service.termo && service.cta ? <FormularioTermo cta={service.cta} formulario={service.termo.formulario} /> : service.acusticos && service.cta ? <FormularioAcusticos cta={service.cta} formulario={service.acusticos.formulario} /> : <ContactForm
+                {service.energia && service.cta ? <FormularioEnergia cta={service.cta} energia={{ formulario: service.energia.formulario, mensaje: service.energia.mensaje, plantas: service.energia.plantas }} /> : service.vibraciones && service.cta ? <FormularioVibraciones cta={service.cta} formulario={service.vibraciones.formulario} /> : service.aceite && service.cta ? <FormularioAceite cta={service.cta} formulario={service.aceite.formulario} /> : service.arcoElectrico && service.cta ? <FormularioArco cta={service.cta} formulario={service.arcoElectrico.formulario} /> : service.ultrasonido && service.cta ? <FormularioUltrasonido cta={service.cta} formulario={service.ultrasonido.formulario} /> : service.integral && service.cta ? <FormularioIntegral cta={service.cta} formulario={service.integral.formulario} /> : service.termo && service.cta ? <FormularioTermo cta={service.cta} formulario={service.termo.formulario} /> : service.acusticos && service.cta ? <FormularioAcusticos cta={service.cta} formulario={service.acusticos.formulario} /> : <ContactForm
                     cierre={
                         service.cta && {
                             titulo: service.cta.title,

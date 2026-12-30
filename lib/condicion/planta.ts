@@ -75,7 +75,7 @@ const CRUCES: Record<string, Record<string, Cruce>> = {
     "analisis-de-aceite": { src: `${S}/analisis-de-aceite/dga-transformador.webp`, alt: "Toma de muestra de aceite dieléctrico en un transformador", frase: "Gases disueltos con el transformador en carga, sin desenergizar." },
   },
   vapor: {
-    "analisis-de-ultrasonido": { src: `${S}/analisis-de-ultrasonido/campo-tuberia-vapor.webp`, alt: "Analista de DIAPSA midiendo con ultrasonido una tubería aislada de vapor", pos: "52% 50%", frase: "Cada fuga ubicada y ordenada por tamaño, para repararla por prioridad." },
+    "analisis-de-ultrasonido": { src: `${S}/analisis-de-ultrasonido/campo-tuberia-vapor.webp`, alt: "Analista de DIAPSA midiendo con ultrasonido una tubería aislada de vapor", pos: "52% 50%", frase: "Cada fuga ubicada y ordenada por su nivel, para reparar primero la que más suena." },
     "termografia-infrarroja": { src: `${S}/termografia-infrarroja/campo-35.webp`, alt: "Analista revisando con cámara térmica un equipo de proceso", pos: "30% 50%", frase: "Aislamiento dañado y trampas de vapor fugando, a la vista." },
   },
   solar: {

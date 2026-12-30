@@ -1,12 +1,10 @@
 import Image from "next/image";
-import Escena360 from "./Escena360";
 import EscenaSensores from "./EscenaSensores";
 import EscenaTermicas from "./EscenaTermicas";
 import EscenaHuella from "./EscenaHuella";
 import EscenaDga from "./EscenaDga";
 import EscenaArco from "./EscenaArco";
 import EscenaCalidad from "./EscenaCalidad";
-import EscenaDiagnostico from "./EscenaDiagnostico";
 import type { ServicePorQue } from "@/types/servicio";
 
 /**
@@ -40,7 +38,7 @@ export default function PorQueMuestrear({ porQue }: Props) {
   // Sensores: la escena manda. Va a lo ancho de la página, con el sello de
   // quién instala y tres ideas de una línea debajo, sin párrafos. La escena
   // ya explica el servicio; el texto solo tiene que confirmar lo que se ve.
-  if (porQue.escena === "sensores" || porQue.escena === "termicas" || porQue.escena === "huella" || porQue.escena === "dga" || porQue.escena === "arco" || porQue.escena === "calidad" || porQue.escena === "integral") {
+  if (porQue.escena === "sensores" || porQue.escena === "termicas" || porQue.escena === "huella" || porQue.escena === "dga" || porQue.escena === "arco" || porQue.escena === "calidad") {
     return (
       <div>
         <div className="mx-auto w-full max-w-5xl">
@@ -54,8 +52,6 @@ export default function PorQueMuestrear({ porQue }: Props) {
             <EscenaArco foto={porQue.foto} />
           ) : porQue.escena === "calidad" ? (
             <EscenaCalidad foto={porQue.foto} />
-          ) : porQue.escena === "integral" ? (
-            <EscenaDiagnostico foto={porQue.foto} />
           ) : (
             <EscenaSensores foto={porQue.foto} />
           )}
@@ -91,11 +87,7 @@ export default function PorQueMuestrear({ porQue }: Props) {
   return (
     <div>
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14">
-        {/* La foto: el servicio ocurriendo. En diagnóstico integral, en su
-            lugar va la escena 360 con la máquina y las técnicas en órbita. */}
-        {porQue.escena360 ? (
-          <Escena360 escena={porQue.escena360} />
-        ) : (
+        {/* La foto: el servicio ocurriendo. */}
         <figure>
           <div className="relative aspect-[4/3] overflow-hidden rounded-sm shadow-xl ring-1 ring-black/5">
             <Image
@@ -113,7 +105,6 @@ export default function PorQueMuestrear({ porQue }: Props) {
             </figcaption>
           )}
         </figure>
-        )}
 
         {/* Las tres preguntas que contesta la muestra */}
         <ol className="divide-y divide-gray-200">
