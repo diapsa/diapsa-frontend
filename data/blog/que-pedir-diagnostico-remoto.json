@@ -34,14 +34,14 @@
       [
         "El equipo y el punto exacto, con el nombre que usa tu planta.",
         "Qué es: la pieza y el tipo de falla, no solo que un valor subió.",
-        "Qué tan grave es y cuánto tiempo razonable queda.",
+        "Qué tan grave es y qué tan pronto conviene atenderlo.",
         "Qué hacer, en orden: lo de hoy, lo del próximo paro y lo que hay que vigilar.",
         "Quién lo revisó."
       ]
     ],
     [
       "p",
-      "Si para entender el aviso hay que abrir un espectro, el trabajo se quedó a medias. Un ejemplo de cómo se ve está en la página de nuestro [diagnóstico remoto](/servicios/monitoreo-continuo/diagnostico-remoto)."
+      "Si para entender el aviso hay que abrir un espectro, el trabajo se quedó a medias. En la página de nuestro [diagnóstico remoto](/servicios/monitoreo-continuo/diagnostico-remoto) puedes ver cinco alarmas y lo que se hizo con cada una."
     ],
     [
       "h2",

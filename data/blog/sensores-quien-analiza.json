@@ -46,7 +46,7 @@
       "lista",
       [
         "Revisar cada alarma y separar la falla real del cambio de operación, como otra velocidad, otra carga u otro producto.",
-        "Decir qué pieza es, qué tan avanzado va el daño y cuánto tiempo queda.",
+        "Decir qué pieza es, qué tan avanzado va el daño y qué tan pronto conviene atenderlo.",
         "Decidir qué se hace y cuándo: seguir operando, relubricar, programar el cambio o parar hoy.",
         "Avisar a la persona correcta, a la hora que sea, si es crítico.",
         "Dar seguimiento hasta que la acción se ejecute.",

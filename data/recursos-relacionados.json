@@ -1302,6 +1302,18 @@
   },
   {
     "articulo": {
+      "slug": "que-hacer-cuando-suena-la-alarma-de-un-sensor-de-vibracion",
+      "titulo": "Sonó la alarma: qué hacer primero",
+      "resumen": "Cuándo esperar, cuándo llamar de madrugada y qué decir."
+    },
+    "servicio": {
+      "href": "/servicios/monitoreo-continuo/diagnostico-remoto",
+      "titulo": "Diagnóstico Remoto 24/7",
+      "resumen": "Expertos 24/7 que revisan las alarmas de los sensores que ya tienes, hasta la corrección."
+    }
+  },
+  {
+    "articulo": {
       "slug": "compre-sensores-de-vibracion-quien-analiza-los-datos",
       "titulo": "Compré sensores, ¿quién los analiza?",
       "resumen": "Lo que queda pendiente después de instalar."
@@ -1314,9 +1326,33 @@
   },
   {
     "articulo": {
-      "slug": "inteligencia-artificial-en-monitoreo-de-vibraciones-que-hace-y-que-no",
-      "titulo": "Qué hace y qué no hace la IA",
-      "resumen": "Hasta dónde llega la plataforma y dónde entra el analista."
+      "slug": "como-comprobar-con-datos-que-una-reparacion-funciono",
+      "titulo": "¿La reparación funcionó?",
+      "resumen": "Qué medir antes y después para saberlo."
+    },
+    "servicio": {
+      "href": "/servicios/monitoreo-continuo/diagnostico-remoto",
+      "titulo": "Diagnóstico Remoto 24/7",
+      "resumen": "Expertos 24/7 que revisan las alarmas de los sensores que ya tienes, hasta la corrección."
+    }
+  },
+  {
+    "articulo": {
+      "slug": "como-poner-los-limites-de-alarma-de-vibracion",
+      "titulo": "Cómo poner los límites de alarma",
+      "resumen": "La cuenta para cada equipo, con tres ejemplos."
+    },
+    "servicio": {
+      "href": "/servicios/monitoreo-continuo/diagnostico-remoto",
+      "titulo": "Diagnóstico Remoto 24/7",
+      "resumen": "Expertos 24/7 que revisan las alarmas de los sensores que ya tienes, hasta la corrección."
+    }
+  },
+  {
+    "articulo": {
+      "slug": "acceso-remoto-a-los-datos-de-sensores-sin-arriesgar-la-red-de-la-planta",
+      "titulo": "Acceso remoto sin arriesgar tu red",
+      "resumen": "Lo que va a preguntar sistemas, contestado."
     },
     "servicio": {
       "href": "/servicios/monitoreo-continuo/diagnostico-remoto",
@@ -1329,6 +1365,18 @@
       "slug": "que-pedirle-a-un-servicio-de-diagnostico-remoto-de-vibraciones",
       "titulo": "Qué pedirle a un diagnóstico remoto",
       "resumen": "Ocho puntos y la señal de alerta de cada uno."
+    },
+    "servicio": {
+      "href": "/servicios/monitoreo-continuo/diagnostico-remoto",
+      "titulo": "Diagnóstico Remoto 24/7",
+      "resumen": "Expertos 24/7 que revisan las alarmas de los sensores que ya tienes, hasta la corrección."
+    }
+  },
+  {
+    "articulo": {
+      "slug": "inteligencia-artificial-en-monitoreo-de-vibraciones-que-hace-y-que-no",
+      "titulo": "Qué hace y qué no hace la IA",
+      "resumen": "Hasta dónde llega la plataforma y dónde entra el analista."
     },
     "servicio": {
       "href": "/servicios/monitoreo-continuo/diagnostico-remoto",
