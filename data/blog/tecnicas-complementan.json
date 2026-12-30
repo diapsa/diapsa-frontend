@@ -22,7 +22,7 @@
     ["p", "Ve lo que el equipo trae por dentro: metales de desgaste, contaminación y el estado del propio aceite. Es de las primeras en detectar desgaste y dice de qué material viene. Su límite es que solo aplica a equipos con aceite en circulación y que la respuesta tarda lo que tarda el laboratorio."],
 
     ["h2", "Cómo se confirman entre sí"],
-    ["p", "Un ejemplo real: en el motor de un ventilador de torre de enfriamiento, el ultrasonido marcaba 12 decibeles arriba de su línea base, el aceite mostraba hierro en aumento y la vibración tenía las frecuencias de falla del rodamiento del lado libre. La termografía todavía no veía calentamiento. Cruzadas, las cuatro decían lo mismo: rodamiento en etapa temprana, con margen para pedir la refacción y programar el paro."],
+    ["p", "Un ejemplo real: en el motor de un ventilador de torre de enfriamiento, el ultrasonido marcaba 12 decibeles arriba de su línea base y la vibración tenía las frecuencias de falla del rodamiento del lado libre. La termografía todavía no veía calentamiento. El motor va engrasado, así que no llevaba muestra de aceite. Cruzadas, la respuesta era una sola: rodamiento en etapa temprana, con margen para pedir la refacción y programar el paro."],
     ["p", "Con una sola técnica, la historia habría sido otra. Con solo termografía, no se habría visto nada. Con solo ultrasonido, se habría sabido que algo cambió, pero no qué. La combinación es lo que convierte un síntoma en un diagnóstico."],
 
     ["h2", "Cuándo conviene combinarlas"],

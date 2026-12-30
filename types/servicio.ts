@@ -194,26 +194,12 @@ export interface ZonaSemaforo {
   texto: string;
 }
 
-export interface ServiceEscena360 {
-  centro: { nombre: string; foto: string; alt: string };
-  /** Cuatro técnicas, en el orden en que se encienden. `clave` es la del semáforo. */
-  /** Las técnicas, en el orden en que se activan: aceite, ultrasonido,
-      vibraciones, termografía. `nombre` es el título del panel. Con tres, la
-      escena omite el aceite (máquina engrasada, sin depósito). */
-  satelites: { nombre: string; valor: string; detalle?: string; estado: string; clave: string }[];
-  resultado: { titulo: string; coinciden: string; texto: string };
-  pie: string;
-}
-
 export interface ServicePorQue {
   /** El servicio ocurriendo: un analista tomando la muestra en campo. */
   foto: GaleriaFoto;
-  /** Si viene, en lugar de la foto va la escena 360: la máquina al centro y
-      las técnicas en órbita (diagnóstico integral). */
-  escena360?: ServiceEscena360;
   /** Si es "sensores", en lugar de la foto va la escena "del sensor a tu
       teléfono"; la foto queda como imagen de espera. */
-  escena?: "sensores" | "termicas" | "huella" | "dga" | "arco" | "calidad" | "integral";
+  escena?: "sensores" | "termicas" | "huella" | "dga" | "arco" | "calidad";
   pie?: string;
   /** Las tres preguntas que contesta una muestra, sin valores de
       laboratorio, y qué se hace si cada una sale mal. */
@@ -351,33 +337,6 @@ export interface ServiceTecnicas {
   nota?: string;
   /** Rótulo del grupo de tarjetas chicas cuando hay una grande arriba. */
   segundoGrupo?: string;
-}
-
-export interface ServiceHojaIntegral {
-  etiqueta: string;
-  titulo: string;
-  texto: string;
-  equipo: { nombre: string; foto: string; alt: string; datos: { k: string; v: string }[] };
-  /** Estado actual, nivel de riesgo y prioridad, como los tres recuadros del PDF. */
-  estado: { k: string; v: string; clave: string }[];
-  disciplinas: { nombre: string; estado: string; clave: string; nota?: string }[];
-  hallazgos: { texto: string; estado: string; clave: string; evolucion: string; nota?: string }[];
-  riesgoGlobal?: { texto: string; clave: string };
-  /** Lo que sale de cruzar las técnicas, en una o dos líneas. */
-  diagnostico?: string;
-  recomendaciones: string[];
-  /** Una banda por disciplina: imágenes, tabla de lecturas, rangos de severidad. Opcional: la versión corta no las lleva. */
-  bloques?: {
-    nombre: string;
-    estado: string;
-    clave: string;
-    imagenes?: { src: string; alt: string }[];
-    tabla?: { columnas: string[]; filas: { celdas: string[]; clave?: string }[] };
-    texto?: string;
-    rangos?: { titulo: string; filas: { estado: string; clave: string; texto: string }[] };
-    indicadores?: { k: string; v: string }[];
-  }[];
-  nota: string;
 }
 
 export interface AlertaSensor {
@@ -530,9 +489,6 @@ export interface Servicio {
   flujo?: FlujoPaso[];
   /** Foto que acompaña a los puntos clave del servicio. */
   fotoPuntos?: GaleriaFoto;
-  /** Una sección propia con la escena 360 del motor y sus preguntas
-      (diagnóstico integral, cuando la apertura es la escena 3D). */
-  motor360?: { etiqueta: string; titulo: string; texto: string; porQue: ServicePorQue };
   /** Si es verdadero, cierra con la pared de logotipos de clientes. */
   mostrarClientes?: boolean;
   /** Par visual y térmico de la misma escena (termografía). */
@@ -542,9 +498,6 @@ export interface Servicio {
   /** Estudios eléctricos: las técnicas del programa, una tarjeta cada una,
       con un hallazgo de ejemplo. */
   tecnicas?: ServiceTecnicas;
-  /** Diagnóstico integral: la hoja de una máquina del informe integral,
-      como la genera IDAP. */
-  hojaIntegral?: ServiceHojaIntegral;
   /** Sensores de vibración: un punto día por día con su estándar, la
       intervención y su efecto en toda la línea. */
   tendenciaIntervencion?: ServiceTendenciaIntervencion;
@@ -583,6 +536,8 @@ export interface Servicio {
   arcoElectrico?: ServiceArcoElectrico;
   /** Cuerpo propio de Análisis de Ultrasonido (components/organisms/ultrasonido). */
   ultrasonido?: ServiceUltrasonido;
+  /** Cuerpo propio de Diagnóstico Integral (components/organisms/integral). */
+  integral?: ServiceIntegral;
   /** Cuerpo propio de Calidad de Energía (components/organisms/energia). */
   energia?: ServiceEnergia;
   /** Cuerpo propio de Termografía Infrarroja (components/organisms/termografia). */
@@ -1724,6 +1679,107 @@ export interface ServiceUltrasonido {
     tachado: string;
     /** En el orden en que se atienden. */
     renglones: RenglonUltra[];
+    cierre: string;
+    quien: string;
+    idap: Renglon;
+    cotiza: string;
+    clientes: string;
+  };
+  carrusel: CarruselFotos;
+  cierre: ServiceSensores["cierre"];
+}
+
+export type ClaveIntegral = "bomba" | "reductor" | "motor";
+export type TecnicaIntegral = "aceite" | "ultrasonido" | "vibraciones" | "termografia";
+/** "bueno" es como viene escrito en la ficha real; en los ejemplos se dice "bien". */
+export type EstadoIntegral = "bien" | "bueno" | "observacion" | "precaucion" | "alarma";
+export type DecisionIntegral = "atender" | "programar" | "vigilar" | "bien";
+
+/** Lo que llega de una técnica. */
+export interface ReporteIntegral {
+  tecnica: TecnicaIntegral;
+  estado: EstadoIntegral;
+  dice: string;
+  /** En qué error se cae si solo se lee este: lo que harías y lo que falta. */
+  solo: string;
+  /** Lo mismo en dos o tres palabras, ya con los demás. */
+  junto: string;
+}
+
+export interface MaquinaIntegral {
+  id: ClaveIntegral;
+  nombre: string;
+  corto: string;
+  /** Etiqueta de la pestaña cuando los datos son de una ficha real. */
+  real?: string;
+  junta: string;
+  /** Por qué son tres y no cuatro. */
+  son?: string;
+  /** En lugar de `ilustrativo`, al pie de la mesa. */
+  rotulo?: string;
+  /** Foto real, en lugar del dibujo. */
+  foto?: string;
+  /** En el orden en que normalmente se ve la falla. */
+  reportes: ReporteIntegral[];
+  respuesta: [string, string];
+  /** Cuál de los dos renglones es la respuesta y va subrayado: 0 o 1. */
+  subraya: number;
+  decision: DecisionIntegral;
+  urgencia: string;
+  hacer: string;
+  porque: string;
+  /** `{ve}` se cambia por lo que toca de `ve`. */
+  alt: string;
+  ve: Partial<Record<TecnicaIntegral, string>> & { juntos: string };
+  nota: string;
+}
+
+/** Las que piden algo, con su número en el tablero. */
+export interface PideIntegral {
+  n: number;
+  tipo: "ventilador" | "bomba" | "motor" | "compresor" | "reductor";
+  nombre: string;
+  hacer: string;
+}
+
+/** Diagnóstico Integral, contado desde los reportes que no coinciden. Los ejemplos son ilustrativos; el motor es una ficha real. Cada `nota` llega al formulario y a WhatsApp. */
+export interface ServiceIntegral {
+  formulario: { texto: string };
+  apertura: {
+    titulo: string;
+    resalte: string;
+    frase: string;
+    apoyo: string;
+    papeles: { invita: string; rotulo: string; etiqueta: string };
+    foto: GaleriaFoto;
+  };
+  juego: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    pregunta: string;
+    invita: string;
+    contesta: string;
+    separa: string;
+    /** `{maquina}` se cambia por el nombre corto de la siguiente. */
+    sigue: string;
+    estados: Record<EstadoIntegral, string>;
+    tecnicas: Record<TecnicaIntegral, string>;
+    rotulos: { urgencia: string; hacer: string; porque: string };
+    ilustrativo: string;
+    seguridad: { fuerte: string; texto: string };
+    boton: string;
+    confirma: string;
+    maquinas: MaquinaIntegral[];
+  };
+  lista: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    rotulo: string;
+    alt: string;
+    /** El último es el de las que están bien: trae `cuantas` en lugar de máquinas. */
+    grupos: { id: DecisionIntegral; nombre: string; maquinas?: PideIntegral[]; cuantas?: number; hacer?: string }[];
     cierre: string;
     quien: string;
     idap: Renglon;
