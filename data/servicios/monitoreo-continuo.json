@@ -18,14 +18,14 @@
   ],
   "header": {
     "title": "Monitoreo Continuo",
-    "subtitle": "Sensores en línea que vigilan tus equipos críticos las 24 horas, con analistas que te dicen qué hacer antes de la falla",
+    "subtitle": "Sensores y cámaras en línea para los equipos críticos que no pueden esperar a la siguiente ruta",
     "backgroundImage": "/images/fondo-hero.webp"
   },
   "seoTitle": "Monitoreo continuo en línea de equipos críticos",
-  "seoDescription": "Sensores de vibración, cámaras térmicas fijas, sensores acústicos y DGA en línea, con cada alerta revisada por un especialista. Análisis sin costo.",
+  "seoDescription": "Sensores de vibración, cámaras térmicas fijas, sensores acústicos y DGA en línea para equipos críticos. Te decimos qué vigilar siempre y qué dejar en ruta.",
   "content": {
-    "title": "No vendemos sensores: diseñamos programas que convierten datos en decisiones",
-    "subtitle": "Instalar sensores no es tener monitoreo continuo. Hace falta elegir qué equipos lo justifican, montarlos bien, ajustar las alarmas a cada máquina y que alguien analice lo que dicen. Nosotros hacemos las cuatro cosas, y te avisamos qué hacer antes de que el equipo falle.",
+    "title": "¿Qué no se te puede parar?",
+    "subtitle": "Sensores y cámaras en línea para los equipos críticos que no pueden esperar. A los demás les basta la ruta.",
     "image": "/images/servicios/sensores-vibracion/sensor-motor.webp",
     "items": []
   },
@@ -34,337 +34,478 @@
     "subtitle": "",
     "items": []
   },
-  "certificacion": "Socio tecnológico de KCF Technologies · Analistas certificados ISO 18436-2",
-  "introBeneficios": {
-    "beneficios": [
-      {
-        "icono": "paro",
-        "titulo": "La falla que nace entre rutas",
-        "texto": "El sensor la ve en horas, no en un mes."
-      },
-      {
-        "icono": "engrane",
-        "titulo": "Alarmas que sí se atienden",
-        "texto": "Umbrales ajustados a cada equipo."
-      },
-      {
-        "icono": "documento",
-        "titulo": "Un analista detrás",
-        "texto": "Qué pasa y qué hacer, no solo una alerta."
-      },
-      {
-        "icono": "calendario",
-        "titulo": "Las 24 horas",
-        "texto": "Una lectura cada pocos minutos, todos los días."
-      }
-    ],
-    "beneficiosTitulo": "Qué ganas",
-    "modalidades": [
-      {
-        "titulo": "Sensores de vibración",
-        "texto": "Motores, bombas, ventiladores y compresores.",
-        "enlace": "/servicios/monitoreo-continuo/sensores-vibracion"
-      },
-      {
-        "titulo": "Cámaras térmicas",
-        "texto": "Tableros, subestaciones y centros de datos.",
-        "enlace": "/servicios/monitoreo-continuo/camaras-termicas"
-      },
-      {
-        "titulo": "Sensores acústicos",
-        "texto": "Transformadores y subestaciones.",
-        "enlace": "/servicios/monitoreo-continuo/sensores-acusticos"
-      },
-      {
-        "titulo": "DGA en línea",
-        "texto": "Gases del aceite de transformadores críticos.",
-        "enlace": "/servicios/monitoreo-continuo/dga-en-linea"
-      },
-      {
-        "titulo": "Diagnóstico remoto 24/7",
-        "texto": "Para los sensores y cámaras que ya tienes, de cualquier marca.",
-        "enlace": "/servicios/monitoreo-continuo/diagnostico-remoto"
-      }
-    ],
-    "fotos": [
-      {
-        "src": "/images/servicios/sensores-vibracion/sensor-motor.webp",
-        "alt": "Sensor de vibración inalámbrico montado en un motor"
-      },
-      {
-        "src": "/images/servicios/sensores-vibracion/instalacion-sensor.webp",
-        "alt": "Analista de DIAPSA instalando un sensor de vibración"
-      },
-      {
-        "src": "/images/servicios/sensores-vibracion/sensor-rodamiento.webp",
-        "alt": "Sensor montado sobre la caja de un rodamiento"
-      },
-      {
-        "src": "/images/servicios/sensores-vibracion/estacion-base.webp",
-        "alt": "Estación base que recibe los datos de los sensores"
-      },
-      {
-        "src": "/images/servicios/sensores-acusticos/campo-08.webp",
-        "alt": "Monitoreo en una subestación eléctrica"
-      }
-    ],
-    "idap": {
-      "titulo": "Tus datos viven en IDAP",
-      "texto": "Cada sensor manda sus lecturas a IDAP, junto con las rutas y las demás técnicas. El aviso llega con qué es y qué hacer, y queda el seguimiento hasta cerrarlo.",
-      "puntos": [
-        "Tendencia de cada sensor",
-        "Avisos con diagnóstico y acción",
-        "Seguimiento hasta el cierre"
-      ],
-      "video": "/videos/idap/idap-aviso-v2",
-      "descripcionVideo": "Un aviso en IDAP, con datos ilustrativos: tendencia al alza, estado del equipo y acción recomendada",
-      "enlace": "/servicios/idap"
-    }
-  },
-  "flujo": [
-    {
-      "titulo": "Criticidad",
-      "texto": "Qué equipos justifican un sensor."
-    },
-    {
-      "titulo": "Instalación",
-      "texto": "Montado por analistas en el punto correcto."
-    },
-    {
-      "titulo": "Configuración",
-      "texto": "Alarmas a la medida de cada equipo."
-    },
-    {
-      "titulo": "Análisis remoto",
-      "texto": "Un analista revisa las tendencias."
-    },
-    {
-      "titulo": "Aviso y acción",
-      "texto": "Qué es, qué tan grave y qué hacer."
-    }
-  ],
-  "videos": [
-    {
-      "lugar": "flujo",
-      "etiqueta": "Cómo trabajamos",
-      "titulo": "Del sensor a la decisión",
-      "fondo": "blanco",
-      "bloques": [
-        {
-          "titulo": "Un programa, no solo hardware",
-          "texto": "Se eligen los equipos, se instalan bien, se ajustan las alarmas a cada máquina y un analista revisa las tendencias para avisarte con tiempo.",
-          "video": "/videos/monitoreo-continuo/mc-proceso",
-          "descripcion": "Los cinco pasos del monitoreo continuo: 24 equipos críticos, instalación por analistas, umbrales a la medida, tendencia revisada de forma remota y el aviso con la acción",
-          "pasos": [
-            "Criticidad",
-            "Instalación",
-            "Configuración",
-            "Análisis remoto",
-            "Aviso y acción"
-          ]
-        }
-      ]
-    },
-    {
-      "lugar": "cobertura",
-      "etiqueta": "Por qué en línea",
-      "titulo": "Lo que una ruta no alcanza, y lo que un sensor mal configurado no dice",
-      "texto": "Dos razones para el monitoreo continuo, y la razón por la que muchos programas con sensores no funcionan.",
-      "fondo": "gris",
-      "bloques": [
-        {
-          "titulo": "La falla que nace entre dos rutas",
-          "texto": "Una ruta mensual ve el equipo doce veces al año. Si una falla nace y avanza entre dos rutas, la ruta no la ve. El sensor la ve el mismo día.",
-          "video": "/videos/monitoreo-continuo/mc-entre-rutas",
-          "descripcion": "Una falla que empieza el día 36 y termina el día 52: la ruta mensual del día 30 no la ve, el sensor avisa el día 38"
-        },
-        {
-          "titulo": "Si ya tienes sensores y no te sirven",
-          "texto": "Alarmas genéricas que nadie atiende, sensores mal montados y datos que nadie analiza. Aprovechamos tu historial, corregimos la instalación y ajustamos cada umbral.",
-          "video": "/videos/monitoreo-continuo/mc-rescate",
-          "descripcion": "Un programa con 320 alarmas al mes, la mayoría falsas, que pasa a 14 alarmas con acción después de reconfigurarlo"
-        }
-      ],
-      "listas": [
-        {
-          "titulo": "Dónde conviene",
-          "items": [
-            "Equipos críticos sin respaldo",
-            "Fallas que avanzan en días",
-            "Equipos de difícil acceso",
-            "Áreas peligrosas o restringidas",
-            "Transformadores y subestaciones",
-            "Centros de datos"
-          ]
-        },
-        {
-          "titulo": "Si ya tienes sensores",
-          "items": [
-            "Auditoría de la base instalada",
-            "Corrección de sensores mal montados",
-            "Umbrales calibrados con tu historial",
-            "Análisis remoto por analistas certificados"
-          ]
-        }
-      ]
-    }
-  ],
-  "entregable": {
-    "etiqueta": "El informe",
-    "titulo": "Esto es lo que recibes",
-    "descripcion": "Además de cada aviso en el momento, un informe mensual con el estado de cada equipo y lo que se atendió. Pasa el cursor por la lista para ver dónde va cada cosa.",
-    "contenido": [
-      "El estado del mes",
-      "La vibración de cada equipo contra su alarma",
-      "Cómo se califica cada equipo",
-      "El aviso más importante",
-      "Qué se hizo y qué sigue"
-    ],
-    "muestra": {
-      "titulo": "Monitoreo continuo",
-      "equipo": "Informe mensual · 24 sensores",
-      "subtitulo": "Una lectura cada 10 minutos · septiembre de 2026",
-      "estado": {
-        "texto": "1 en precaución",
-        "color": "#ca8a04",
-        "punto": 0
-      },
-      "lecturas": {
-        "titulo": "Vibración global al cierre del mes · mm/s",
-        "unidad": "mm/s",
-        "max": 10,
-        "nota": "La marca es la alarma ajustada a cada equipo.",
-        "punto": 1,
-        "filas": [
-          {
-            "p": "Bomba 3",
-            "valor": 5.6,
-            "ref": 4.5,
-            "color": "#ca8a04"
-          },
-          {
-            "p": "Ventilador 2",
-            "valor": 3.4,
-            "ref": 5.0,
-            "color": "#16a34a"
-          },
-          {
-            "p": "Compresor 1",
-            "valor": 2.1,
-            "ref": 4.0,
-            "color": "#16a34a"
-          },
-          {
-            "p": "Agitador 4",
-            "valor": 1.8,
-            "ref": 3.5,
-            "color": "#16a34a"
-          }
-        ]
-      },
-      "escala": {
-        "titulo": "Estado de cada equipo",
-        "punto": 2,
-        "niveles": [
-          {
-            "t": "Normal",
-            "r": "sin acción",
-            "c": "#16a34a"
-          },
-          {
-            "t": "Precaución",
-            "r": "programar",
-            "c": "#ca8a04"
-          },
-          {
-            "t": "Alarma",
-            "r": "actuar ya",
-            "c": "#dc2626"
-          }
-        ]
-      },
-      "hallazgo": {
-        "titulo": "Bomba 3: rodamiento del motor",
-        "texto": "La tendencia subió en diez días. El espectro muestra la frecuencia de la pista externa, en etapa temprana.",
-        "punto": 3
-      },
-      "recomendacion": {
-        "titulo": "Cambio en el paro del sábado",
-        "urgencia": "dos semanas",
-        "texto": "Se vigila la tendencia a diario hasta el cambio.",
-        "punto": 4
-      }
-    }
-  },
   "mostrarClientes": true,
-  "servicioRelacionado": {
-    "href": "/servicios/monitoreo-condicion",
-    "etiqueta": "Se complementa con",
-    "titulo": "Monitoreo de Condición por rutas",
-    "texto": "No todos los equipos necesitan un sensor. Para la mayoría, una ruta periódica de vibraciones, termografía, ultrasonido o aceite es suficiente y cuesta menos. Lo ideal es combinar: sensores en los críticos y rutas en el resto.",
-    "enlace": "Ver monitoreo de condición"
+  "continuo": {
+    "formulario": {
+      "texto": "Agrega cuántos son y dónde está tu planta."
+    },
+    "apertura": {
+      "titulo": "Monitoreo",
+      "resalte": "continuo",
+      "frase": [
+        "Tu ruta pasa una vez al mes.",
+        "¿Quién cuida la máquina los otros días?"
+      ],
+      "apoyo": "Sensores y cámaras en línea para los equipos críticos que no pueden esperar. A los demás les basta la ruta.",
+      "botones": [
+        "Cotizar",
+        "WhatsApp"
+      ],
+      "dia": "El día de la ruta",
+      "otros": "Los otros días",
+      "rotulo": "Dibujo ilustrativo",
+      "alt": "Un analista mide una bomba bajo la luz de una lámpara. Detrás, la misma bomba se repite muchas veces, a oscuras y sin nadie: son los otros días del mes."
+    },
+    "planta": {
+      "titulo": "¿Qué no se te",
+      "resalte": "puede parar?",
+      "texto": "Toca un equipo de la planta.",
+      "grupo": "Equipos de la planta",
+      "ver": "Ver toda la planta",
+      "opciones": [
+        {
+          "id": "bomba",
+          "boton": [
+            "Bomba",
+            "sin respaldo"
+          ]
+        },
+        {
+          "id": "tablero",
+          "boton": [
+            "Tablero",
+            "principal"
+          ]
+        },
+        {
+          "id": "transformador",
+          "boton": [
+            "Transformador",
+            "sin respaldo"
+          ]
+        },
+        {
+          "id": "banda",
+          "boton": [
+            "Banda",
+            "transportadora"
+          ]
+        },
+        {
+          "id": "respaldo",
+          "boton": [
+            "Bomba",
+            "con respaldo"
+          ]
+        },
+        {
+          "id": "tengo",
+          "boton": [
+            "Ya tengo sensores",
+            "y nadie los usa"
+          ]
+        }
+      ],
+      "respuestas": {
+        "vacio": {
+          "grande": "¿Sensor o ruta?",
+          "texto": "Toca tu equipo. Si te basta la ruta, te lo decimos."
+        },
+        "bomba": {
+          "grande": "Si se para, se para tu línea.",
+          "texto": "No hay otra que la releve, y un rodamiento se puede dañar entre dos rutas.",
+          "etiqueta": "Se vigila con",
+          "con": [
+            {
+              "nombre": "Sensores de vibración",
+              "donde": "Firmes sobre los rodamientos. También en ventiladores y compresores.",
+              "enlace": "Ver sensores de vibración",
+              "href": "/servicios/monitoreo-continuo/sensores-vibracion"
+            }
+          ],
+          "lectura": [
+            [
+              "Vibración",
+              "4.2 g"
+            ]
+          ],
+          "boton": "Cotizar para mi bomba"
+        },
+        "tablero": {
+          "grande": "Si falla, se apaga toda la planta.",
+          "texto": "Una conexión floja se puede calentar en horas.",
+          "etiqueta": "Se vigila con",
+          "con": [
+            {
+              "nombre": "Cámara térmica fija",
+              "donde": "Mira las conexiones por una ventana infrarroja: no ve a través de la lámina. También en centros de datos y hornos.",
+              "enlace": "Ver cámaras térmicas",
+              "href": "/servicios/monitoreo-continuo/camaras-termicas"
+            }
+          ],
+          "lectura": [
+            [
+              "Fase B",
+              "91 °C"
+            ]
+          ],
+          "boton": "Cotizar para mi tablero"
+        },
+        "transformador": {
+          "grande": "Si falla, te quedas sin energía.",
+          "texto": "Reponerlo puede tardar meses, y a simple vista no se nota que algo va mal.",
+          "etiqueta": "Se vigila con",
+          "con": [
+            {
+              "nombre": "Gases en línea (DGA)",
+              "donde": "Mide los gases que una falla deja en el aceite.",
+              "enlace": "Ver DGA en línea",
+              "href": "/servicios/monitoreo-continuo/dga-en-linea"
+            },
+            {
+              "nombre": "Sensores acústicos",
+              "donde": "Escuchan desde fuera si su sonido cambia.",
+              "enlace": "Ver acústicos",
+              "href": "/servicios/monitoreo-continuo/sensores-acusticos"
+            }
+          ],
+          "nota": "¿Uno, los dos o te basta la muestra? Lo vemos con tu último análisis de aceite.",
+          "lectura": [
+            [
+              "Hidrógeno",
+              "120 ppm"
+            ],
+            [
+              "Chasquidos",
+              "en aumento"
+            ]
+          ],
+          "boton": "Cotizar para mi transformador"
+        },
+        "banda": {
+          "grande": "Una polea trabada puede iniciar un incendio.",
+          "texto": "Se calienta y nadie la ve. Con material combustible, es peor.",
+          "etiqueta": "Se vigila con",
+          "con": [
+            {
+              "nombre": "Cámara térmica fija",
+              "donde": "En las poleas y donde el material cambia de banda. Cuida esos puntos, no toda la banda, y no sustituye tu sistema contra incendio.",
+              "enlace": "Ver cámaras térmicas",
+              "href": "/servicios/monitoreo-continuo/camaras-termicas"
+            }
+          ],
+          "lectura": [
+            [
+              "Polea",
+              "64 °C"
+            ]
+          ],
+          "boton": "Cotizar para mi banda"
+        },
+        "respaldo": {
+          "grande": "Aquí te basta la ruta.",
+          "texto": "Si una falla, entra la otra. Aquí un sensor casi siempre es gasto de más.",
+          "etiqueta": "Se mide con",
+          "con": [
+            {
+              "nombre": "Una ruta de medición",
+              "donde": "Un analista mide la que trabaja y, cuando se alternan, la otra. Un respaldo sin probar no es respaldo.",
+              "enlace": "Ver monitoreo por rutas",
+              "href": "/servicios/monitoreo-condicion"
+            }
+          ],
+          "lectura": [
+            [
+              "Medida en ruta",
+              "Normal"
+            ]
+          ],
+          "boton": "Cotizar la ruta"
+        },
+        "tengo": {
+          "grande": "No compres otros todavía.",
+          "texto": "Casi siempre falta quien los lea, o ajustarlos a tu máquina.",
+          "etiqueta": "Quien los lee",
+          "con": [
+            {
+              "nombre": "Diagnóstico Remoto",
+              "donde": "Un especialista revisa las alarmas de tus sensores de vibración o cámaras térmicas, de la marca que sean, y te dice qué hacer.",
+              "enlace": "Ver Diagnóstico Remoto",
+              "href": "/servicios/monitoreo-continuo/diagnostico-remoto"
+            }
+          ],
+          "lectura": [
+            [
+              "Alarma",
+              "Revisada"
+            ]
+          ],
+          "boton": "Poner a trabajar los míos",
+          "nota": "¿Mal puestos o alarman de más? También los ajustamos.",
+          "notaEnlace": {
+            "texto": "Ver sensores de vibración",
+            "href": "/servicios/monitoreo-continuo/sensores-vibracion"
+          }
+        }
+      },
+      "criterio": [
+        "¿No está el tuyo?",
+        "Vigílalo siempre si su falla te para la planta, avanza en días o pone a alguien en riesgo, o si es difícil llegar a medirlo."
+      ],
+      "limite": [
+        "Nada avisa de toda falla.",
+        "Algunas pasan en segundos: para eso siguen tus protecciones."
+      ],
+      "rotulo": "Ejemplo ilustrativo. No te acerques a un equipo energizado por lo que veas aquí.",
+      "alt": {
+        "vacio": "Una planta vista desde arriba. La bomba sola, el tablero, el transformador y la banda transportadora tienen sensores o cámaras en naranja. Las dos bombas unidas a la misma tubería no tienen ninguno.",
+        "bomba": "La bomba sola, de cerca. Hay un sensor sobre un rodamiento del motor y otro sobre la caja de rodamientos de la bomba. El del motor está marcado.",
+        "tablero": "El tablero, de cerca. Una cámara en un poste mira por la ventana de la puerta. Detrás hay tres conexiones y la de en medio brilla de calor.",
+        "transformador": "El transformador, de cerca. Un gabinete conectado al tanque mide los gases del aceite. En la pared del tanque, un sensor escucha.",
+        "banda": "El extremo de la banda, de cerca. Una cámara en un poste mira la polea, que está caliente de un lado.",
+        "respaldo": "Las dos bombas unidas a la misma tubería. Una trabaja y la otra espera. No tienen sensores: un analista mide con un equipo de mano el rodamiento del motor que trabaja.",
+        "tengo": "Junto a la antena, alguien revisa en una pantalla las lecturas que llegan de los sensores de vibración y de las cámaras de la planta."
+      },
+      "sinJs": "Con qué se vigila cada equipo",
+      "espera": "De respaldo",
+      "directo": {
+        "titulo": "O ve directo a",
+        "enlaces": [
+          {
+            "texto": "Sensores de vibración",
+            "href": "/servicios/monitoreo-continuo/sensores-vibracion"
+          },
+          {
+            "texto": "Cámaras térmicas",
+            "href": "/servicios/monitoreo-continuo/camaras-termicas"
+          },
+          {
+            "texto": "DGA en línea",
+            "href": "/servicios/monitoreo-continuo/dga-en-linea"
+          },
+          {
+            "texto": "Sensores acústicos",
+            "href": "/servicios/monitoreo-continuo/sensores-acusticos"
+          },
+          {
+            "texto": "Diagnóstico Remoto",
+            "href": "/servicios/monitoreo-continuo/diagnostico-remoto"
+          }
+        ]
+      }
+    },
+    "notas": {
+      "bomba": {
+        "nota": "Quiero vigilar siempre una bomba sin respaldo, con sensores de vibración.",
+        "interes": [
+          "Sensores de Vibración"
+        ]
+      },
+      "tablero": {
+        "nota": "Quiero vigilar siempre mi tablero principal, con una cámara térmica fija.",
+        "interes": [
+          "Proyectos de Cámaras Térmicas"
+        ]
+      },
+      "transformador": {
+        "nota": "Tengo un transformador sin respaldo. ¿Me conviene DGA en línea, sensores acústicos, los dos o me basta la muestra de aceite?",
+        "interes": [
+          "DGA en Línea",
+          "Sensores Acústicos"
+        ]
+      },
+      "banda": {
+        "nota": "Quiero vigilar siempre una banda transportadora, con una cámara térmica fija.",
+        "interes": [
+          "Proyectos de Cámaras Térmicas"
+        ]
+      },
+      "respaldo": {
+        "nota": "Mis equipos tienen respaldo. Quiero cotizar una ruta de medición.",
+        "interes": []
+      },
+      "tengo": {
+        "nota": "Ya tengo sensores o cámaras y nadie los revisa. Quiero ponerlos a trabajar.",
+        "interes": [
+          "Diagnóstico Remoto 24/7"
+        ]
+      }
+    },
+    "aviso": {
+      "titulo": "Avisó.",
+      "resalte": "¿Y ahora?",
+      "texto": "Un sensor sin quien lo lea solo alarma.",
+      "antes": {
+        "titulo": "Lo que dice el sensor",
+        "que": "Alarma",
+        "duda": "¿Y eso qué significa?"
+      },
+      "despues": {
+        "titulo": "Lo que te llega a ti",
+        "es": "Qué es",
+        "grave": "Qué tan grave",
+        "hacer": "Qué hacer",
+        "quien": "Lo revisó"
+      },
+      "casos": {
+        "bomba": {
+          "equipo": "Bomba sin respaldo",
+          "cuando": "Martes, 06:10",
+          "valor": "4.2 g",
+          "estado": "Precaución",
+          "es": "Un rodamiento del motor empieza a dañarse. La lectura se duplicó en ocho días.",
+          "grave": "Por ahora puede seguir trabajando, vigilada.",
+          "hacer": "Programar su cambio en el próximo paro. Si sigue subiendo, se adelanta.",
+          "quien": "Analista de vibraciones Categoría III"
+        },
+        "tablero": {
+          "equipo": "Tablero principal",
+          "cuando": "Sábado, 03:12",
+          "valor": "91 °C",
+          "estado": "Crítico",
+          "es": "Una conexión floja en la fase B. Las otras dos están a 50 °C.",
+          "grave": "No espera a la siguiente ruta.",
+          "hacer": "Quien opera baja la carga, si es posible, y programa cuanto antes un paro para corregirla sin energía.",
+          "quien": "Termógrafo de DIAPSA"
+        },
+        "transformador": {
+          "equipo": "Transformador",
+          "cuando": "Lunes, 11:30",
+          "valor": "120 ppm",
+          "estado": "Precaución",
+          "es": "Suben el hidrógeno y los chasquidos: pueden ser descargas dentro del tanque.",
+          "grave": "Si lo son, van dañando el aislamiento. No hay acetileno, que sería más grave.",
+          "hacer": "Avisar a quien opera la subestación y pedir hoy una muestra de aceite. Si sigue subiendo, valorar sacarlo de servicio.",
+          "quien": "Especialista de DIAPSA"
+        },
+        "banda": {
+          "equipo": "Banda transportadora",
+          "cuando": "Domingo, 22:40",
+          "valor": "64 °C",
+          "estado": "Crítico",
+          "es": "Un rodamiento de la polea se está trabando. Del otro lado marca 31 °C.",
+          "grave": "Si sigue subiendo, puede encender un material combustible.",
+          "hacer": "Avisar ya a quien opera, que decide si para la banda. Se revisa parada y bloqueada.",
+          "quien": "Termógrafo de DIAPSA"
+        }
+      },
+      "grave": [
+        "Lo grave se avisa de inmediato a quien opera.",
+        "Parar lo decide tu planta."
+      ],
+      "dato": "Hoy monitoreamos 3,000 sensores instalados, con analistas de vibraciones Categoría III.",
+      "rotulo": "Ejemplo ilustrativo",
+      "rotuloOtro": "Ejemplo ilustrativo, en un equipo que sí conviene vigilar siempre",
+      "lee": "Ejemplo de aviso: {equipo}. {estado}. Qué es: {es} Qué tan grave: {grave} Qué hacer: {hacer} Lo revisó: {quien}."
+    },
+    "campo": {
+      "titulo": "Sensor en unos,",
+      "resalte": "ruta en los demás",
+      "idap": {
+        "texto": "Lo que mide el sensor y lo que mide la ruta quedan juntos en",
+        "enlace": "IDAP",
+        "href": "/servicios/idap",
+        "fin": "equipo por equipo."
+      },
+      "clientes": "Plantas que ya miden con nosotros",
+      "fotos": [
+        {
+          "src": "/images/servicios/monitoreo-continuo/colocacion-de-sensor-de-vibracion.webp",
+          "pie": "Sensor de vibración, se queda puesto",
+          "alt": "Especialista de DIAPSA con guantes, cofia y cubrebocas coloca un sensor inalámbrico de vibración en una tubería; abajo se ve otro sensor ya puesto."
+        },
+        {
+          "src": "/images/servicios/monitoreo-continuo/camara-termica-en-mano.webp",
+          "pie": "Cámara térmica, en ruta",
+          "alt": "Manos de un especialista sostienen una cámara térmica; en la pantalla se ve el motor con rejilla que tiene enfrente, en colores según su temperatura."
+        },
+        {
+          "src": "/images/servicios/monitoreo-continuo/camara-acustica-en-subestacion.webp",
+          "pie": "Cámara acústica, en ruta",
+          "alt": "Especialista con casco y chaleco levanta una cámara acústica y la apunta hacia los equipos de una subestación."
+        },
+        {
+          "src": "/images/servicios/analisis-de-aceite/carrusel/aceite-en-la-cubeta.webp",
+          "pie": "Muestra de aceite, en ruta",
+          "alt": "Especialista de DIAPSA con casco y chaleco sostiene una cubeta blanca con aceite oscuro junto a tuberías de proceso."
+        }
+      ]
+    },
+    "cierre": {
+      "titulo": "Antes de",
+      "resalte": "cotizar",
+      "preguntas": ""
+    }
   },
   "faq": [
     {
       "question": "¿Qué es el monitoreo continuo?",
-      "answer": "Es vigilar la condición de un equipo con sensores instalados de forma permanente, que mandan lecturas cada pocos minutos. Así se detectan las fallas que avanzan rápido y que una ruta periódica no alcanza a ver."
+      "answer": "Es dejar instalados en un equipo sensores o cámaras que lo miden todo el día, en lugar de esperar a que alguien pase a medirlo. También se le llama monitoreo en línea. Sirve para los equipos críticos: los que paran la planta si fallan."
     },
     {
-      "question": "¿En qué se diferencia de las rutas?",
-      "answer": "Una ruta mide cada mes o cada tres meses, con un analista en campo. El sensor mide todo el día. Las rutas sirven para la mayoría de los equipos; los sensores, para los críticos, los de difícil acceso y los que tienen fallas que avanzan en días."
-    },
-    {
-      "question": "¿Qué sensores usan?",
-      "answer": "Sensores inalámbricos de vibración y temperatura de KCF Technologies, de quien somos socio tecnológico, además de cámaras térmicas, sensores acústicos y equipos de DGA en línea según la aplicación."
-    },
-    {
-      "question": "¿Quién revisa las alertas?",
-      "answer": "Analistas certificados de DIAPSA. El aviso no llega como un número suelto: llega con qué es, qué tan grave y qué hacer."
+      "question": "¿Sensor o ruta: cuál me conviene?",
+      "answer": "Sensor, si su falla te para la planta porque no hay respaldo, si avanza en días y no en meses, si pone a alguien en riesgo o si es difícil llegar a medirlo. Casi siempre son pocos equipos. Para los demás basta la ruta, que cuesta menos por punto. Se eligen con tu lista de equipos críticos.",
+      "enlace": {
+        "texto": "Cómo hacer una matriz de criticidad",
+        "href": "/blog/analisis-de-criticidad-de-equipos-como-hacer-una-matriz"
+      }
     },
     {
       "question": "Ya tengo sensores, pero no me sirven. ¿Qué hacen?",
-      "answer": "Revisamos lo que hay instalado, corregimos los sensores mal montados, retiramos los que no se justifican, ajustamos los umbrales con tu historial y dejamos analistas revisando los datos."
+      "answer": "Primero, no comprar más. Si solo falta quien revise las alarmas, eso hace Diagnóstico Remoto. Si están mal puestos o alarman de más, los corregimos, quitamos los que no se justifican y ajustamos sus límites con tu historial.",
+      "enlace": {
+        "texto": "Ver Sensores de Vibración",
+        "href": "/servicios/monitoreo-continuo/sensores-vibracion"
+      }
+    },
+    {
+      "question": "¿Quién revisa los avisos? ¿Llegan a mi PLC o SCADA?",
+      "answer": "Los revisa un especialista de DIAPSA según lo que se mide: en vibraciones, analistas Categoría III; en cámaras térmicas, un termógrafo. Las cámaras térmicas fijas también pueden mandar su alerta a tu PLC, SCADA o MES; en los demás equipos se revisa en el proyecto. El horario y a quién se le avisa se acuerdan en tu propuesta."
+    },
+    {
+      "question": "¿Cuánto cuesta el monitoreo continuo?",
+      "answer": "Depende de cuántos equipos son, qué se mide en cada uno y si incluye quien revise los avisos. Por eso conviene empezar por elegir pocos equipos y bien. Dinos cuáles te preocupan y te hacemos una propuesta."
+    },
+    {
+      "question": "¿Qué sensores se usan?",
+      "answer": "Depende de cómo falla el equipo. Sensores inalámbricos de vibración en motores, bombas, ventiladores y compresores. Cámaras térmicas fijas en tableros, hornos, bandas y centros de datos. Gases disueltos en línea (DGA) y sensores acústicos en transformadores de aceite; los secos se estudian aparte."
     },
     {
       "question": "¿Hay que parar el equipo para instalar?",
-      "answer": "En la mayoría de los casos no. Los sensores inalámbricos se montan con el equipo en operación."
+      "answer": "Los sensores inalámbricos de vibración, en la mayoría de los casos, se montan con el equipo trabajando. La ventana infrarroja de un tablero se pone en un paro programado. En un transformador depende de tu subestación y de sus procedimientos."
     },
     {
-      "question": "¿Cuánto cuesta?",
-      "answer": "Depende del número de equipos, el tipo de sensor y si incluye análisis remoto. Cuéntanos qué equipos quieres vigilar y te hacemos una propuesta."
-    }
-  ],
-  "galeria": [
-    {
-      "src": "/images/servicios/sensores-vibracion/instalacion-sensor.webp",
-      "alt": "Instalación de un sensor de vibración por un analista de DIAPSA."
+      "question": "¿Avisa de cualquier falla?",
+      "answer": "No. Avisa de las que cambian la vibración, la temperatura, el sonido o los gases en el punto que se mide, antes de que el equipo se detenga. Un corto o una rotura de golpe no dan tiempo: para eso están las protecciones. Que no haya aviso no quiere decir que todo esté sano, y tampoco dice en qué fecha va a fallar un equipo."
     },
     {
-      "src": "/images/servicios/sensores-vibracion/sensor-instalado.webp",
-      "alt": "Sensor inalámbrico montado sobre la caja de un rodamiento."
-    },
-    {
-      "src": "/images/servicios/sensores-vibracion/instalacion-tuberia.webp",
-      "alt": "Instalación de sensores en una planta de proceso."
-    },
-    {
-      "src": "/images/servicios/sensores-vibracion/sensor-en-mano.webp",
-      "alt": "Sensor de vibración inalámbrico antes de montarlo."
-    },
-    {
-      "src": "/images/servicios/sensores-acusticos/campo-00.webp",
-      "alt": "Monitoreo en una subestación eléctrica."
+      "question": "¿Sustituye mis rutas, mis protecciones o mis detectores?",
+      "answer": "No. Las protecciones, los detectores y el sistema contra incendio se quedan como están. Las rutas siguen en el resto de la planta, y en los equipos con sensor todavía hace falta medir de cerca cuando algo cambia."
     }
   ],
   "cta": {
-    "title": "¿Qué equipos de tu planta no pueden esperar a la siguiente ruta?",
-    "text": "Cuéntanos cuáles son, o qué sensores ya tienes instalados, y te proponemos el programa.",
+    "title": "¿Qué equipos te preocupan?",
+    "text": "Dinos cuáles son, si tienen respaldo y dónde está tu planta.",
     "whatsappMessage": "Hola, quiero información sobre monitoreo continuo para mi planta.",
     "datos": [
-      "Registro REPSE vigente",
-      "Instalación por analistas",
-      "Análisis remoto incluido"
+      "Registro REPSE vigente"
     ]
   },
-  "escena3d": "monitoreo-continuo"
+  "guias": [
+    {
+      "slug": "monitoreo-en-linea-o-rutas-cuando-conviene-cada-uno",
+      "titulo": "Monitoreo en línea o rutas",
+      "resumen": "Qué equipos justifican un sensor y cómo se combinan."
+    },
+    {
+      "slug": "monitoreo-de-transformadores-de-potencia-que-medir-en-linea",
+      "titulo": "Transformadores: qué medir en línea",
+      "resumen": "Qué se vigila siempre y qué se queda en las pruebas."
+    },
+    {
+      "slug": "falsas-alarmas-en-monitoreo-con-sensores-iot-como-evitarlas",
+      "titulo": "Falsas alarmas con sensores IoT",
+      "resumen": "Por qué pasan y cómo ajustar los umbrales."
+    }
+  ]
 }

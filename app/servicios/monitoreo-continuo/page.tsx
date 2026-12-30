@@ -4,17 +4,15 @@ import datos from "@/data/servicios/monitoreo-continuo.json";
 import PaginaServicio from "@/components/organisms/PaginaServicio";
 
 /**
- * Monitoreo continuo, página general (rehecha el 2026-09-30).
- * Antes eran seis secciones propias con tres imágenes hechas con IA y fichas
- * de producto de KCF. Ahora se arma desde su JSON con las secciones de las
- * páginas de servicio (PaginaServicio): beneficios con fotos reales, las
- * cuatro páginas de sensores como modalidades, videos del proceso, de la
- * falla entre rutas y del rescate de programas con falsas alarmas, el
- * informe mensual de muestra y preguntas frecuentes. Conserva su ruta.
+ * Monitoreo continuo, la portada de sus cinco páginas.
+ * Se arma desde su JSON con su propio cuerpo (components/organisms/continuo):
+ * los días en que la ruta no pasa, la planta donde se toca el equipo que no se
+ * puede parar para saber con qué se vigila o si basta la ruta, qué llega
+ * cuando algo avisa, fotos de campo y preguntas. Conserva su ruta.
  */
 
 const service = datos as unknown as Servicio;
-const OG_IMAGE = "/images/og-images/og-image-monitoreo-continuo.jpg";
+const OG_IMAGE = "/images/og-images/og-image-monitoreo-continuo-planta.jpg";
 const RUTA = "/servicios/monitoreo-continuo";
 const titulo = service.seoTitle ?? service.header.title;
 const descripcion = service.seoDescription ?? service.header.subtitle;
@@ -27,7 +25,7 @@ export const metadata: Metadata = {
         "monitoreo en línea",
         "sensores inalámbricos de vibración",
         "monitoreo de condición en línea",
-        "análisis remoto",
+        "sensores para mantenimiento predictivo",
         "mantenimiento predictivo",
     ],
     alternates: {
@@ -46,7 +44,7 @@ export const metadata: Metadata = {
                 width: 1200,
                 height: 630,
                 type: "image/jpeg",
-                alt: "Monitoreo Continuo Grupo DIAPSA",
+                alt: "Monitoreo continuo de Grupo DIAPSA: una planta con sensores y cámaras en sus equipos críticos",
             },
         ],
     },
