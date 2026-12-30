@@ -1,0 +1,47 @@
+/* Diagnóstico Integral. Todo se mueve al tocar o una sola vez al aparecer,
+   dura menos de segundo y medio y se queda quieto: por eso no lleva pausa. */
+
+/* ---------- los papeles de la apertura ---------- */
+.suelto { rotate: var(--giro); transition: rotate 0.2s, translate 0.2s; animation: cae 0.45s cubic-bezier(0.2, 0.8, 0.3, 1) calc(0.25s + var(--i) * 0.12s) backwards; }
+.suelto:hover, .suelto:focus-visible { rotate: 0deg; translate: 0 -6px; z-index: 5; }
+@keyframes cae { from { transform: translateY(-46px) rotate(9deg); opacity: 0; } }
+
+/* ---------- los papeles de la mesa ---------- */
+/* cada papel sabe a cuántos lugares está del montón: --c columnas y --f filas */
+.papel { --a: calc(var(--c) * (-100% - var(--hueco))); --b: calc(var(--f) * (-100% - var(--hueco))); rotate: var(--giro); transition: rotate 0.2s, translate 0.2s, opacity 0.2s, transform 0.34s cubic-bezier(0.5, 0, 0.2, 1) calc(var(--i) * 0.07s); }
+.papel[aria-pressed="true"] { rotate: 0deg; translate: 0 -8px; }
+[data-junta] .papel { rotate: 0deg; translate: 0 0; opacity: 1; transform: translate(var(--a), var(--b)); }
+[data-regresa] .papel { animation: reparte 0.4s cubic-bezier(0.2, 0.8, 0.3, 1) backwards; }
+@keyframes reparte { from { transform: translate(var(--a), var(--b)); } }
+.gris { filter: grayscale(1) contrast(0.9); opacity: 0.5; }
+
+/* ---------- la hoja única ---------- */
+[data-abre] .hoja::before { animation: extiende 0.34s cubic-bezier(0.2, 0.8, 0.3, 1) backwards; }
+.hoja { position: relative; isolation: isolate; }
+.hoja::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #fff; border-top: 10px solid var(--secondary); box-shadow: 0 3px 0 rgb(0 46 70 / 0.18); transform-origin: 0 0; }
+@keyframes extiende { from { transform: scale(0.24, 0.96); } }
+[data-abre] .entra { animation: entra 0.35s ease-out var(--d, 0.24s) backwards; }
+@keyframes entra { from { opacity: 0; transform: translateY(10px); } }
+
+/* las marcas caen, se encuentran en la pieza y se quitan */
+.marca { opacity: 0; }
+[data-abre] .marca { animation: marca 0.75s ease-in-out; }
+@keyframes marca { 0% { opacity: 0; transform: translateY(-34px); } 30%, 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+[data-abre] .pinta, [data-abre] .abre { animation: aparece 0.4s ease-out 0.75s backwards; }
+[data-abre] .ejes { animation: aparece 0.4s ease-out 0.95s backwards; }
+[data-abre] .palomita > * { animation: aparece 0.3s ease-out 1.05s backwards; }
+@keyframes aparece { from { opacity: 0; } }
+
+/* ---------- el tablero ---------- */
+/* data-antes, afuera, enseña los montones de papel; sin él ya es el tablero */
+.monton { opacity: 0; transition: opacity 0.3s calc(var(--i) * 0.012s); }
+.ficha { transition: opacity 0.3s calc(0.12s + var(--i) * 0.012s); }
+.pide { transform-box: fill-box; transform-origin: center; transition: opacity 0.25s calc(0.65s + var(--n) * 0.1s), transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1) calc(0.65s + var(--n) * 0.1s); }
+[data-antes] .monton { opacity: 1; }
+[data-antes] .ficha { opacity: 0; }
+[data-antes] .pide { opacity: 0; transform: scale(0.6); }
+
+@media (prefers-reduced-motion: reduce) {
+  .suelto, [data-regresa] .papel, [data-abre] .hoja::before, [data-abre] .entra, [data-abre] .marca, [data-abre] .pinta, [data-abre] .abre, [data-abre] .ejes, [data-abre] .palomita > * { animation: none; }
+  .suelto, .papel, .monton, .ficha, .pide { transition: none; }
+}

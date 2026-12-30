@@ -25,271 +25,406 @@
     "subtitle": "Vibraciones, termografía y ultrasonido en la misma visita, y aceite donde hay depósito, con un solo diagnóstico por máquina",
     "backgroundImage": "/images/fondo-hero.webp"
   },
+  "seoTitle": "Diagnóstico integral de maquinaria industrial",
+  "seoDescription": "Diagnóstico integral de maquinaria: vibraciones, termografía, ultrasonido y análisis de aceite en una sola respuesta. Qué pieza es, qué urge y qué hacer.",
   "content": {
-    "title": "Cuatro técnicas ven partes distintas de la misma falla",
-    "subtitle": "Un rodamiento que se está dañando empieza a sonar en ultrasonido, después mueve la máquina y al final la calienta; si trabaja con aceite, antes suelta metal en él. Cada técnica lo ve en un momento y desde un lado distinto. Medirlas juntas sobre el mismo equipo, y cruzarlas en un solo diagnóstico, es la diferencia entre saber que algo está mal y saber qué es, qué tan grave y qué hacer.",
-    "image": "/images/servicios/medicion-bomba-planta.webp",
-    "items": [
-      {
-        "id": "aplicaciones",
-        "title": "Dónde se aplica",
-        "content": "Equipo rotativo crítico: bombas de proceso, compresores, ventiladores y sopladores, reductores, motores de media y baja tensión, turbinas y generadores. Todo equipo cuyo paro detiene la línea o cuya refacción tarda semanas en llegar.",
-        "foto": {
-          "src": "/images/gallery/campo/vibracion-analista-motor.webp",
-          "alt": "Analista de DIAPSA midiendo sobre un motor eléctrico en operación"
-        }
-      },
-      {
-        "id": "beneficios",
-        "title": "Qué ganas",
-        "content": "Una sola lista de máquinas ordenada por lo que hay que atender primero, con cada hallazgo revisado por más de una técnica. Se acaban los reportes que se contradicen y las alarmas de una sola medición.",
-        "foto": {
-          "src": "/images/servicios/termografia-infrarroja/termograma-punto-caliente.jpg",
-          "alt": "Termograma de un equipo con un punto caliente"
-        }
-      },
-      {
-        "id": "como",
-        "title": "Cómo lo hacemos",
-        "content": "Una ruta por planta con los equipos críticos y, en cada uno, los puntos de cada técnica: espectro de vibración, termograma y foto, lectura y grabación de ultrasonido, y donde hay depósito, muestra de aceite del mismo punto cada vez. Un solo analista integra los resultados y escribe un diagnóstico por máquina, no uno por técnica.",
-        "foto": {
-          "src": "/images/servicios/analisis-de-aceite/revisando-el-aceite.webp",
-          "alt": "Analista de DIAPSA tomando una muestra de aceite en la misma ruta"
-        }
-      },
-      {
-        "id": "plataforma-idap",
-        "title": "Tus datos viven en IDAP",
-        "content": "Cada máquina tiene su ficha con sus técnicas lado a lado y su historial. Cuando una sube, se ve en el contexto de las demás, y la tendencia combinada ayuda a decidir cuándo intervenir.",
-        "foto": {
-          "src": "/images/idap/mockup.png",
-          "alt": "Pantallas de IDAP con el historial de un equipo",
-          "ajuste": "contener",
-          "fondo": "oscuro"
-        }
-      }
-    ]
+    "title": null,
+    "subtitle": null,
+    "image": "/images/servicios/diagnostico-integral/apertura-lectura-en-bomba.webp",
+    "items": []
   },
   "relatedProducts": {
     "title": "Productos Relacionados",
     "subtitle": "Equipos y soluciones complementarias",
     "items": []
   },
-  "seoDescription": "Vibraciones, termografía, ultrasonido y aceite donde hay depósito, cruzados por un analista en un solo diagnóstico con la etapa de la falla.",
-  "porQue": {
-    "foto": {
-      "src": "/images/servicios/diagnostico-integral/campo-analista-motor.webp",
-      "alt": "Analista de DIAPSA con el sensor de vibraciones sobre un motor"
-    },
-    "escena": "integral",
-    "preguntas": [
-      {
-        "pregunta": "Cuatro técnicas, una ruta",
-        "texto": "Vibraciones, ultrasonido y termografía en cada ruta, y aceite en las máquinas con depósito."
-      },
-      {
-        "pregunta": "La etapa de la falla",
-        "texto": "En cuáles ya aparece dice qué tan avanzada va y qué tan pronto atenderla."
-      },
-      {
-        "pregunta": "Un solo diagnóstico",
-        "texto": "La causa, la pieza y qué hacer, no cuatro reportes sueltos."
-      }
-    ],
-    "destacado": {
-      "titulo": "Saber qué es, qué tan grave y qué hacer, antes de que la máquina pare",
-      "texto": "Cada técnica ve la falla en un momento distinto. Un analista de DIAPSA las cruza en un diagnóstico por máquina, para que pidas la refacción y programes el paro con anticipación.",
-      "insignia": "4×1"
-    }
-  },
-  "certificacion": "Analistas certificados en vibraciones, termografía, ultrasonido y lubricación · Laboratorio ISO/IEC 17025",
-  "diagramas": [
-    "flujo-servicio"
-  ],
-  "flujo": [
-    {
-      "titulo": "Criticidad",
-      "texto": "Se listan los equipos de la planta y se define cuáles entran al programa y con qué técnicas, según lo que cuesta que falle cada uno."
-    },
-    {
-      "titulo": "Ruta integrada",
-      "texto": "Vibraciones, termografía y ultrasonido se miden en la misma visita, y el aceite se muestrea en los equipos con depósito cuando toca. Siempre en los mismos puntos, para que las lecturas sean comparables entre sí y con la ruta anterior."
-    },
-    {
-      "titulo": "Cruce",
-      "texto": "Un solo analista pone las lecturas lado a lado: lo que dice cada una, en qué coinciden y en qué se corrigen entre sí."
-    },
-    {
-      "titulo": "Diagnóstico",
-      "texto": "Por máquina, no por técnica: la causa, la pieza involucrada, la etapa de la falla y qué tan pronto hay que atenderla."
-    },
-    {
-      "titulo": "Lista única",
-      "texto": "Todas las máquinas de la planta en una sola lista por prioridad, con la acción y la ventana de cada una, y seguimiento hasta que se cierra."
-    }
-  ],
-  "entregable": {
-    "etiqueta": "Qué recibes",
-    "titulo": "Esto es lo que recibes",
-    "descripcion": "Además de la ficha de cada máquina, la lista de la ruta completa por prioridad: cuántas técnicas ven el problema y qué hacer con cada una. Pasa el cursor por la lista para ver dónde va cada cosa.",
-    "contenido": [
-      "Resumen de la ruta en semáforo",
-      "Cuántas técnicas ven el problema en cada máquina",
-      "El estado con que se califica",
-      "La máquina que va primero",
-      "Qué hacer y con qué prioridad"
-    ],
-    "muestra": {
-      "titulo": "Informe integral",
-      "equipo": "Ruta de 40 máquinas",
-      "subtitulo": "Ejemplo con datos ilustrativos",
-      "estado": {
-        "texto": "1 en alarma",
-        "color": "#dc2626",
-        "punto": 0
-      },
-      "lecturas": {
-        "titulo": "Técnicas con hallazgo en cada máquina",
-        "unidad": "",
-        "max": 4,
-        "nota": "La marca es cuántas técnicas se miden en esa máquina: cuatro si lleva aceite, tres si va engrasada.",
-        "punto": 1,
-        "filas": [
-          {
-            "p": "Bomba de alimentación",
-            "valor": 3,
-            "ref": 4,
-            "color": "#dc2626"
-          },
-          {
-            "p": "Ventilador de torre",
-            "valor": 2,
-            "ref": 3,
-            "color": "#ca8a04"
-          },
-          {
-            "p": "Reductor 3",
-            "valor": 1,
-            "ref": 4,
-            "color": "#ca8a04"
-          },
-          {
-            "p": "Compresor 2",
-            "valor": 0,
-            "ref": 4,
-            "color": "#16a34a"
-          }
-        ]
-      },
-      "escala": {
-        "titulo": "Estado de cada máquina",
-        "punto": 2,
-        "niveles": [
-          {
-            "t": "Normal",
-            "r": "vigilar en la siguiente ruta",
-            "c": "#16a34a"
-          },
-          {
-            "t": "Precaución",
-            "r": "programar en el siguiente paro",
-            "c": "#ca8a04"
-          },
-          {
-            "t": "Alarma",
-            "r": "atender ya",
-            "c": "#dc2626"
-          }
-        ]
-      },
-      "hallazgo": {
-        "titulo": "Bomba de alimentación: rodamiento dañado",
-        "texto": "Vibraciones, ultrasonido y aceite lo confirman. Es la primera de la lista: atender ya.",
-        "punto": 3
-      },
-      "recomendacion": {
-        "titulo": "Cambiar el rodamiento cuanto antes",
-        "urgencia": "inmediata",
-        "texto": "Pedir hoy la refacción y no esperar al paro general.",
-        "punto": 4
-      }
-    }
-  },
   "mostrarClientes": true,
+  "integral": {
+    "formulario": {
+      "texto": "Agrega qué reportes ya tienes y dónde está tu planta."
+    },
+    "apertura": {
+      "titulo": "Diagnóstico integral",
+      "resalte": "de maquinaria",
+      "frase": "Cuatro reportes. ¿A cuál le haces caso?",
+      "apoyo": "Un solo analista los junta y te dice qué pieza es, qué tan urgente y qué hacer.",
+      "papeles": {
+        "invita": "Toca uno",
+        "rotulo": "Ejemplo ilustrativo",
+        "etiqueta": "Cuatro reportes de la misma bomba, que no coinciden"
+      },
+      "foto": {
+        "src": "/images/servicios/diagnostico-integral/apertura-lectura-en-bomba.webp",
+        "alt": "Analista de DIAPSA con casco, cubrebocas y chaleco lee su instrumento junto a una bomba azul y su motor."
+      }
+    },
+    "juego": {
+      "titulo": "Sueltos confunden.",
+      "resalte": "Juntos contestan.",
+      "texto": "Elige una máquina y junta sus reportes.",
+      "pregunta": "¿A cuál le haces caso?",
+      "invita": "Toca uno, o júntalos.",
+      "contesta": "Una sola respuesta",
+      "separa": "Separarlos",
+      "sigue": "Sigue: {maquina}",
+      "estados": {
+        "bien": "Bien",
+        "bueno": "Bueno",
+        "observacion": "Observación",
+        "precaucion": "Precaución",
+        "alarma": "Alarma"
+      },
+      "tecnicas": {
+        "aceite": "Aceite",
+        "ultrasonido": "Ultrasonido",
+        "vibraciones": "Vibraciones",
+        "termografia": "Termografía"
+      },
+      "rotulos": {
+        "urgencia": "Qué tan urgente",
+        "hacer": "Qué hacer",
+        "porque": "Por qué no coincidían"
+      },
+      "ilustrativo": "Ejemplo con datos ilustrativos.",
+      "seguridad": {
+        "fuerte": "Que un reporte salga bien no borra una alarma.",
+        "texto": "La alarma se atiende ya. Si la máquina empeora, se para."
+      },
+      "boton": "Juntar los míos",
+      "confirma": "En tu planta lo confirma un analista.",
+      "maquinas": [
+        {
+          "id": "bomba",
+          "nombre": "Bomba",
+          "corto": "Bomba",
+          "junta": "Juntar los cuatro",
+          "reportes": [
+            {
+              "tecnica": "aceite",
+              "estado": "bien",
+              "dice": "El aceite de sus rodamientos no trae metal.",
+              "solo": "Con este solo, la dejas trabajar. Y la alarma sigue ahí.",
+              "junto": "Sin metal"
+            },
+            {
+              "tecnica": "ultrasonido",
+              "estado": "bien",
+              "dice": "Los rodamientos suenan parejo.",
+              "solo": "Con este solo, crees que todo va bien. Y los ejes siguen fuera de línea.",
+              "junto": "Suena parejo"
+            },
+            {
+              "tecnica": "vibraciones",
+              "estado": "alarma",
+              "dice": "Vibra de más en el rodamiento junto al cople.",
+              "solo": "Con este solo, quizá cambias el rodamiento. Y sigue vibrando.",
+              "junto": "Ejes fuera de línea"
+            },
+            {
+              "tecnica": "termografia",
+              "estado": "precaucion",
+              "dice": "El cople está caliente.",
+              "solo": "Con este solo, quizá cambias el cople. Y se vuelve a calentar.",
+              "junto": "Cople forzado"
+            }
+          ],
+          "respuesta": [
+            "Es la alineación,",
+            "no el rodamiento."
+          ],
+          "subraya": 0,
+          "decision": "atender",
+          "urgencia": "Atender ya",
+          "hacer": "Detén la bomba y bloquea la energía. Revisa cople y base, y alinea. Al arrancar, se vuelve a medir.",
+          "porque": "Se mide sobre el rodamiento, pero la vibración trae el patrón de ejes fuera de línea. El cople caliente lo respalda. Aceite y ultrasonido no ven daño en el rodamiento. El rodamiento se queda. La alarma sigue: se atiende ya.",
+          "alt": "Bomba unida a su motor con un cople. {ve}",
+          "ve": {
+            "aceite": "El reporte de aceite no marca nada.",
+            "ultrasonido": "El reporte de ultrasonido no marca nada.",
+            "vibraciones": "El reporte de vibraciones marca el rodamiento junto al cople.",
+            "termografia": "El reporte de termografía marca el cople.",
+            "juntos": "El cople queda señalado en naranja, con los dos ejes fuera de línea. El rodamiento lleva una palomita."
+          },
+          "nota": "Quiero un diagnóstico integral. Tengo una bomba con reportes que no coinciden y quiero saber qué pieza es antes de cambiarla."
+        },
+        {
+          "id": "reductor",
+          "nombre": "Reductor",
+          "corto": "Reductor",
+          "junta": "Juntar los cuatro",
+          "reportes": [
+            {
+              "tecnica": "aceite",
+              "estado": "precaucion",
+              "dice": "Trae más hierro que la vez pasada.",
+              "solo": "Con este solo, quizá lo abres sin saber qué buscar.",
+              "junto": "Más hierro"
+            },
+            {
+              "tecnica": "ultrasonido",
+              "estado": "bien",
+              "dice": "Suena como siempre.",
+              "solo": "Con este solo, lo das por bueno. Y el desgaste puede seguir.",
+              "junto": "Sin cambio"
+            },
+            {
+              "tecnica": "vibraciones",
+              "estado": "bien",
+              "dice": "Vibra como siempre.",
+              "solo": "Con este solo, nadie revisa el aceite. Y ahí está el aviso.",
+              "junto": "Sin cambio"
+            },
+            {
+              "tecnica": "termografia",
+              "estado": "bien",
+              "dice": "Temperatura de siempre.",
+              "solo": "Con este solo, esperas a que se caliente. Y el calor suele llegar tarde.",
+              "junto": "Sin cambio"
+            }
+          ],
+          "respuesta": [
+            "Parece desgaste adentro.",
+            "Confirma antes de abrirlo."
+          ],
+          "subraya": 1,
+          "decision": "vigilar",
+          "urgencia": "Vigilar de cerca",
+          "hacer": "Repite la muestra sin esperar la siguiente ruta y vuelve a medir vibraciones. Ayuda a saber si es engrane o rodamiento. Si se confirma, se programa. Si llega a alarma, se atiende ya.",
+          "porque": "El aceite normalmente avisa primero: el metal aparece antes que el ruido, la vibración y el calor. Que los otros tres salgan bien no lo descarta.",
+          "alt": "Reductor cerrado. {ve}",
+          "ve": {
+            "aceite": "El reporte de aceite marca la toma de muestra.",
+            "ultrasonido": "El reporte de ultrasonido no marca nada.",
+            "vibraciones": "El reporte de vibraciones no marca nada.",
+            "termografia": "El reporte de termografía no marca nada.",
+            "juntos": "Se ven por dentro los engranes y sus rodamientos en línea punteada naranja, con un signo de pregunta: falta saber cuál es."
+          },
+          "nota": "Quiero un diagnóstico integral. Tengo un reductor donde un solo reporte salió mal y quiero confirmarlo antes de abrirlo."
+        },
+        {
+          "id": "motor",
+          "nombre": "Motor de ventilador",
+          "corto": "Motor",
+          "real": "Ficha real",
+          "junta": "Juntar los tres",
+          "son": "Son tres: va engrasado y no lleva muestra de aceite.",
+          "rotulo": "Ficha real de una ruta, sin datos de la planta.",
+          "foto": "/images/servicios/diagnostico-integral/motor-de-ventilador-ficha.webp",
+          "reportes": [
+            {
+              "tecnica": "ultrasonido",
+              "estado": "observacion",
+              "dice": "Los dos rodamientos suenan arriba de su línea base.",
+              "solo": "Con este solo, sabes que suenan más. Y no sabes por qué.",
+              "junto": "Ya lo ve"
+            },
+            {
+              "tecnica": "vibraciones",
+              "estado": "precaucion",
+              "dice": "Ya salen las frecuencias de defecto del rodamiento.",
+              "solo": "Con este solo, sabes qué pieza es. Y te falta con qué confirmarlo.",
+              "junto": "Ya lo ve"
+            },
+            {
+              "tecnica": "termografia",
+              "estado": "bueno",
+              "dice": "Sin puntos calientes.",
+              "solo": "Con este solo, no haces nada. Y el rodamiento ya trae daño.",
+              "junto": "Todavía no"
+            }
+          ],
+          "respuesta": [
+            "Son los rodamientos,",
+            "en etapa temprana."
+          ],
+          "subraya": 1,
+          "decision": "programar",
+          "urgencia": "Programar",
+          "hacer": "Cambiar los rodamientos en la siguiente ventana de paro, verificando las tolerancias de los alojamientos. También salió una holgura mecánica: se vigila en la siguiente ruta.",
+          "porque": "Ultrasonido y vibraciones ya lo ven. La termografía normalmente lo ve al final: sin calor no quiere decir sin daño. Desde la ruta anterior no ha cambiado de etapa.",
+          "alt": "Foto de un motor azul de ventilador sobre su base. {ve}",
+          "ve": {
+            "ultrasonido": "El reporte de ultrasonido marca los dos rodamientos.",
+            "vibraciones": "El reporte de vibraciones marca el motor: trae frecuencias de defecto del rodamiento.",
+            "termografia": "El reporte de termografía no marca nada.",
+            "juntos": "Los dos rodamientos quedan señalados en naranja."
+          },
+          "nota": "Quiero un diagnóstico integral. Tengo un motor con el rodamiento en duda y quiero saber si se programa o se atiende ya."
+        }
+      ]
+    },
+    "lista": {
+      "titulo": "De 40 máquinas,",
+      "resalte": "seis piden algo",
+      "texto": "Una decisión por máquina.",
+      "rotulo": "Ejemplo con datos ilustrativos.",
+      "alt": "Tablero con 40 máquinas. Dos van en atender ya, dos en programar, dos en vigilar y 34 están bien.",
+      "grupos": [
+        {
+          "id": "atender",
+          "nombre": "Atender ya",
+          "maquinas": [
+            {
+              "n": 1,
+              "tipo": "ventilador",
+              "nombre": "Ventilador 2",
+              "hacer": "Las técnicas coinciden: daño avanzado. Detenlo y cambia el rodamiento."
+            },
+            {
+              "n": 2,
+              "tipo": "bomba",
+              "nombre": "Bomba 1",
+              "hacer": "Detenla y alinéala. El rodamiento se queda."
+            }
+          ]
+        },
+        {
+          "id": "programar",
+          "nombre": "Programar en el siguiente paro",
+          "maquinas": [
+            {
+              "n": 3,
+              "tipo": "motor",
+              "nombre": "Motor 7",
+              "hacer": "Cambia el rodamiento. Pide ya la refacción."
+            },
+            {
+              "n": 4,
+              "tipo": "compresor",
+              "nombre": "Compresor 2",
+              "hacer": "El aceite trae polvo: límpialo y cambia filtro y respiradero."
+            }
+          ]
+        },
+        {
+          "id": "vigilar",
+          "nombre": "Vigilar de cerca",
+          "maquinas": [
+            {
+              "n": 5,
+              "tipo": "reductor",
+              "nombre": "Reductor 3",
+              "hacer": "Repite ya la muestra de aceite."
+            },
+            {
+              "n": 6,
+              "tipo": "motor",
+              "nombre": "Motor 12",
+              "hacer": "Le falta grasa: engrasa sin pasarte y vuelve a medir."
+            }
+          ]
+        },
+        {
+          "id": "bien",
+          "nombre": "Bien",
+          "cuantas": 34,
+          "hacer": "Hoy no las toques. Siguen en la ruta."
+        }
+      ],
+      "cierre": "Si una empeora, sube en la lista o se para.",
+      "quien": "Analistas certificados en vibraciones, termografía, ultrasonido y lubricación. Laboratorio ISO/IEC 17025.",
+      "idap": {
+        "antes": "Cada máquina queda en ",
+        "texto": "IDAP",
+        "href": "/servicios/idap",
+        "sigue": ", con sus técnicas lado a lado y su historial."
+      },
+      "cotiza": "Cotizar mi planta",
+      "clientes": "Plantas que ya miden con nosotros"
+    },
+    "carrusel": {
+      "titulo": "Se mide en la",
+      "resalte": "misma visita",
+      "etiqueta": "Fotos de DIAPSA en campo, midiendo maquinaria con varias técnicas",
+      "anterior": "Foto anterior",
+      "siguiente": "Foto siguiente",
+      "de": "de",
+      "rotulo": "DIAPSA en campo",
+      "fotos": [
+        {
+          "src": "/images/servicios/diagnostico-integral/dos-analistas-misma-maquina.webp",
+          "pie": "Dos analistas, la misma máquina",
+          "alt": "Dos analistas de DIAPSA con casco, lentes y chaleco miden la misma máquina, junto a su tablero de control."
+        },
+        {
+          "src": "/images/servicios/diagnostico-integral/dos-instrumentos-un-motor.webp",
+          "pie": "Dos instrumentos, el mismo motor",
+          "alt": "Cámara térmica con la imagen de un motor en colores y, detrás, la pantalla de otro instrumento encendida."
+        },
+        {
+          "src": "/images/servicios/diagnostico-integral/motor-de-bomba-en-ruta.webp",
+          "pie": "Lectura en un motor eléctrico",
+          "alt": "Analista de DIAPSA con casco y careta lee su instrumento junto a un motor gris sobre base azul."
+        },
+        {
+          "src": "/images/servicios/diagnostico-integral/motor-sobre-tuberia.webp",
+          "pie": "Motor en lo alto, entre tuberías",
+          "alt": "Analista de DIAPSA con casco, lentes y chaleco lee su equipo, conectado por cable, bajo un motor montado sobre tuberías verdes."
+        }
+      ]
+    },
+    "cierre": {
+      "titulo": "Lo que nos",
+      "resalte": "preguntan",
+      "preguntas": "Antes de cotizar."
+    }
+  },
   "faq": [
     {
+      "question": "¿Qué es el diagnóstico integral de maquinaria?",
+      "answer": "Es medir la misma máquina con vibraciones, termografía y ultrasonido, más análisis de aceite donde hay depósito, y juntar todo en una sola respuesta: qué pieza es, qué tan urgente y qué hacer."
+    },
+    {
+      "question": "Un reporte dice alarma y otro dice bien. ¿A cuál le hago caso?",
+      "answer": "A la alarma. Que otra técnica salga bien no la borra: ayuda a saber qué pieza es y cuál no. Se confirma de inmediato y se atiende ya. Si la máquina empeora, se para sin esperar la confirmación."
+    },
+    {
       "question": "¿Por qué cuatro técnicas y no una?",
-      "answer": "Porque cada una ve una parte. Las vibraciones dicen qué pieza es y qué tan avanzado va; el aceite, donde lo hay, ve el desgaste temprano y dice de qué metal es; el ultrasonido oye el rodamiento antes de que vibre; la termografía muestra lo que ya se calienta. Una sola técnica da un síntoma; cruzadas dan la causa y la prioridad."
+      "answer": "Porque cada una ve una parte. Las vibraciones dicen qué pieza es y qué tan avanzado va. El aceite, donde lo hay, ve el desgaste temprano y de qué metal es. El ultrasonido normalmente oye el rodamiento antes de que vibre. La termografía muestra lo que ya se calienta.",
+      "enlace": {
+        "texto": "Qué ve cada técnica",
+        "href": "/blog/tecnicas-de-mantenimiento-predictivo-como-se-complementan"
+      }
     },
     {
       "question": "¿Es más caro que contratar cada técnica por separado?",
-      "answer": "Depende de cuántos equipos entren y qué técnicas lleve cada uno. Lo que sí cambia es que se organiza una sola ruta, con el mismo equipo de analistas y los mismos puntos, y recibes un diagnóstico por máquina en lugar de cuatro reportes que hay que conciliar."
-    },
-    {
-      "question": "¿Se puede empezar con menos técnicas?",
-      "answer": "Sí. Lo habitual es arrancar con vibraciones y termografía en toda la ruta, y sumar aceite y ultrasonido en los equipos donde la criticidad lo justifica: reductores, compresores, bombas de proceso. El programa se define equipo por equipo."
-    },
-    {
-      "question": "¿Qué equipos entran al programa?",
-      "answer": "Los que defina el análisis de criticidad: los que paran la línea si fallan, los que no tienen respaldo y los cuya refacción tarda."
-    },
-    {
-      "question": "¿Cada cuánto se mide?",
-      "answer": "Vibraciones, termografía y ultrasonido en cada ruta, normalmente mensual. El aceite se muestrea solo en equipos con depósito, cada uno a tres meses si son críticos, y se toma en la misma visita cuando toca. Un equipo con hallazgo entra a seguimiento con la frecuencia que su etapa de falla pida."
-    },
-    {
-      "question": "¿Qué es la curva P-F?",
-      "answer": "Es la forma de ver cómo avanza una falla en el tiempo: desde el punto P, cuando ya se puede detectar, hasta el punto F, cuando la máquina falla. Desde el primer aviso se programa el paro. Cada técnica la ve en un punto distinto de esa curva."
-    },
-    {
-      "question": "¿Qué técnica detecta primero una falla de rodamiento?",
-      "answer": "Si el rodamiento trabaja con aceite, normalmente el aceite, por las partículas de desgaste, seguido del ultrasonido. Si va engrasado, el ultrasonido. La vibración confirma y dice qué pieza es, y la termografía la ve cuando ya está avanzada. Por eso se combinan."
+      "answer": "Depende de cuántos equipos entren y qué técnicas lleve cada uno. Lo que sí cambia es que se organiza una sola ruta, con los mismos analistas y los mismos puntos, y recibes un diagnóstico por máquina, no cuatro reportes que hay que conciliar."
     },
     {
       "question": "¿Qué necesito para cotizar?",
-      "answer": "El listado de equipos rotativos críticos con su tipo, potencia y si tienen lubricación en circulación. Si ya tienes rutas de alguna técnica, sus reportes sirven para arrancar con historial."
-    }
-  ],
-  "galeria": [
-    {
-      "src": "/images/servicios/diagnostico-integral/campo-equipo-ruta.webp",
-      "alt": "Equipo de DIAPSA midiendo un motor y su transmisión en la misma visita."
+      "answer": "El listado de tus equipos rotativos críticos, con su tipo, su potencia y si llevan aceite. Si ya tienes reportes de alguna técnica, sirven para arrancar con historial."
     },
     {
-      "src": "/images/servicios/diagnostico-integral/campo-termografia-ruta.webp",
-      "alt": "Termografía de un equipo de proceso, en la misma ruta que las vibraciones."
+      "question": "¿Con qué equipos y técnicas se empieza?",
+      "answer": "Con los equipos que paran la línea, los que no tienen respaldo y los que tardan en conseguir refacción. Puedes empezar con menos técnicas: lo habitual es vibraciones y termografía en toda la ruta, y sumar ultrasonido y aceite donde la criticidad lo justifica.",
+      "enlace": {
+        "texto": "Cómo saber cuáles son críticos",
+        "href": "/blog/analisis-de-criticidad-de-equipos-como-hacer-una-matriz"
+      }
     },
     {
-      "src": "/images/servicios/diagnostico-integral/campo-bombas-vista-superior.webp",
-      "alt": "Dos analistas midiendo bombas de proceso, vistas desde arriba."
+      "question": "¿Qué equipos y qué fallas cubre?",
+      "answer": "Motores eléctricos, bombas, compresores, reductores, ventiladores, turbinas, generadores y sistemas hidráulicos. Ayuda a encontrar desgaste de rodamientos, desbalance, desalineación, holgura, mala lubricación, aceite contaminado, calentamiento anormal, fugas y algunas fallas eléctricas en motores."
     },
     {
-      "src": "/images/servicios/diagnostico-integral/campo-bombas-medicion.webp",
-      "alt": "Medición sobre los motores de un grupo de bombas."
+      "question": "¿Cada cuánto se mide?",
+      "answer": "Vibraciones, termografía y ultrasonido en cada ruta, normalmente cada mes. El aceite, solo en equipos con depósito, cada uno a tres meses si son críticos, en la misma visita cuando toca. Un equipo con hallazgo se mide más seguido, según qué tan avanzada vaya la falla. Con una alarma no se espera a la siguiente ruta."
     },
     {
-      "src": "/images/servicios/diagnostico-integral/campo-analista-motor.webp",
-      "alt": "Analista de DIAPSA con el sensor de vibraciones sobre un motor."
+      "question": "¿Qué técnica detecta primero una falla de rodamiento?",
+      "answer": "Si trabaja con aceite, normalmente el aceite, y luego el ultrasonido. Si va engrasado, el ultrasonido. La vibración confirma y dice qué pieza es. La termografía suele verla al final, cuando ya está avanzada.",
+      "enlace": {
+        "texto": "Falla de rodamientos, etapa por etapa",
+        "href": "/blog/falla-de-rodamientos-en-motores-electricos-como-detectarla-a-tiempo"
+      }
     },
     {
-      "src": "/images/servicios/diagnostico-integral/campo-ruta-bombas.webp",
-      "alt": "Ruta integral en un cuarto de bombas."
-    },
-    {
-      "src": "/images/servicios/diagnostico-integral/campo-ventilador-motor.webp",
-      "alt": "Medición en el motor de un ventilador industrial."
-    },
-    {
-      "src": "/images/servicios/diagnostico-integral/campo-unidad-hidraulica.webp",
-      "alt": "Dos analistas midiendo una unidad hidráulica con su tablero de control."
-    },
-    {
-      "src": "/images/servicios/diagnostico-integral/campo-motor-estructura.webp",
-      "alt": "Medición de un motor montado en estructura, con acceso por arriba."
-    },
-    {
-      "src": "/images/gallery/campo-ventilador-medicion.jpg",
-      "alt": "Equipo de DIAPSA midiendo con varias técnicas el mismo ventilador para un diagnóstico integral."
+      "question": "¿Qué es la curva P-F?",
+      "answer": "Es cómo avanza una falla en el tiempo. En el punto P ya se puede detectar; en el punto F la máquina deja de hacer su trabajo. Entre los dos está tu margen para programar el paro. Cada técnica la ve en un punto distinto.",
+      "enlace": {
+        "texto": "Cómo se usa la curva P-F",
+        "href": "/blog/curva-p-f-en-mantenimiento-predictivo-que-es-y-como-usarla"
+      }
     }
   ],
   "cta": {
@@ -301,289 +436,5 @@
       "Analistas certificados en las cuatro técnicas",
       "Un diagnóstico por máquina, no cuatro reportes"
     ]
-  },
-  "hojaIntegral": {
-    "etiqueta": "Lo que detectamos",
-    "titulo": "Así se lee una máquina en el informe integral",
-    "texto": "La ficha real de un motor de ventilador: qué vio cada técnica, qué se concluye al cruzarlas y qué hacer.",
-    "equipo": {
-      "nombre": "Ventilador de torre de enfriamiento · Motor",
-      "foto": "/images/servicios/diagnostico-integral/ventilador-motor.webp",
-      "alt": "Motor de ventilador de torre de enfriamiento sobre su base",
-      "datos": [
-        {
-          "k": "Ubicación",
-          "v": "Sistema de enfriamiento"
-        },
-        {
-          "k": "Componente",
-          "v": "Motor"
-        }
-      ]
-    },
-    "estado": [
-      {
-        "k": "Estado actual",
-        "v": "Precaución",
-        "clave": "precaucion"
-      },
-      {
-        "k": "Nivel de riesgo",
-        "v": "Medio",
-        "clave": "observacion"
-      },
-      {
-        "k": "Prioridad de reparación",
-        "v": "Programado",
-        "clave": "precaucion"
-      }
-    ],
-    "disciplinas": [
-      {
-        "nombre": "Termografía",
-        "estado": "Bueno",
-        "clave": "bueno",
-        "nota": "Sin puntos calientes: el rodamiento todavía no genera calor."
-      },
-      {
-        "nombre": "Vibraciones",
-        "estado": "Precaución",
-        "clave": "precaucion",
-        "nota": "El espectro ya trae las frecuencias de defecto del rodamiento."
-      },
-      {
-        "nombre": "Ultrasonido",
-        "estado": "Observación",
-        "clave": "observacion",
-        "nota": "Los dos rodamientos suenan por arriba de su línea base."
-      },
-      {
-        "nombre": "Aceite",
-        "estado": "No aplica",
-        "clave": "bueno",
-        "nota": "Rodamientos engrasados, sin aceite en circulación."
-      }
-    ],
-    "hallazgos": [
-      {
-        "texto": "Daño en rodamientos",
-        "estado": "Precaución",
-        "clave": "precaucion",
-        "evolucion": "Se mantiene",
-        "nota": "Ya se había detectado en la ruta anterior y no ha cambiado de etapa."
-      },
-      {
-        "texto": "Holgura mecánica",
-        "estado": "Observación",
-        "clave": "observacion",
-        "evolucion": "Primera detección",
-        "nota": "Aparece por primera vez; se vigila en la siguiente ruta."
-      }
-    ],
-    "riesgoGlobal": {
-      "texto": "Medio",
-      "clave": "observacion"
-    },
-    "recomendaciones": [
-      "Programar el cambio de rodamientos en la siguiente ventana, verificando las tolerancias de los alojamientos."
-    ],
-    "nota": "Ficha real de una ruta, generada en IDAP, con la planta, la clave del equipo y la fecha omitidas.",
-    "diagnostico": "Daño en rodamientos en etapa temprana: las vibraciones y el ultrasonido ya lo ven y la termografía todavía no. Conviene programar el cambio."
-  },
-  "cobertura": {
-    "etiqueta": "Dónde aplica",
-    "titulo": "¿Dónde aplica y qué detecta?",
-    "equiposTitulo": "Equipos",
-    "equipos": [
-      "Motores eléctricos",
-      "Bombas",
-      "Compresores",
-      "Reductores y cajas de engranes",
-      "Ventiladores",
-      "Turbinas",
-      "Generadores",
-      "Sistemas hidráulicos"
-    ],
-    "fallasTitulo": "Fallas que detecta",
-    "fallas": [
-      "Desgaste de rodamientos",
-      "Desbalance y desalineación",
-      "Holgura mecánica",
-      "Problemas de lubricación",
-      "Contaminación del aceite",
-      "Desgaste interno",
-      "Calentamiento anormal",
-      "Fugas",
-      "Fallas eléctricas en motores"
-    ],
-    "fotos": [
-      {
-        "nombre": "Motores eléctricos",
-        "ilustracion": "motor"
-      },
-      {
-        "nombre": "Bombas",
-        "ilustracion": "bomba"
-      },
-      {
-        "nombre": "Compresores",
-        "ilustracion": "compresor"
-      },
-      {
-        "nombre": "Ventiladores",
-        "ilustracion": "ventilador"
-      },
-      {
-        "nombre": "Turbinas",
-        "ilustracion": "turbina"
-      }
-    ]
-  },
-  "motor360": {
-    "etiqueta": "Un rodamiento, tres instrumentos",
-    "titulo": "Tres técnicas miden lo mismo y dicen lo mismo",
-    "texto": "Cada instrumento mide el mismo rodamiento desde un lado distinto. Cuando coinciden, la causa queda confirmada. Este motor va engrasado; donde hay depósito se suma el aceite.",
-    "porQue": {
-      "foto": {
-        "src": "/images/gallery/campo/vibracion-analizador-motor.webp",
-        "alt": "Analista de DIAPSA con el analizador de vibraciones sobre un motor en operación"
-      },
-      "pie": "Medición de vibraciones sobre un motor en operación, en una ruta real de DIAPSA.",
-      "rotuloSiSaleMal": "Con el diagnóstico integral",
-      "preguntas": [
-        {
-          "pregunta": "¿Qué le pasa a la máquina, y no solo qué síntoma tiene?",
-          "texto": "Una vibración alta puede ser desbalance, desalineación o un rodamiento; un punto caliente puede ser fricción o carga; partículas en el aceite pueden venir de tres piezas distintas. Cada técnica sola deja dudas. Cruzadas sobre el mismo equipo, la causa queda confirmada por dos o tres lados.",
-          "siSaleMal": "Se interviene la pieza correcta a la primera, en lugar de cambiar el rodamiento cuando el problema era la alineación."
-        },
-        {
-          "pregunta": "¿Cuál atiendo primero?",
-          "texto": "Con cuatro reportes de cuatro proveedores, cada uno trae su propia lista de alarmas y se contradicen. El diagnóstico integral entrega una sola lista de máquinas ordenada por severidad y por lo que cuesta que falle cada una.",
-          "siSaleMal": "El presupuesto de mantenimiento se gasta en la máquina que sí va a parar la línea, no en la que más ruido hizo en un reporte."
-        },
-        {
-          "pregunta": "¿Qué tan avanzada va la falla?",
-          "texto": "El aceite, donde lo hay, suele avisar primero; luego el ultrasonido, después las vibraciones y al final la temperatura. Ver en qué técnicas ya aparece la falla dice en qué etapa está y con qué prioridad atenderla.",
-          "siSaleMal": "La intervención se programa en ventana con la refacción en mano, en lugar de hacerse de emergencia con la línea parada."
-        }
-      ],
-      "escena360": {
-        "centro": {
-          "nombre": "Motor de 250 HP con el rodamiento del lado de acoplamiento en corte",
-          "foto": "/images/servicios/motor-render.webp",
-          "alt": "Motor eléctrico en corte, con el rotor y el rodamiento a la vista"
-        },
-        "satelites": [
-          {
-            "nombre": "Ultrasonido",
-            "valor": "38 dB",
-            "detalle": "+16 sobre línea base",
-            "estado": "Precaución",
-            "clave": "precaucion"
-          },
-          {
-            "nombre": "Espectro de vibración",
-            "valor": "5.6 mm/s",
-            "detalle": "",
-            "estado": "Precaución",
-            "clave": "precaucion"
-          },
-          {
-            "nombre": "Termografía",
-            "valor": "62 °C",
-            "detalle": "+21 sobre el lado libre",
-            "estado": "Precaución",
-            "clave": "precaucion"
-          }
-        ],
-        "resultado": {
-          "titulo": "Diagnóstico integrado",
-          "coinciden": "3 de 3 coinciden",
-          "texto": "Rodamiento lado acoplamiento, daño en pista externa, etapa 3 de 4. Programar en el siguiente paro."
-        },
-        "pie": "Tres instrumentos distintos miden el mismo rodamiento, en el orden en que cada uno detecta la falla, y dicen lo mismo. Ejemplo con datos ilustrativos."
-      }
-    }
-  },
-  "seoTitle": "Diagnóstico integral de maquinaria",
-  "videos": [
-    {
-      "lugar": "flujo",
-      "etiqueta": "Cómo trabajamos",
-      "titulo": "Del dato a la decisión",
-      "fondo": "blanco",
-      "bloques": [
-        {
-          "titulo": "Cuatro técnicas, un diagnóstico por máquina",
-          "texto": "Se eligen las máquinas que importan, se mide cada una con las técnicas que le aplican y un analista las cruza para decir la causa, la etapa y qué hacer primero.",
-          "video": "/videos/diagnostico-integral/int-proceso-v3",
-          "descripcion": "Ejemplo con datos ilustrativos de los cinco pasos del diagnóstico integral: criticidad, ruta con aceite donde hay depósito, cruce de vibraciones, ultrasonido y termografía en el motor engrasado de un ventilador de torre, diagnóstico y lista única por prioridad",
-          "pasos": [
-            "Criticidad",
-            "Ruta integrada",
-            "Cruce",
-            "Diagnóstico",
-            "Lista única"
-          ]
-        }
-      ]
-    },
-    {
-      "lugar": "cobertura",
-      "etiqueta": "Por qué cuatro técnicas",
-      "titulo": "La etapa de la falla, y una sola lista",
-      "texto": "Cruzar las cuatro dice qué tan avanzada va la falla y convierte cuatro reportes en una decisión.",
-      "fondo": "gris",
-      "bloques": [
-        {
-          "titulo": "Cada técnica la ve en un momento distinto",
-          "texto": "Donde hay aceite, ahí se ve primero el desgaste; luego el ultrasonido, luego la vibración y al final el calor. En cuáles ya aparece dice qué tan avanzada va, para pedir la refacción y programar el paro con anticipación.",
-          "video": "/videos/diagnostico-integral/int-etapas-v2",
-          "descripcion": "Ejemplo con datos ilustrativos: curva P-F de un rodamiento con el punto en que lo detecta cada técnica: aceite, si trabaja con aceite, ultrasonido, vibraciones y termografía, antes de la falla funcional"
-        },
-        {
-          "titulo": "De cuatro reportes a una sola lista",
-          "texto": "En lugar de cuatro reportes de cuatro proveedores que hay que conciliar, un diagnóstico por máquina y una lista ordenada por lo que hay que atender primero.",
-          "video": "/videos/diagnostico-integral/int-lista-v3",
-          "descripcion": "Ejemplo con datos ilustrativos: cuatro reportes por técnica se integran en un informe y una lista de máquinas por prioridad, de atender ya a vigilar"
-        }
-      ],
-      "listas": [
-        {
-          "titulo": "Equipos",
-          "items": [
-            "Motores eléctricos",
-            "Bombas",
-            "Compresores",
-            "Reductores y cajas de engranes",
-            "Ventiladores",
-            "Turbinas",
-            "Generadores",
-            "Sistemas hidráulicos"
-          ]
-        },
-        {
-          "titulo": "Fallas que detecta",
-          "items": [
-            "Desgaste de rodamientos",
-            "Desbalance y desalineación",
-            "Holgura mecánica",
-            "Problemas de lubricación",
-            "Contaminación del aceite",
-            "Desgaste interno",
-            "Calentamiento anormal",
-            "Fugas",
-            "Fallas eléctricas en motores"
-          ]
-        }
-      ]
-    }
-  ],
-  "servicioRelacionado": {
-    "href": "/servicios/idap",
-    "etiqueta": "Donde vive el diagnóstico",
-    "titulo": "IDAP",
-    "texto": "Cada máquina guarda en IDAP sus técnicas, ruta tras ruta, con su gemelo digital y su diagnóstico. Cuando una sube, se ve junto a las demás, y la inteligencia de IDAP ordena la planta por lo que hay que atender primero.",
-    "enlace": "Conocer IDAP"
   }
 }

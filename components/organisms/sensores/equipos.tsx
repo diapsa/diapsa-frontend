@@ -93,33 +93,23 @@ const CajaBomba = ({ c }: { c: Capa }) => {
   );
 };
 
-const bomba: Equipo = {
+/** La bomba por partes, de atrás hacia adelante: así se puede mover o abrir una sola. */
+export const BOMBA = {
   o: bo,
-  va: [...puntosMotor(MOTOR_B).reverse(), { en: [0, 0.31, 0.5] }, { en: [0, 0.31, 1.06] }],
-  k: 0.92,
-  no: { en: [0, 0.33, -0.09] },
-  letrero: [0, -46],
-  floja: (c) => <GuardaBomba c={c} />,
-  delante: (c) => (
+  base: (c: Capa) => (
     <>
-      <clipPath id="svbd">
-        <path d={vista(bo).pared(0.32, 0.32, 0.38, 0.72, 40)} />
-      </clipPath>
-      <g clipPath="url(#svbd)">
-        <CajaBomba c={c} />
-      </g>
+      {sombra(bo, -1.2, [-2.5, 2.2], 0.9)}
+      <Bloque c={c} l={vista(bo)} t={HIERRO} x={[-0.8, 0.8]} y={[-1.2, -0.98]} z={[-2.45, 2.02]} luz={-0.06} />
     </>
   ),
-  cuerpo: (c) => {
+  motor: (c: Capa) => <Motor {...MOTOR_B} c={c} id="b" />,
+  soporte: (c: Capa) => <Bloque c={c} l={vista(bo)} t={MARINO} x={[-0.24, 0.24]} y={[-0.98, -0.3]} z={[-0.3, 0.12]} />,
+  guarda: (c: Capa) => <GuardaBomba c={c} />,
+  bomba: (c: Capa) => {
     const l = vista(bo);
     const alto = parado(bo, [0, 0, 1.62]);
     return (
       <>
-        {sombra(bo, -1.2, [-2.5, 2.2], 0.9)}
-        <Bloque c={c} l={l} t={HIERRO} x={[-0.8, 0.8]} y={[-1.2, -0.98]} z={[-2.45, 2.02]} luz={-0.06} />
-        <Motor {...MOTOR_B} c={c} id="b" />
-        <Bloque c={c} l={l} t={MARINO} x={[-0.24, 0.24]} y={[-0.98, -0.3]} z={[-0.3, 0.12]} />
-        <GuardaBomba c={c} />
         <Bloque c={c} l={l} t={MARINO} x={[-0.3, 0.3]} y={[-0.98, -0.2]} z={[0.5, 0.98]} />
         <CajaBomba c={c} />
         <Tubo c={c} id="b4" l={l} t={HIERRO} r={0.17} de={1.17} a={1.34} />
@@ -137,6 +127,34 @@ const bomba: Equipo = {
       </>
     );
   },
+};
+
+const bomba: Equipo = {
+  o: bo,
+  va: [...puntosMotor(MOTOR_B).reverse(), { en: [0, 0.31, 0.5] }, { en: [0, 0.31, 1.06] }],
+  k: 0.92,
+  no: { en: [0, 0.33, -0.09] },
+  letrero: [0, -46],
+  floja: (c) => <GuardaBomba c={c} />,
+  delante: (c) => (
+    <>
+      <clipPath id="svbd">
+        <path d={vista(bo).pared(0.32, 0.32, 0.38, 0.72, 40)} />
+      </clipPath>
+      <g clipPath="url(#svbd)">
+        <CajaBomba c={c} />
+      </g>
+    </>
+  ),
+  cuerpo: (c) => (
+    <>
+      {BOMBA.base(c)}
+      {BOMBA.motor(c)}
+      {BOMBA.soporte(c)}
+      {BOMBA.guarda(c)}
+      {BOMBA.bomba(c)}
+    </>
+  ),
 };
 
 /* ---------- ventilador: el Ventilador 2 de toda la página ---------- */
@@ -406,12 +424,12 @@ const EQUIPOS: Record<ClaveEquipo, Equipo> = { motor, bomba, ventilador, torre, 
 
 /* ---------- lo que se usa en la página ---------- */
 
-/** Va una sola vez en la página, antes de los dibujos: aquí viven los seis cuerpos. */
-export function SurtidoEquipos() {
+/** Va una sola vez en la página, antes de los dibujos: aquí viven los seis cuerpos, o solo los que se pidan. */
+export function SurtidoEquipos({ claves = CLAVES_EQUIPO }: { claves?: ClaveEquipo[] }) {
   return (
     <svg width="0" height="0" className="absolute" aria-hidden="true">
       <defs>
-        {CLAVES_EQUIPO.map((id) => (
+        {claves.map((id) => (
           <g key={id} id={refDe(id)}>
             {EQUIPOS[id].cuerpo({ id: `sv${id[0]}` })}
           </g>
