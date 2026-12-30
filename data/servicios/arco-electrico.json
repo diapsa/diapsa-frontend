@@ -25,546 +25,415 @@
     "subtitle": "Energía incidente, fronteras y EPP de cada tablero, con su etiqueta: el sustento técnico para la NOM-029-STPS-2011",
     "backgroundImage": "/images/fondo-hero.webp"
   },
-  "seoDescription": "Estudio de arco eléctrico con IEEE 1584 y NFPA 70E: energía incidente, fronteras, EPP y etiqueta por tablero. Sustento técnico para la NOM-029-STPS.",
+  "seoTitle": "Estudio de arco eléctrico NOM-029 y NFPA 70E",
+  "seoDescription": "Estudio de arco eléctrico: con qué ropa y desde dónde se abre cada tablero, y cómo bajar el riesgo. Sustento técnico para la NOM-029, con NFPA 70E.",
   "content": {
-    "title": "Saber con qué se abre cada tablero, y poder demostrarlo",
-    "subtitle": "La NOM-029-STPS-2011 pide determinar los riesgos y dar el equipo de protección adecuado para el mantenimiento eléctrico, pero no dice cómo calcular un arco. El estudio lo calcula: cuánta energía liberaría en cada tablero, desde qué distancia hay que protegerse y con qué ropa. Te da el sustento técnico; los procedimientos y la capacitación los completa tu centro de trabajo.",
-    "image": "/images/servicios/analisis-de-aceite/gabinete-abierto.webp",
-    "items": [
-      {
-        "id": "aplicaciones",
-        "title": "Dónde se aplica",
-        "content": "Interruptores principales, tableros de distribución, centros de control de motores, subestaciones y transformadores: todo punto donde alguien opera, mide o da mantenimiento con el equipo energizado. Aplica en baja y media tensión, y es el complemento del estudio de cortocircuito y coordinación de protecciones.",
-        "foto": {
-          "src": "/images/servicios/subestacion-inspeccion.webp",
-          "alt": "Inspección termográfica en una subestación eléctrica"
-        }
-      },
-      {
-        "id": "beneficios",
-        "title": "Qué ganas",
-        "content": "Saber en qué tableros el riesgo es bajo y en cuáles no. En un ejemplo de 18 tableros, 16 quedan por debajo de 1.2 cal/cm² y solo 2, el interruptor principal y el secundario del transformador principal, llegan a casi 6 cal/cm². Sin el estudio, o todos trabajan con el traje pesado o nadie lo trae donde sí hace falta. Con él, cada tablero lleva su etiqueta.",
-        "foto": {
-          "src": "/images/servicios/analisis-de-aceite/gabinete-abierto.webp",
-          "alt": "Analista con traje contra arco eléctrico frente al gabinete de un transformador"
-        }
-      },
-      {
-        "id": "como",
-        "title": "Cómo lo hacemos",
-        "content": "Levantamiento en campo del diagrama unifilar, los datos de placa y los ajustes de cada protección. Modelado del sistema en software de análisis de redes (SKM PowerTools) y simulación de fallas en cada barra para obtener la corriente de cortocircuito y la energía incidente. Con eso, las fronteras y el EPP en cal/cm² según NFPA 70E, y una etiqueta por tablero.",
-        "foto": {
-          "src": "/images/servicios/termografia-infrarroja/campo-63.webp",
-          "alt": "Analista de DIAPSA con traje y capucha de protección contra arco eléctrico"
-        }
-      },
-      {
-        "id": "plataforma-idap",
-        "title": "Tus datos viven en IDAP",
-        "content": "Cada tablero queda con su energía incidente, sus fronteras y su etiqueta. Cuando cambie una protección o se agregue carga, se sabe qué barras hay que recalcular en lugar de rehacer el estudio completo.",
-        "foto": {
-          "src": "/images/idap/mockup.png",
-          "alt": "Pantallas de IDAP con el historial de un equipo",
-          "ajuste": "contener",
-          "fondo": "oscuro"
-        }
-      }
-    ]
-  },
-  "cta": {
-    "title": "¿Sabes cuánta energía liberaría un arco en tu tablero principal?",
-    "text": "Compártenos el diagrama unifilar o el número de tableros y subestaciones, y te preparamos la propuesta del estudio con sus etiquetas.",
-    "whatsappMessage": "Hola, quiero información sobre el estudio de arco eléctrico para mi planta.",
-    "datos": [
-      "Registro REPSE vigente",
-      "Cálculo conforme a IEEE 1584 y NFPA 70E",
-      "Etiqueta por tablero incluida"
-    ]
+    "title": null,
+    "subtitle": null,
+    "image": "/images/servicios/arco-electrico/apertura.webp",
+    "items": []
   },
   "relatedProducts": {
     "title": "Productos Relacionados",
     "subtitle": "Equipos y soluciones complementarias",
     "items": []
   },
-  "arco": {
-    "etiqueta": "Lo que produce el estudio",
-    "titulo": "Cada tablero, con su riesgo y su etiqueta",
-    "texto": "Ejemplo con datos ilustrativos: de 18 tableros, solo dos pasan de 1.2 cal/cm². Así se ve la etiqueta del de más energía.",
-    "barrasTitulo": "Energía incidente por tablero",
-    "barrasTexto": "El peor caso de cada tablero, en cal/cm².",
-    "barras": [
-      {
-        "nombre": "Interruptor principal",
-        "tension": "480 V",
-        "energia": 5.88,
-        "nivel": "2"
-      },
-      {
-        "nombre": "Secundario del transformador principal",
-        "tension": "480 V",
-        "energia": 5.72,
-        "nivel": "2"
-      },
-      {
-        "nombre": "Interruptor de área de proceso",
-        "tension": "480 V",
-        "energia": 0.72,
-        "nivel": "1"
-      },
-      {
-        "nombre": "Tablero de distribución",
-        "tension": "480 V",
-        "energia": 0.71,
-        "nivel": "1"
-      },
-      {
-        "nombre": "Interruptor secundario de proceso",
-        "tension": "440 V",
-        "energia": 0.66,
-        "nivel": "1"
-      },
-      {
-        "nombre": "CCM de planta 1",
-        "tension": "480 V",
-        "energia": 0.38,
-        "nivel": "1"
-      },
-      {
-        "nombre": "Primario del transformador de planta 2",
-        "tension": "480 V",
-        "energia": 0.37,
-        "nivel": "1"
-      },
-      {
-        "nombre": "Secundario del transformador de planta 2",
-        "tension": "208 V",
-        "energia": 0.29,
-        "nivel": "1"
-      },
-      {
-        "nombre": "Tablero de banda 2",
-        "tension": "480 V",
-        "energia": 0.27,
-        "nivel": "1"
-      },
-      {
-        "nombre": "Tablero de banda 1",
-        "tension": "480 V",
-        "energia": 0.26,
-        "nivel": "1"
-      },
-      {
-        "nombre": "Tablero de proceso 1",
-        "tension": "440 V",
-        "energia": 0.26,
-        "nivel": "1"
-      },
-      {
-        "nombre": "Tablero de proceso 2",
-        "tension": "440 V",
-        "energia": 0.26,
-        "nivel": "1"
-      },
-      {
-        "nombre": "Primario del transformador de proceso",
-        "tension": "440 V",
-        "energia": 0.26,
-        "nivel": "1"
-      },
-      {
-        "nombre": "CCM de planta 2",
-        "tension": "208 V",
-        "energia": 0.21,
-        "nivel": "1"
-      },
-      {
-        "nombre": "Primario del transformador principal",
-        "tension": "13.2 kV",
-        "energia": 0.12,
-        "nivel": "1"
-      },
-      {
-        "nombre": "Secundario del transformador de proceso",
-        "tension": "220 V",
-        "energia": 0.09,
-        "nivel": "1"
-      },
-      {
-        "nombre": "Tablero de planta 2",
-        "tension": "208 V",
-        "energia": 0.08,
-        "nivel": "1"
-      },
-      {
-        "nombre": "Tablero de proceso",
-        "tension": "220 V",
-        "energia": 0.04,
-        "nivel": "1"
-      }
-    ],
-    "escala": 8.5,
-    "umbrales": [
-      {
-        "valor": 1.2,
-        "texto": "1.2 · quemadura"
-      },
-      {
-        "valor": 8,
-        "texto": "8 · EPP"
-      }
-    ],
-    "leyenda": [
-      {
-        "nivel": "1",
-        "texto": "Menos de 1.2 cal/cm²: por debajo del umbral de quemadura en piel"
-      },
-      {
-        "nivel": "2",
-        "texto": "Más de 1.2 cal/cm²: pide ropa contra arco, aquí de 8 cal/cm²"
-      }
-    ],
-    "etiquetasTitulo": "La etiqueta que se pega en el tablero",
-    "etiquetasTexto": "La del interruptor principal: energía, distancias y protección.",
-    "etiquetas": [
-      {
-        "equipo": "Interruptor principal",
-        "tension": "480 V",
-        "energia": "5.88",
-        "distanciaTrabajo": "46",
-        "fronteraArco": "124",
-        "epp": "8",
-        "ropa": "EPP mínimo: camisa y pantalón resistentes al arco, o ropa completa",
-        "guantes": "00",
-        "fronteraLimitada": "100",
-        "fronteraRestringida": "30"
-      }
-    ],
-    "nota": "Ejemplo con datos ilustrativos; cada tablero se nombra por su función. La energía se calcula conforme a IEEE 1584; las fronteras, el EPP y la etiqueta siguen NFPA 70E.",
-    "maxBarras": 4,
-    "unaEtiqueta": true
-  },
-  "certificacion": "IEEE 1584 · NFPA 70E · NOM-029-STPS-2011",
-  "diagramas": [
-    "flujo-servicio"
-  ],
-  "flujo": [
-    {
-      "titulo": "Levantamiento",
-      "texto": "En campo se confirma el diagrama unifilar y se toman los datos de placa de transformadores, cables y cada dispositivo de protección con sus ajustes."
-    },
-    {
-      "titulo": "Modelado",
-      "texto": "La instalación se modela en software de análisis de redes eléctricas y se simulan fallas en cada barra, en todos los escenarios de operación."
-    },
-    {
-      "titulo": "Cálculo",
-      "texto": "Corriente de cortocircuito, tiempo de disparo y energía incidente por barra conforme a IEEE 1584, a la distancia de trabajo que corresponde."
-    },
-    {
-      "titulo": "EPP y fronteras",
-      "texto": "Con cada valor se define la ropa de protección, en cal/cm², y las fronteras de arco, limitada y restringida, conforme a NFPA 70E."
-    },
-    {
-      "titulo": "Etiquetas e informe",
-      "texto": "Una etiqueta de advertencia por tablero, lista para pegar, y el informe con la tabla completa y las recomendaciones para bajar el riesgo."
-    }
-  ],
-  "entregable": {
-    "etiqueta": "Qué recibes",
-    "titulo": "Esto es lo que recibes",
-    "descripcion": "El informe con la energía y la protección de cada tablero, y una etiqueta lista para pegar en cada uno. Pasa el cursor por la lista para ver dónde va cada cosa.",
-    "contenido": [
-      "Resumen del estudio",
-      "Energía incidente de cada tablero",
-      "La protección según la energía",
-      "Lo que más riesgo tiene",
-      "Cómo bajar el riesgo"
-    ],
-    "muestra": {
-      "titulo": "Estudio de arco eléctrico",
-      "equipo": "18 tableros · datos ilustrativos",
-      "subtitulo": "IEEE 1584 · NFPA 70E",
-      "estado": {
-        "texto": "2 arriba de 1.2 cal/cm²",
-        "color": "#ea580c",
-        "punto": 0
-      },
-      "lecturas": {
-        "titulo": "Energía incidente · cal/cm²",
-        "unidad": "",
-        "max": 8.5,
-        "nota": "La marca es 1.2 cal/cm², el umbral de quemadura de segundo grado en piel.",
-        "punto": 1,
-        "filas": [
-          {
-            "p": "Interruptor principal",
-            "valor": 5.88,
-            "ref": 1.2,
-            "color": "#ea580c"
-          },
-          {
-            "p": "Secundario del transformador principal",
-            "valor": 5.72,
-            "ref": 1.2,
-            "color": "#ea580c"
-          },
-          {
-            "p": "Interruptor de área de proceso",
-            "valor": 0.72,
-            "ref": 1.2,
-            "color": "#ca8a04"
-          },
-          {
-            "p": "CCM de planta 1",
-            "valor": 0.38,
-            "ref": 1.2,
-            "color": "#ca8a04"
-          }
-        ]
-      },
-      "escala": {
-        "titulo": "Ropa contra arco según la energía · cal/cm²",
-        "punto": 2,
-        "niveles": [
-          {
-            "t": "Menos de 1.2",
-            "r": "16 tableros",
-            "c": "#ca8a04"
-          },
-          {
-            "t": "De 1.2 a 8",
-            "r": "2 tableros · ropa de 8",
-            "c": "#ea580c"
-          },
-          {
-            "t": "Más de 8",
-            "r": "ninguno",
-            "c": "#dc2626"
-          }
-        ]
-      },
-      "hallazgo": {
-        "titulo": "Interruptor principal: 5.88 cal/cm²",
-        "texto": "Frontera de arco a 124 cm. Junto con el secundario del transformador, son los únicos dos tableros que piden ropa de 8 cal/cm².",
-        "punto": 3
-      },
-      "recomendacion": {
-        "titulo": "Revisar el ajuste de la protección del principal",
-        "urgencia": "próximo paro",
-        "texto": "Un disparo más rápido puede bajar la energía. Mientras, trabajarlo desenergizado o con EPP de 8 cal/cm².",
-        "punto": 4
-      }
-    }
-  },
   "mostrarClientes": true,
+  "cta": {
+    "title": "¿Cuántos tableros quieres revisar?",
+    "text": "Mándanos tu unifilar, o dinos cuántos son y a qué voltaje.",
+    "whatsappMessage": "Hola, quiero información sobre el estudio de arco eléctrico para mi planta.",
+    "datos": [
+      "Registro REPSE vigente",
+      "IEEE 1584 y NFPA 70E",
+      "Etiqueta por tablero"
+    ]
+  },
+  "arcoElectrico": {
+    "formulario": {
+      "texto": "Agrega cuántos tableros son y a qué voltaje. Si tienes el diagrama unifilar, mejor."
+    },
+    "apertura": {
+      "titulo": "Estudio de",
+      "resalte": "arco eléctrico",
+      "frase": "Que nadie abra un tablero adivinando.",
+      "apoyo": "El estudio dice con qué ropa, desde dónde y cuál no se abre energizado.",
+      "etiqueta": {
+        "titulo": "Advertencia",
+        "renglones": [
+          "¿Con qué ropa?",
+          "¿Desde dónde?"
+        ]
+      },
+      "sigue": "Averígualo",
+      "foto": {
+        "src": "/images/servicios/arco-electrico/apertura.webp",
+        "alt": "Técnico con casco, lentes y chaleco naranja frente a un tablero cerrado. La puerta solo trae un letrero de riesgo eléctrico."
+      }
+    },
+    "tableros": {
+      "titulo": "¿Con qué se abre",
+      "resalte": "ese tablero?",
+      "texto": "Toca uno.",
+      "primero": {
+        "fuerte": "Primero se desenergiza.",
+        "texto": "Esto, solo si no se puede."
+      },
+      "conQue": "Con qué",
+      "desdeDonde": "Desde dónde",
+      "placa": "Calor del arco",
+      "lineaArco": "Arco",
+      "lineaDescarga": "Descarga: 100 cm",
+      "ajuste": "Que la protección dispare más rápido",
+      "rotulo": "Ejemplo ilustrativo, sin escala. No lo uses para vestirte.",
+      "confirma": "Dos tableros iguales pueden pedir ropa distinta. Por eso se calcula.",
+      "boton": "Revisar los míos",
+      "senas": {
+        "algodon": [
+          "Casco y lentes",
+          "Tapones",
+          "Algodón, manga larga",
+          "Guantes aislantes con cuero encima",
+          "Calzado de cuero"
+        ],
+        "careta": [
+          "Casco con careta contra arco",
+          "Lentes y tapones",
+          "Pasamontañas contra arco",
+          "Ropa de 8 cal/cm² o más",
+          "Guantes aislantes con cuero encima",
+          "Calzado de cuero"
+        ],
+        "capucha": [
+          "Capucha con visor",
+          "Casco, lentes y tapones debajo",
+          "Traje de 25 cal/cm² o más",
+          "Guantes aislantes con cuero encima",
+          "Calzado de cuero"
+        ],
+        "noSeAbre": [
+          "Cerrado mientras tenga energía",
+          "El candado va en lo que lo alimenta",
+          "Afuera de la línea"
+        ]
+      },
+      "lista": [
+        {
+          "id": "principal",
+          "nombre": "Interruptor principal",
+          "voltaje": "480 V",
+          "normal": {
+            "viste": "careta",
+            "energia": "6.3 cal/cm²",
+            "linea": "130 cm",
+            "respuesta": "Con ropa contra arco y careta.",
+            "conQue": "Ropa, careta y pasamontañas de 8 cal/cm² o más. Casco, lentes, tapones, calzado de cuero y guantes aislantes con cuero encima.",
+            "desde": "De 130 cm para adentro, todos con esa ropa. De 100, solo personal calificado. Cara y pecho, nunca a menos de 46 cm.",
+            "alt": "Persona con ropa contra arco, careta, pasamontañas y guantes frente a un tablero abierto. En el piso, la línea de arco está a 130 cm y la de descarga a 100.",
+            "nota": "Quiero el estudio de arco eléctrico. Me preocupa mi interruptor principal."
+          },
+          "rapida": {
+            "viste": "algodon",
+            "energia": "1.05 cal/cm²",
+            "linea": "42 cm",
+            "respuesta": "Baja a ropa de algodón.",
+            "conQue": "Camisa de manga larga y pantalón de algodón, casco, lentes, tapones, calzado de cuero y guantes aislantes con cuero encima. Nada sintético, ni por dentro: se derrite.",
+            "desde": "A menos de 100 cm, solo personal calificado: es por la descarga eléctrica. La línea de arco baja de 130 a 42 cm: si los brazos la cruzan, manga contra arco. Cara y pecho, nunca a menos de 46 cm.",
+            "explica": "Baja de 6.3 a 1.05 cal/cm². El estudio dice qué protección ajustar y hasta dónde, sin que dispare en falso. Mientras no se ajuste, sigue la ropa contra arco.",
+            "alt": "La misma persona ya con ropa de algodón, casco, lentes y guantes. La línea de arco bajó a 42 cm. La de descarga sigue a 100.",
+            "nota": "Quiero el estudio de arco eléctrico. Quiero saber si se le puede bajar la energía a mi interruptor principal."
+          }
+        },
+        {
+          "id": "distribucion",
+          "nombre": "Tablero de distribución",
+          "voltaje": "480 V",
+          "normal": {
+            "viste": "algodon",
+            "energia": "0.84 cal/cm²",
+            "linea": "37 cm",
+            "respuesta": "Con ropa de algodón.",
+            "conQue": "Camisa de manga larga y pantalón de algodón, casco, lentes, tapones, calzado de cuero y guantes aislantes con cuero encima. Nada sintético, ni por dentro: se derrite.",
+            "desde": "A menos de 100 cm, solo personal calificado: es por la descarga eléctrica. La línea de arco queda a 37 cm: si los brazos la cruzan, manga contra arco. Cara y pecho, nunca a menos de 46 cm.",
+            "alt": "Persona con ropa de algodón, casco, lentes y guantes frente a un tablero abierto. La línea de arco está a 37 cm y la de descarga a 100.",
+            "nota": "Quiero el estudio de arco eléctrico. Quiero saber con qué se abren mis tableros de distribución."
+          },
+          "apunte": "Sin estudio, aquí también cargarían el traje pesado."
+        },
+        {
+          "id": "motores",
+          "nombre": "Centro de control de motores",
+          "voltaje": "480 V",
+          "normal": {
+            "viste": "algodon",
+            "energia": "0.52 cal/cm²",
+            "linea": "27 cm",
+            "respuesta": "Con ropa de algodón.",
+            "conQue": "Camisa de manga larga y pantalón de algodón, casco, lentes, tapones, calzado de cuero y guantes aislantes con cuero encima. Nada sintético, ni por dentro: se derrite.",
+            "desde": "A menos de 100 cm, solo personal calificado: es por la descarga eléctrica. La línea de arco queda a 27 cm: si los brazos la cruzan, manga contra arco. Cara y pecho, nunca a menos de 46 cm.",
+            "alt": "Persona con ropa de algodón, casco, lentes y guantes frente a un centro de control de motores con un cubículo abierto. La línea de arco está a 27 cm y la de descarga a 100.",
+            "nota": "Quiero el estudio de arco eléctrico. Quiero saber con qué se abren mis centros de control de motores."
+          },
+          "apunte": "Mismo voltaje que el principal, otra energía."
+        },
+        {
+          "id": "contactos",
+          "nombre": "Tablero de contactos",
+          "voltaje": "208 V",
+          "normal": {
+            "viste": "algodon",
+            "energia": "0.15 cal/cm²",
+            "linea": "13 cm",
+            "respuesta": "Con algodón, y con guantes.",
+            "conQue": "Camisa de manga larga y pantalón de algodón, casco, lentes, tapones, calzado de cuero y guantes aislantes con cuero encima. Nada sintético, ni por dentro: se derrite.",
+            "desde": "A menos de 100 cm, solo personal calificado: es por la descarga eléctrica. La línea de arco queda a 13 cm: si los brazos la cruzan, manga contra arco. Cara y pecho, nunca a menos de 46 cm.",
+            "alt": "Persona con ropa de algodón, casco, lentes y guantes frente a un tablero chico de pared abierto. La línea de arco está a 13 cm y la de descarga sigue a 100.",
+            "nota": "Quiero el estudio de arco eléctrico. Quiero saber con qué se abren mis tableros de contactos y alumbrado."
+          },
+          "apunte": "Poca energía no es cero riesgo: la descarga eléctrica sigue ahí."
+        },
+        {
+          "id": "transformador",
+          "nombre": "Transformador de otra planta",
+          "voltaje": "480 V",
+          "normal": {
+            "viste": "noSeAbre",
+            "energia": "46 cal/cm²",
+            "linea": "4.5 metros",
+            "respuesta": "No se abre energizado.",
+            "conQue": "Con energía, con ningún traje. Se corta desde lo que lo alimenta y ahí va el candado. Hasta comprobar que no hay tensión, cuenta como energizado: esa prueba lleva su propio plan y protección, nunca solo algodón.",
+            "desde": "Afuera de la línea: con energía, un arco aquí podría quemar la piel hasta a 4.5 metros.",
+            "alt": "El tablero del transformador está cerrado. La persona se queda afuera de la línea roja del piso, a 4.5 metros, con un candado para bloquear lo que lo alimenta.",
+            "nota": "Quiero el estudio de arco eléctrico. Me preocupa la salida de mi transformador."
+          },
+          "rapida": {
+            "viste": "capucha",
+            "energia": "18.4 cal/cm²",
+            "linea": "2.5 metros",
+            "respuesta": "Baja a traje con capucha.",
+            "conQue": "Traje y capucha contra arco de 25 cal/cm² o más, casco, lentes, tapones, calzado de cuero y guantes aislantes con cuero encima. Aun así, primero se desenergiza.",
+            "desde": "La línea de arco baja de 4.5 a 2.5 metros: de ahí para adentro, todos con traje. A menos de 100 cm, solo personal calificado. Cara y pecho, nunca a menos de 46 cm.",
+            "explica": "Baja de 46 a 18.4 cal/cm². El estudio dice qué protección ajustar y hasta dónde, sin que dispare en falso. Mientras no se ajuste, no se abre energizado.",
+            "alt": "Persona con traje y capucha contra arco frente al tablero del transformador. La línea de arco bajó a 2.5 metros. La de descarga sigue a 100 cm.",
+            "nota": "Quiero el estudio de arco eléctrico. Quiero saber si se le puede bajar la energía a la salida de mi transformador."
+          }
+        }
+      ],
+      "ajusteEstado": [
+        "No",
+        "Sí"
+      ],
+      "masRapida": "con la protección más rápida",
+      "invita": "Muévelo y mira."
+    },
+    "etiqueta": {
+      "titulo": "La respuesta,",
+      "resalte": "en la puerta",
+      "texto": "Toca un renglón.",
+      "advertencia": "Advertencia",
+      "renglones": [
+        {
+          "id": "energia",
+          "valor": "6.3 cal/cm²",
+          "nombre": "Energía incidente a 46 cm",
+          "fuerte": "De aquí sale la ropa.",
+          "apoyo": "Es el calor que recibirían la cara y el pecho a 46 cm, si hubiera un arco. Más cerca, sube."
+        },
+        {
+          "id": "ropa",
+          "valor": "8 cal/cm²",
+          "nombre": "Ropa contra arco",
+          "fuerte": "De 8 o más. Nunca menos.",
+          "apoyo": "Camisa, pantalón, careta y pasamontañas, todo contra arco."
+        },
+        {
+          "id": "arco",
+          "valor": "130 cm",
+          "nombre": "Frontera de arco",
+          "fuerte": "La ropa, antes de cruzar.",
+          "apoyo": "Adentro, nadie sin ella."
+        },
+        {
+          "id": "limitada",
+          "valor": "100 cm",
+          "nombre": "Frontera limitada",
+          "fuerte": "Solo personal calificado.",
+          "apoyo": "Es por la descarga eléctrica. Quien no es calificado pasa acompañado por uno, con la misma ropa."
+        },
+        {
+          "id": "restringida",
+          "valor": "30 cm",
+          "nombre": "Frontera restringida",
+          "fuerte": "Guantes aislantes y plan de trabajo.",
+          "apoyo": "Solo personal calificado, sin acompañantes. Los guantes, clase 00 con protector de cuero encima."
+        }
+      ],
+      "fijos": [
+        "480 V",
+        "Guantes clase 00"
+      ],
+      "equipo": "Interruptor principal",
+      "inicial": "arco",
+      "alto": "Interruptor principal visto desde arriba, con tres líneas en el piso: a 30, 100 y 130 cm.",
+      "rotulo": "Ejemplo ilustrativo, a escala.",
+      "vista": "Visto desde arriba"
+    },
+    "estudio": {
+      "titulo": "¿Por qué ese traje?",
+      "resalte": "Enseña el estudio",
+      "hoja": "Qué hacer con cada tablero",
+      "rotulo": "Ejemplo ilustrativo",
+      "cuenta": "Primero, sin energía. Solo 3 de 24 piden ropa contra arco.",
+      "acciones": [
+        {
+          "id": "ajustar",
+          "cuantos": 1,
+          "accion": "Ajustar",
+          "equipo": "Interruptor principal",
+          "hacer": "Protección más rápida. Mientras, ropa de 8 cal/cm² o más."
+        },
+        {
+          "id": "vestirse",
+          "cuantos": 2,
+          "accion": "Vestirse",
+          "equipo": "Salidas de dos transformadores",
+          "hacer": "Ropa contra arco de 8 cal/cm² o más."
+        },
+        {
+          "id": "algodon",
+          "cuantos": 21,
+          "accion": "Algodón",
+          "equipo": "Los demás",
+          "hacer": "Manga larga, casco, lentes, tapones, calzado de cuero y guantes aislantes con cuero encima."
+        },
+        {
+          "id": "noAbrir",
+          "cuantos": 0,
+          "accion": "No abrir",
+          "equipo": "Arriba de 40 cal/cm²",
+          "hacer": "Solo sin energía, como el transformador de la otra planta."
+        }
+      ],
+      "preguntan": "Si te preguntan",
+      "respuestas": [
+        {
+          "pregunta": "¿Cómo eligieron el traje?",
+          "respuesta": "Con la energía calculada, según IEEE 1584 y NFPA 70E."
+        },
+        {
+          "pregunta": "¿Y el diagrama unifilar?",
+          "respuesta": "Aquí está, al día."
+        }
+      ],
+      "tuyo": {
+        "titulo": "Sigue siendo tuyo",
+        "texto": "Procedimientos, autorizaciones y capacitación."
+      },
+      "norma": "Sustento técnico para la NOM-029-STPS-2011. No la cumple por sí solo.",
+      "idap": {
+        "antes": "¿Cambió una protección? En ",
+        "texto": "IDAP",
+        "href": "/servicios/idap",
+        "sigue": " ves qué recalcular."
+      },
+      "cotiza": "Cotizar",
+      "clientes": "Plantas que ya miden con nosotros"
+    },
+    "carrusel": {
+      "titulo": "Instalaciones",
+      "resalte": "como la tuya",
+      "etiqueta": "Fotos de DIAPSA en campo, en tableros y subestaciones",
+      "anterior": "Foto anterior",
+      "siguiente": "Foto siguiente",
+      "de": "de",
+      "rotulo": "DIAPSA en campo",
+      "fotos": [
+        {
+          "src": "/images/servicios/arco-electrico/etiqueta-en-la-puerta.webp",
+          "pie": "Etiqueta en la puerta",
+          "alt": "Técnico de DIAPSA de espaldas, con casco, chaleco y guantes, frente a un tablero cerrado con letreros de peligro y de advertencia."
+        },
+        {
+          "src": "/images/servicios/arco-electrico/centro-de-control-de-motores.webp",
+          "pie": "Centro de control de motores",
+          "alt": "Técnico de DIAPSA con casco, lentes, chaleco y guantes junto a un centro de control de motores con todas sus puertas cerradas."
+        },
+        {
+          "src": "/images/servicios/arco-electrico/fila-de-tableros-cerrados.webp",
+          "pie": "Filas de tableros",
+          "alt": "Dos personas con casco, de espaldas, frente a una larga fila de tableros eléctricos cerrados."
+        },
+        {
+          "src": "/images/servicios/arco-electrico/transformador-en-gabinete-cerrado.webp",
+          "pie": "Transformador en gabinete",
+          "alt": "Gabinete metálico cerrado de un transformador, con rejillas de ventilación y dos letreros amarillos de alta tensión en las puertas."
+        },
+        {
+          "src": "/images/servicios/arco-electrico/subestacion-a-distancia.webp",
+          "pie": "Subestación, a distancia",
+          "alt": "Persona con casco naranja y chaleco de DIAPSA apunta un equipo de medición hacia las estructuras de una subestación."
+        },
+        {
+          "src": "/images/servicios/arco-electrico/proteccion-en-media-tension.webp",
+          "pie": "Relevadores de protección",
+          "alt": "Técnico con casco, lentes y guantes junto a tableros cerrados de media tensión, con relevadores de protección detrás de un cristal."
+        }
+      ]
+    },
+    "cierre": {
+      "titulo": "Lo que nos",
+      "resalte": "preguntan",
+      "preguntas": "Antes de cotizar."
+    }
+  },
   "faq": [
     {
       "question": "¿Para qué sirve el estudio de arco eléctrico?",
-      "answer": "Para saber cuánta energía liberaría un arco en cada tablero y con qué protección puede abrirlo tu personal. Con eso sustentas el análisis de riesgos y la elección del equipo de protección que pide la NOM-029-STPS-2011, y tienes evidencia técnica para tus auditorías. Los procedimientos y la capacitación los completa tu centro de trabajo."
+      "answer": "Para que nadie abra un tablero adivinando. Te dice con qué ropa se abre cada uno, desde qué distancia hace falta y cuál no se abre energizado. También te dice dónde se puede bajar el riesgo ajustando la protección. Se hace en interruptores principales, tableros, centros de control de motores, subestaciones y transformadores, en baja y media tensión. No sustituye lo primero: desenergizar y comprobar que no hay tensión, con la protección puesta."
     },
     {
-      "question": "¿Qué es la energía incidente y por qué se mide en cal/cm²?",
-      "answer": "Es la energía térmica que recibiría una persona parada a la distancia de trabajo si ocurriera un arco en ese tablero. Se expresa en calorías por centímetro cuadrado porque así se clasifica la ropa contra arco: se elige una con capacidad igual o mayor a la energía calculada. A partir de 1.2 cal/cm² la piel descubierta puede sufrir una quemadura de segundo grado curable; por eso ese valor marca la frontera de arco."
-    },
-    {
-      "question": "¿Qué normas aplican en México?",
-      "answer": "La NOM-029-STPS-2011 pide determinar los riesgos, dar equipo de protección al personal, señalizar y que cada equipo tenga a la vista sus características eléctricas y la distancia de seguridad. No menciona la energía incidente ni las cal/cm²: el cálculo se hace conforme a IEEE 1584, y el EPP, las fronteras y la etiqueta conforme a NFPA 70E."
-    },
-    {
-      "question": "¿Qué necesito tener para hacer el estudio?",
-      "answer": "El diagrama unifilar actualizado, los datos de placa de transformadores y cables, los ajustes de las protecciones y la corriente de cortocircuito disponible en la acometida, que la da la compañía suministradora. Lo que falte se levanta en campo; si el unifilar no existe o está desactualizado, se reconstruye como parte del trabajo."
-    },
-    {
-      "question": "¿Hay que desenergizar la planta?",
-      "answer": "No. El levantamiento se hace con la planta operando: se leen placas, ajustes y configuración. El cálculo se hace en software. Solo se abre equipo energizado cuando hace falta confirmar un dato, y se hace con el EPP que corresponde."
-    },
-    {
-      "question": "¿Qué se hace con un tablero que sale con mucha energía?",
-      "answer": "Primero se revisa si la protección puede ajustarse para disparar más rápido, porque la energía depende del tiempo de arco. Si no, se define que ese tablero no se interviene energizado, o se instalan medidas como interruptores con modo de mantenimiento. El informe lo dice tablero por tablero."
-    },
-    {
-      "question": "¿Cada cuánto se actualiza?",
-      "answer": "NFPA 70E pide revisarlo cuando cambie la instalación y al menos cada cinco años. En la práctica, cualquier cambio de protección, de transformador o de carga importante invalida el resultado de las barras afectadas, y esas se recalculan."
-    },
-    {
-      "question": "¿Qué son las fronteras de protección?",
-      "answer": "Son las distancias alrededor de un tablero donde cambian las reglas. La frontera de arco marca desde dónde hace falta ropa contra arco; la limitada, desde dónde solo entra personal calificado o acompañado por uno; y la restringida, la más cercana, pide protección contra choque eléctrico."
+      "question": "¿La NOM-029 pide un estudio de arco eléctrico?",
+      "answer": "No lo pide por nombre. La NOM-029-STPS-2011 pide determinar los riesgos, dar el equipo de protección que corresponde, señalizar y tener a la vista las características eléctricas y la distancia de seguridad de cada equipo. No menciona la energía incidente ni las cal/cm². El cálculo se hace con IEEE 1584; la ropa, las fronteras y la etiqueta, con NFPA 70E. Es tu sustento técnico: los procedimientos, las autorizaciones y la capacitación los completa tu centro de trabajo.",
+      "enlace": {
+        "texto": "Qué pide la norma, punto por punto",
+        "href": "/blog/nom-029-stps-2011-que-pide-sobre-arco-electrico"
+      }
     },
     {
       "question": "¿Qué necesito para cotizar?",
-      "answer": "El diagrama unifilar o, si no lo tienes, el número aproximado de tableros y subestaciones y los niveles de tensión. Con eso se dimensiona el levantamiento y el estudio."
-    }
-  ],
-  "galeria": [
-    {
-      "src": "/images/servicios/termografia-infrarroja/campo-63.webp",
-      "alt": "Analista de DIAPSA con traje y capucha de protección contra arco eléctrico durante una inspección."
+      "answer": "Para cotizar, tu diagrama unifilar. Si no lo tienes, basta con cuántos tableros y subestaciones son y a qué voltaje. Para el estudio también hacen falta los datos de transformadores y cables, los ajustes de cada protección y la corriente de cortocircuito de la acometida, que la da la compañía suministradora. Lo que falte se levanta en campo. Si el unifilar no existe o no está al día, también lo hacemos: dinos y lo agregamos a la cotización."
     },
     {
-      "src": "/images/servicios/termografia-infrarroja/campo-05.webp",
-      "alt": "Capucha de protección contra arco de 40 cal/cm² en una inspección termográfica de tableros."
+      "question": "¿Hay que parar la planta?",
+      "answer": "No para el levantamiento: con la planta operando se leen placas, ajustes y configuración, y el cálculo se hace en software. Si falta un dato que está dentro de un tablero, se busca abrirlo sin energía. Mientras no haya cálculo, la protección sale de las tablas de NFPA 70E; si el tablero no entra en esas tablas, se espera a un paro."
     },
     {
-      "src": "/images/servicios/analisis-de-aceite/gabinete-abierto.webp",
-      "alt": "Trabajo en el gabinete de un transformador con traje contra arco eléctrico."
+      "question": "¿Y si un tablero sale con mucha energía?",
+      "answer": "Si pasa de 40 cal/cm², solo se trabaja sin energía. Si sale menos, mientras se corrige también se trabaja sin energía o, si no se puede, con ropa igual o mayor a la energía calculada. Para bajarla, primero se revisa si la protección que lo alimenta puede disparar más rápido: la energía sube casi en proporción a lo que dura el arco. Se decide con un estudio de coordinación, para que no haya disparos en falso. También ayudan un modo de mantenimiento en el interruptor o un relevador que detecta el arco. Operar a distancia no baja la energía, pero aleja a la persona."
     },
     {
-      "src": "/images/servicios/analisis-de-aceite/dga-transformador.webp",
-      "alt": "Toma de muestra de aceite en un transformador, con traje y capucha contra arco eléctrico."
+      "question": "¿Por qué no usar siempre el traje más pesado?",
+      "answer": "Porque es caluroso y limita la vista y el movimiento, y eso trae otros riesgos. Además, termina guardado justo cuando sí hacía falta. Abajo de 1.2 cal/cm² se usa ropa de fibra natural sin tratar, que no se derrita, con lentes, protección para oídos y guantes. No es ropa contra arco: solo alcanza si el cálculo lo dice y el tablero está en buen estado. De 1.2 para arriba, ropa contra arco igual o mayor a la energía calculada."
     },
     {
-      "src": "/images/servicios/subestacion-inspeccion.webp",
-      "alt": "Inspección termográfica en una subestación eléctrica."
-    }
-  ],
-  "cobertura": {
-    "etiqueta": "Por qué aplica",
-    "titulo": "¿Por qué aplica?",
-    "norma": {
-      "etiqueta": "Lo que pide la NOM-029",
-      "titulo": "La NOM-029-STPS-2011 pide conocer el riesgo antes de trabajar en la instalación eléctrica",
-      "texto": "La norma pide determinar los riesgos, dar el equipo de protección adecuado y señalizar. No dice cómo calcular la energía de un arco: eso se hace con IEEE 1584 y NFPA 70E.",
-      "obligaciones": [
-        "Diagrama unifilar actualizado",
-        "Riesgos determinados para cada trabajo",
-        "Equipo de protección según el riesgo",
-        "Datos eléctricos y distancia de seguridad en placa o etiqueta",
-        "Señales de seguridad donde haya peligro",
-        "Procedimientos, autorización y capacitación"
-      ],
-      "nota": "El estudio entrega la energía incidente, las fronteras, el EPP y la etiqueta de cada tablero conforme a IEEE 1584 y NFPA 70E. Los procedimientos de trabajo y la capacitación los completa el centro de trabajo."
-    }
-  },
-  "seoTitle": "Estudio de arco eléctrico NOM-029 y NFPA 70E",
-  "introBeneficios": {
-    "beneficios": [
-      {
-        "icono": "paro",
-        "titulo": "Sustento para la NOM-029",
-        "texto": "La energía de cada tablero para tu análisis de riesgos."
-      },
-      {
-        "icono": "documento",
-        "titulo": "Evidencia para tus auditorías",
-        "texto": "El informe con la tabla completa de tus tableros."
-      },
-      {
-        "icono": "fuego",
-        "titulo": "Cada tablero con su riesgo",
-        "texto": "Energía incidente, fronteras y EPP."
-      },
-      {
-        "icono": "rayo",
-        "titulo": "Una etiqueta por tablero",
-        "texto": "Lista para imprimir y pegar."
+      "question": "¿Qué es la energía incidente y por qué se mide en cal/cm²?",
+      "answer": "Es el calor que recibiría una persona a la distancia de trabajo si hubiera un arco. En tableros de baja tensión esa distancia suele ser de unos 46 cm. Se mide en calorías por centímetro cuadrado porque así se clasifica la ropa contra arco. Más cerca, la energía sube. Desde 1.2 cal/cm² la piel descubierta puede sufrir una quemadura de segundo grado. La etiqueta lleva la energía o la categoría de protección, no las dos.",
+      "enlace": {
+        "texto": "Energía incidente y categorías de protección",
+        "href": "/blog/energia-incidente-y-categorias-de-epp-arco-electrico"
       }
-    ],
-    "modalidades": [
-      {
-        "titulo": "Estudio nuevo",
-        "texto": "Desde el levantamiento y el diagrama unifilar."
-      },
-      {
-        "titulo": "Actualización",
-        "texto": "Cuando cambian transformadores, tableros o protecciones."
-      }
-    ],
-    "fotos": [
-      {
-        "src": "/images/servicios/termografia-infrarroja/campo-05.webp",
-        "alt": "Analista de DIAPSA con capucha de protección contra arco eléctrico de 40 cal/cm²"
-      },
-      {
-        "src": "/images/servicios/analisis-de-aceite/gabinete-abierto.webp",
-        "alt": "Trabajo en el gabinete de un transformador con traje contra arco eléctrico"
-      },
-      {
-        "src": "/images/servicios/termografia-infrarroja/campo-63.webp",
-        "alt": "Analista con traje y capucha de protección contra arco eléctrico durante una inspección"
-      },
-      {
-        "src": "/images/servicios/subestacion-inspeccion.webp",
-        "alt": "Inspección termográfica en una subestación eléctrica"
-      }
-    ],
-    "idap": {
-      "titulo": "Tus datos viven en IDAP",
-      "texto": "Cada tablero con su energía incidente, sus fronteras y su etiqueta, junto con las demás inspecciones eléctricas del mismo equipo.",
-      "puntos": [
-        "Energía y protección de cada tablero",
-        "Etiquetas descargables",
-        "Historial de actualizaciones"
-      ],
-      "video": "/videos/idap/idap-equipo-v2",
-      "descripcionVideo": "Ficha de un equipo en IDAP con el estado de cada componente y su diagnóstico por disciplina",
-      "enlace": "/servicios/idap"
-    }
-  },
-  "videos": [
-    {
-      "lugar": "flujo",
-      "etiqueta": "Cómo trabajamos",
-      "titulo": "Del diagrama unifilar a la etiqueta",
-      "fondo": "blanco",
-      "bloques": [
-        {
-          "titulo": "Cinco pasos, una etiqueta por tablero",
-          "texto": "Se levanta la instalación, se modela, se calcula la energía de cada tablero y se define la protección y las distancias que pide cada uno.",
-          "video": "/videos/arco-electrico/arc-proceso-v3",
-          "descripcion": "Los cinco pasos del estudio de arco eléctrico con datos ilustrativos de 18 tableros: levantamiento, modelado, energía incidente por tablero, EPP de 8 cal/cm² y fronteras del interruptor principal, y su etiqueta",
-          "pasos": [
-            "Levantamiento",
-            "Modelado",
-            "Cálculo conforme a IEEE 1584",
-            "EPP y fronteras conforme a NFPA 70E",
-            "Etiquetas e informe"
-          ]
-        }
-      ]
     },
     {
-      "lugar": "cobertura",
-      "etiqueta": "Por qué importa",
-      "titulo": "Lo que pide la norma, y cómo lo calculamos",
-      "texto": "El estudio te da el sustento técnico; los procedimientos y la capacitación los completa tu centro de trabajo.",
-      "fondo": "gris",
-      "bloques": [
-        {
-          "titulo": "Quién se acerca, y con qué",
-          "texto": "Cada tablero tiene tres fronteras. El estudio dice a qué distancia empieza cada una y qué protección pide, para que nadie adivine. Aplica en interruptores principales, tableros, centros de control de motores, subestaciones y transformadores, en baja y media tensión.",
-          "video": "/videos/arco-electrico/arc-fronteras-v3",
-          "descripcion": "Ejemplo: una persona se acerca al interruptor principal y cruza la frontera de arco a 124 cm, donde se pide EPP de 8 cal/cm², la limitada a 100 cm y la restringida a 30 cm"
-        }
-      ],
-      "listas": [
-        {
-          "titulo": "Lo que pide la NOM-029-STPS-2011",
-          "items": [
-            "Diagrama unifilar actualizado",
-            "Riesgos determinados para cada trabajo",
-            "Equipo de protección según el riesgo",
-            "Datos eléctricos y distancia de seguridad en placa o etiqueta",
-            "Señales de seguridad donde haya peligro",
-            "Procedimientos, autorización y capacitación"
-          ]
-        },
-        {
-          "titulo": "Cómo lo calculamos",
-          "items": [
-            "Energía incidente por tablero: IEEE 1584",
-            "EPP en cal/cm²: NFPA 70E",
-            "Fronteras de arco, limitada y restringida: NFPA 70E",
-            "Etiqueta por tablero: NFPA 70E"
-          ]
-        }
-      ]
+      "question": "¿Qué son las fronteras de protección?",
+      "answer": "Son las distancias donde cambian las reglas. La de arco marca desde dónde hace falta ropa contra arco y depende de la energía. La limitada y la restringida son por descarga eléctrica y dependen del voltaje. Una no sustituye a la otra: aunque la de arco quede muy cerca, la de descarga sigue en su lugar, y el área se delimita con la más lejana. A la limitada entra personal calificado, o alguien acompañado por uno. A la restringida, solo personal calificado, con guantes aislantes y un plan de trabajo.",
+      "enlace": {
+        "texto": "Cómo leer la etiqueta, renglón por renglón",
+        "href": "/blog/fronteras-de-proteccion-y-etiqueta-de-arco-electrico-como-leerla"
+      }
+    },
+    {
+      "question": "¿Cada cuánto se actualiza el estudio?",
+      "answer": "Cuando cambia algo que mueve la energía: un transformador, un tablero, una carga importante o el ajuste de una protección. Se recalculan los tableros afectados. Si nada cambia, NFPA 70E pide revisarlo al menos cada cinco años."
     }
-  ],
-  "servicioRelacionado": {
-    "href": "/servicios/monitoreo-condicion/tierras-fisicas",
-    "etiqueta": "Se contrata junto con",
-    "titulo": "Estudio de Tierras Físicas",
-    "texto": "El estudio de arco eléctrico dice cuánta energía libera una falla; el de tierras físicas, que la corriente de una falla tenga por dónde irse. Se complementan y se pueden programar juntos.",
-    "enlace": "Ver tierras físicas"
-  }
+  ]
 }
