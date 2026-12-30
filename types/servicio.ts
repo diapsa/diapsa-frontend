@@ -439,9 +439,7 @@ export interface ServiceCta {
 
 export interface Servicio {
   /** Escena 3D a todo lo ancho después de "Qué hacemos" (monitoreo continuo). */
-  escena3d?: "monitoreo-continuo" | "huella" | "sensores" | "termicas" | "dga";
-  /** Foto de respaldo de la escena 3D del primer apartado (sin WebGL). */
-  escenaFoto?: { src: string; alt: string };
+  escena3d?: "monitoreo-continuo";
   id: string;
   slug: string;
   type: string;
@@ -544,6 +542,8 @@ export interface Servicio {
   termo?: ServiceTermo;
   /** Cuerpo propio de Sensores Acústicos (components/organisms/acusticos). */
   acusticos?: ServiceAcusticos;
+  /** Cuerpo propio de Análisis de Gases Disueltos en Línea (components/organisms/gases). */
+  gases?: ServiceGases;
   /** Las guías que cierran la página; sin ellas salen las de data/recursos-relacionados.json. `portada` solo si manda sobre la propia de la guía. */
   guias?: { slug: string; titulo: string; resumen: string; portada?: string }[];
 }
@@ -1787,5 +1787,92 @@ export interface ServiceIntegral {
     clientes: string;
   };
   carrusel: CarruselFotos;
+  cierre: ServiceSensores["cierre"];
+}
+
+/** Lo que se puede tocar en "¿Cuál transformador lo necesita?". Las dos últimas van solas. */
+export type CondicionGases = "planta" | "solo" | "gases" | "horno" | "seco" | "nada";
+export type RespuestaGases = "vacio" | "monitor" | "primero" | "otra" | "ambos" | "nada" | "seco";
+export type DibujoGases = "vacio" | "monitor" | "muestra" | "ambos" | "seco";
+
+/** Un mes del ejemplo: lo que pasa adentro del tanque y lo que sabe cada quien. */
+export interface MesGases {
+  nombre: string;
+  corto: string;
+  marca?: "muestra" | "aviso";
+  /** En partes por millón. */
+  etileno: number;
+  acetileno: number;
+  /** Cuántos gases se pintan en el aceite, de 0 a 80. */
+  puntos: number;
+  /** Qué tan caliente está la conexión, de 0 a 4. */
+  calor: number;
+  grande: [string, string];
+  sin: { papel: string; sello: EstadoIntegral; dice: string; texto: string };
+  con: { sello: EstadoIntegral; dice: string; texto: string };
+  alt: string;
+}
+
+/** Análisis de Gases Disueltos en Línea, contado desde el hueco entre dos muestras. El ejemplo es ilustrativo. */
+export interface ServiceGases {
+  formulario: { texto: string };
+  apertura: {
+    titulo: string;
+    resalte: string;
+    frase: string;
+    apoyo: string;
+    hojas: { etiqueta: string; invita: string; rotulo: string; sabes: string; noSabes: string; sr: { sabes: string; noSabes: string } };
+    alt: string;
+  };
+  calendario: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    control: string;
+    anterior: string;
+    siguiente: string;
+    marcas: Record<"muestra" | "aviso", string>;
+    margen: string;
+    tanque: string;
+    gases: { etileno: string; acetileno: string; unidad: string };
+    sin: string;
+    con: string;
+    /** En qué mes empieza, contando desde cero. */
+    abre: number;
+    meses: MesGases[];
+    /** Lo que se lee en voz alta con cada mes; las llaves se cambian por sus textos. */
+    lee: string;
+    limite: [string, string];
+    rotulo: string;
+  };
+  aviso: {
+    titulo: string;
+    resalte: string;
+    barra: { que: string; cuando: string; equipo: string; estado: string };
+    cambio: { titulo: string; grande: string; serie: number[]; dias: [string, string]; alt: string };
+    puede: { titulo: string; grande: string; texto: string; alt: string };
+    hacer: { titulo: string; pasos: string[] };
+    confirma: { fuerte: string; texto: string };
+    urge: { fuerte: string; texto: string };
+    rotulo: string;
+  };
+  cual: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    /** `nota` es lo que llega al formulario; `sola`, que al tocarla se sueltan las demás. */
+    opciones: { id: CondicionGases; boton: string; nota?: string; sola?: boolean }[];
+    razones: Record<"gases" | "planta" | "horno" | "solo", string>;
+    respuestas: Record<RespuestaGases, { grande: string; texto?: string; boton: string; dibujo: DibujoGases; enlace?: { texto: string; href: string } }>;
+    salvo: { cubre: string; espera: string };
+    urge: string;
+    /** `{lista}` se cambia por lo que tocó. */
+    notas: { base: string } & Record<"monitor" | "otra" | "ambos" | "nada" | "seco", string>;
+    alt: Record<DibujoGases, string>;
+    confirma: [string, string];
+    idap: Renglon;
+    clientes: string;
+  };
+  fotos: { titulo: string; resalte: string; lista: { src: string; alt: string }[] };
   cierre: ServiceSensores["cierre"];
 }
