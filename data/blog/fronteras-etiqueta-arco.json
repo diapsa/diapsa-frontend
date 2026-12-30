@@ -24,15 +24,15 @@
     ["p", "Esta es la de un interruptor principal, con datos ilustrativos:"],
     ["lista", [
       "Equipo y voltaje: interruptor principal, 480 V.",
-      "Energía incidente: 5.88 cal/cm², a la distancia de trabajo.",
+      "Energía incidente: 6.3 cal/cm², a la distancia de trabajo.",
       "Distancia de trabajo: 46 cm, la separación entre la fuente del arco y la cara y el pecho de quien trabaja.",
       "EPP: ropa contra arco de al menos 8 cal/cm².",
-      "Frontera de arco: 124 cm.",
+      "Frontera de arco: 130 cm.",
       "Frontera limitada: 100 cm.",
       "Frontera restringida: 30 cm.",
       "Guantes: clase 00, para protección contra choque."
     ]],
-    ["p", "Leída en orden: a más de 124 cm, cualquier persona puede estar sin EPP de arco; entre 124 y 100 cm, hace falta la ropa de 8 cal/cm²; a menos de 100 cm, solo personal calificado o acompañado por uno; y a menos de 30 cm, además, protección contra choque."],
+    ["p", "Leída en orden: a más de 130 cm, cualquier persona puede estar sin EPP de arco. De 130 cm para adentro, todos con ropa contra arco de 8 cal/cm² o más. A menos de 100 cm, con esa misma ropa, solo personal calificado o alguien acompañado por uno. A menos de 30 cm, solo personal calificado, sin acompañantes, con guantes aislantes con cuero encima y un plan de trabajo."],
 
     ["h2", "Errores comunes con las etiquetas"],
     ["lista", [

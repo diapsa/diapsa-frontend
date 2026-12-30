@@ -436,7 +436,8 @@
     "articulo": {
       "slug": "energia-incidente-y-categorias-de-epp-arco-electrico",
       "titulo": "Energía incidente y categorías de EPP",
-      "resumen": "Qué significan las cal/cm² y cómo se baja la energía."
+      "resumen": "Qué significan las cal/cm² y cómo se baja la energía.",
+      "portada": "/images/servicios/termografia-infrarroja/carrusel/cuarto-de-tableros.webp"
     },
     "servicio": {
       "href": "/servicios/monitoreo-condicion/arco-electrico",
