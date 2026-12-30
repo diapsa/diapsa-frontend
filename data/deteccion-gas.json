@@ -1,351 +1,439 @@
 {
-  "hero": {
-    "antetitulo": "Servicio especializado · Emisiones de metano",
-    "titulo": "Detección y reparación de fugas de gas",
-    "texto": "Un programa aparte de cualquier ruta de mantenimiento: detectamos cada fuga con cámara OGI o con cámara acústica con láser TDLAS, damos seguimiento hasta que queda cerrada y te entregamos la evidencia que pide la ASEA.",
-    "sellos": [
-      "PPCIEM · ASEA",
-      "Cámara OGI",
-      "Cámara acústica con TDLAS",
-      "LDAR trimestral",
-      "Monitoreo en línea"
-    ],
-    "video": {
-      "src": "/videos/deteccion-gas/gas-hero",
-      "descripcion": "Técnico revisando con una cámara acústica una brida en una estación de compresión de gas, de noche"
+  "seo": {
+    "title": "Detección de fugas de gas con cámara OGI o láser TDLAS",
+    "description": "Buscamos fugas de gas natural con cámara OGI o láser TDLAS, la alternativa más económica. Te decimos qué fuga cerrar primero y si ya cerró. LDAR y PPCIEM.",
+    "og": "Detección de fugas de gas con cámara OGI o láser TDLAS | Grupo DIAPSA",
+    "servicio": {
+      "name": "Detección de fugas de gas",
+      "serviceType": "Detección de fugas de gas natural y metano con cámara OGI o láser TDLAS",
+      "description": "Inspección de fugas de gas natural y metano, con cámara OGI o con láser TDLAS y con la instalación trabajando: dónde está cada fuga, cuál se repara primero y la comprobación de que quedó cerrada, con su expediente."
     }
   },
-  "aparte": {
-    "etiqueta": "Un servicio aparte",
-    "titulo": "No es una ruta de mantenimiento. Es un programa de emisiones.",
-    "texto": "Detectar fugas de metano pide otra tecnología, otra forma de trabajar y otro entregable. Por eso lo tratamos como un servicio independiente, con sus propios instrumentos, su propio método y su propio expediente.",
-    "puntos": [
+  "migas": [
+    "Inicio",
+    "Servicios",
+    "Detección de gas"
+  ],
+  "apertura": {
+    "titulo": "Detección de fugas",
+    "resalte": "de gas",
+    "frase": "El gas se te está yendo. ¿Sabes por dónde?",
+    "apoyo": "Buscamos las fugas sin parar tu instalación, con cámara OGI o con láser TDLAS, la alternativa más económica. Te decimos qué fuga cerrar primero y comprobamos si cerró.",
+    "botones": [
+      "Cotizar",
+      "WhatsApp"
+    ],
+    "vista": "A simple vista",
+    "camara": "Con la cámara",
+    "rotulo": "Ejemplo ilustrativo",
+    "alt": "La misma brida de una tubería amarilla de gas, en dos mitades. A simple vista se ve perfecta. En la pantalla de la cámara, una nube oscura de gas sale de su unión."
+  },
+  "huele": {
+    "fuerte": "¿Huele a gas, sonó un detector o hay una fuga ahora mismo?",
+    "texto": "Aléjate y avisa a los demás. No la busques, no enciendas ni apagues nada y, ya lejos, llama al 911 y a quien opera el gas. Cotizar puede esperar."
+  },
+  "juego": {
+    "titulo": "Se ve perfecta.",
+    "resalte": "Pasa la cámara",
+    "inicio": {
+      "grande": [
+        "A simple vista,",
+        "todo bien."
+      ],
+      "texto": "Hay tres fugas. Arrastra la cámara o toca un punto."
+    },
+    "nada": {
+      "grande": [
+        "Aquí no se ve gas.",
+        "Sigue buscando."
+      ],
+      "texto": "Todavía hay tres fugas por hallar."
+    },
+    "hacer": "Qué hacer",
+    "zonas": {
+      "libre": "Al aire libre",
+      "cerrado": "Cuarto cerrado"
+    },
+    "fugas": [
       {
-        "titulo": "Instrumentos solo para gas",
-        "texto": "Cámara OGI o cámara acústica con láser TDLAS: los dos métodos de detección que permite la regulación."
+        "id": "sello",
+        "orden": 1,
+        "nombre": "Sello del compresor",
+        "grande": [
+          "Esta va primero:",
+          "el sello del compresor."
+        ],
+        "texto": "No es la más grande, pero está en un cuarto cerrado y junto a una máquina caliente. Ahí el gas se junta y puede encenderse.",
+        "hacer": "Salir sin encender ni apagar nada y, ya lejos, avisar a quien opera. Nadie entra hasta que lo libere.",
+        "visor": "Una nube de gas sale por donde la flecha entra al compresor, sube y se junta bajo el techo."
       },
       {
-        "titulo": "Método LDAR",
-        "texto": "Se inventarían los componentes, se detectan las fugas, se reparan por prioridad y se vuelven a revisar. Cada trimestre."
+        "id": "brida",
+        "orden": 2,
+        "nombre": "Brida del filtro",
+        "grande": [
+          "Esta va segunda:",
+          "la brida del filtro."
+        ],
+        "texto": "Es la que más gas tira. Está al aire libre y el viento la aleja del cuarto; por eso va después.",
+        "hacer": "Avisar también en ese momento. Tu personal autorizado la repara enseguida.",
+        "visor": "Una nube grande de gas sale de la unión de la brida y el viento la aleja del cuarto."
       },
       {
-        "titulo": "Hecho para la auditoría",
-        "texto": "Cada fuga con su número, su evidencia y su cierre, listo para el PPCIEM y el reporte anual."
+        "id": "valvula",
+        "orden": 3,
+        "nombre": "Válvula de entrada",
+        "grande": [
+          "Esta va tercera:",
+          "la válvula de entrada."
+        ],
+        "texto": "Es chica y está al aire libre. Pero no descansa: 0.72 litros por minuto son unos 380 m³ de gas al año.",
+        "hacer": "Que tu personal autorizado le ponga fecha de reparación hoy mismo. Si tienes PPCIEM, el plazo ya corre.",
+        "visor": "Un hilo delgado de gas sale debajo del volante de la válvula."
       }
     ],
-    "contraste": {
-      "columnas": [
-        "Ruta de mantenimiento",
-        "Detección de gas"
-      ],
-      "filas": [
-        {
-          "k": "Qué busca",
-          "a": "Que una máquina no falle",
-          "b": "Que el metano no se escape"
-        },
-        {
-          "k": "Instrumentos",
-          "a": "Vibraciones, termografía, aceite",
-          "b": "Cámara OGI o cámara acústica con láser TDLAS"
-        },
-        {
-          "k": "Cada cuándo",
-          "a": "Según el equipo",
-          "b": "Cada trimestre, por norma"
-        },
-        {
-          "k": "Qué entrega",
-          "a": "Un diagnóstico",
-          "b": "Un expediente para la ASEA"
-        }
-      ]
-    }
+    "siguiente": "Siguiente fuga",
+    "completo": "¿Ya quedaron cerradas?",
+    "cuenta": "{n} de 3 halladas",
+    "limite": [
+      "La cámara no las encuentra todas.",
+      "Influyen la presión, el viento, la distancia, el ruido y el tamaño. Por eso se vuelve a buscar."
+    ],
+    "rotulo": "Ejemplo ilustrativo con cámara OGI. Abajo está la misma brida con láser TDLAS. No te acerques a una fuga ni la repares por lo que veas aquí. El orden final lo decide quien opera tu planta.",
+    "alt": "Instalación de gas natural: una válvula de entrada y un filtro al aire libre, y un compresor con su motor en un cuarto cerrado. A simple vista no se nota ninguna fuga.",
+    "control": "Cámara. Muévela con las flechas del teclado para buscar fugas.",
+    "etiqueta": "Fuga {orden}: {nombre}. Ver otra vez",
+    "lee": "Fuga hallada, {n} de 3. {grande} {visor} {texto} Qué hacer: {hacer}",
+    "leeNada": "Aquí no se ve gas."
   },
-  "tecnologia": {
-    "etiqueta": "Tecnología",
-    "titulo": "Dos métodos de detección, los dos válidos ante la ASEA",
-    "items": [
+  "maneras": {
+    "titulo": "Dos maneras",
+    "resalte": "de hallar la fuga",
+    "opciones": [
       {
-        "verbo": "Método 1",
+        "id": "laser",
+        "nombre": "Cámara con láser TDLAS",
+        "sello": "Cuesta menos",
+        "grande": "Sabes dónde y si es metano.",
+        "texto": "La ubica por su sonido y revisa si es metano. No sirve para gas LP.",
+        "conviene": "Te conviene si usas gas natural y buscas lo más económico.",
+        "boton": "Cotizar con láser TDLAS",
+        "pantalla": "Es metano",
+        "alt": "Pantalla de una cámara con láser TDLAS: la misma brida a color. Un punto de color marca de dónde sale el gas y el rayo del láser llega hasta ahí para confirmar que es metano."
+      },
+      {
+        "id": "ogi",
         "nombre": "Cámara OGI",
-        "grafico": "gas-ogi",
-        "texto": "La cámara de imagen óptica de gas hace visible la nube que sale del componente.",
-        "puntos": [
-          "Muestra la nube de gas y hacia dónde se mueve",
-          "Recorre la instalación completa en poco tiempo",
-          "Cada hallazgo queda grabado en video"
-        ],
-        "video": {
-          "src": "/videos/deteccion-gas/gas-ogi",
-          "descripcion": "Vista de una cámara OGI: la nube de gas sale de una brida y se mueve con el viento"
-        }
-      },
-      {
-        "verbo": "Método 2",
-        "nombre": "Cámara acústica con láser TDLAS",
-        "grafico": "gas-acustica",
-        "texto": "El gas que escapa a presión produce ultrasonido: la cámara lo ubica con su arreglo de micrófonos y lo marca en color sobre la imagen. Su láser TDLAS integrado confirma que es metano.",
-        "puntos": [
-          "Ubica la fuga a distancia, sin tocar el equipo",
-          "Marca en pantalla el punto exacto de la fuga",
-          "Su láser distingue el metano del aire o el vapor"
-        ],
-        "foto": {
-          "src": "/images/deteccion-gas/campo/pantalla-gas-natural.webp",
-          "alt": "Pantalla de la cámara acústica con la fuga marcada en una línea de gas natural"
-        }
+        "sello": "",
+        "grande": "Ves la nube.",
+        "texto": "Ves de dónde sale y queda en video.",
+        "conviene": "Te conviene si tu programa la pide o manejas gas LP u otros hidrocarburos.",
+        "boton": "Cotizar con OGI",
+        "pantalla": "Video",
+        "alt": "Pantalla de una cámara OGI: la brida en grises y una nube oscura de gas que sale de su unión."
       }
     ],
-    "texto": "La regulación permite detectar con cámara OGI o con cámara acústica con láser TDLAS. Usamos el que mejor se adapta a cada instalación.",
-    "video": {
-      "src": "/videos/deteccion-gas/gas-metodos",
-      "titulo": "La misma fuga, vista de dos formas",
-      "texto": "La cámara OGI hace visible la nube de gas y hacia dónde se mueve. La cámara acústica ubica la fuga por su sonido y, con su láser, mide el metano. Por eso muchas veces se usan las dos: una recorre y la otra confirma.",
-      "descripcion": "La misma fuga en una brida vista con cámara OGI, como una nube de gas, y con cámara acústica con láser, como un mapa de sonido con la lectura de metano"
+    "ppciem": [
+      "¿Es para tu PPCIEM?",
+      "La regulación nombra la OGI y acepta otro instrumento equivalente, calibrado para metano. No nombra el láser: ese se confirma antes con tu programa y con quien lo dictamina."
+    ],
+    "duda": [
+      "¿Dudas entre las dos?",
+      "Te decimos cuál"
+    ],
+    "rotulo": "Ejemplo ilustrativo",
+    "foto": {
+      "src": "/images/deteccion-gas/reales/analista-estacion-gas.webp",
+      "alt": "Analista de DIAPSA, de espaldas y con casco rojo, apunta una cámara hacia las tuberías y válvulas amarillas de una estación de gas."
     }
   },
-  "ciclo": {
-    "etiqueta": "El método",
-    "titulo": "El ciclo LDAR, cada trimestre",
-    "texto": "Una fuga no se da por atendida cuando se encuentra, sino cuando se comprueba que quedó cerrada y queda registrada.",
+  "cierra": {
+    "titulo": "Reparada",
+    "resalte": "no es cerrada",
     "pasos": [
+      "Hallada",
+      "Reparada",
+      "Revisada",
+      "Cerrada"
+    ],
+    "momentos": [
       {
-        "titulo": "Inventario",
-        "texto": "Válvulas, bridas, sellos, conexiones y venteos que pueden fugar, con su ubicación."
-      },
-      {
-        "titulo": "Detección",
-        "texto": "Con cámara OGI o con cámara acústica con láser TDLAS, componente por componente."
-      },
-      {
-        "titulo": "Priorización",
-        "texto": "Cada fuga se registra y se ordena por tamaño y riesgo."
-      },
-      {
-        "titulo": "Reparación",
-        "texto": "Plan por prioridad para tu equipo de mantenimiento."
-      },
-      {
-        "titulo": "Reinspección",
-        "texto": "Se vuelve a revisar cada fuga reparada antes de cerrarla."
-      }
-    ]
-  },
-  "fijo": {
-    "etiqueta": "Monitoreo en línea",
-    "titulo": "Entre inspecciones, la fuga se vigila sola",
-    "texto": "El programa LDAR revisa cada trimestre. En los equipos donde una fuga no puede esperar, como compresores, estaciones de regulación o cuartos cerrados, instalamos cámaras fijas y sensores de PPM que vigilan las 24 horas y avisan al momento.",
-    "video": "/videos/deteccion-gas/gas-fijo",
-    "descripcionVideo": "Una cámara acústica fija ubica una fuga en una brida, el sensor de PPM sube por encima de 500 ppm, la señal llega al PLC y se enciende la ventilación",
-    "items": [
-      {
-        "nombre": "Cámaras fijas",
-        "texto": "Cámaras acústicas fijas, también con láser para metano, que vigilan compresores, estaciones de regulación y patines, y ubican la fuga en su imagen.",
-        "puntos": [
-          "Para equipos abiertos: compresores, patines y estaciones",
-          "La fuga ubicada en la imagen",
-          "Versiones a prueba de explosión"
+        "grande": [
+          "Tu personal ya las reparó.",
+          "¿Quedaron?"
         ],
-        "foto": {
-          "src": "/images/deteccion-gas/en-linea/compresion.webp",
-          "alt": "Cámara acústica fija vigilando una estación de compresión de gas"
-        }
+        "texto": "Volvemos con la cámara a cada una, ya con gas a presión.",
+        "boton": "Pasar la cámara otra vez"
       },
       {
-        "nombre": "Sensores de PPM",
-        "texto": "Detectores fijos que miden la concentración de gas en el aire en partes por millón y avisan cuando sube del límite, en cuartos, casetas y junto a los equipos.",
-        "puntos": [
-          "Para donde el gas se acumula: cuartos y casetas",
-          "Concentración en ppm, al momento",
-          "Señal al PLC para ventilar o parar"
+        "grande": [
+          "Dos cerraron.",
+          "La brida sigue fugando."
         ],
-        "foto": {
-          "src": "/images/deteccion-gas/en-linea/sensor-cuarto.webp",
-          "alt": "Sensor de gas fijo en un cuarto de compresores con su ventilador"
-        }
+        "texto": "Sin volver a revisar, la habrías dado por buena.",
+        "boton": "Ya la repararon: revisar de nuevo"
+      },
+      {
+        "grande": [
+          "Ahora sí:",
+          "las tres, cerradas."
+        ],
+        "texto": "Cada una con su prueba de antes y después.",
+        "boton": "Cotizar",
+        "reinicia": "Empezar de nuevo"
       }
     ],
-    "integracion": "Las alarmas llegan a tu PLC, SCADA o sistema de control por salidas de relé, Modbus o la red de la planta, para encender la ventilación, cerrar una válvula o parar el equipo, y cada evento queda registrado junto a tu programa LDAR."
-  },
-  "anio": {
-    "etiqueta": "Obligatorio por norma",
-    "titulo": "El PPCIEM, trimestre por trimestre",
-    "texto": "Las instalaciones del sector hidrocarburos deben tener un Programa para la Prevención y el Control Integral de las Emisiones de Metano. Nosotros lo convertimos en un calendario que se cumple.",
-    "trimestres": [
-      "Trimestre 1",
-      "Trimestre 2",
-      "Trimestre 3",
-      "Trimestre 4"
-    ],
-    "actividades": [
-      "Detección OGI o acústica",
-      "Priorización",
-      "Reparación",
-      "Reinspección"
-    ],
-    "cierre": {
-      "titulo": "Reporte anual",
-      "texto": "La información del año, lista para presentarla ante la ASEA."
+    "visor": {
+      "limpia": "Sin gas a la vista",
+      "sigue": "Sigue fugando"
     },
-    "obligaciones": [
-      "Programa de detección y reparación de fugas",
-      "Inspecciones periódicas de los componentes",
-      "Registro de cada fuga, su reparación y su reinspección",
-      "Reporte anual de cumplimiento ante la ASEA"
-    ]
+    "sr": {
+      "hecho": "listo",
+      "falta": "pendiente",
+      "regresa": "regresa a reparación"
+    },
+    "expediente": [
+      "Ese es tu expediente:",
+      "dónde está cada fuga, su imagen o su lectura, cuándo se reparó y cómo quedó al revisarla."
+    ],
+    "quien": "Repara tu personal autorizado, con el procedimiento de tu planta. Si tienes PPCIEM, ahí va tu evidencia para la ASEA; no es un dictamen ni asegura pasar una inspección.",
+    "rotulo": "Ejemplo ilustrativo",
+    "alt": {
+      "sello": "Acercamiento al sello del compresor.",
+      "brida": "Acercamiento a la brida del filtro.",
+      "valvula": "Acercamiento a la válvula de entrada."
+    }
   },
-  "expediente": {
-    "etiqueta": "Qué recibes",
-    "titulo": "Un expediente, no un reporte de hallazgos",
-    "texto": "Cada fuga tiene su registro, desde que se detecta hasta que se cierra. Así se ve uno, con datos simulados.",
-    "registro": {
-      "numero": "Fuga 014",
-      "estado": "Cerrada",
-      "datos": [
-        {
-          "k": "Componente",
-          "v": "Brida de succión del compresor"
-        },
-        {
-          "k": "Lectura láser",
-          "v": "1,250 ppm·m de metano"
-        },
-        {
-          "k": "Tasa estimada",
-          "v": "0.72 l/min"
-        },
-        {
-          "k": "Prioridad",
-          "v": "Alta"
-        },
-        {
-          "k": "Reparación",
-          "v": "Cambio de junta"
-        }
-      ],
-      "evidencia": [
-        "Imagen acústica",
-        "Lectura láser",
-        "Foto de la reparación"
-      ],
-      "ubicacion": "Patín de compresión · lado de succión",
-      "linea": [
-        {
-          "t": "Detectada",
-          "d": "Trimestre 1"
-        },
-        {
-          "t": "Reparada",
-          "d": "12 días después"
-        },
-        {
-          "t": "Reinspección",
-          "d": "Sin fuga"
-        },
-        {
-          "t": "Cerrada",
-          "d": "Con evidencia"
-        }
+  "toca": {
+    "titulo": "¿Qué te toca",
+    "resalte": "a ti?",
+    "texto": "Toca lo tuyo.",
+    "grupo": "Tu instalación",
+    "opciones": [
+      {
+        "id": "aldia",
+        "boton": [
+          "Hidrocarburos,",
+          "con PPCIEM al día"
+        ],
+        "ppciem": "Sí, ya tenemos PPCIEM"
+      },
+      {
+        "id": "atrasado",
+        "boton": [
+          "Hidrocarburos,",
+          "con PPCIEM atrasado"
+        ],
+        "ppciem": "Sí, ya tenemos PPCIEM"
+      },
+      {
+        "id": "sin",
+        "boton": [
+          "Hidrocarburos,",
+          "sin PPCIEM"
+        ],
+        "ppciem": "No tenemos"
+      },
+      {
+        "id": "planta",
+        "boton": [
+          "Mi planta solo usa gas:",
+          "calderas, hornos"
+        ],
+        "ppciem": "No aplica: no somos del sector hidrocarburos"
+      }
+    ],
+    "punto": {
+      "id": "punto",
+      "boton": [
+        "También hay un punto que quiero vigilar siempre:",
+        "un cuarto cerrado o un equipo crítico"
       ]
     },
-    "incluye": [
-      "Inventario de componentes de la instalación",
-      "Registro por fuga con su evidencia",
-      "Lista de reparación por prioridad",
-      "Resumen de cada trimestre",
-      "Información para el reporte anual ante la ASEA"
-    ]
-  },
-  "paraQuien": {
-    "etiqueta": "Para quién",
-    "titulo": "Obligatorio para unos, rentable para todos",
-    "grupos": [
-      {
-        "titulo": "Sector hidrocarburos",
-        "sello": "Obligatorio",
-        "texto": "Para cumplir el PPCIEM y demostrarlo ante la ASEA.",
-        "items": [
-          "Estaciones de compresión",
-          "Ductos, trampas y estaciones de regulación",
-          "Plantas de proceso",
-          "Terminales y tanques de almacenamiento"
-        ]
+    "respuestas": {
+      "vacio": {
+        "grande": "¿Rondas, una visita o vigilancia?",
+        "texto": "Si te basta una visita, te lo decimos.",
+        "boton": "Cotizar"
       },
-      {
-        "titulo": "Industria",
-        "sello": "Seguridad y ahorro",
-        "texto": "Para dejar de pagar gas que se escapa y quitar un riesgo junto a equipo caliente.",
-        "items": [
-          "Líneas de gas natural",
-          "Estaciones de regulación y medición",
-          "Calderas y hornos",
-          "Quemadores y equipos de combustión"
-        ]
+      "aldia": {
+        "grande": "Una ronda cada tres meses.",
+        "texto": "Buscamos, tu personal repara, volvemos a revisar y queda en tu expediente.",
+        "boton": "Cotizar mis rondas"
+      },
+      "atrasado": {
+        "grande": "Primero, la ronda que toca hoy.",
+        "texto": "Vemos qué evidencia tienes y seguimos desde ahí. Las rondas que faltaron no se inventan.",
+        "boton": "Cotizar la ronda"
+      },
+      "sin": {
+        "grande": "Primero, el inventario y una ronda.",
+        "texto": "Si tu actividad está obligada y ya operabas en 2018, el plazo para entregar el PPCIEM ya pasó: conviene empezar cuanto antes. Lleva además el dictamen de un Tercero Autorizado, y no somos nosotros.",
+        "boton": "Cotizar el inventario"
+      },
+      "planta": {
+        "grande": "Te basta una inspección para empezar.",
+        "texto": "Sabes por dónde se va el gas que pagas y qué cerrar primero, sobre todo junto a calderas y hornos. Si solo consumes gas, el PPCIEM no te toca.",
+        "boton": "Cotizar inspección"
+      },
+      "punto": {
+        "grande": "Vigilancia las 24 horas.",
+        "texto": "",
+        "boton": "Cotizar vigilancia"
+      },
+      "aldia+punto": {
+        "grande": "Una ronda cada tres meses y vigilancia las 24 horas.",
+        "boton": "Cotizar las dos"
+      },
+      "atrasado+punto": {
+        "grande": "La ronda que toca hoy y vigilancia las 24 horas.",
+        "boton": "Cotizar las dos"
+      },
+      "sin+punto": {
+        "grande": "Inventario, una ronda y vigilancia las 24 horas.",
+        "boton": "Cotizar todo"
+      },
+      "planta+punto": {
+        "grande": "Una inspección y vigilancia las 24 horas.",
+        "boton": "Cotizar las dos"
       }
-    ],
-    "video": {
-      "src": "/videos/deteccion-gas/gas-costo",
-      "titulo": "Una fuga chica, todo el año",
-      "texto": "Una fuga de menos de un litro por minuto no se oye ni se ve, pero suma cerca de 380 m³ de gas al año. Veinte fugas así son más de 7,500 m³. Encontrarlas y cerrarlas es ahorro, además de cumplimiento.",
-      "descripcion": "Una fuga de 0.72 litros por minuto suma 378 m³ de gas al año; veinte fugas así suman 7,560 m³"
+    },
+    "salvedad": "Si tu instalación es parte de un ducto o de una red de distribución de gas, el ritmo puede marcarlo otra norma.",
+    "vigila": "En ese punto, una cámara fija o un sensor avisa a tu operador si detecta gas. No sustituye las rondas, tus detectores ni tus sistemas de seguridad.",
+    "linea": {
+      "hoy": "Hoy",
+      "fin": "En un año",
+      "inventario": "Inventario y ronda",
+      "revision": "Evidencia y ronda",
+      "ronda": "Ronda",
+      "cada": "Cada 3 meses",
+      "inspeccion": "Inspección",
+      "comprueba": "Se comprueba",
+      "vigila": "Vigilancia",
+      "nota": "Ejemplo del ritmo, no un plazo."
+    },
+    "alt": {
+      "vacio": "Una línea de hoy a un año, todavía vacía.",
+      "aldia": "En el próximo año, cuatro rondas, una cada tres meses.",
+      "atrasado": "Hoy, la evidencia que tienes y la primera ronda; después, una cada tres meses.",
+      "sin": "Hoy, el inventario y la primera ronda; después, una cada tres meses.",
+      "planta": "Una inspección y, después de reparar, una visita para comprobar.",
+      "punto": "Vigilancia continua, de hoy a un año."
+    },
+    "guia": {
+      "texto": "Qué te pide la ASEA en el PPCIEM",
+      "href": "/servicios/deteccion-gas/guia-ppciem"
+    },
+    "clientes": "Plantas que ya miden con nosotros"
+  },
+  "notas": {
+    "formulario": {
+      "aldia": "Nos interesan las rondas de detección de fugas.",
+      "atrasado": "Queremos retomar las rondas de detección de fugas.",
+      "sin": "Queremos empezar por el inventario y una ronda de detección.",
+      "planta": "Nos interesa una inspección de fugas de gas natural.",
+      "punto": "Nos interesa vigilancia las 24 horas en un cuarto cerrado o equipo crítico.",
+      "tambien": "También, vigilancia las 24 horas.",
+      "con": {
+        "ogi": "Con cámara OGI.",
+        "laser": "Con láser TDLAS.",
+        "duda": "¿Con OGI o con láser TDLAS?"
+      },
+      "solo": {
+        "ogi": "Queremos cotizar la detección de fugas con cámara OGI.",
+        "laser": "Queremos cotizar la detección de fugas con láser TDLAS.",
+        "duda": "Queremos detección de fugas y no sabemos si nos conviene cámara OGI o láser TDLAS."
+      }
+    },
+    "whatsapp": {
+      "aldia": "Hola. Somos del sector hidrocarburos y tenemos PPCIEM al día. Nos interesan las rondas de detección de fugas.",
+      "atrasado": "Hola. Somos del sector hidrocarburos y queremos retomar las rondas de detección de fugas de nuestro PPCIEM.",
+      "sin": "Hola. Somos del sector hidrocarburos y queremos empezar por el inventario y una ronda de detección de fugas para nuestro PPCIEM.",
+      "planta": "Hola. Nuestra planta usa gas natural en calderas u hornos. Nos interesa una inspección de fugas.",
+      "punto": "Hola. Nos interesa vigilancia de fugas de gas las 24 horas en un cuarto cerrado o equipo crítico.",
+      "tambien": "También, vigilancia las 24 horas en un cuarto cerrado o equipo crítico.",
+      "con": {
+        "ogi": "Con cámara OGI.",
+        "laser": "Con láser TDLAS.",
+        "duda": "¿Con OGI o con láser TDLAS?"
+      },
+      "solo": {
+        "ogi": "Hola. Queremos cotizar la detección de fugas con cámara OGI.",
+        "laser": "Hola. Queremos cotizar la detección de fugas con láser TDLAS.",
+        "duda": "Hola. Queremos detección de fugas y no sabemos si nos conviene cámara OGI o láser TDLAS."
+      }
     }
+  },
+  "cierre": {
+    "titulo": "Antes de",
+    "resalte": "cotizar",
+    "pasos": [],
+    "preguntas": ""
+  },
+  "cta": {
+    "titulo": "¿Por dónde se te está yendo el gas?",
+    "texto": "Dinos qué instalación es, qué gas usas y cuántos equipos tiene, más o menos.",
+    "conNota": "Agrega dónde está y cuántos equipos tiene, más o menos.",
+    "whatsapp": "Hola, quiero información sobre la detección de fugas de gas para mi instalación."
   },
   "faq": [
     {
-      "question": "¿Qué es un programa LDAR?",
-      "answer": "Es un programa de detección y reparación de fugas: se inspeccionan los componentes que pueden fugar, se reparan las fugas encontradas, se vuelve a inspeccionar para comprobar la reparación y se registra todo. Se repite de forma periódica."
+      "question": "¿Hay que parar la instalación?",
+      "answer": "No. Se busca con todo trabajando: una fuga solo se encuentra cuando hay gas a presión en la tubería. Se entra con el permiso y el análisis de riesgo de tu planta. Si al llegar ya hay una fuga evidente, se avisa y no se empieza hasta que liberen el área. Para reparar sí puede hacer falta parar: eso lo decide tu operación."
+    },
+    {
+      "question": "¿Cámara OGI o láser TDLAS: cuál me conviene?",
+      "answer": "Si usas gas natural y buscas la alternativa más económica, el láser TDLAS. Si necesitas ver la nube, tener la fuga en video o revisar gas LP u otros hidrocarburos, la cámara OGI, que cuesta más. Con cualquiera sabes qué fuga va primero y si ya cerró. Si es para tu PPCIEM, primero vemos cuál acepta tu programa: la regulación de la ASEA nombra la OGI y acepta otro instrumento equivalente, calibrado para metano. No nombra el láser; por eso se confirma antes con quien dictamina tu programa."
     },
     {
       "question": "¿Qué es el PPCIEM y quién debe tenerlo?",
-      "answer": "Es el Programa para la Prevención y el Control Integral de las Emisiones de Metano que la ASEA pide a las instalaciones del sector hidrocarburos. Incluye la detección y reparación de fugas, sus registros y un reporte anual de cumplimiento."
+      "answer": "Es el Programa para la Prevención y el Control Integral de las Emisiones de Metano que pide la ASEA. Les toca a las instalaciones de exploración y extracción de hidrocarburos; a las que tratan, refinan o almacenan petróleo, y a las que procesan, comprimen, descomprimen, licúan, regasifican, transportan por ducto, almacenan o distribuyen gas natural. Una planta que solo consume gas natural no lo presenta.",
+      "enlace": {
+        "texto": "Qué pide la ASEA, punto por punto",
+        "href": "/servicios/deteccion-gas/guia-ppciem"
+      }
+    },
+    {
+      "question": "¿Quién repara las fugas?",
+      "answer": "Tu personal autorizado, con el procedimiento de tu planta. Nosotros avisamos en el momento si alguna es urgente y volvemos a revisar cuando ya se reparó. Si estás obligado al PPCIEM, el plazo para reparar corre desde que se detecta y depende de la concentración que se mida."
+    },
+    {
+      "question": "¿Cada cuándo se buscan las fugas?",
+      "answer": "En la mayoría de las instalaciones obligadas al PPCIEM, cada tres meses. En transporte por ducto y distribución de gas natural lo marca su propia norma; si tu estación es parte de uno de esos sistemas, se revisa con tu permiso. Si tu planta solo consume gas, empiezas con una inspección y lo que salga dice cuándo repetirla."
+    },
+    {
+      "question": "¿Cómo funciona la cámara con láser TDLAS?",
+      "answer": "Es un solo equipo de mano. Su láser confirma a distancia si lo que sale es metano, que es casi todo el gas natural; no sirve para gas LP. Para saber a dónde apuntarlo, el equipo ubica el sonido del gas que escapa a presión, aunque tú no lo oigas, y lo marca con color en la pantalla. No muestra la nube. El láser mide en ppm·m, que suma el gas a lo largo del rayo: no se compara con las ppm de la norma. Con poca presión, fugas muy chicas o mucho ruido cerca, se complica."
     },
     {
       "question": "¿Qué es una cámara OGI?",
-      "answer": "Es una cámara de imagen óptica de gas: hace visible la nube de gas que sale de un componente, que a simple vista no se ve. Permite recorrer una instalación completa y grabar cada fuga en video."
+      "answer": "Es una cámara de imagen óptica de gas: muestra en pantalla la nube que a simple vista no se ve y la graba en video. Sirve para metano, gas LP y otros hidrocarburos. La afectan el viento, la lluvia, la distancia y la poca diferencia de temperatura entre el gas y lo que tiene detrás. No dice cuánto gas sale."
     },
     {
-      "question": "¿Se pueden vigilar las fugas en continuo, no solo cada trimestre?",
-      "answer": "Sí. En los equipos donde una fuga no puede esperar a la siguiente inspección, como compresores, estaciones de regulación o cuartos cerrados, se instalan cámaras acústicas fijas y sensores de PPM que vigilan las 24 horas. No sustituyen al programa LDAR: lo complementan entre una inspección y otra."
+      "question": "¿Qué es un programa LDAR?",
+      "answer": "Es un programa de detección y reparación de fugas; las siglas vienen del inglés. Se hace el inventario de lo que puede fugar, se busca, se repara, se vuelve a revisar y se registra. Después se repite."
     },
     {
-      "question": "¿Qué es un sensor de PPM y para qué sirve?",
-      "answer": "Es un detector fijo que mide la concentración de un gas en el aire en partes por millón. Se coloca donde el gas se puede acumular, como cuartos de compresores, casetas o junto a los equipos, y cuando la concentración pasa del límite configurado da la alarma y manda la señal al PLC para ventilar o parar el equipo."
+      "question": "¿Con esto ya cumplo con la ASEA?",
+      "answer": "Te ayuda, pero no basta. Te entregamos la evidencia de cada fuga para tu expediente. El PPCIEM y su reporte anual llevan además el dictamen de un Tercero Autorizado, y DIAPSA no lo es."
     },
     {
-      "question": "¿Cuándo conviene una cámara fija y cuándo un sensor de PPM?",
-      "answer": "La cámara fija conviene en equipos abiertos, como compresores, patines o estaciones al aire libre, porque ve la fuga y dice exactamente dónde está. El sensor de PPM conviene donde el gas se acumula, como cuartos cerrados o casetas, porque mide cuánto gas hay en el aire. En muchas instalaciones se usan los dos."
+      "question": "¿Conviene una cámara fija o un sensor de ppm?",
+      "answer": "La cámara fija, en equipos abiertos: dice de dónde sale. El sensor mide cuánto gas hay en el aire, en partes por millón, y va donde se junta, como un cuarto cerrado; no dice de dónde sale. Muchas veces van los dos. Ninguno sustituye tus sistemas de seguridad ni la ronda trimestral."
     },
     {
-      "question": "¿El monitoreo en línea se conecta a mi PLC o SCADA?",
-      "answer": "Sí. Las alarmas pueden llegar por salidas de relé, por protocolos industriales como Modbus o por la red de la planta, para encender la ventilación, cerrar una válvula o parar el equipo. La conexión se define en el diseño según tu sistema de control, con equipos para la clasificación de área de cada zona."
+      "question": "¿La vigilancia se conecta a mi PLC o SCADA?",
+      "answer": "Sí, por salidas de relé, Modbus o la red de la planta. Qué hace tu sistema con el aviso, como alertar, ventilar o cerrar una válvula, lo define tu planta. Los equipos se eligen según la clasificación de tu área."
     },
     {
-      "question": "¿Cómo encuentra una fuga la cámara acústica?",
-      "answer": "El gas que escapa por una fuga a presión produce ultrasonido, aunque no se oiga. La cámara tiene un arreglo de micrófonos que ubica ese sonido y lo marca en color sobre la imagen, y su láser TDLAS integrado confirma que lo que suena es metano."
+      "question": "¿Sirve si mi planta no es del sector hidrocarburos?",
+      "answer": "Sí. Si usas gas natural en calderas, hornos o quemadores, encuentras gas que pagas y no usas, y atiendes un riesgo junto a equipo caliente. Si solo consumes gas no presentas PPCIEM, y esta inspección no sustituye las revisiones que ya pide tu instalación de gas."
     },
     {
-      "question": "¿Cuándo se usa la cámara OGI y cuándo la acústica?",
-      "answer": "Las dos son métodos de detección que permite la regulación. La OGI muestra la nube de gas en video; la acústica ubica la fuga por su sonido y confirma el metano con su láser. Elegimos el método según la instalación al armar el programa."
-    },
-    {
-      "question": "¿Hay que parar la instalación?",
-      "answer": "No. La inspección se hace con todo operando, porque una fuga solo se ve cuando el componente está presurizado."
-    },
-    {
-      "question": "¿Sirve para plantas que no son del sector hidrocarburos?",
-      "answer": "Sí. En plantas con líneas de gas natural, estaciones de regulación, calderas y hornos, la misma inspección encuentra fugas que se pagan en el recibo de gas y que representan un riesgo junto a equipo caliente."
-    },
-    {
-      "question": "¿Qué necesito para cotizar?",
-      "answer": "El tipo de instalación, cuántos componentes o equipos tiene aproximadamente y si ya cuentas con un PPCIEM y registros anteriores. Con eso se arma el programa y la propuesta."
+      "question": "¿Qué hago si huele a gas?",
+      "answer": "Aléjate y aleja a los demás. No enciendas ni apagues nada, tampoco la luz ni el celular. Ya lejos, llama al 911 y a quien opera el gas. No busques la fuga ni intentes cerrarla. Y si no huele, no te confíes: el gas natural no siempre trae olor. Si suena un detector, haz lo mismo."
     }
   ],
-  "cta": {
-    "titulo": "¿Tu instalación tiene su programa de fugas al día?",
-    "texto": "Cuéntanos qué instalación es y si ya tienes un PPCIEM. Te proponemos el programa LDAR trimestral o una inspección inicial.",
-    "whatsapp": "Hola, quiero información sobre la detección de fugas de gas para mi instalación."
-  },
   "galeria": [
     {
       "src": "/images/deteccion-gas/campo/inspeccion-planta.webp",

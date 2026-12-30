@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import PaginaGas from "@/components/organisms/PaginaGas";
+import datos from "@/data/deteccion-gas.json";
 
 const OG_IMAGE = "/images/og-images/og-image-gas.jpg";
-const DESCRIPCION =
-    "Detección de fugas de metano con cámara OGI y acústica, programa LDAR y evidencia para el PPCIEM ante la ASEA. Para el sector hidrocarburos e industria.";
+const { title, description: DESCRIPCION, og: TITULO_COMPARTIR } = datos.seo;
 
 export const metadata: Metadata = {
-    title: "Detección de fugas de gas, LDAR y PPCIEM",
+    title,
     description: DESCRIPCION,
-    keywords: ["detección de fugas de gas", "servicio de detección de fugas de gas", "detección de fugas de gas natural", "detección de fugas de gas por ultrasonido", "cámara termográfica para fugas de gas", "programa LDAR trimestral", "inspección trimestral de fugas", "PPCIEM", "ASEA", "detección de fugas de gas", "cámara OGI", "cámara acústica", "láser TDLAS", "metano"],
+    keywords: ["detección de fugas de gas", "servicio de detección de fugas de gas", "detección de fugas de gas natural", "detección de fugas de gas por ultrasonido", "programa LDAR trimestral", "inspección trimestral de fugas", "PPCIEM", "ASEA", "cámara OGI", "detección de fugas con cámara OGI", "láser TDLAS", "detección de metano con láser TDLAS", "cámara OGI o láser TDLAS", "metano"],
     alternates: { canonical: "/servicios/deteccion-gas" },
     openGraph: {
-        title: "Detección de fugas de gas: programa LDAR y monitoreo en línea | Grupo DIAPSA",
+        title: TITULO_COMPARTIR,
         description: DESCRIPCION,
         url: "/servicios/deteccion-gas",
         type: "website",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     twitter: {
         card: "summary_large_image",
         site: "@grupodiapsa",
-        title: "Detección de fugas de gas: programa LDAR y monitoreo en línea | Grupo DIAPSA",
+        title: TITULO_COMPARTIR,
         description: DESCRIPCION,
         images: [OG_IMAGE],
     },
