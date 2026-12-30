@@ -89,7 +89,7 @@ const TECNOLOGIAS = [
     href: `${BASE}/dga-en-linea`,
     enlace: "Ver análisis de gases en línea",
     escena: (
-      <EscenaDga foto={{ src: "/images/servicios/analisis-de-aceite/dga-transformador.webp", alt: "Transformador de potencia en operación, con sus válvulas de muestreo" }} />
+      <EscenaDga foto={{ src: "/images/servicios/dga-en-linea/transformador-entre-muros.webp", alt: "Transformador de potencia entre dos muros de concreto, con sus radiadores y sus boquillas" }} />
     ),
   },
   {
