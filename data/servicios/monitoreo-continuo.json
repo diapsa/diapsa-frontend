@@ -333,7 +333,7 @@
     },
     "aviso": {
       "titulo": "Avisó.",
-      "resalte": "¿Y ahora?",
+      "resalte": "¿Y\u00a0ahora?",
       "texto": "Un sensor sin quien lo lea solo alarma.",
       "antes": {
         "titulo": "Lo que dice el sensor",

@@ -72,7 +72,7 @@ const CRUCES: Record<string, Record<string, Cruce>> = {
     "calidad-de-energia": { src: `${S}/estudios-electricos/campo-transformador-seco.webp`, alt: "Analista de DIAPSA midiendo junto a un transformador", pos: "72% 50%" },
     "tierras-fisicas": { src: `${S}/tierras-fisicas/ruta-registros.webp`, alt: "Analista de DIAPSA recorriendo los registros de la red de tierras", pos: "66% 50%" },
     "arco-electrico": { src: `${S}/termografia-infrarroja/campo-65.webp`, alt: "Analista tomando datos en un tablero abierto", pos: "34% 50%" },
-    "analisis-de-aceite": { src: `${S}/dga-en-linea/tanque-de-aceite-del-transformador.webp`, alt: "Transformador de potencia con su tanque de aceite en lo alto", frase: "Gases disueltos con el transformador en carga, sin desenergizar." },
+    "analisis-de-aceite": { src: `${S}/dga-en-linea/tanque-de-aceite-del-transformador.webp`, alt: "Transformador de potencia con su tanque de aceite en lo alto", pos: "80% 50%", frase: "Gases disueltos con el transformador en carga, sin desenergizar." },
   },
   vapor: {
     "analisis-de-ultrasonido": { src: `${S}/analisis-de-ultrasonido/campo-tuberia-vapor.webp`, alt: "Analista de DIAPSA midiendo con ultrasonido una tubería aislada de vapor", pos: "52% 50%", frase: "Cada fuga ubicada y ordenada por su nivel, para reparar primero la que más suena." },
