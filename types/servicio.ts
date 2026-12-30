@@ -438,8 +438,6 @@ export interface ServiceCta {
 }
 
 export interface Servicio {
-  /** Escena 3D a todo lo ancho después de "Qué hacemos" (monitoreo continuo). */
-  escena3d?: "monitoreo-continuo";
   id: string;
   slug: string;
   type: string;
@@ -544,6 +542,8 @@ export interface Servicio {
   acusticos?: ServiceAcusticos;
   /** Cuerpo propio de Análisis de Gases Disueltos en Línea (components/organisms/gases). */
   gases?: ServiceGases;
+  /** Cuerpo propio de Monitoreo Continuo, la portada de sus cinco páginas (components/organisms/continuo). */
+  continuo?: ServiceContinuo;
   /** Las guías que cierran la página; sin ellas salen las de data/recursos-relacionados.json. `portada` solo si manda sobre la propia de la guía. */
   guias?: { slug: string; titulo: string; resumen: string; portada?: string }[];
 }
@@ -1875,4 +1875,79 @@ export interface ServiceGases {
   };
   fotos: { titulo: string; resalte: string; lista: { src: string; alt: string }[] };
   cierre: ServiceSensores["cierre"];
+}
+
+/** Lo que se toca en la planta: cinco equipos y la puerta de quien ya tiene sensores. */
+export type EquipoContinuo = "bomba" | "tablero" | "transformador" | "banda" | "respaldo" | "tengo";
+
+export interface RespuestaContinuo {
+  grande: string;
+  texto: string;
+  /** Antes de tocar nada no hay con qué vigilar todavía. */
+  etiqueta?: string;
+  con?: { nombre: string; donde: string; enlace: string; href: string }[];
+  nota?: string;
+  notaEnlace?: { texto: string; href: string };
+  /** Lo que se lee sobre el dibujo: qué se mide y cuánto. */
+  lectura?: [string, string][];
+  boton?: string;
+}
+
+/** Monitoreo Continuo, contado desde los días en que la ruta no pasa: qué vigilar siempre, con qué y qué no. Los ejemplos son ilustrativos. */
+export interface ServiceContinuo {
+  formulario: { texto: string };
+  apertura: { titulo: string; resalte: string; frase: [string, string]; apoyo: string; botones: [string, string]; dia: string; otros: string; rotulo: string; alt: string };
+  planta: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    grupo: string;
+    ver: string;
+    opciones: { id: EquipoContinuo; boton: [string, string] }[];
+    respuestas: Record<EquipoContinuo | "vacio", RespuestaContinuo>;
+    /** Antes de tocar nada, las cinco páginas a la vista y con el mismo tamaño. */
+    directo: { titulo: string; enlaces: { texto: string; href: string }[] };
+    espera: string;
+    criterio: [string, string];
+    limite: [string, string];
+    rotulo: string;
+    alt: Record<EquipoContinuo | "vacio", string>;
+    sinJs: string;
+  };
+  /** Lo que llega al formulario, y las opciones que ya van marcadas ahí. */
+  notas: Record<EquipoContinuo, { nota: string; interes: string[] }>;
+  aviso: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    antes: { titulo: string; que: string; duda: string };
+    despues: { titulo: string } & Record<"es" | "grave" | "hacer" | "quien", string>;
+    /** Sin elegir, y en los que no traen el suyo, se ve el de la bomba. */
+    casos: Partial<Record<EquipoContinuo, CasoContinuo>> & { bomba: CasoContinuo };
+    grave: [string, string];
+    dato: string;
+    rotulo: string;
+    /** Cuando lo elegido no lleva sensor y el aviso es de otro equipo. */
+    rotuloOtro: string;
+    lee: string;
+  };
+  campo: {
+    titulo: string;
+    resalte: string;
+    idap: { texto: string; enlace: string; href: string; fin: string };
+    clientes: string;
+    fotos: { src: string; pie: string; alt: string }[];
+  };
+  cierre: ServiceSensores["cierre"];
+}
+
+export interface CasoContinuo {
+  equipo: string;
+  cuando: string;
+  valor: string;
+  estado: "Precaución" | "Crítico";
+  es: string;
+  grave: string;
+  hacer: string;
+  quien: string;
 }

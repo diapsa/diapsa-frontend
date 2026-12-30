@@ -85,6 +85,8 @@ type Props = {
   cierre?: CierreFormulario;
   /** Lo que la página ya sabe del visitante: se anota en "Cuéntanos" y se puede cambiar. */
   mensaje?: string;
+  /** Las opciones que ya eligió en la página: van marcadas y el recorrido abre en sus datos. Vacía: ya dijo qué busca, pero ninguna opción lo nombra. Mientras no cambie, no le mueve nada al visitante. */
+  interes?: string[];
 };
 
 function estadoInicial(gas: boolean, curso?: string): ContactFormMain {
@@ -106,7 +108,7 @@ function estadoInicial(gas: boolean, curso?: string): ContactFormMain {
   };
 }
 
-export default function ContactForm({ gas = false, ppciem: ppciemDicho = "", curso, cierre, mensaje }: Props) {
+export default function ContactForm({ gas = false, ppciem: ppciemDicho = "", curso, cierre, mensaje, interes }: Props) {
   const ruta = usePathname() ?? "";
   const whatsapp = enlaceWhatsApp(cierre?.whatsapp ?? mensajeWhatsApp(ruta) ?? MENSAJE_WHATSAPP);
   const {
@@ -177,15 +179,17 @@ export default function ContactForm({ gas = false, ppciem: ppciemDicho = "", cur
 
   // En la página de un servicio o de productos, el motivo y el interés ya
   // van puestos; si la página no dice nada, el visitante elige.
+  // Lo que elige dentro de la página se marca igual; si lo quita allá, el
+  // recorrido regresa a como abrió.
   useEffect(() => {
     if (gas || curso !== undefined) return;
     const deducido = interesDeRuta(window.location.pathname);
     if (!deducido) return;
     setFormData((prev) => ({ ...prev, custom_fields: { ...prev.custom_fields, subject: deducido.motivo } as ContactFormMain["custom_fields"] }));
-    setIntereses(deducido.interes ? [deducido.interes] : []);
+    setIntereses(interes ?? (deducido.interes ? [deducido.interes] : []));
     setGrupoSel(deducido.grupo ?? null);
-    setPaso(deducido.interes ? "datos" : deducido.grupo ? "opcion" : "grupo");
-  }, [gas, curso]);
+    setPaso(interes || deducido.interes ? "datos" : deducido.grupo ? "opcion" : "grupo");
+  }, [gas, curso, interes]);
 
   // Lo que la página ya sabe se ve en "Cuéntanos" hasta que el visitante escribe ahí.
   const [escribio, setEscribio] = useState(false);
