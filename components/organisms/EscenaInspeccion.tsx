@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 
 /**
  * EscenaInspeccion
- * La inspección integral de IDAP de /servicios/idap (lib/escena-inspeccion.js),
- * hecha por Emiliano en Claude Diseño: cinco técnicas, resumen con costo de
+ * La inspección integral de IDAP (lib/escena-inspeccion.js),
+ * con cinco técnicas, resumen con costo de
  * falla y una pestaña por técnica que se recorren en bucle.
  *
  * Se monta al acercarse a la pantalla (con respaldo por scroll si el

@@ -1,0 +1,330 @@
+{
+  "seoTitle": "IDAP: software de mantenimiento predictivo",
+  "seoDescription": "Qué equipo atender primero, desde cuándo viene mal y si ya quedó. IDAP reúne las inspecciones de tu planta en una pantalla. Pide una demo.",
+  "og": {
+    "title": "IDAP: software de mantenimiento predictivo | Grupo DIAPSA",
+    "twitterTitle": "IDAP: software de mantenimiento predictivo",
+    "description": "Qué equipo atender primero, desde cuándo viene mal y si ya quedó. IDAP reúne las inspecciones de tu planta en una pantalla. Pide una demo.",
+    "alt": "IDAP, software de mantenimiento predictivo de Grupo DIAPSA"
+  },
+  "apertura": {
+    "migas": [
+      "Inicio",
+      "Servicios",
+      "IDAP"
+    ],
+    "h1": "IDAP",
+    "h1b": "Software de mantenimiento predictivo",
+    "frase": "El informe se lee una vez y se pierde. El lunes, nadie sabe qué equipo va primero.",
+    "apoyo": "IDAP reúne las inspecciones de tu planta y te lo contesta en una pantalla.",
+    "botones": {
+      "cotizar": {
+        "texto": "Cotizar",
+        "href": "#contacto"
+      },
+      "whatsapp": {
+        "texto": "WhatsApp",
+        "mensaje": "Hola, quiero información de IDAP para mi planta."
+      }
+    },
+    "pie": "Cada punto es un equipo. Cuando la bomba B se repara, su punto pasa a verde.",
+    "letrero": "Bomba B: Alarma",
+    "rotulo": "Dibujo ilustrativo",
+    "movimiento": {
+      "pausar": "Pausar",
+      "seguir": "Reanudar",
+      "aria": "Movimiento del dibujo de la planta"
+    },
+    "imagen": {
+      "src": "/images/servicios/idap/planta-bomba-en-alarma.webp",
+      "ancho": 1211,
+      "alto": 810,
+      "alt": "Dibujo de una planta vista desde arriba. Cada equipo lleva un punto con el color de su estado. Casi todos están en verde. La bomba de alimentación B está en rojo, en Alarma."
+    }
+  },
+  "preguntas": {
+    "id": "preguntas",
+    "titulo": "Las cuatro preguntas",
+    "resalte": "del lunes",
+    "texto": "Toca una. Todas son sobre la misma bomba.",
+    "rotulo": "Pantalla recreada. Ejemplo ilustrativo",
+    "aria_grupo": "Preguntas del lunes",
+    "aria_pantalla": "Pantalla de IDAP recreada con datos de ejemplo",
+    "boton": {
+      "texto": "Quiero verlo con mis equipos",
+      "href": "#contacto"
+    },
+    "estados": {
+      "alarma": "Alarma",
+      "precaucion": "Precaución",
+      "observacion": "Observación",
+      "bueno": "Bueno"
+    },
+    "sin_javascript": "Estas son las cuatro preguntas y lo que se contesta en IDAP.",
+    "opciones": [
+      {
+        "id": "primero",
+        "pregunta": "¿Qué atiendo primero?",
+        "fecha": "Lunes 5 de octubre",
+        "grande": "La bomba de alimentación B.",
+        "texto": "Es la única en Alarma y es crítica para tu proceso. Recomendación: pasar la carga a la bomba A, que está en Bueno, y cambiar el rodamiento.",
+        "pantalla": {
+          "titulo": "Equipos por atender",
+          "columnas": [
+            "Equipo",
+            "Estado",
+            "Criticidad"
+          ],
+          "filas": [
+            [
+              "Bomba de alimentación B",
+              "alarma",
+              "Alta"
+            ],
+            [
+              "Tablero principal",
+              "precaucion",
+              "Alta"
+            ],
+            [
+              "Ventilador de torre 2",
+              "precaucion",
+              "Media"
+            ],
+            [
+              "Motor de banda 4",
+              "precaucion",
+              "Baja"
+            ]
+          ],
+          "resto": "Y 36 más: 6 en Observación y 30 en Bueno"
+        },
+        "lector": "La bomba de alimentación B. Está en Alarma y su criticidad es alta. Se recomienda pasar la carga a la bomba A y cambiar el rodamiento.",
+        "mensaje": "Quiero una demostración de IDAP. Lo que más me interesa: saber qué equipo atender primero.",
+        "whatsapp": "Hola, quiero ver IDAP. Me interesa saber qué equipo atender primero en mi planta."
+      },
+      {
+        "id": "desde",
+        "pregunta": "¿Desde cuándo viene mal?",
+        "fecha": "Lunes 5 de octubre",
+        "grande": "Desde agosto.",
+        "texto": "Y el informe de septiembre ya pedía programar el cambio. En el correo se perdió. Aquí sigue junto a la bomba.",
+        "pantalla": {
+          "titulo": "Bomba de alimentación B",
+          "subtitulo": "Vibración, mm/s",
+          "puntos": [
+            [
+              "Jun",
+              2.4,
+              "bueno"
+            ],
+            [
+              "Jul",
+              2.5,
+              "bueno"
+            ],
+            [
+              "Ago",
+              3.4,
+              "observacion"
+            ],
+            [
+              "Sep",
+              5.1,
+              "precaucion"
+            ],
+            [
+              "Oct",
+              7.6,
+              "alarma"
+            ]
+          ],
+          "limites": [
+            [
+              4.5,
+              "Precaución"
+            ],
+            [
+              7.1,
+              "Alarma"
+            ]
+          ],
+          "nota_sep": "Programar cambio de rodamiento",
+          "nota_limites": "Límites de este ejemplo"
+        },
+        "lector": "Desde agosto. La vibración de la bomba fue de 2.4 en junio, 2.5 en julio, 3.4 en agosto, 5.1 en septiembre y 7.6 milímetros por segundo en octubre. En septiembre ya se recomendaba programar el cambio.",
+        "mensaje": "Quiero una demostración de IDAP. Lo que más me interesa: ver el historial de cada equipo y desde cuándo viene mal.",
+        "whatsapp": "Hola, quiero ver IDAP. Me interesa el historial de cada equipo de mi planta."
+      },
+      {
+        "id": "quedo",
+        "pregunta": "¿Ya quedó la reparación?",
+        "fecha": "Lunes 12 de octubre",
+        "grande": "Sí, y está medido.",
+        "texto": "El jueves se cambió el rodamiento. Hoy volvimos a medir con la misma carga: la vibración bajó de 7.6 a 2.2 mm/s. Si la falla siguiera ahí, diría Permanece.",
+        "pantalla": {
+          "titulo": "Reinspección",
+          "antes": [
+            "5 de octubre",
+            7.6,
+            "alarma"
+          ],
+          "despues": [
+            "12 de octubre",
+            2.2,
+            "bueno"
+          ],
+          "unidad": "mm/s",
+          "hallazgo_rotulo": "Condición del hallazgo",
+          "hallazgo": "Eliminado"
+        },
+        "lector": "Sí, y está medido. Después del cambio de rodamiento la vibración bajó de 7.6 a 2.2 milímetros por segundo. La bomba pasó de Alarma a Bueno y el hallazgo quedó Eliminado.",
+        "mensaje": "Quiero una demostración de IDAP. Lo que más me interesa: comprobar que una reparación quedó bien.",
+        "whatsapp": "Hola, quiero ver IDAP. Me interesa comprobar que las reparaciones quedan bien."
+      },
+      {
+        "id": "gerencia",
+        "pregunta": "¿Qué le enseño a gerencia?",
+        "fecha": "Lunes 2 de noviembre",
+        "grande": "De 30 a 33 equipos en Bueno.",
+        "texto": "Y ninguno en Alarma. La planta de octubre contra la de hoy, sin armar una presentación. La inspección de la bomba sale en PDF.",
+        "pantalla": {
+          "titulo": "Mi planta, 40 equipos",
+          "columnas": [
+            "Estado",
+            "5 de octubre",
+            "2 de noviembre"
+          ],
+          "filas": [
+            [
+              "bueno",
+              30,
+              33
+            ],
+            [
+              "observacion",
+              6,
+              5
+            ],
+            [
+              "precaucion",
+              3,
+              2
+            ],
+            [
+              "alarma",
+              1,
+              0
+            ]
+          ]
+        },
+        "lector": "De 30 a 33 equipos en Bueno. Del 5 de octubre al 2 de noviembre, Observación pasó de 6 a 5, Precaución de 3 a 2 y Alarma de 1 a 0. Son 40 equipos.",
+        "mensaje": "Quiero una demostración de IDAP. Lo que más me interesa: enseñarle a gerencia cómo va la planta.",
+        "whatsapp": "Hola, quiero ver IDAP. Me interesa enseñarle a gerencia cómo va mi planta."
+      }
+    ]
+  },
+  "llenado": {
+    "id": "como-se-llena",
+    "titulo": "Nosotros lo llenamos.",
+    "resalte": "Tú lo abres.",
+    "pasos": [
+      [
+        "Medimos en tu planta",
+        "Vibraciones, termografía, ultrasonido, aceite y tableros."
+      ],
+      [
+        "Un especialista pone el estado",
+        "Y escribe qué encontró y qué hacer."
+      ],
+      [
+        "Entras con tu usuario",
+        "Ves solo tu empresa. Un equipo, un historial, todas las técnicas juntas."
+      ]
+    ],
+    "foto": {
+      "src": "/images/servicios/idap/medicion-bomba.webp",
+      "ancho": 1070,
+      "alto": 802,
+      "src_celular": "/images/servicios/idap/medicion-bomba-celular.webp",
+      "alt": "Analista de DIAPSA con casco y chaleco mide una bomba con un equipo de ultrasonido, junto al acoplamiento."
+    },
+    "logotipos": "Plantas que ya miden con nosotros"
+  },
+  "informe": {
+    "id": "informe-idap",
+    "titulo": "Primero ve",
+    "resalte": "un informe",
+    "texto": "El equipo, su estado y qué encontró cada técnica. Te mandamos uno de ejemplo.",
+    "imagen": {
+      "src": "/images/servicios/idap/informe-ejemplo.webp",
+      "ancho": 1213,
+      "alto": 560,
+      "alt": "Página de un informe integral de DIAPSA. Muestra un ventilador en estado Precaución y el resultado de termografía, vibraciones y ultrasonido."
+    },
+    "pie": "Página de un informe integral, con los datos del cliente ocultos.",
+    "recurso": "informe-idap-ejemplo",
+    "interes": "IDAP"
+  },
+  "cierre": {
+    "titulo": "Antes de",
+    "resalte": "la demo",
+    "preguntas": "Lo que más nos preguntan."
+  },
+  "faq": [
+    {
+      "question": "¿Qué es IDAP?",
+      "answer": "Es el software de mantenimiento predictivo de DIAPSA. Guarda cada inspección de tus equipos: el estado, lo que se encontró, lo que se recomienda y lo que pasó después de reparar."
+    },
+    {
+      "question": "¿Mi gente puede entrar?",
+      "answer": "Sí. Cada persona entra con su usuario y ve solo las plantas de tu empresa. Si tu gente también mide, se le puede dar permiso para registrar sus inspecciones. En ese caso, el estado lo pone quien hace la inspección."
+    },
+    {
+      "question": "¿Qué hace la inteligencia artificial?",
+      "answer": "Un asistente contesta preguntas sobre tus equipos con lo que ya está en el historial y te dice de qué fecha es cada inspección. No diagnostica ni cambia estados."
+    },
+    {
+      "question": "¿Puedo sacar mi información?",
+      "answer": "Las inspecciones se descargan en PDF y las condiciones de tus equipos se pueden entregar en Excel. Si necesitas llevarla a otro sistema, dinos cuál usas y lo revisamos."
+    },
+    {
+      "question": "¿Cuánto cuesta?",
+      "answer": "Depende de cuántos equipos tienes y de qué técnicas necesita cada uno. Cuéntanos eso y te preparamos una propuesta."
+    }
+  ],
+  "formulario": {
+    "titulo": "Pide una demo",
+    "texto": "Te enseñamos IDAP y vemos juntos si le sirve a tu planta.",
+    "texto_con_pregunta": "Ya anotamos la pregunta que elegiste. Cámbiala si quieres.",
+    "datos_titulo": "Para cotizar, dinos",
+    "datos": [
+      "Cuántos equipos tienes, aunque sea aproximado",
+      "Qué técnicas ya usas",
+      "En qué ciudad está la planta"
+    ],
+    "whatsapp_generico": "Hola, quiero una demostración de IDAP para mi planta."
+  },
+  "guias": [
+    {
+      "slug": "como-comprobar-con-datos-que-una-reparacion-funciono",
+      "titulo": "¿La reparación funcionó?",
+      "resumen": "Qué medir antes y después para saberlo."
+    },
+    {
+      "slug": "analisis-de-criticidad-de-equipos-como-hacer-una-matriz",
+      "titulo": "Matriz de criticidad",
+      "resumen": "Cómo saber qué equipo pesa más en tu planta."
+    },
+    {
+      "slug": "kpi-de-mantenimiento-predictivo-cuales-medir",
+      "titulo": "KPI de mantenimiento predictivo",
+      "resumen": "Los indicadores que le puedes enseñar a gerencia."
+    }
+  ],
+  "schema": {
+    "name": "IDAP, software de mantenimiento predictivo",
+    "serviceType": "Software de mantenimiento predictivo",
+    "image": "/images/servicios/idap/medicion-bomba.webp"
+  }
+}
