@@ -3,7 +3,8 @@
 import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import datos from "@/data/deteccion-gas.json";
 import Camara from "./Camara";
-import { FUGAS, PLANO, cercaDe, enPantalla, sujeta, type Acomodo, type Fuga, type XY } from "./medidas";
+import { enPantalla } from "./formas";
+import { FUGAS, PLANO, cercaDe, sujeta, type Acomodo, type Fuga, type XY } from "./medidas";
 import Nube from "./Nube";
 import { COLOR } from "./solidos";
 import css from "./gas.module.css";
@@ -22,7 +23,7 @@ interface Props {
   /** Se soltó donde no hay gas: la pantalla lo dice. */
   limpio: boolean;
   alMover: (p: XY) => void;
-  /** Una fuga entró al centro de la pantalla. */
+  /** El gas de una fuga entró a la pantalla. */
   alHallar: (f: Fuga) => void;
   /** Llevar la cámara a una fuga: al soltar cerca, al tocarla o al tocar su marca. */
   alLlevar: (f: Fuga) => void;

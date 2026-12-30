@@ -83,7 +83,7 @@ const SECCIONES = [
     titulo: "Qué evidencia hay que guardar",
     parrafos: [
       "Lo que se revisa en una auditoría es la trazabilidad: que cada fuga tenga un número, la fecha en que se detectó, el componente y su ubicación, la lectura con la que se confirmó, la reparación que se hizo y la reinspección que comprueba que quedó cerrada.",
-      "La mejor evidencia es la que se genera en campo en el momento: el video de la cámara OGI o la imagen y la lectura de la cámara acústica, y la foto de la reparación. Un registro sin evidencia, o una fuga reparada sin reinspección, es difícil de defender.",
+      "La mejor evidencia es la que se genera en campo en el momento: el video de la cámara OGI o la imagen y la lectura de la cámara con láser, y la foto de la reparación. Un registro sin evidencia, o una fuga reparada sin reinspección, es difícil de defender.",
     ],
   },
   {

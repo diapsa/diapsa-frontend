@@ -33,7 +33,7 @@ export const PLANO: Record<Acomodo, Plano> = {
     w: 720,
     h: 600,
     pantalla: { w: 216, h: 162 },
-    inicio: [300, 188],
+    inicio: [304, 206],
     fugas: {
       sello: { sale: [558, 462], mira: [548, 400] },
       brida: { sale: [464, 88], mira: [402, 92] },
@@ -43,8 +43,6 @@ export const PLANO: Record<Acomodo, Plano> = {
 };
 
 export const MARCO = 9;
-/** Qué tan al centro de la pantalla tiene que quedar el origen para darla por hallada. */
-const CENTRO = 0.7;
 /** Un toque a menos de esto de una fuga lleva la cámara a ella. */
 const CERCA = 90;
 
@@ -52,12 +50,6 @@ export const sujeta = (a: Acomodo, [x, y]: XY): XY => {
   const { w, h, pantalla: p } = PLANO[a];
   const [mx, my] = [p.w / 2 + MARCO, p.h / 2 + MARCO];
   return [Math.min(w - mx, Math.max(mx, x)), Math.min(h - my, Math.max(my, y))];
-};
-
-/** La fuga que la cámara tiene al centro, si hay. */
-export const enPantalla = (a: Acomodo, [x, y]: XY) => {
-  const { pantalla: p, fugas } = PLANO[a];
-  return FUGAS.find((f) => Math.abs(fugas[f].sale[0] - x) < (p.w / 2) * CENTRO && Math.abs(fugas[f].sale[1] - y) < (p.h / 2) * CENTRO);
 };
 
 export const cercaDe = (a: Acomodo, [x, y]: XY) => {
