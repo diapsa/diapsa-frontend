@@ -1,0 +1,52 @@
+/* Arco Eléctrico. Todo se mueve una sola vez, al tocar o al aparecer, dura
+   segundo y medio o menos y se queda quieto: por eso no lleva botón de pausa. */
+
+/* ---------- la calcomanía de la apertura ---------- */
+.calcomania { rotate: 2deg; animation: pega 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.35s backwards; }
+@keyframes pega { from { transform: translateY(-14px) scale(1.16) rotate(5deg); opacity: 0; } }
+
+/* ---------- la persona se viste ---------- */
+/* primero el pantalón, luego la camisa y al final la cabeza */
+.viste1, .viste2, .viste3 { animation: viste 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) backwards; }
+.viste1 { --baja: -46px; }
+.viste2 { --baja: -62px; animation-delay: 0.22s; }
+.viste3 { --baja: -84px; animation-delay: 0.5s; }
+@keyframes viste { from { transform: translateY(var(--baja)); opacity: 0; } 55% { opacity: 1; } }
+/* lo pesado sube y se va; sin animación no se dibuja */
+.seQuita { visibility: hidden; animation: seQuita 0.9s cubic-bezier(0.5, 0, 0.7, 0.4) 0.05s backwards; }
+@keyframes seQuita { from { transform: none; opacity: 1; visibility: visible; } to { transform: translateY(-96px) rotate(-5deg); opacity: 0; visibility: visible; } }
+
+/* ---------- el tablero ---------- */
+.puerta { animation: puerta 0.5s ease-out backwards; }
+@keyframes puerta { from { transform: scaleX(0.05); } }
+.cierra { animation: cierra 0.45s ease-in backwards; }
+@keyframes cierra { from { transform: scaleX(0.1); } }
+.cuelga { animation: cuelga 0.5s cubic-bezier(0.3, 0.9, 0.4, 1.4) 0.45s backwards; }
+@keyframes cuelga { from { transform: translateY(-22px); opacity: 0; } }
+
+/* ---------- el piso ---------- */
+/* el calor sale del tablero hasta su línea; con la protección más rápida, se recoge */
+.brota, .recoge { transform-origin: 196px 0; animation: calor 0.6s ease-out backwards; }
+@keyframes calor { from { transform: scaleX(var(--k)); } }
+.desliza { animation: desliza 0.6s cubic-bezier(0.4, 0, 0.2, 1) backwards; }
+@keyframes desliza { from { transform: translateX(var(--de)); } }
+
+/* ---------- la persona se acerca, vista desde arriba ---------- */
+.camina { transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s; }
+.pinta { transition: fill 0.4s, stroke 0.4s, opacity 0.4s; }
+
+/* ---------- los 24 tableros ---------- */
+/* data-antes, afuera, los enseña iguales; sin él ya se sabe cuáles son */
+.marcado { transition: opacity 0.5s 0.35s; }
+[data-antes] .marcado { opacity: 0; }
+
+/* ---------- los títulos en celular ---------- */
+/* lo resaltado empieza en su propio renglón */
+@media (max-width: 63.99rem) {
+  .renglon h2 > span::before { content: "\A"; white-space: pre; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calcomania, .viste1, .viste2, .viste3, .seQuita, .puerta, .cierra, .cuelga, .brota, .recoge, .desliza { animation: none; }
+  .camina, .pinta, .marcado { transition: none; }
+}

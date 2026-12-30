@@ -395,43 +395,6 @@ export interface ServiceApartadoFotos {
   nota?: string;
 }
 
-export interface EtiquetaArco {
-  equipo: string;
-  tension: string;
-  energia: string;
-  distanciaTrabajo: string;
-  fronteraArco: string;
-  /** Capacidad mínima de la ropa, en cal/cm². Sin categoría: NFPA 70E usa una u otra. */
-  epp: string;
-  ropa: string;
-  guantes: string;
-  fronteraLimitada: string;
-  fronteraRestringida: string;
-}
-
-export interface ServiceArco {
-  etiqueta: string;
-  titulo: string;
-  texto: string;
-  etiquetasTitulo: string;
-  etiquetasTexto: string;
-  /** Dos etiquetas reales: la del tablero de más riesgo y una típica. */
-  etiquetas: EtiquetaArco[];
-  barrasTitulo: string;
-  barrasTexto: string;
-  /** Un tablero por barra, energía incidente en cal/cm² y su categoría. */
-  barras: { nombre: string; tension: string; energia: number; nivel: string }[];
-  /** Tope de la escala de barras, para que los umbrales quepan. */
-  escala: number;
-  umbrales: { valor: number; texto: string }[];
-  leyenda: { nivel: string; texto: string }[];
-  nota: string;
-  /** Versión corta: solo las barras de más energía y un renglón con el resto. */
-  maxBarras?: number;
-  /** Solo la etiqueta del tablero de más riesgo. */
-  unaEtiqueta?: boolean;
-}
-
 export interface ServiceTecnicas {
   etiqueta: string;
   titulo: string;
@@ -657,9 +620,6 @@ export interface Servicio {
   comparadorSonoro?: ServiceComparadorSonoro;
   /** Diferenciador de tierras: todos los puntos de una ruta en una vista. */
   mapaPuntos?: ServiceMapaPuntos;
-  /** Diferenciador de arco eléctrico: la etiqueta de cada tablero y todos
-      los tableros ordenados por energía incidente. */
-  arco?: ServiceArco;
   /** Estudios eléctricos: las técnicas del programa, una tarjeta cada una,
       con un hallazgo de ejemplo. */
   tecnicas?: ServiceTecnicas;
@@ -700,6 +660,8 @@ export interface Servicio {
   vibraciones?: ServiceVibraciones;
   /** Cuerpo propio de Análisis de Aceite (components/organisms/aceite). */
   aceite?: ServiceAceite;
+  /** Cuerpo propio de Arco Eléctrico (components/organisms/arco). */
+  arcoElectrico?: ServiceArcoElectrico;
   /** Cuerpo propio de Calidad de Energía (components/organisms/energia). */
   energia?: ServiceEnergia;
   /** Cuerpo propio de Termografía Infrarroja (components/organisms/termografia). */
@@ -1353,6 +1315,100 @@ export interface ServiceAceite {
     foto: GaleriaFoto;
     quien: string;
     aviso: string;
+    idap: Renglon;
+    cotiza: string;
+    clientes: string;
+  };
+  carrusel: CarruselFotos;
+  cierre: ServiceSensores["cierre"];
+}
+
+/** Los tableros que se tocan. Cada clave es un dibujo de components/organisms/arco/Gabinetes.tsx. */
+export type ClaveTablero = "principal" | "distribucion" | "motores" | "contactos" | "transformador";
+/** Cómo se viste quien lo abre: las mudas de components/organisms/arco/Persona.tsx. */
+export type MudaArco = "algodon" | "careta" | "capucha" | "noSeAbre";
+/** Los renglones de la etiqueta. Dónde se para cada quien sale de components/organisms/arco/Piso.tsx. */
+export type RenglonEtiqueta = "energia" | "ropa" | "arco" | "limitada" | "restringida";
+
+/** Con qué se abre un tablero, tal como está o con la protección más rápida. `nota` llega al formulario y a WhatsApp. */
+export interface EstadoTablero {
+  viste: MudaArco;
+  energia: string;
+  /** Hasta dónde llega la frontera de arco. */
+  linea: string;
+  respuesta: string;
+  conQue: string;
+  desde: string;
+  /** Solo con la protección más rápida. */
+  explica?: string;
+  alt: string;
+  nota: string;
+}
+
+/** Arco Eléctrico, contado desde el problema: que nadie abra un tablero adivinando. Los datos son ilustrativos. */
+export interface ServiceArcoElectrico {
+  /** Junto al formulario, cuando ya tocó un tablero. */
+  formulario: { texto: string };
+  apertura: {
+    titulo: string;
+    resalte: string;
+    frase: string;
+    apoyo: string;
+    /** La calcomanía en blanco: solo trae las preguntas. */
+    etiqueta: { titulo: string; renglones: string[] };
+    sigue: string;
+    foto: GaleriaFoto;
+  };
+  tableros: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    primero: Remarcado;
+    conQue: string;
+    desdeDonde: string;
+    placa: string;
+    lineaArco: string;
+    lineaDescarga: string;
+    /** El interruptor, y lo que dice apagado y encendido. */
+    ajuste: string;
+    ajusteEstado: string[];
+    /** A un lado del interruptor, antes de moverlo. */
+    invita: string;
+    /** Sin JavaScript, va después del nombre del tablero. */
+    masRapida: string;
+    rotulo: string;
+    confirma: string;
+    boton: string;
+    /** Los letreros con guía del dibujo, por muda. */
+    senas: Record<MudaArco, string[]>;
+    /** Con `rapida` sale el interruptor; sin ella, `apunte`. */
+    lista: { id: ClaveTablero; nombre: string; voltaje: string; normal: EstadoTablero; rapida?: EstadoTablero; apunte?: string }[];
+  };
+  etiqueta: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    advertencia: string;
+    renglones: { id: RenglonEtiqueta; valor: string; nombre: string; fuerte: string; apoyo: string }[];
+    fijos: string[];
+    equipo: string;
+    inicial: RenglonEtiqueta;
+    alto: string;
+    rotulo: string;
+    vista: string;
+  };
+  estudio: {
+    titulo: string;
+    resalte: string;
+    hoja: string;
+    rotulo: string;
+    cuenta: string;
+    /** Lo urgente va primero. */
+    acciones: { id: "ajustar" | "vestirse" | "algodon" | "noAbrir"; cuantos: number; accion: string; equipo: string; hacer: string }[];
+    preguntan: string;
+    respuestas: { pregunta: string; respuesta: string }[];
+    tuyo: { titulo: string; texto: string };
+    norma: string;
     idap: Renglon;
     cotiza: string;
     clientes: string;

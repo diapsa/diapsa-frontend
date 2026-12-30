@@ -748,10 +748,10 @@ function TieStps() {
 /* ============================== ARCO ELÉCTRICO ============================== */
 
 const NODOS_UNIFILAR = [
-  { x: 50, y: 30, n: "Interruptor principal", e: "5.9", alto: true },
-  { x: 18, y: 72, n: "Tablero de proceso", e: "0.7", alto: false },
-  { x: 50, y: 72, n: "CCM", e: "0.9", alto: false },
-  { x: 82, y: 72, n: "Tablero de servicios", e: "0.5", alto: false },
+  { x: 50, y: 30, n: "Interruptor principal", e: "6.3", alto: true },
+  { x: 18, y: 72, n: "Tablero de distribución", e: "0.84", alto: false },
+  { x: 50, y: 72, n: "CCM", e: "0.52", alto: false },
+  { x: 82, y: 72, n: "Tablero de contactos", e: "0.15", alto: false },
 ];
 
 function ArcUnifilar() {
@@ -796,7 +796,7 @@ function ArcCalculo() {
         <svg viewBox="0 0 40 16" className="w-7 lg:w-10" aria-hidden="true"><path d="M2 8h32m-7-6 7 6-7 6" fill="none" stroke={NARANJA} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
         <div className="rounded-sm bg-primary p-3 text-center text-white shadow-lg lg:p-5">
           <p className="text-[9px] font-bold uppercase tracking-wider text-secondary lg:text-xs">Energía incidente</p>
-          <p className="mt-1 text-2xl font-extrabold tabular-nums lg:text-4xl">5.9</p>
+          <p className="mt-1 text-2xl font-extrabold tabular-nums lg:text-4xl">6.3</p>
           <p className="text-[10px] text-white/70 lg:text-sm">cal/cm²</p>
         </div>
       </div>
@@ -827,7 +827,7 @@ function ArcEpp() {
           ))}
         </div>
         <Tarjeta>
-          <Texto fuerte>Interruptor principal: 5.9 cal/cm² → ropa de 8 cal/cm²</Texto>
+          <Texto fuerte>Interruptor principal: 6.3 cal/cm² → ropa de 8 cal/cm²</Texto>
           <p className="mt-1 text-[10px] leading-snug text-tertiary lg:text-xs">Desde 1.2 cal/cm² la piel descubierta puede sufrir una quemadura de segundo grado. La ropa se elige con capacidad igual o mayor a la energía calculada.</p>
         </Tarjeta>
       </div>
