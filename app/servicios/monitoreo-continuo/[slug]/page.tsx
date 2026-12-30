@@ -12,7 +12,6 @@ import ServiceProof from "@/components/organisms/ServiceProof";
 import ClientesLogos from "@/components/organisms/ClientesLogos";
 import GaleriaCampo from "@/components/organisms/GaleriaCampo";
 import ComparadorTermico from "@/components/organisms/ComparadorTermico";
-import GraficaSonora from "@/components/organisms/GraficaSonora";
 import DiagramaServicio from "@/components/organisms/DiagramaServicio";
 import ServicePuntos from "@/components/organisms/ServicePuntos";
 import PorQueMuestrear from "@/components/organisms/PorQueMuestrear";
@@ -262,12 +261,6 @@ export default async function ServicePage({
                 demostración de lo que ahí se afirma. */}
             {service.comparador && (
                 <ComparadorTermico comparador={service.comparador} paso={paso()} />
-            )}
-
-            {/* Diferenciador de ultrasonido: la diferencia entre una señal
-                sana y una con falla, dibujada, con la escala de decibeles. */}
-            {service.comparadorSonoro && (
-                <GraficaSonora comparador={service.comparadorSonoro} paso={paso()} />
             )}
 
             {/* Qué se instala: las tecnologías del servicio, en tarjetas. */}

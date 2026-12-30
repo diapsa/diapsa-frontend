@@ -37,8 +37,8 @@
     ["h2", "Cómo armar un programa de fugas"],
     ["numerada", [
       "Mide cuánto se fuga en total, con la prueba de carga y descarga o con un medidor de flujo.",
-      "Recorre la red con ultrasonido y etiqueta cada fuga con un número, su ubicación, su tamaño y su costo aproximado.",
-      "Decide el orden de reparación según lo que cuesta cada fuga y qué tan fácil es arreglarla.",
+      "Recorre la red con ultrasonido y etiqueta cada fuga con un número, su ubicación y su nivel, medido igual en todas.",
+      "Decide el orden de reparación: primero las que más suenan y las más fáciles de arreglar.",
       "Repara. Muchas se corrigen con la planta andando: un acoplamiento, una abrazadera, una manguera.",
       "Verifica con ultrasonido que la fuga quedó bien.",
       "Repite cada tres a seis meses, porque las fugas vuelven a salir. Un programa bien llevado busca mantenerlas por debajo de 10 % de lo que producen los compresores."
@@ -55,6 +55,6 @@
     ["h3", "¿El ruido de la planta no tapa las fugas?"],
     ["p", "El ruido de la planta está casi todo en frecuencias que sí oímos. El detector trabaja en ultrasonido y deja ese ruido fuera, por eso encuentra fugas que a oído serían imposibles."],
 
-    ["nota", "¿Quieres saber cuánto aire se te está escapando? Recorremos tu red con ultrasonido y te entregamos cada fuga ubicada y ordenada por tamaño, para que las repares en orden. Conoce nuestro [análisis de ultrasonido](/servicios/monitoreo-condicion/analisis-de-ultrasonido)."]
+    ["nota", "¿Quieres saber cuánto aire se te está escapando? Recorremos tu red con ultrasonido y te entregamos cada fuga ubicada y ordenada por su nivel, para que repares primero la que más suena. Conoce nuestro [análisis de ultrasonido](/servicios/monitoreo-condicion/analisis-de-ultrasonido)."]
   ]
 }

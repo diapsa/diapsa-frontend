@@ -279,52 +279,6 @@ export interface ServiceComparador {
   pie?: string;
 }
 
-export interface ClipSonoro {
-  /** Antetítulo corto, ej. "Condición normal". */
-  etiqueta: string;
-  titulo: string;
-  descripcion: string;
-  /** Nivel medido, ej. "20 dB". */
-  nivel: string;
-  estado: "normal" | "alarma";
-  /** Envolvente de la grabación real, 120 valores entre 0 y 1, con la que se dibuja la onda. */
-  envolvente: number[];
-}
-
-export interface CostoFugas {
-  titulo: string;
-  texto?: string;
-  /** Fugas encontradas en la ruta. */
-  fugas: number;
-  /** CFM sumados de todas ellas. */
-  cfm: number;
-  /** Costo mensual del aire fugado, en dólares, desde la primera ruta. */
-  meses: number[];
-  /** Supuesto de cálculo, para que la cifra se pueda auditar. */
-  supuesto: string;
-}
-
-export interface AnalisisDescargas {
-  titulo: string;
-  texto?: string;
-  /** Puntos del patrón PRPD que forman la firma: [fase 0-360, amplitud 0-100]. */
-  patron: number[][];
-  /** Puntos de fondo, sin patrón, con la misma forma. */
-  ruido: number[][];
-  /** Frecuencia de la red, en hercios. */
-  frecuencia: number;
-  /** Probabilidad por tipo de descarga, en porcentaje. */
-  tipos: { texto: string; valor: number }[];
-  /** Parámetros con los que se tomó la medición. */
-  parametros: { texto: string; valor: string }[];
-  /** Gravedad de 0 a 100 y cómo se llama ese nivel. */
-  gravedad: number;
-  gravedadTexto: string;
-  /** Cómo se lee el patrón, en una línea. */
-  lectura: string;
-  nota: string;
-}
-
 export interface EstimadoFalla {
   titulo: string;
   texto?: string;
@@ -339,32 +293,6 @@ export interface EstimadoFalla {
   frase?: string;
   /** De dónde salen las cifras, para que el estimado se pueda discutir. */
   supuesto: string;
-}
-
-export interface GrupoSonoro {
-  id: string;
-  /** Nombre en el selector, ej. "Rodamientos". */
-  etiqueta: string;
-  /** Qué se está oyendo, en una línea. */
-  resumen: string;
-  /** "real" si las señales son la envolvente de una grabación de inspección;
-      "tipico" si son la firma característica de esa falla, reconstruida. */
-  origen: "real" | "tipico";
-  /** Rótulo del eje, ej. "Nivel en decibeles". */
-  escalaTexto: string;
-  /** Tope de la escala en decibeles. */
-  escalaMax: number;
-  /** Umbrales de severidad, en decibeles absolutos sobre la misma escala. */
-  umbrales: { db: number; texto: string }[];
-  clips: ClipSonoro[];
-  /** Cómo se califica esta familia; va debajo de la escala. */
-  nota?: string;
-  /** Lo que cuesta el aire que se fuga, mes a mes (solo aire comprimido). */
-  costos?: CostoFugas;
-  /** Clasificación de la descarga a partir del patrón PRPD (solo eléctrico). */
-  descargas?: AnalisisDescargas;
-  /** Lo que cuesta el hallazgo atendido a tiempo contra llevado a la falla. */
-  estimado?: EstimadoFalla;
 }
 
 export interface ServiceMapaPuntos {
@@ -541,13 +469,6 @@ export interface ServiceDiferencias {
   items: ContentItem[];
 }
 
-export interface ServiceComparadorSonoro {
-  titulo: string;
-  texto?: string;
-  grupos: GrupoSonoro[];
-  pie?: string;
-}
-
 export interface ServiceCta {
   title: string;
   text: string;
@@ -616,8 +537,6 @@ export interface Servicio {
   mostrarClientes?: boolean;
   /** Par visual y térmico de la misma escena (termografía). */
   comparador?: ServiceComparador;
-  /** Gráfica de referencia con dos señales reales, normal y con hallazgo (ultrasonido). */
-  comparadorSonoro?: ServiceComparadorSonoro;
   /** Diferenciador de tierras: todos los puntos de una ruta en una vista. */
   mapaPuntos?: ServiceMapaPuntos;
   /** Estudios eléctricos: las técnicas del programa, una tarjeta cada una,
@@ -662,6 +581,8 @@ export interface Servicio {
   aceite?: ServiceAceite;
   /** Cuerpo propio de Arco Eléctrico (components/organisms/arco). */
   arcoElectrico?: ServiceArcoElectrico;
+  /** Cuerpo propio de Análisis de Ultrasonido (components/organisms/ultrasonido). */
+  ultrasonido?: ServiceUltrasonido;
   /** Cuerpo propio de Calidad de Energía (components/organisms/energia). */
   energia?: ServiceEnergia;
   /** Cuerpo propio de Termografía Infrarroja (components/organisms/termografia). */
@@ -1668,4 +1589,147 @@ export interface ServiceAcusticos {
   };
   cierre: ServiceSensores["cierre"];
   formulario: { pregunta: string; motivos: { boton: string; mensaje: string }[]; anotado: string; urgente: string };
+}
+
+export type ClaveUltra = "aire" | "rodamiento" | "tablero";
+
+/** Un punto donde se escucha. `x` es su lugar en el recorrido, de 0 a 100. */
+interface PuntoUltra {
+  id: string;
+  nombre: string;
+  x: number;
+  nivel: number;
+}
+/** Con dos partes en `respuesta`, la primera va en naranja. */
+export interface EstadoUltra {
+  respuesta: string[];
+  apoyo: string;
+}
+export interface FugaUltra extends PuntoUltra {
+  /** Sin él, ahí no hay fuga. */
+  hacer?: string;
+}
+export interface PuertaUltra extends PuntoUltra {
+  oye: string;
+}
+/** Un motor después de cada disparo de grasa. */
+export interface DisparoUltra extends EstadoUltra {
+  disparos: number;
+  nivel: number;
+  enlace?: Liga;
+  /** Después de la liga. */
+  sigue?: string;
+  /** Lo que pidió el rodamiento, cuando ya se sabe. */
+  pide?: string;
+}
+export interface MotorUltra {
+  id: "motor3" | "motor8";
+  nombre: string;
+  calendario: number;
+  estados: DisparoUltra[];
+  nota: string;
+}
+export interface RenglonUltra {
+  id: "tablero" | "motor8" | "motor3" | "conexion" | "manguera" | "filtro";
+  donde: string;
+  hacer: string;
+  cuando: string;
+  listo: boolean;
+  /** Al volver a medir, en lugar de `cuando`. */
+  sigue: string;
+}
+
+/** Análisis de Ultrasonido, contado desde lo que la planta ya avisa y nadie oye. Los niveles son ilustrativos. Cada `nota` llega al formulario y a WhatsApp. */
+export interface ServiceUltrasonido {
+  formulario: { texto: string };
+  apertura: {
+    titulo: string;
+    resalte: string;
+    frase: string;
+    apoyo: string;
+    ruido: { quita: string; pregunta: string; listo: string; senales: { id: ClaveUltra; nombre: string }[]; alt: string; altListo: string };
+    foto: GaleriaFoto;
+  };
+  juego: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    rotulo: string;
+    decibeles: string;
+    oir: string;
+    callar: string;
+    recreado: string;
+    sinSonido: string;
+    otraVez: string;
+    boton: string;
+    confirma: string;
+    aire: {
+      nombre: string;
+      corto: string;
+      siguiente: string;
+      control: string;
+      entre: string;
+      puntos: FugaUltra[];
+      /** Uno por cada fuga encontrada, de ninguna a todas. */
+      estados: (EstadoUltra & { id: string })[];
+      sube: string;
+      energia: Remarcado & { enlace: Liga };
+      seguridad: string;
+      alt: string;
+      nota: string;
+    };
+    rodamiento: {
+      nombre: string;
+      corto: string;
+      disparo: string;
+      otroMas: string;
+      elige: string;
+      normal: string;
+      grafica: string;
+      calendario: string;
+      pide: string;
+      disparos: string;
+      seguridad: string;
+      motores: MotorUltra[];
+      alt: string;
+    };
+    tablero: {
+      nombre: string;
+      corto: string;
+      siguiente: string;
+      control: string;
+      placa: string;
+      puertas: PuertaUltra[];
+      /** Antes de oírla, ya oída y en la libranza. */
+      estados: (EstadoUltra & { id: string })[];
+      limite: string;
+      quien: string;
+      /** En lugar de las dos anteriores, cuando ya se abrió. */
+      enLibranza: string;
+      abre: string;
+      sinEnergia: string;
+      pasos: string[];
+      alt: string;
+      altLibranza: string;
+      nota: string;
+    };
+  };
+  lista: {
+    titulo: string;
+    resalte: string;
+    texto: string;
+    hoja: string;
+    rotulo: string;
+    vistas: { id: "hoy" | "despues"; boton: string; cuenta: string }[];
+    tachado: string;
+    /** En el orden en que se atienden. */
+    renglones: RenglonUltra[];
+    cierre: string;
+    quien: string;
+    idap: Renglon;
+    cotiza: string;
+    clientes: string;
+  };
+  carrusel: CarruselFotos;
+  cierre: ServiceSensores["cierre"];
 }
