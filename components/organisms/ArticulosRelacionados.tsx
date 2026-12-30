@@ -55,8 +55,8 @@ export default function ArticulosRelacionados({ articulos }: { articulos: Blog[]
                 </div>
                 <div className="flex flex-1 flex-col p-5">
                   <h3 className="text-lg font-extrabold leading-snug text-primary">{a.title}</h3>
-                  {a.excerpt && <p className="mt-2 line-clamp-3 flex-1 text-justify text-sm leading-relaxed text-tertiary">{a.excerpt}</p>}
-                  <p className="mt-4 text-sm font-bold text-primary group-hover:text-secondary">
+                  {a.excerpt && <p className="mt-2 line-clamp-3 text-justify text-sm leading-relaxed text-tertiary">{a.excerpt}</p>}
+                  <p className="mt-auto pt-4 text-sm font-bold text-primary group-hover:text-secondary">
                     Leer el artículo <span aria-hidden="true">→</span>
                   </p>
                 </div>
