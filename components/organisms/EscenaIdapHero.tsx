@@ -4,20 +4,19 @@ import { useEffect, useRef, useState } from "react";
 
 /**
  * EscenaIdapHero
- * La escena 3D del inicio de /servicios/idap (lib/escena-idap-gemelo.js),
- * hecha por Emiliano en Claude Diseño: el gemelo digital de una central de
- * ciclo combinado, el semáforo de sus equipos y las prioridades de
- * mantenimiento que alargan la vida útil.
+ * La planta en 3D del inicio de /servicios/idap (lib/escena-idap-gemelo.js) con
+ * el estado de cada equipo.
  *
- * Mismo montaje que las demás escenas: Three.js por import dinámico,
- * respaldo por scroll si el IntersectionObserver no avisa, limpieza al
- * desmontar. Mientras carga, o si no hay WebGL, se ve debajo la imagen
- * que ponga el padre.
+ * Three.js entra por import dinámico y se limpia al desmontar. Mientras carga, o
+ * si no hay WebGL, se ve debajo la imagen que ponga el padre: `desde` es el
+ * segundo en que arranca, para que coincida con ella, y `alMontar` avisa cuando
+ * la escena ya está dibujada y entrega con qué saltar a otro segundo.
  */
 
-export default function EscenaIdapHero() {
+export default function EscenaIdapHero({ desde, alMontar }: { desde?: number; alMontar?: (salta: (s: number) => void) => void }) {
   const cuadro = useRef<HTMLDivElement>(null);
   const [montada, setMontada] = useState(false);
+  const aviso = useRef(alMontar);
 
   useEffect(() => {
     const root = cuadro.current;
@@ -37,7 +36,11 @@ export default function EscenaIdapHero() {
           try {
             // las etiquetas con la tipografía del sitio
             limpiar = montarEscenaIdapGemelo(THREE, root, { fuente: getComputedStyle(document.body).fontFamily });
+            const raiz = root.querySelector<HTMLElement & { seek?: (s: number) => void }>(".ih-raiz");
+            const salta = (s: number) => raiz?.seek?.(s);
+            if (desde !== undefined) salta(desde);
             setMontada(true);
+            aviso.current?.(salta);
           } catch (e) {
             console.warn("[escena idap] no pudo montarse:", e);
           }
@@ -61,7 +64,7 @@ export default function EscenaIdapHero() {
       window.removeEventListener("scroll", comprobar);
       limpiar?.();
     };
-  }, []);
+  }, [desde]);
 
   return (
     <div
