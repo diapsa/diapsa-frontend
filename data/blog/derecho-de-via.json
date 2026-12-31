@@ -1,7 +1,7 @@
 {
   "slug": "derecho-de-via-de-ductos-que-es-y-como-vigilarlo",
   "titulo": "Derecho de vía de ductos: qué es, por qué importa y cómo vigilarlo",
-  "extracto": "El derecho de vía es la franja de terreno que acompaña a un ducto enterrado, y es donde empiezan la mayoría de los daños por terceros. Qué es, qué no se debe hacer en él, cómo se identifica y cómo se vigila en tramos remotos.",
+  "extracto": "El derecho de vía es la franja de terreno que acompaña a un ducto enterrado, y es donde otras personas pueden dañarlo sin querer. Qué es, qué no se debe hacer en él, cómo se identifica y cómo se vigila.",
   "portada": "/images/blog/derecho-de-via.webp",
   "fecha": "2026-10-02T18:00:00.100000Z",
   "seo": {
@@ -9,41 +9,42 @@
     "descripcion": "Qué es el derecho de vía de un ducto, para qué sirven los postes marcadores, qué lo pone en riesgo y cómo se vigila con centinelas y fibra óptica."
   },
   "bloques": [
-    ["p", "Un ducto enterrado no se ve, y justo por eso es vulnerable. La mayoría de los daños que sufre no vienen de adentro, sino de alguien que excava sin saber que está ahí, o sin respetarlo. La franja de terreno que lo protege se llama derecho de vía, y vigilarla es la primera línea de defensa del ducto."],
+    ["p", "Un ducto enterrado no se ve, y por eso alguien puede excavar sin saber que está ahí. No es su único riesgo, también cuentan la corrosión y las fallas de equipo, pero es uno que se puede prevenir. La franja de terreno que lo acompaña se llama derecho de vía, y cuidarla ayuda a cuidar el ducto."],
 
     ["h2", "Qué es el derecho de vía"],
     ["p", "Es la franja de terreno a lo largo del trazo del ducto que el operador tiene reservada para construirlo, operarlo, inspeccionarlo y darle mantenimiento. Su ancho depende del tipo de ducto, de lo que transporta y de lo que establezcan las normas aplicables y los acuerdos de cada tramo. Dentro de ella hay restricciones sobre lo que se puede construir o hacer."],
 
     ["h2", "Cómo se identifica"],
-    ["p", "El trazo se marca con postes o señales a lo largo del recorrido, sobre todo en cruces con caminos, ríos y vías, y en cambios de dirección. Los postes indican que hay un ducto enterrado y, normalmente, a quién llamar antes de hacer cualquier trabajo. Por eso no deben moverse ni dañarse."],
+    ["p", "El trazo se marca con postes o señales a lo largo del recorrido, sobre todo en cruces con caminos, ríos y vías, y en cambios de dirección. Los postes indican que hay un ducto enterrado y, normalmente, a quién llamar antes de hacer cualquier trabajo. Por eso no deben moverse ni dañarse. El poste no dice el punto exacto ni la profundidad. Nadie debe excavar guiándose solo por él: el operador va y marca."],
 
     ["h2", "Qué pone en riesgo al ducto"],
     ["lista", [
       "Excavaciones y obras con maquinaria sin coordinación con el operador.",
       "Construcciones, cercas o plantaciones de raíz profunda sobre el trazo.",
       "Paso de vehículos pesados o carga sobre el ducto en sitios no preparados.",
-      "Intrusiones y actividades no autorizadas, a veces con intención de dañar o tomar producto.",
+      "Entradas y trabajos sin autorización del operador.",
       "Quemas y almacenamiento de materiales sobre la franja."
     ]],
+    ["p", "Si una máquina toca el ducto, aunque no se vea nada, para, aléjate y avisa al operador. Un golpe puede fallar después."],
 
     ["h2", "Cómo se vigila"],
     ["h3", "Patrullaje"],
-    ["p", "Recorridos periódicos a pie, en vehículo o aéreos. Ven mucho, pero solo en el momento en que pasan, y un tramo remoto puede quedar días sin revisión."],
+    ["p", "Recorridos periódicos a pie, en vehículo o aéreos. Ven mucho, pero solo en el momento en que pasan."],
     ["h3", "Centinelas en los postes marcadores"],
-    ["p", "Equipos autónomos con energía solar que se montan sobre los postes que ya existen. Escuchan el suelo, su inteligencia artificial reconoce una excavación o una intrusión, y mandan la alerta con fotos y ubicación. Son ideales para los tramos de mayor riesgo."],
+    ["p", "Equipos autónomos con energía solar que se montan sobre los postes que ya existen. Sienten el suelo, su programa reconoce vibraciones como las de una máquina que excava, y mandan la alerta con fotos y ubicación, si hay señal. Convienen en cruces y zonas con obras."],
     ["h3", "Fibra óptica"],
-    ["p", "Una fibra tendida junto al ducto detecta vibraciones a lo largo de decenas de kilómetros y ubica el punto del evento. Conviene en tramos largos, sobre todo si la fibra ya existe o se tiende durante la construcción."],
+    ["p", "Una fibra tendida junto al ducto puede detectar vibraciones a lo largo de la fibra y ubicar el punto del evento. Conviene en tramos largos, sobre todo si la fibra ya existe o se tiende durante la construcción."],
     ["h3", "Comunicación con la comunidad"],
-    ["p", "Mucho daño se evita cuando quienes viven y trabajan cerca saben que hay un ducto y a quién avisar antes de excavar. La señalización y la relación con los vecinos son parte de la vigilancia."],
+    ["p", "Ayuda mucho que quienes viven y trabajan cerca sepan que hay un ducto y a quién avisar antes de excavar. La señalización y la relación con los vecinos son parte de la vigilancia."],
 
     ["h2", "Preguntas frecuentes"],
     ["h3", "¿Qué tan ancho es el derecho de vía?"],
-    ["p", "No hay una medida única: depende del ducto, de su diámetro y servicio, de las normas aplicables y de los acuerdos de cada tramo. El operador del ducto es quien la define en cada caso."],
+    ["p", "No hay una medida única. Depende del ducto, de las reglas aplicables y de los acuerdos de cada tramo. El operador puede decirte cuál es en tu caso."],
     ["h3", "¿Se puede sembrar o pasar sobre el derecho de vía?"],
-    ["p", "Muchas actividades agrícolas ligeras se permiten, pero las excavaciones, construcciones y el paso de maquinaria pesada deben coordinarse con el operador. Ante la duda, hay que llamar al número de los postes marcadores."],
+    ["p", "Depende de cada operador y de lo acordado con el dueño del terreno. Antes de excavar, construir, plantar árboles o pasar maquinaria pesada, llama al número del poste marcador."],
     ["h3", "¿Cómo se vigila un tramo sin luz ni personal?"],
-    ["p", "Con equipos autónomos de energía solar y comunicación celular, como los centinelas, que avisan solos cuando detectan un riesgo."],
+    ["p", "Con equipos autónomos de energía solar y comunicación celular, como los centinelas, que avisan cuando notan un riesgo. Antes se revisa que haya señal, y el patrullaje sigue."],
 
-    ["nota", "Vigilamos el derecho de vía con centinelas y fibra óptica en proyectos de [seguridad de ductos](/servicios/seguridad-de-ductos), con alertas que llegan con fotos y ubicación."]
+    ["nota", "En [seguridad de ductos](/servicios/seguridad-de-ductos) se instalan centinelas o fibra según tu tramo. El aviso le llega a tu gente."]
   ]
 }

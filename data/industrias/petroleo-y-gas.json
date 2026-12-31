@@ -124,8 +124,8 @@
     {
       "id": "ductos",
       "nombre": "Ductos y derecho de vía",
-      "titulo": "Vigila el ducto a lo largo de todo su trazo.",
-      "texto": "Excavaciones, maquinaria y tomas clandestinas sobre el derecho de vía, y fugas que aparecen entre dos recorridos. Los sensores acústicos, la fibra óptica y las cámaras avisan del evento y de dónde ocurre.",
+      "titulo": "No esperes a la patrulla para enterarte.",
+      "texto": "Excavaciones y maquinaria sobre el derecho de vía, y fugas que aparecen entre dos recorridos. Los sensores acústicos, la fibra óptica y las cámaras se prueban en tu tramo y ayudan a saber qué pasó y en qué punto.",
       "foto": {
         "src": "/images/servicios/seguridad-de-ductos/centinela.webp",
         "alt": "Poste de vigilancia sobre el derecho de vía de un ducto"
@@ -211,7 +211,7 @@
         "activo": "Ducto y derecho de vía",
         "senal": "Vibración del suelo y evento acústico",
         "servicio": "Seguridad de ductos",
-        "detalle": "Sensores sobre el trazo y centro de control.",
+        "detalle": "Medición de la estación y equipos que avisan en el trazo.",
         "href": "/servicios/seguridad-de-ductos"
       },
       {

@@ -1,0 +1,63 @@
+/* ¿Cuándo te enteras? El letrero y las entradas son de ../ductos.module.css. */
+
+/* ---------- la banda ---------- */
+/* en computadora, cuatro columnas: orilla, escena, respuesta y orilla. La escena toma también la primera */
+.banda { margin-top: 0.75rem; background: #fff; }
+.escena { height: clamp(11.25rem, 57vw, 30rem); }
+.cuando { padding: 0.875rem 1.25rem 0; }
+.dice { display: flex; flex-direction: column; padding: 0.875rem 1.25rem 1.25rem; }
+@media (40rem <= width < 64rem) { .cuando, .dice { padding-inline: 1.5rem; } }
+@media (min-width: 64rem) {
+  .banda { display: grid; grid-template: minmax(clamp(25rem, 31vw, 38rem), 1fr) auto / minmax(1.5rem, 1fr) minmax(0, 48rem) minmax(0, 29rem) minmax(1.5rem, 1fr); margin-top: 0; }
+  .escena { grid-area: 1 / 1 / 2 / 3; height: auto; }
+  .cuando { grid-area: 2 / 2 / 3 / 3; padding: 1rem 2.5rem 1.25rem 0; }
+  .dice { grid-area: 1 / 3 / 3 / 4; padding: 1.5rem 0 1.5rem 2rem; }
+}
+
+/* ---------- el dibujo ---------- */
+.dibujo { container-type: size; background: #dfe9f0; transition: background-color 0.6s; }
+.dibujo[data-noche] { background: #1d4763; }
+/* la caja de 8:5 de las medidas (LETREROS): siempre cubre el cuadro entero */
+.ocho { position: absolute; left: 50%; top: 50%; width: max(100cqw, 160cqh); aspect-ratio: 8 / 5; transform: translate(-50%, -50%); }
+
+/* ---------- la línea de tiempo ---------- */
+.tiempo { --alto: 1.9rem; padding-top: 0.1rem; }
+.marcas { position: relative; height: calc(var(--alto) + 0.55rem); }
+.marca, .contorno { position: absolute; top: 0; display: flex; align-items: center; height: var(--alto); padding: 0 0.55rem; white-space: nowrap; font-size: 1rem; font-weight: 800; line-height: 1; }
+.marca { z-index: 1; background: var(--secondary); box-shadow: inset 0 0 0 2px var(--primary); transition: left 0.7s cubic-bezier(0.5, 0, 0.2, 1), transform 0.7s cubic-bezier(0.5, 0, 0.2, 1), background-color 0.3s; }
+.marca[data-hueca] { background: #fff; box-shadow: none; border: 2px dashed var(--primary); }
+.pico { position: absolute; top: calc(100% - 2px); width: 0; height: 0; border: 0.45rem solid transparent; border-top: 0.6rem solid var(--primary); border-bottom: 0; transition: left 0.7s cubic-bezier(0.5, 0, 0.2, 1), transform 0.7s cubic-bezier(0.5, 0, 0.2, 1); }
+.marca[data-hueca] .pico { display: none; }
+.contorno { border: 2px dashed var(--primary); font-weight: 700; font-size: 0.9375rem; background: #fff; animation: aparece 0.3s ease-out 0.25s backwards; }
+.contorno[data-lado="fin"] { transform: translateX(-100%); }
+.riel { position: relative; height: 0.5rem; background: color-mix(in srgb, var(--primary) 22%, #fff); }
+/* el tiempo que va de una marca a la otra */
+.gana { position: absolute; inset-block: 0; background: var(--secondary); transition: left 0.7s cubic-bezier(0.5, 0, 0.2, 1), right 0.7s cubic-bezier(0.5, 0, 0.2, 1); }
+.punto { position: absolute; top: 50%; width: 1rem; height: 1rem; border: 3px solid var(--primary); border-radius: 50%; background: #fff; transform: translate(-50%, -50%); }
+/* el primer span es el tramo pintado: los puntos empiezan en el segundo */
+.punto:nth-of-type(2) { transform: translate(0, -50%); }
+.punto:last-of-type { transform: translate(-100%, -50%); }
+.momentos { display: grid; grid-template-columns: 1fr 1fr 1fr; margin-top: 0.55rem; font-size: 0.875rem; font-weight: 600; line-height: 1.15; }
+.momentos li { text-align: center; padding-inline: 0.15rem; }
+.momentos li:first-child { text-align: left; }
+.momentos li:last-child { text-align: right; }
+/* en pantallas chicas las dos marcas no caben lado a lado: primero más compactas y luego en dos renglones */
+@media (width < 24rem) { .marca, .contorno { padding-inline: 0.4rem; font-size: 0.875rem; } }
+@media (width < 22.5rem) {
+  .marcas:has(.contorno) { height: calc(var(--alto) * 2 + 0.8rem); }
+  .marcas:has(.contorno) .marca { top: calc(var(--alto) + 0.25rem); }
+}
+@media (min-width: 64rem) {
+  .tiempo { --alto: 2.375rem; }
+  .marca { padding-inline: 0.8rem; font-size: 1.25rem; }
+  .contorno { font-size: 1.0625rem; }
+  .riel { height: 0.625rem; }
+  .punto { width: 1.25rem; height: 1.25rem; }
+  .momentos { margin-top: 0.7rem; font-size: 1.0625rem; }
+}
+@keyframes aparece { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .contorno { animation: none; }
+  .dibujo, .marca, .pico, .gana { transition: none; }
+}

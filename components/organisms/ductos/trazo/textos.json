@@ -1,0 +1,169 @@
+{
+  "titulo": "¿Cuándo",
+  "resalte": "te enteras?",
+  "texto": "Toca qué pasa y compara.",
+  "grupo": "Qué pasa en el ducto",
+  "modo": {
+    "grupo": "Cómo se vigila",
+    "patrulla": "Solo con patrulla",
+    "vigilancia": "Con equipo en el trazo"
+  },
+  "etiquetas": {
+    "quien": "Quién lo nota",
+    "llega": "Qué te llega",
+    "hace": "Qué se hace"
+  },
+  "marca": {
+    "aqui": "Te enteras",
+    "equipo": "Te puedes enterar",
+    "nunca": "No se nota",
+    "antes": "Con patrulla",
+    "ciega": "Con patrulla, no"
+  },
+  "aLinea": "Ver con equipo",
+  "eventos": [
+    {
+      "id": "excava",
+      "parte": "cruce",
+      "boton": [
+        "Una máquina",
+        "empieza a excavar"
+      ],
+      "linea": [
+        "Empieza a excavar",
+        "Llega al ducto",
+        "Pasa la patrulla"
+      ],
+      "patrulla": {
+        "grande": "Puede que ni del golpe te enteres.",
+        "texto": "Si nadie avisa, el tubo queda dañado hasta que alguien lo revise.",
+        "punto": null,
+        "letrero": "Golpe",
+        "alt": "Corte del terreno de día. La excavadora ya abrió el hoyo y su cucharón toca el ducto. El poste marcador está solo, sin equipo, y la patrulla no está."
+      },
+      "vigilancia": {
+        "grande": "Te puedes enterar mientras excava.",
+        "quien": [
+          "Un centinela en el poste.",
+          "Siente la vibración del suelo y toma fotos."
+        ],
+        "llega": "El punto del trazo y las fotos.",
+        "hace": "Tu centro de control manda a tu gente y pide detener la obra, según tu protocolo.",
+        "punto": 0.35,
+        "letrero": "Centinela",
+        "alt": "El mismo lugar. El hoyo apenas empieza y el cucharón está lejos del ducto. En el poste hay un centinela con panel solar; ondas en el suelo van de la máquina al poste."
+      }
+    },
+    {
+      "id": "entra",
+      "parte": "via",
+      "boton": [
+        "Un vehículo entra",
+        "de noche"
+      ],
+      "linea": [
+        "Entra",
+        "Se va",
+        "Pasa la patrulla"
+      ],
+      "patrulla": {
+        "grande": "Te enteras por las huellas.",
+        "texto": "Cuando la patrulla vuelve, ya no hay nadie.",
+        "punto": 2,
+        "letrero": "Huellas",
+        "alt": "El derecho de vía a la mañana siguiente. Solo quedan huellas de llantas sobre la franja."
+      },
+      "vigilancia": {
+        "grande": "Te puedes enterar mientras sigue ahí.",
+        "quien": [
+          "Fibra óptica junto al ducto.",
+          "Puede sentir el paso y decir en qué punto."
+        ],
+        "llega": "El punto del trazo. Si hay un centinela cerca, también la foto.",
+        "hace": "Tu centro de control ve si tenía permiso. Si no, sigue tu protocolo.",
+        "punto": 0.35,
+        "letrero": "Fibra: aquí",
+        "alt": "De noche, una camioneta con las luces encendidas avanza sobre el derecho de vía. Bajo ella, un tramo de la fibra que va junto al ducto está marcado."
+      }
+    },
+    {
+      "id": "fuga",
+      "parte": "valvulas",
+      "boton": [
+        "Una válvula",
+        "empieza a fugar"
+      ],
+      "linea": [
+        "Empieza a fugar",
+        "Sigue fugando",
+        "Pasa la patrulla"
+      ],
+      "patrulla": {
+        "grande": "Te enteras si alguien pasa.",
+        "texto": "La estación está sola y el gas natural no siempre huele.",
+        "punto": 2,
+        "letrero": "Se ve igual",
+        "alt": "Una estación de válvulas cercada, sin nadie. A simple vista no se nota ninguna fuga."
+      },
+      "vigilancia": {
+        "grande": "Te puedes enterar aunque no haya nadie.",
+        "quien": [
+          "Un monitor acústico en la estación.",
+          "Oye el gas que escapa a presión cerca de él."
+        ],
+        "llega": "Qué estación es y la señal que lo hizo avisar.",
+        "hace": "Tu protocolo primero. Con la zona liberada, se confirma en campo.",
+        "punto": 0.35,
+        "letrero": "Monitor acústico",
+        "alt": "La misma estación con un monitor acústico en un soporte junto a la válvula. Arcos de sonido van de la válvula al monitor."
+      }
+    },
+    {
+      "id": "suelo",
+      "parte": "largo",
+      "boton": [
+        "El suelo cambia",
+        "de temperatura"
+      ],
+      "linea": [
+        "Cambia el suelo",
+        "Sigue el cambio",
+        "Pasa la patrulla"
+      ],
+      "patrulla": {
+        "grande": "Desde arriba no se ve.",
+        "texto": "La patrulla pasa encima y todo parece igual.",
+        "punto": null,
+        "letrero": "Todo igual",
+        "alt": "La camioneta de la patrulla pasa por el camino sobre el ducto. En la superficie no se nota nada."
+      },
+      "vigilancia": {
+        "grande": "Te enteras de que algo cambió.",
+        "quien": [
+          "Fibra que mide temperatura.",
+          "Compara cada punto con lo que es normal ahí."
+        ],
+        "llega": "El punto y cuánto cambió. No la causa.",
+        "hace": "Puede ser una fuga, lluvia o riego. Se revisa con tu protocolo.",
+        "punto": 0.35,
+        "letrero": "Aquí cambió",
+        "alt": "El mismo tramo en corte. Una parte de la fibra, junto al ducto, está marcada con rayas y el letrero Aquí cambió."
+      }
+    }
+  ],
+  "rotulo": "Ejemplo ilustrativo",
+  "limite": [
+    "No lo detecta todo.",
+    "Se suma a tu patrulla, tu señalización, tu sistema de detección de fugas y tu plan de emergencia. No los sustituye."
+  ],
+  "anuncio": {
+    "patrulla": "{evento}. Solo con patrulla: {grande} {texto}",
+    "vigilancia": "{evento}. Con equipo: {grande} Quién lo nota: {quien} Qué te llega: {llega} Qué se hace: {hace}"
+  },
+  "lectorLinea": {
+    "patrulla": "Línea de tiempo: {uno}, {dos}, {tres}. Te enteras en: {punto}.",
+    "nunca": "Línea de tiempo: {uno}, {dos}, {tres}. Con patrulla no se nota.",
+    "vigilancia": "Línea de tiempo: {uno}, {dos}, {tres}. Con equipo te puedes enterar entre {uno} y {dos}."
+  },
+  "sinJs": "Qué pasa, cuándo te enteras y quién lo nota"
+}

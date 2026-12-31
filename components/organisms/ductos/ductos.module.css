@@ -1,0 +1,63 @@
+/* Seguridad de ductos: lo que comparten sus apartados. Lo que se mueve responde a un toque o entra una sola vez
+   y se queda quieto: por eso no lleva pausa. */
+
+/* ---------- lo que entra y los letreros ---------- */
+.aparece { animation: aparece 0.35s ease-out backwards; }
+@keyframes aparece { from { opacity: 0; } }
+/* el letrero sale cuando la cámara ya llegó; su pico cae en lo que señala */
+.letrero {
+  --pico: 0.6rem; position: absolute; white-space: nowrap; border: 2px solid var(--primary); background: #fff; color: var(--primary);
+  padding: 0.35rem 0.5rem; font-size: 0.9375rem; font-weight: 800; line-height: 1; animation: aparece 0.3s ease-out var(--espera, 0.8s) backwards;
+}
+.letrero[data-avisa] { background: var(--secondary); }
+.letrero[data-va="encima"] { transform: translate(-50%, calc(-100% - var(--pico))); }
+.letrero[data-va="debajo"] { transform: translate(-50%, var(--pico)); }
+.letrero[data-va="izquierda"] { transform: translate(calc(-100% - var(--pico)), -50%); }
+.letrero[data-va="derecha"] { transform: translate(var(--pico), -50%); }
+.letrero::after { content: ""; position: absolute; width: 0.7rem; height: 0.7rem; background: inherit; border: solid var(--primary); border-width: 0 2px 2px 0; }
+.letrero[data-va="encima"]::after { left: calc(50% - 0.35rem); bottom: -0.45rem; transform: rotate(45deg); }
+.letrero[data-va="debajo"]::after { left: calc(50% - 0.35rem); top: -0.45rem; transform: rotate(-135deg); }
+.letrero[data-va="izquierda"]::after { top: calc(50% - 0.35rem); right: -0.45rem; transform: rotate(-45deg); }
+.letrero[data-va="derecha"]::after { top: calc(50% - 0.35rem); left: -0.45rem; transform: rotate(135deg); }
+@media (width < 22.5rem) { .letrero { --pico: 0.5rem; padding-inline: 0.35rem; font-size: 0.875rem; } }
+@media (min-width: 64rem) { .letrero { padding: 0.55rem 0.8rem; font-size: 1.25rem; } }
+
+/* ---------- el tubo que se toca (Tubo.tsx) ---------- */
+/* --n paradas; desde 48rem, --n2, que también cuenta la marca fija del final */
+.tubo { --c: var(--n); --raya: var(--primary); position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(var(--c), minmax(0, 1fr)); }
+.tubo[data-claro] { --raya: #001725; }
+.cano { position: absolute; z-index: -1; inset-inline: 0; top: 0.875rem; height: 1.75rem; border: 2px solid var(--raya); border-radius: 0.25rem; background: linear-gradient(#6f9dba, #b8d6e8 24%, #86b0ca 52%, #4f7a96 88%, #456d87); }
+.parada { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 3.75rem 0.125rem 0.375rem; border-radius: 0.25rem; color: var(--primary); text-align: center; }
+button.parada { cursor: pointer; }
+.brida { position: absolute; top: 0.25rem; left: 50%; width: 1.375rem; height: 3rem; border: 2px solid var(--raya); border-radius: 0.1875rem; background: linear-gradient(90deg, #5d89a5 0 calc(50% - 1px), var(--raya) calc(50% - 1px) calc(50% + 1px), #4b7590 calc(50% + 1px)); transform: translateX(-50%); transition: background-color 0.2s; }
+button.parada:hover .brida { background: linear-gradient(90deg, #ffd48a 0 calc(50% - 1px), var(--raya) calc(50% - 1px) calc(50% + 1px), #fdc263 calc(50% + 1px)); }
+.parada:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.nombre { display: flex; flex-direction: column; border-bottom: 3px solid transparent; padding-bottom: 0.125rem; font-size: 1rem; line-height: 1.2; }
+.nombre strong { font-weight: 700; white-space: nowrap; }
+.parada[aria-pressed="true"] .nombre { border-color: var(--secondary); }
+.parada[aria-pressed="true"] strong { font-weight: 800; }
+.tubo[data-claro] .parada { color: #fff; }
+.tubo[data-claro] .parada:focus-visible { outline-color: #fff; }
+/* el anillo: una abrazadera con su tornillo y la punta hacia el nombre */
+.anillo {
+  position: absolute; top: 0; left: calc((var(--va) + 0.5) / var(--c) * 100%); width: 2rem; height: 3.5rem; border: 2px solid var(--raya); border-radius: 0.375rem; pointer-events: none;
+  background: linear-gradient(#ffd07a, var(--secondary) 36%, var(--secondary) 62%, #d78300); transform: translateX(-50%); transition: left 0.7s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.anillo::before { content: ""; position: absolute; inset: 0.75rem 0.4375rem; border-inline: 2px solid var(--raya); opacity: 0.55; }
+.anillo::after { content: ""; position: absolute; left: 50%; top: calc(100% + 1px); border: 0.4375rem solid transparent; border-top: 0.4375rem solid var(--secondary); border-bottom: 0; transform: translateX(-50%); }
+/* la marca que no se toca: brida hueca */
+.fijo { display: none; }
+.fijo .brida { border-style: dashed; background: var(--fondo, #dfe9f0); }
+.tubo[data-claro] .fijo .brida { border-color: #fff; background: #002338; }
+@media (width < 22.5rem) { .nombre { font-size: 0.875rem; } }
+@media (min-width: 48rem) { .tubo { --c: var(--n2); } .fijo { display: flex; } }
+@media (min-width: 64rem) { .nombre { font-size: 1.125rem; } }
+
+/* ---------- lo que contesta la página ---------- */
+.entra { animation: entra 0.3s ease-out backwards; }
+@keyframes entra { from { opacity: 0; transform: translateY(6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .aparece, .letrero, .entra { animation: none; }
+  .anillo, .brida { transition: none; }
+}

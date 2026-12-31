@@ -1,0 +1,108 @@
+{
+  "seo": {
+    "seoTitle": "Monitoreo de ductos: estación, derecho de vía y fugas",
+    "seoDescription": "Monitoreo de ductos: medimos los equipos de tu estación, buscamos fugas y probamos en tu tramo equipos que avisan. Arma tu plan y cotízalo.",
+    "ogAlt": "Dibujo de un ducto enterrado con su estación de compresión: una persona mide uno de los ventiladores que enfrían el gas.",
+    "keywords": [
+      "monitoreo de ductos",
+      "monitoreo de oleoductos",
+      "detección de fugas en ductos",
+      "derecho de vía de ductos",
+      "seguridad de gasoductos",
+      "mantenimiento a estaciones de compresión"
+    ],
+    "servicio": {
+      "name": "Seguridad de ductos",
+      "serviceType": "Monitoreo de ductos, estaciones y derecho de vía",
+      "description": "Medición de vibración, ultrasonido, termografía y aceite en estaciones de compresión y bombeo, búsqueda de fugas con láser TDLAS o cámara OGI, y equipos que se instalan y se prueban en el derecho de vía. Se suma a la patrulla y a los sistemas del operador."
+    }
+  },
+  "migas": [
+    "Inicio",
+    "Servicios",
+    "Seguridad de ductos"
+  ],
+  "ahora": {
+    "fuerte": "¿Está pasando ahora?",
+    "texto": "No te acerques, no enciendas nada, no arranques motores ni muevas válvulas. Aléjate a pie y, ya lejos, llama al 911 y al número del poste marcador."
+  },
+  "etapas": {
+    "hoy": "Lo hacemos hoy",
+    "prueba": "Se instala y se prueba en tu tramo"
+  },
+  "agregar": {
+    "boton": "Agregar a mi plan",
+    "cambiar": "Poner este en mi plan",
+    "listo": "Ya está en tu plan",
+    "ver": "Ver mi plan",
+    "anuncio": "Agregado: {parte}. Tu plan lleva {n}."
+  },
+  "cierre": {
+    "titulo": "Antes de",
+    "resalte": "cotizar",
+    "preguntas": ""
+  },
+  "faq": [
+    {
+      "question": "¿Qué de esto ya hacen y qué se prueba conmigo?",
+      "answer": "La medición de estaciones y la búsqueda de fugas las hacemos hoy. El centinela, el monitor acústico fijo y la fibra se instalan y se prueban en tu tramo antes de darlos por buenos."
+    },
+    {
+      "question": "¿Qué revisan en una estación de compresión o de bombeo?",
+      "answer": "Los equipos que la pueden parar: motores, bombas, ventiladores, enfriadores, compresores y tableros. Medimos vibración, temperatura y ultrasonido con el equipo trabajando, y el aceite cuando hace falta. Te decimos cuál va primero y cómo cambió desde la última vez. También buscamos fugas de gas en bridas y válvulas."
+    },
+    {
+      "question": "¿Hay que parar la estación o excavar?",
+      "answer": "Para medir casi nunca hay que parar: se mide con el equipo trabajando. Si un punto no se alcanza con seguridad, se deja para un paro. Los centinelas van en postes que ya existen, si están firmes y el operador lo autoriza. Los monitores se montan en la estación, con equipo apto para su área clasificada y con tu permiso de trabajo. Tender fibra sí pide obra; si ya la hay, se revisa si sirve."
+    },
+    {
+      "question": "¿Sustituye a la patrulla o a mi sistema de detección de fugas en ductos?",
+      "answer": "No, se suma. Tu patrulla, tu señalización, tu sistema de detección de fugas, los detectores de gas y fuego de tus estaciones y tu plan de emergencia se quedan. Esto te ayuda a enterarte entre una revisión y la siguiente, y a saber a qué punto mandar a tu gente."
+    },
+    {
+      "question": "¿Qué necesito para cotizar?",
+      "answer": "El plan que armaste aquí o esto: qué transporta el ducto, qué parte te preocupa, cuántos equipos tiene tu estación, aunque sea aproximado, y si en el tramo hay señal celular o fibra tendida. No mandes el trazo exacto por el formulario: se comparte después, por el medio que tú elijas."
+    },
+    {
+      "question": "¿Qué no detecta?",
+      "answer": "No detecta toda fuga ni toda intrusión. El alcance de cada equipo depende del suelo, del ruido y de la distancia, y se prueba en tu tramo. El monitor acústico oye gas a presión cerca de él, no una fuga lejos de la estación ni una de líquido. Tampoco sustituye a los detectores de gas y fuego de la estación. Y la fibra dice en qué punto cambió algo, no siempre qué fue. Por eso se combinan y se confirma en campo, con el protocolo del operador."
+    },
+    {
+      "question": "¿Cómo sé que funciona en mi suelo?",
+      "answer": "Se prueba en tu tramo antes de darlo por bueno. Con tu permiso se simula el trabajo que te preocupa, lejos de cualquier riesgo para el ducto, y se ve qué avisa, qué no y cuántas veces se equivoca."
+    },
+    {
+      "question": "¿Habrá falsas alarmas?",
+      "answer": "Sí puede haberlas, sobre todo al principio. Cada equipo se ajusta al ruido normal de su tramo: tráfico, lluvia, siembra o ganado. Donde hay centinela, la foto ayuda a confirmar antes de mover a tu gente."
+    },
+    {
+      "question": "¿Cómo funciona el centinela?",
+      "answer": "Se fija en el poste marcador y siente las vibraciones del suelo. Cuando reconoce una vibración como la de una máquina excavando, toma fotos y manda el aviso con su ubicación, si hay señal. Excavar a mano se nota menos. Trabaja con panel solar y batería, y se prueba en tu tramo antes de darlo por bueno."
+    },
+    {
+      "question": "¿Para qué sirve la fibra óptica, DAS y DTS?",
+      "answer": "Son dos maneras de usar una fibra tendida junto al ducto. Con DAS siente vibración, como la de una máquina o un vehículo. Con DTS mide temperatura. Las dos ubican en qué punto del recorrido hubo un cambio. Cada una lleva su propio equipo, y no toda fibra sirve para las dos: antes se revisa el tipo, el estado y si hay hilos libres."
+    },
+    {
+      "question": "¿Quién recibe los avisos y quién decide?",
+      "answer": "Quien tú digas: tu centro de control, tu área de seguridad o las dos. Un especialista de DIAPSA puede revisarlos también, en el horario que acuerdes y sin retrasar el aviso a tu gente. Tu personal, con tu protocolo, confirma, pide detener la obra y cierra la válvula."
+    },
+    {
+      "question": "¿Ustedes reparan la fuga?",
+      "answer": "No. Ayudamos a ubicarla y te decimos de dónde sale. La repara tu gente o tu contratista, y después volvemos a medir para confirmar que cerró."
+    },
+    {
+      "question": "¿Qué es el monitoreo de ductos?",
+      "answer": "Es saber qué pasa en el ducto entre una visita y otra. En el trazo se vigilan excavaciones, vehículos y cambios en el suelo. En la estación se buscan fugas y se miden los equipos que la pueden parar: motores, bombas, ventiladores, compresores y tableros."
+    }
+  ],
+  "cta": {
+    "titulo": "¿Qué parte te preocupa?",
+    "texto": "Dinos qué lleva tu ducto y qué te preocupa: la estación, un cruce, el derecho de vía o las válvulas. No mandes aquí el trazo exacto.",
+    "conNota": "Tu plan ya va escrito; puedes cambiarlo. Dinos en qué zona está. No mandes aquí el trazo exacto.",
+    "datos": [
+      "Registro REPSE vigente"
+    ],
+    "whatsapp": "Hola, quiero información sobre monitoreo y seguridad de ductos."
+  }
+}
