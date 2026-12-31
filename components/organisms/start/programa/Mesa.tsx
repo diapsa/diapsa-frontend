@@ -37,8 +37,8 @@ export default function Mesa({ children }: { children: ReactNode }) {
     /* el botón del papel desaparece al abrirlo: el foco pasa a su título */
     if (desdeElPapel) requestAnimationFrame(() => pieza.current?.querySelector<HTMLElement>(`[data-titulo="${i}"]`)?.focus({ preventScroll: true }));
   };
-  const toca = (i: number) => {
-    setTocados((t) => t.map((v, k) => (k === abierta ? i : v)));
+  const toca = (enHoja: number, i: number) => {
+    setTocados((t) => t.map((v, k) => (k === enHoja ? i : v)));
     acomoda(pieza.current, '[data-lugar="0"] [aria-pressed="true"]');
   };
 
@@ -75,7 +75,7 @@ export default function Mesa({ children }: { children: ReactNode }) {
                     <p>{h.detalle}</p>
                   </header>
                   <div className={css.cuerpo}>
-                    <Contenido hoja={h} tocado={tocados[i]} alTocar={toca} />
+                    <Contenido hoja={h} tocado={tocados[i]} alTocar={(k) => toca(i, k)} />
                   </div>
                 </div>
                 {/* las etapas de arriba ya la abren con teclado: esta es para quien toca el papel */}
