@@ -1,7 +1,7 @@
 {
   "titulo": "Un equipo chico",
   "resalte": "puede parar la estación",
-  "texto": "Toca uno y mira qué se lleva.",
+  "texto": "Toca un equipo y mira qué pasa si falla.",
   "grupo": "Equipos de la estación",
   "midiendo": "Se mide con la estación trabajando.",
   "cortar": "Cortar la cadena",
@@ -13,7 +13,7 @@
   "rotulo": "Ejemplo ilustrativo. Cada estación tiene sus respaldos.",
   "lector": {
     "cadena": "{nombre}. Si falla: {1}, {2}, {3}.",
-    "corte": "{grande} {mide}: {tecnicas}. {dice}: {respuesta}",
+    "corte": "{medido} {grande} {mide}: {tecnicas}. {dice}: {respuesta}",
     "apagada": "Dibujo de una estación de compresión, apagada. Solo se ve a color: {nombre}.",
     "trabajando": "Dibujo de la estación trabajando. Una persona mide: {nombre}.",
     "completa": "Dibujo de una estación de compresión con su enfriador, su bomba de lubricación, su compresor de aire y su tablero."
@@ -26,7 +26,8 @@
       "letrero": "Ventilador",
       "fichas": ["Falla el motor de un ventilador", "El gas sale más caliente", "La unidad baja carga o se para"],
       "dibujos": ["ventilador", "calor", "unidad"],
-      "grande": "Lo cambias cuando tú digas.",
+      "medido": "Lo medimos antes de que fallara",
+      "grande": "Sabes qué cambiar antes del paro.",
       "tecnicas": ["vibracion", "ultrasonido", "termografia"],
       "dice": "Si es el rodamiento, la banda o la alineación."
     },
@@ -36,6 +37,7 @@
       "letrero": "Lubricación",
       "fichas": ["La bomba pierde presión", "Actúa la protección por aceite", "Se para la unidad"],
       "dibujos": ["bomba", "proteccion", "unidad"],
+      "medido": "La medimos antes de que fallara",
       "grande": "Pides la refacción con tiempo.",
       "tecnicas": ["vibracion", "ultrasonido", "aceite"],
       "dice": "Qué se está gastando y qué tan urgente es."
@@ -46,9 +48,10 @@
       "letrero": "Aire",
       "fichas": ["Se para el compresor de aire", "Baja la presión de los instrumentos", "Las válvulas se van a su posición segura y la unidad para"],
       "dibujos": ["tanque", "presion", "valvula"],
-      "grande": "Lo revisas sin prisa.",
+      "medido": "Lo medimos antes de que se parara",
+      "grande": "Sabes qué revisar primero.",
       "tecnicas": ["vibracion", "ultrasonido"],
-      "dice": "Qué revisar y por dónde se escapa aire."
+      "dice": "Qué se está gastando y por dónde se escapa aire."
     },
     {
       "id": "tablero",
@@ -56,17 +59,17 @@
       "letrero": "Tablero",
       "fichas": ["Se calienta una conexión", "Se abre el interruptor", "Los motores se quedan sin energía"],
       "dibujos": ["conexion", "interruptor", "motor"],
+      "medido": "Vimos la conexión caliente a tiempo",
       "grande": "Corriges una conexión, no un tablero.",
       "tecnicas": ["termografia"],
       "dice": "Qué conexión es y qué tan urgente es."
     }
   ],
-  "banda": "Así lo medimos hoy",
+  "banda": "Así lo medimos hoy, en plantas industriales",
   "fotos": [
     { "src": "/images/servicios/seguridad-de-ductos/real/compresor-ultrasonido.webp", "pie": "Ultrasonido en un compresor", "alt": "Analista con audífonos acerca un detector de ultrasonido al cilindro de un compresor verde." },
-    { "src": "/images/servicios/seguridad-de-ductos/real/bomba-vibracion.webp", "pie": "Vibración en una bomba", "alt": "Analista de espaldas, con careta y chaleco DIAPSA, pone el sensor en el motor de una bomba vertical." },
+    { "src": "/images/servicios/seguridad-de-ductos/real/bomba-vibracion.webp", "pie": "Vibración en una bomba", "alt": "Analista de espaldas, con casco naranja y careta, pone el sensor en el motor de una bomba vertical." },
     { "src": "/images/servicios/seguridad-de-ductos/real/motor-termografia.webp", "pie": "Termografía en una casa de máquinas", "alt": "Manos con una cámara térmica frente a un motor grande de color verde." },
     { "src": "/images/servicios/seguridad-de-ductos/real/valvula-motorizada.webp", "pie": "Ultrasonido junto a una válvula motorizada", "alt": "Analista de espaldas, con casco naranja, audífonos y chaleco DIAPSA, revisa la pantalla de su equipo junto a una válvula motorizada azul." }
-  ],
-  "nota": "Fotos reales en plantas industriales."
+  ]
 }

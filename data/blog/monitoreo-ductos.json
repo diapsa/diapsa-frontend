@@ -24,7 +24,7 @@
 
     ["h2", "Las tecnologías que vigilan en línea"],
     ["h3", "Centinelas en los postes marcadores"],
-    ["p", "Son equipos autónomos que se montan sobre los postes que marcan el trazo. Sienten la vibración del suelo con un geófono, y su programa busca la de una máquina que excava y la separa del ruido normal. Excavar a mano es más difícil de reconocer. Cuando notan un riesgo, toman fotos y mandan la alerta con la ubicación por la red celular, si hay señal. Funcionan con energía solar, sin red eléctrica."],
+    ["p", "Son equipos autónomos que se montan sobre los postes que marcan el trazo. Sienten la vibración del suelo con un geófono, y su programa busca la de una máquina que excava y la separa del ruido normal. No reconoce toda excavación: lo que alcanza a sentir se prueba en tu tramo. Cuando notan un riesgo, toman fotos y mandan la alerta con la ubicación por la red celular, si hay señal. Funcionan con energía solar, sin red eléctrica."],
     ["h3", "Monitoreo acústico en pozos y válvulas"],
     ["p", "Un monitor junto al cabezal de pozo o a la válvula escucha desde el rango audible hasta el ultrasonido y reconoce la huella acústica de una fuga de gas a presión cerca de él. No oye fugas de líquido ni las que están lejos. La alerta puede llegar al sistema de control por la red o por protocolos industriales."],
     ["h3", "Fibra óptica DAS"],

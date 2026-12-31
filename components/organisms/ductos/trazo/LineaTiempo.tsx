@@ -7,11 +7,11 @@ const { marca, lectorLinea: lector } = TEXTOS;
 const en = (p: number) => (p / 2) * 100;
 
 const lee = ({ linea: [uno, dos, tres], patrulla }: DatosEvento, modo: Modo) =>
-  (modo === "vigilancia" ? lector.vigilancia : patrulla.punto === null ? lector.nunca : lector.patrulla)
+  (modo === "vigilancia" ? lector.vigilancia : lector.patrulla)
     .replaceAll("{uno}", uno)
     .replaceAll("{dos}", dos)
     .replaceAll("{tres}", tres)
-    .replaceAll("{punto}", [uno, dos, tres][patrulla.punto ?? 0]);
+    .replaceAll("{lector}", patrulla.lector);
 
 /**
  * En qué momento se entera. Al pasar de patrulla a equipo la marca se
@@ -28,12 +28,12 @@ export default function LineaTiempo({ evento: e, modo }: { evento: DatosEvento; 
         <div className={css.marcas}>
           {vigila && (
             <p key={e.id} className={css.contorno} data-lado={antes === 1 ? undefined : "fin"} style={{ left: `${en(antes ?? 2)}%` }}>
-              {antes === null ? marca.ciega : marca.antes}
+              {e.patrulla.contorno}
             </p>
           )}
           {/* la marca es siempre la misma: por eso se ve recorrerse */}
           <p className={css.marca} data-hueca={ciego || undefined} style={{ left: `${donde}%`, transform: `translateX(-${donde}%)` }}>
-            {ciego ? marca.nunca : vigila ? marca.equipo : marca.aqui}
+            {vigila ? marca.equipo : e.patrulla.marca}
             <span className={css.pico} style={{ left: `${donde}%`, transform: `translateX(-${donde}%)` }} />
           </p>
         </div>

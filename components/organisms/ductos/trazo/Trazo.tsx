@@ -80,7 +80,7 @@ export function Trazo({ children }: { children: ReactNode }) {
                   data-modo={cual}
                   aria-pressed={modo === cual}
                   onClick={() => vigila(cual)}
-                  className={`flex min-h-12 cursor-pointer items-center justify-center gap-2 px-1.5 text-base font-bold leading-[1.1] tracking-[-.01em] transition-colors focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-secondary max-[22rem]:text-[.9375rem] ${i ? "border-l-2 border-primary" : ""} ${modo === cual ? "bg-primary text-white" : "bg-white hover:bg-[#fff0d3]"}`}
+                  className={`flex min-h-12 cursor-pointer items-center justify-center gap-2 px-1.5 text-base font-bold leading-[1.1] tracking-[-.01em] transition-colors focus-visible:outline-3 focus-visible:-outline-offset-4 max-[22rem]:text-[.9375rem] ${i ? "border-l-2 border-primary" : ""} ${modo === cual ? "bg-primary text-white focus-visible:outline-secondary" : "bg-white hover:bg-[#fff0d3] focus-visible:outline-primary"}`}
                 >
                   <svg viewBox="0 0 20 20" className="h-4 w-4 shrink-0 max-sm:hidden" aria-hidden="true">
                     <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="2.6" />
@@ -104,7 +104,7 @@ export function Trazo({ children }: { children: ReactNode }) {
         <noscript>{children}</noscript>
         <p className="mt-2 text-base leading-snug">{d.rotulo}</p>
         <p data-despeja className="mt-3 flex items-center gap-4 bg-[#fff0d3] px-4 py-3 text-pretty text-lg leading-snug lg:px-5">
-          <Precaucion className="h-10 w-10" />
+          <Precaucion className="h-10 w-10 max-sm:hidden" />
           <span>
             <strong className="font-extrabold">{d.limite[0]}</strong> {NBSP(d.limite[1])}
           </span>

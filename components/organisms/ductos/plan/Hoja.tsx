@@ -20,7 +20,7 @@ export default function Hoja({ plan, papel, alPoner, alQuitar }: { plan: Plan; p
   const lleva = T.fluido.opciones.find(([id]) => id === plan.fluido)?.[1];
   const whatsapp = `https://wa.me/${SITE_CONFIG.contact.whatsapp}?text=${encodeURIComponent(escrito ? pon(T.mensaje, "nota", escrito) : datos.cta.whatsapp)}`;
   return (
-    <div className={css.hoja}>
+    <div id="mi-plan" className={css.hoja}>
       <div className={css.pestanas}>
         <h3 id="sd-plan-hoja">{T.pestana}</h3>
         {lleva && (
@@ -89,7 +89,8 @@ export default function Hoja({ plan, papel, alPoner, alQuitar }: { plan: Plan; p
               </a>
             )}
           </div>
-          <p className="mt-3 text-pretty text-base leading-snug">{T.nota}</p>
+          {/* por WhatsApp sale sin pasar por el formulario, que ya lo pide */}
+          {escrito && <p className="mt-3 text-pretty text-base leading-snug">{T.nota}</p>}
         </div>
       </div>
     </div>

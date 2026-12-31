@@ -57,6 +57,12 @@ button.parada:hover .brida { background: linear-gradient(90deg, #ffd48a 0 calc(5
 .entra { animation: entra 0.3s ease-out backwards; }
 @keyframes entra { from { opacity: 0; transform: translateY(6px); } }
 
+/* ---------- el plan escrito en el formulario ---------- */
+.formulario { display: contents; }
+/* el mensaje crece con el plan, para que se lea completo en pantallas angostas */
+.formulario[data-escrito] textarea { min-height: 6.25rem; max-height: 16rem; field-sizing: content; }
+@supports not (field-sizing: content) { @media (width < 64rem) { .formulario[data-escrito] textarea { min-height: 11.5rem; } } }
+
 @media (prefers-reduced-motion: reduce) {
   .aparece, .letrero, .entra { animation: none; }
   .anillo, .brida { transition: none; }

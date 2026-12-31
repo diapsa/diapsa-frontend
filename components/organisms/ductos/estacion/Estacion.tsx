@@ -19,7 +19,7 @@ const punto = (id: Equipo) => {
 
 const lector = (e: Datos, cortada: boolean) =>
   cortada
-    ? T.lector.corte.replace("{grande}", e.grande).replace("{mide}", T.mide).replace("{tecnicas}", e.tecnicas.map((t) => T.tecnicas[t]).join(", ")).replace("{dice}", T.dice).replace("{respuesta}", e.dice)
+    ? T.lector.corte.replace("{medido}", `${e.medido}.`).replace("{grande}", e.grande).replace("{mide}", T.mide).replace("{tecnicas}", e.tecnicas.map((t) => T.tecnicas[t]).join(", ")).replace("{dice}", T.dice).replace("{respuesta}", e.dice)
     : e.fichas.reduce((t, f, n) => t.replace(`{${n + 1}}`, f.toLowerCase()), T.lector.cadena.replace("{nombre}", e.nombre));
 
 /**
@@ -79,7 +79,7 @@ export function Estacion({ children }: { children: ReactNode }) {
           <p className="sd-js text-lg leading-snug lg:text-xl">{T.texto}</p>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
             <Etapa de="hoy" />
-            <p className="text-base leading-snug lg:text-lg">{T.midiendo}</p>
+            <p className="text-base leading-snug max-sm:hidden lg:text-lg">{T.midiendo}</p>
           </div>
         </div>
 
@@ -144,7 +144,7 @@ export function Estacion({ children }: { children: ReactNode }) {
                       <span className={css.cuadro}>
                         <DibujoFicha de={equipo.dibujos[n]} />
                       </span>
-                      <p>{f}</p>
+                      <p>{cortada && n === 0 ? equipo.medido : f}</p>
                       {n === 0 && (
                         <svg viewBox="0 0 24 24" aria-hidden="true" className={css.listo}>
                           <circle cx="12" cy="12" r="11" fill="var(--primary)" />
@@ -208,20 +208,20 @@ export function Estacion({ children }: { children: ReactNode }) {
         </div>
         <noscript>{children}</noscript>
 
-        <h3 className="mt-8 text-2xl font-extrabold tracking-tight lg:text-[1.75rem]">{T.banda}</h3>
-        <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-4 lg:gap-4">
+        <h3 id="sd-fotos" className="mt-8 text-balance text-2xl font-extrabold tracking-tight lg:text-[1.75rem]">{T.banda}</h3>
+        {/* en celular, una tira que se desliza; sus fotos se piden hasta que se acerca */}
+        <ul tabIndex={0} aria-labelledby="sd-fotos" className="mt-3 grid gap-3 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary max-sm:-mx-5 max-sm:auto-cols-[15rem] max-sm:grid-flow-col max-sm:snap-x max-sm:scroll-px-5 max-sm:[contain-intrinsic-height:12.875rem] max-sm:[content-visibility:auto] max-sm:overflow-x-auto max-sm:px-5 max-sm:pb-2 sm:grid-cols-4 lg:gap-4">
           {T.fotos.map((f) => (
-            <li key={f.src}>
+            <li key={f.src} className="max-sm:snap-start">
               <figure>
                 <div className="relative aspect-[3/2] overflow-hidden rounded-xs bg-[#dfe9f0]">
-                  <Image src={f.src} alt={f.alt} fill sizes="(min-width: 80rem) 19rem, (min-width: 40rem) 24vw, 50vw" className="object-cover" />
+                  <Image src={f.src} alt={f.alt} fill sizes="(min-width: 80rem) 19rem, (min-width: 40rem) 24vw, 12rem" className="object-cover" />
                 </div>
                 <figcaption className="mt-1.5 text-pretty text-base font-bold leading-tight">{f.pie}</figcaption>
               </figure>
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-sm leading-snug">{T.nota}</p>
       </div>
     </section>
   );

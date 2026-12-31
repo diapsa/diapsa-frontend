@@ -1,15 +1,15 @@
 {
   "titulo": "Arma",
   "resalte": "tu plan",
-  "texto": "Toca lo que te preocupa. No tienes que cubrir todo.",
+  "texto": "No tienes que cubrir todo.",
   "fluido": { "pregunta": "¿Qué lleva tu ducto?", "opciones": [["natural", "Gas natural"], ["otro", "Otro gas"], ["liquido", "Líquido"]] },
   "pregunta": "¿Qué te preocupa?",
   "partes": [
-    { "id": "estacion", "nombre": "Estación", "detalle": "compresión o bombeo", "grande": "Se mide trabajando.", "texto": "Vibración, ultrasonido y termografía. Te decimos qué equipo va primero.", "etapa": "hoy" },
+    { "id": "estacion", "nombre": "Estación", "detalle": "compresión o bombeo", "grande": "Se mide sin pararla.", "texto": "Vibración, ultrasonido y termografía. Te decimos qué equipo va primero.", "etapa": "hoy" },
     { "id": "cruce", "nombre": "Cruce", "detalle": "con camino u obra", "grande": "Un centinela en el poste.", "texto": "Va en un poste que ya existe, sin excavar. Primero se prueba en un punto.", "etapa": "prueba" },
-    { "id": "via", "nombre": "Derecho de vía", "detalle": "entran vehículos", "grande": "Centinelas en los accesos.", "texto": "Trabajan con sol y batería. Primero se ve si llega la señal.", "etapa": "prueba" },
+    { "id": "via", "nombre": "Derecho de vía", "detalle": "entran vehículos", "grande": "Centinelas en los accesos.", "texto": "Trabajan con sol y batería. Primero se ve si llega la señal. Si ya tienes fibra tendida, se revisa si sirve.", "etapa": "prueba" },
     { "id": "valvulas", "nombre": "Válvulas", "detalle": "bridas y conexiones", "grande": "Se busca la fuga.", "texto": "El equipo depende de lo que llevas.", "etapa": "hoy" },
-    { "id": "largo", "nombre": "Tramo largo", "detalle": "de corrido", "grande": "Fibra, si ya la tienes.", "texto": "Se revisa si la tuya sirve. Si no hay, se empieza por los cruces.", "etapa": "prueba" }
+    { "id": "largo", "nombre": "Tramo largo", "detalle": "entre estaciones", "grande": "Fibra, si ya la tienes.", "texto": "Se revisa si la tuya sirve. Si no hay, se empieza por los cruces.", "etapa": "prueba" }
   ],
   "valvulas": {
     "natural": ["Se busca la fuga.", "Con láser TDLAS o cámara OGI. Después, si conviene, se prueba un monitor acústico fijo."],
@@ -23,7 +23,7 @@
   "empieza": "Empieza aquí",
   "primero": "Primero esta",
   "quitar": "Quitar {parte}",
-  "vacia": ["¿Qué te preocupa más?", "Toca una parte y aquí se escribe con qué se empieza."],
+  "vacia": ["Aquí se escribe tu plan", "Toca una parte y te decimos con qué se empieza."],
   "quien": [
     ["Lo pone DIAPSA", "El plan, la medición o los equipos, su instalación y su ajuste."],
     ["Lo pones tú", "El acceso, los permisos, a quién se avisa y tu protocolo."]

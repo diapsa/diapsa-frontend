@@ -7,7 +7,6 @@ import Titulo from "../../balanceo/Titulo";
 import { Signo } from "../../idap/signos";
 import { acomoda } from "../../start/acomoda";
 import { NBSP, pon } from "../../ultrasonido/textos";
-import Agregar from "../Agregar";
 import Barras from "./Barras";
 import Tablero from "./Tablero";
 import { GRUPOS, PASO, VISITAS, type Grupo, type Visita } from "./datos";
@@ -110,7 +109,7 @@ export function Caso({ children }: { children: ReactNode }) {
                   type="button"
                   aria-pressed={cual === id}
                   onClick={() => visitas(id)}
-                  className={`flex min-h-13 cursor-pointer items-center justify-center gap-1.5 px-1.5 text-left text-base font-bold leading-tight tracking-[-.02em] transition-colors sm:gap-2 sm:tracking-normal focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-secondary lg:text-lg lg:leading-tight ${i ? "border-l-2 border-primary" : ""} ${cual === id ? "bg-primary text-white" : "bg-white hover:bg-[#fff0d3]"}`}
+                  className={`flex min-h-13 cursor-pointer items-center justify-center gap-1.5 px-1.5 text-left text-base font-bold leading-tight tracking-[-.02em] transition-colors sm:gap-2 sm:tracking-normal focus-visible:outline-3 focus-visible:-outline-offset-4 lg:text-lg lg:leading-tight ${i ? "border-l-2 border-primary" : ""} ${cual === id ? "bg-primary text-white focus-visible:outline-secondary" : "bg-white hover:bg-[#fff0d3] focus-visible:outline-primary"}`}
                 >
                   <svg viewBox="0 0 20 20" className="h-4 w-4 shrink-0" aria-hidden="true">
                     <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" strokeWidth="2.6" />
@@ -165,18 +164,15 @@ export function Caso({ children }: { children: ReactNode }) {
 
         <Barras />
 
-        <div className="mt-6 grid gap-x-10 gap-y-5 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-          <div>
-            <p className="max-w-[56rem] text-pretty text-base leading-snug">{T.nota}</p>
-            <Link
-              href={T.enlace.href}
-              prefetch={false}
-              className="mt-1 inline-flex min-h-11 items-center text-lg font-bold underline decoration-secondary decoration-2 underline-offset-4 hover:text-secondary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              {T.enlace.texto}
-            </Link>
-          </div>
-          <Agregar parte="estacion" claro />
+        <div className="mt-6 grid gap-x-10 gap-y-1 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+          <p className="max-w-[56rem] text-pretty text-base leading-snug">{T.nota}</p>
+          <Link
+            href={T.enlace.href}
+            prefetch={false}
+            className="inline-flex min-h-11 items-center justify-self-start text-lg font-bold underline decoration-secondary decoration-2 underline-offset-4 hover:text-secondary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            {T.enlace.texto}
+          </Link>
         </div>
       </div>
     </section>

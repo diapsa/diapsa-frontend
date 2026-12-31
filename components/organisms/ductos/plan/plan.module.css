@@ -22,6 +22,8 @@
 .largo { position: relative; width: 44.75rem; aspect-ratio: 5.5; }
 @media (min-width: 40rem) { .tira { margin-inline: 0; border-inline: 2px solid var(--primary); } }
 @media (min-width: 48rem) { .tira { overflow: hidden; } .largo { width: 100%; } }
+/* en celular solo cabían tres letreros y los botones de abajo dicen lo mismo */
+@media (width < 48rem) { .dibujo, .quien > p { display: none; } }
 .velo { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.35s; }
 .velo[data-si] { opacity: 0.8; }
 .velo mask rect[data-va], .velo mask rect:not(:first-child) { fill: #000; opacity: 0; transition: opacity 0.35s; }
@@ -64,7 +66,7 @@
 @media (64rem <= width < 80rem) { .partes button { gap: 0.5rem; padding-inline: 0.55rem; } .partes strong { font-size: 1.0625rem; letter-spacing: -0.02em; } }
 
 /* ---------- la hoja ---------- */
-.hoja { position: relative; display: flex; flex-direction: column; margin-top: 0.5rem; }
+.hoja { position: relative; display: flex; flex-direction: column; margin-top: 0.5rem; scroll-margin-top: 5rem; }
 .pestanas { display: flex; align-items: flex-end; gap: 0.25rem; }
 .pestanas h3 { background: var(--primary); padding: 0.6rem 1.1rem 0.5rem; color: #fff; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
 .pestanas p { border: 2px solid var(--primary); border-bottom: 0; background: #fff; padding: 0.4rem 0.8rem 0.35rem; font-size: 1rem; font-weight: 700; line-height: 1.1; }
@@ -72,7 +74,8 @@
 .papel:focus { outline: none; }
 .papel:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 .vacia { display: flex; flex: 1; flex-direction: column; padding: 1.1rem 1rem 1.1rem; }
-.vacia ol { display: grid; flex: 1; margin-top: 0.5rem; }
+.vacia ol { display: none; }
+@media (min-width: 64rem) { .vacia ol { display: grid; flex: 1; margin-top: 0.5rem; } }
 .vacia li { display: flex; align-items: flex-end; gap: 0.75rem; min-height: 2.5rem; }
 .vacia li::after { content: ""; flex: 1; border-bottom: 2px dashed #8fa9b9; }
 .vacia .signo { border-color: #8fa9b9; color: #55748a; }
@@ -112,7 +115,8 @@
 }
 @media (64rem <= width < 80rem) { .parte { white-space: nowrap; } .etapa > p { padding-inline: 0.5rem; font-size: 0.9375rem; letter-spacing: -0.02em; } }
 /* la hoja se monta sobre el dibujo; caben tres partes sin que crezca */
-@media (min-width: 64rem) { .hoja { margin-top: -3.4rem; } .renglones, .vacia { min-height: 25.5rem; } }
+/* al llegar desde "Ver mi plan" se ve también el dibujo */
+@media (min-width: 64rem) { .hoja { margin-top: -3.4rem; scroll-margin-top: 24rem; } .renglones, .vacia { min-height: 25.5rem; } }
 
 /* ---------- quién pone qué ---------- */
 .quien dl { display: grid; gap: 0.9rem; }
@@ -120,7 +124,8 @@
 .quien dl > div + div { border-color: var(--primary); }
 .quien > p { margin-top: 1rem; font-size: 0.875rem; line-height: 1.35; }
 .quien dt { font-weight: 800; }
-@media (min-width: 40rem) { .quien dl { grid-template-columns: 1fr 1fr; gap: 1.25rem; } }
+@media (min-width: 22.5rem) { .quien dl { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 40rem) { .quien dl { gap: 1.25rem; } }
 
 .entra { animation: entra 0.25s ease-out backwards; }
 @keyframes entra { from { opacity: 0; transform: translateY(6px); } }

@@ -45,7 +45,7 @@ export default function Respuesta({ evento: e, modo, molde, alVer }: { evento: D
         <button
           type="button"
           onClick={alVer}
-          className="mt-4 inline-flex min-h-13 cursor-pointer items-center justify-center gap-3 rounded-xs bg-primary px-7 text-lg font-bold text-white transition-colors hover:bg-secondary hover:text-primary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary lg:mt-7 lg:self-start"
+          className="mt-4 inline-flex max-md:hidden min-h-13 cursor-pointer items-center justify-center gap-3 rounded-xs bg-primary px-7 text-lg font-bold text-white transition-colors hover:bg-secondary hover:text-primary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary lg:mt-7 lg:self-start"
         >
           {aLinea}
           <svg viewBox="0 0 20 20" className="h-4.5 w-4.5 shrink-0" aria-hidden="true">

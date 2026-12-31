@@ -151,6 +151,9 @@ export function Apertura() {
         <span className={css.velo} />
       </div>
       <div className={`${css.caja} ${css.pie}`}>
+        <p data-tocado={tocado || undefined} className={`${css.pista} sd-js`}>
+          {T.pista}
+        </p>
         <Tubo paradas={PARADAS} elegida={id} alElegir={ve} etiqueta={T.grupo} className={css.mando} />
         <div data-despeja className={css.ligas}>
           <a href="#contacto" className={`${BOTON} border-secondary bg-secondary hover:border-primary hover:bg-primary hover:text-white`}>

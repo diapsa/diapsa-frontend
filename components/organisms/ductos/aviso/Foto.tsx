@@ -2,10 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import comun from "../ductos.module.css";
 import css from "./aviso.module.css";
-import type { Dia } from "./tipos";
+import { DIAS, type Dia } from "./tipos";
 
 /** El lugar de ese día, con lo que se vería o con quien va a buscarlo. */
-export default function Foto({ dia: { id, foto: f, enlace } }: { dia: Dia }) {
+export default function Foto({ dia }: { dia: Dia }) {
+  const { id, foto: f } = dia;
   return (
     <figure key={id} className={comun.aparece}>
       <div className={css.foto}>
@@ -17,17 +18,26 @@ export default function Foto({ dia: { id, foto: f, enlace } }: { dia: Dia }) {
           </div>
         )}
       </div>
-      <figcaption className="flex flex-wrap items-center justify-between gap-x-5 pt-2 text-base leading-snug">
-        <span className="text-pretty py-0.5">{f.pie}</span>
-        {enlace && (
-          <Link
-            href={enlace.href}
-            className="-my-1 inline-flex min-h-11 items-center whitespace-nowrap font-bold underline decoration-secondary decoration-2 underline-offset-4 hover:text-secondary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            {enlace.texto}
-          </Link>
-        )}
+      <figcaption className="grid">
+        {DIAS.map((x) => x.id !== id && <Pie key={x.id} dia={x} molde />)}
+        <Pie dia={dia} />
       </figcaption>
     </figure>
   );
 }
+
+/** Lo que se ve y a dónde leer más. `molde` solo aparta el lugar del pie más largo. */
+const Pie = ({ dia: { foto, enlace }, molde }: { dia: Dia; molde?: boolean }) => (
+  <div aria-hidden={molde || undefined} className={`col-start-1 row-start-1 flex flex-wrap content-start items-center justify-between gap-x-5 pt-2 text-base leading-snug ${molde ? "invisible" : ""}`}>
+    <span className="text-pretty py-0.5">{foto.pie}</span>
+    {enlace && (
+      <Link
+        href={enlace.href}
+        prefetch={false}
+        className="-my-1 inline-flex min-h-11 items-center whitespace-nowrap font-bold underline decoration-secondary decoration-2 underline-offset-4 hover:text-secondary focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+        {enlace.texto}
+      </Link>
+    )}
+  </div>
+);

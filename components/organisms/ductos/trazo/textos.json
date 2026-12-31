@@ -14,11 +14,7 @@
     "hace": "Qué se hace"
   },
   "marca": {
-    "aqui": "Te enteras",
-    "equipo": "Te puedes enterar",
-    "nunca": "No se nota",
-    "antes": "Con patrulla",
-    "ciega": "Con patrulla, no"
+    "equipo": "Te puedes enterar"
   },
   "aLinea": "Ver con equipo",
   "eventos": [
@@ -38,6 +34,9 @@
         "grande": "Puede que ni del golpe te enteres.",
         "texto": "Si nadie avisa, el tubo queda dañado hasta que alguien lo revise.",
         "punto": null,
+        "marca": "Puede no notarse",
+        "contorno": "Patrulla: quizá",
+        "lector": "Con patrulla puede no notarse.",
         "letrero": "Golpe",
         "alt": "Corte del terreno de día. La excavadora ya abrió el hoyo y su cucharón toca el ducto. El poste marcador está solo, sin equipo, y la patrulla no está."
       },
@@ -70,6 +69,9 @@
         "grande": "Te enteras por las huellas.",
         "texto": "Cuando la patrulla vuelve, ya no hay nadie.",
         "punto": 2,
+        "marca": "Te enteras",
+        "contorno": "Con patrulla",
+        "lector": "Te enteras cuando pasa la patrulla.",
         "letrero": "Huellas",
         "alt": "El derecho de vía a la mañana siguiente. Solo quedan huellas de llantas sobre la franja."
       },
@@ -99,9 +101,12 @@
         "Pasa la patrulla"
       ],
       "patrulla": {
-        "grande": "Te enteras si alguien pasa.",
+        "grande": "Te enteras si alguien pasa y lo nota.",
         "texto": "La estación está sola y el gas natural no siempre huele.",
         "punto": 2,
+        "marca": "Quizá te enteras",
+        "contorno": "Patrulla: quizá",
+        "lector": "Quizá te enteras cuando pasa la patrulla.",
         "letrero": "Se ve igual",
         "alt": "Una estación de válvulas cercada, sin nadie. A simple vista no se nota ninguna fuga."
       },
@@ -134,11 +139,14 @@
         "grande": "Desde arriba no se ve.",
         "texto": "La patrulla pasa encima y todo parece igual.",
         "punto": null,
+        "marca": "No se nota",
+        "contorno": "Patrulla: no",
+        "lector": "Con patrulla no se nota.",
         "letrero": "Todo igual",
         "alt": "La camioneta de la patrulla pasa por el camino sobre el ducto. En la superficie no se nota nada."
       },
       "vigilancia": {
-        "grande": "Te enteras de que algo cambió.",
+        "grande": "Te puedes enterar de que algo cambió.",
         "quien": [
           "Fibra que mide temperatura.",
           "Compara cada punto con lo que es normal ahí."
@@ -161,8 +169,7 @@
     "vigilancia": "{evento}. Con equipo: {grande} Quién lo nota: {quien} Qué te llega: {llega} Qué se hace: {hace}"
   },
   "lectorLinea": {
-    "patrulla": "Línea de tiempo: {uno}, {dos}, {tres}. Te enteras en: {punto}.",
-    "nunca": "Línea de tiempo: {uno}, {dos}, {tres}. Con patrulla no se nota.",
+    "patrulla": "Línea de tiempo: {uno}, {dos}, {tres}. {lector}",
     "vigilancia": "Línea de tiempo: {uno}, {dos}, {tres}. Con equipo te puedes enterar entre {uno} y {dos}."
   },
   "sinJs": "Qué pasa, cuándo te enteras y quién lo nota"

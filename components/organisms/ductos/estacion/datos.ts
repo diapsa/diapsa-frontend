@@ -5,7 +5,7 @@ import type { Dibujo, Tecnica } from "./Dibujos";
 import textos from "./textos.json";
 
 export const T = textos;
-export type Datos = { id: Equipo; nombre: string; letrero: string; fichas: string[]; dibujos: Dibujo[]; grande: string; tecnicas: Tecnica[]; dice: string };
+export type Datos = { id: Equipo; nombre: string; letrero: string; fichas: string[]; dibujos: Dibujo[]; medido: string; grande: string; tecnicas: Tecnica[]; dice: string };
 export const EQUIPOS = textos.equipos as Datos[];
 export const FOTO = (id?: Equipo) => `${CARPETA}/estacion${id ? `-${id}` : ""}.webp`;
 

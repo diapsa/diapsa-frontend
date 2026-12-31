@@ -42,6 +42,14 @@ export default function Lienzo({ evento: e, modo, viaja, toco, className = "" }:
     let fuera = false;
     let espera = 0;
     const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    /* al celular le puede faltar memoria y quitar el 3D: se regresa a la imagen fija */
+    const suelta = () => {
+      clearTimeout(espera);
+      escena.current?.limpia();
+      escena.current = null;
+      setViva(false);
+      setFija(true);
+    };
     const mira = new IntersectionObserver(
       ([v]) => {
         if (!v.isIntersecting) return;
@@ -49,7 +57,7 @@ export default function Lienzo({ evento: e, modo, viaja, toco, className = "" }:
         import("../escena/escena-ducto")
           .then(({ montarDucto }) => {
             if (fuera || !base.current) return;
-            const una: Escena = montarDucto(cuadro, { base: base.current, reducido });
+            const una: Escena = montarDucto(cuadro, { base: base.current, reducido, alPerder: suelta });
             escena.current = una;
             una.muestra(...ultima.current);
             /* si ya tocaron, la imagen enseña el final: la escena se descubre cuando también llegó */

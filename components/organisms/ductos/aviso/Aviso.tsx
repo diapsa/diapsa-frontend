@@ -53,17 +53,15 @@ export function Aviso({ children }: { children: ReactNode }) {
             </div>
             <Agregar key={id} parte={d.parte} claro className={css.agrega} />
           </div>
-          <p className="mt-5 text-lg leading-snug md:hidden">
-            <strong>{T.jueves.nombre}:</strong> {T.jueves.detalle}.
-          </p>
           <p role="status" className="sr-only">
             {anuncio}
           </p>
         </div>
         <noscript>{children}</noscript>
         <div className="mt-6 border-t border-white/30 pt-4 lg:mt-7 lg:grid lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:items-start lg:gap-8 xl:grid-cols-[minmax(0,28.75rem)_minmax(0,1fr)]">
-          <p className="text-balance text-[1.375rem] font-extrabold leading-[1.15] tracking-[-.02em] lg:text-2xl lg:leading-[1.15]">{T.cierre}</p>
-          <p className="mt-2.5 text-pretty text-lg leading-snug lg:mt-0 lg:text-balance lg:text-xl lg:leading-snug">{T.regla}</p>
+          {/* en celular lo acaban de decir la tarjeta y los pasos */}
+          <p className="text-balance max-md:hidden text-[1.375rem] font-extrabold leading-[1.15] tracking-[-.02em] lg:text-2xl lg:leading-[1.15]">{T.cierre}</p>
+          <p className="text-pretty md:mt-2.5 text-lg leading-snug lg:mt-0 lg:text-balance lg:text-xl lg:leading-snug">{T.regla}</p>
         </div>
         <p className="mt-4 text-base leading-snug">{T.rotulo}</p>
       </div>

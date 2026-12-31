@@ -51,7 +51,7 @@
       "noSabe": "Si tenía permiso.",
       "pregunta": "¿Tenía permiso?",
       "opciones": [
-        { "dice": "Sí, tenía", "grande": "La obra sigue, acompañada.", "texto": "Nadie excava hasta que tu gente ubique y marque el ducto, y se quede ahí." },
+        { "dice": "Sí, tenía", "grande": "La obra espera a tu gente.", "texto": "Nadie excava hasta que ubiquen y marquen el ducto. Luego sigue, con alguien tuyo ahí." },
         { "dice": "No tenía", "grande": "Se pide parar.", "texto": "Tu centro de control manda a tu gente, según tu protocolo." }
       ],
       "pasos": [
@@ -78,10 +78,10 @@
       "que": "Posible fuga: suena a gas que escapa a presión.",
       "donde": "Estación de válvulas",
       "noSabe": "De qué tamaño es.",
-      "pregunta": "¿También cambió la presión?",
+      "pregunta": "¿Cambió la presión?",
       "opciones": [
         { "dice": "Sí", "grande": "No esperes confirmación.", "texto": "Avisa a emergencias y sigue tu plan. Nada espera a que lleguemos." },
-        { "dice": "No", "grande": "Se compara, sin acercarse.", "texto": "Con tus otros detectores. Nadie entra hasta que liberes la zona." }
+        { "dice": "No", "grande": "No la descartes.", "texto": "Una fuga chica puede no mover la presión. Sigue tu plan y compara con tus otros detectores, sin acercarte." }
       ],
       "pasos": [
         { "de": "equipo", "dice": "Dice en qué estación y qué oyó." },
@@ -93,14 +93,14 @@
         "src": "/images/servicios/seguridad-de-ductos/busqueda-de-fugas.webp",
         "lugar": "40% 32%",
         "alt": "Analista de DIAPSA, de espaldas, con casco rojo, busca fugas con una cámara en mano en una planta industrial.",
-        "pie": "Búsqueda de fugas en planta. En la lupa, el punto de donde viene el sonido",
+        "pie": "Búsqueda de fugas. En el círculo, la pantalla del equipo en otra toma",
         "lupa": { "src": "/images/servicios/seguridad-de-ductos/real/codo-en-pantalla.webp", "alt": "Pantalla del equipo: un punto rojo marca un lugar sobre un codo de tubería amarilla." }
       },
       "enlace": { "texto": "Ver detección de gas", "href": "/servicios/deteccion-gas" }
     }
   ],
-  "cierre": "El aviso te dice qué pasa y dónde. Decidir y cerrar una válvula te toca a ti.",
-  "regla": "Antes de instalar se escribe contigo qué te despierta, qué espera y qué ni te llega.",
+  "cierre": "El aviso te dice qué puede estar pasando y dónde. Confirmar, decidir y cerrar una válvula te toca a ti.",
+  "regla": "Antes de instalar acordamos por escrito qué avisos te despiertan, cuáles esperan a la mañana y cuáles no se mandan.",
   "rotulo": "Avisos recreados. Ejemplo ilustrativo",
   "anuncio": "{nombre}. {que} Dónde: {donde}. Lo que no sabe: {noSabe}"
 }

@@ -9,8 +9,9 @@
   "whatsappMessage": "Hola, quiero información sobre monitoreo y seguridad de ductos.",
   "rotulo": "Ejemplo ilustrativo",
   "grupo": "Recorre el ducto",
+  "pista": "Toca otra parte del ducto",
   "paradas": [
-    { "id": "estacion", "nombre": "Estación", "respuesta": ["Un", "ventilador."], "apoyo": "El que enfría el gas. Lo medimos trabajando y te decimos qué cambiar.", "letrero": "Ventilador 2", "etapa": "hoy", "lector": "La estación de compresión. Una persona mide el motor de uno de los tres ventiladores que enfrían el gas." },
+    { "id": "estacion", "nombre": "Estación", "respuesta": ["Un", "ventilador."], "apoyo": "El que enfría el gas. Lo medimos sin pararlo y te decimos qué cambiar.", "letrero": "Ventilador 2", "etapa": "hoy", "lector": "La estación de compresión. Una persona mide el motor de uno de los tres ventiladores que enfrían el gas." },
     { "id": "cruce", "nombre": "Cruce", "respuesta": ["Una", "excavadora."], "apoyo": "Llega entre una patrulla y otra. Un equipo en el poste te puede avisar mientras excava.", "letrero": "Excavan aquí", "etapa": "prueba", "lector": "El cruce con el camino. Una excavadora empieza a excavar sobre el ducto. En el poste marcador hay un centinela con panel solar." },
     { "id": "valvulas", "nombre": "Válvulas", "respuesta": ["Una", "fuga."], "apoyo": "No siempre se ve ni huele. La buscamos con cámara y te decimos de dónde sale.", "letrero": "Se escapa gas", "etapa": "hoy", "lector": "Las válvulas, dentro de su cerca. Una persona, a distancia, apunta una cámara a una brida de donde sale gas." }
   ]

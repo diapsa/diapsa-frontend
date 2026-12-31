@@ -127,12 +127,13 @@
       "titulo": "No esperes a la patrulla para enterarte.",
       "texto": "Excavaciones y maquinaria sobre el derecho de vía, y fugas que aparecen entre dos recorridos. Los sensores acústicos, la fibra óptica y las cámaras se prueban en tu tramo y ayudan a saber qué pasó y en qué punto.",
       "foto": {
-        "src": "/images/servicios/seguridad-de-ductos/centinela.webp",
-        "alt": "Poste de vigilancia sobre el derecho de vía de un ducto"
+        "src": "/images/servicios/seguridad-de-ductos/ducto-excava-vigilancia.webp",
+        "alt": "Dibujo: una excavadora empieza un hoyo cerca de un ducto enterrado y un centinela en el poste marcador siente la vibración del suelo"
       },
       "prioridades": [
         "Intrusión y excavación sobre el derecho de vía",
-        "Fugas y golpes de ariete en la línea",
+        "Fugas en válvulas y bridas",
+        "Equipos de la estación",
         "Temperatura a lo largo del trazo",
         "Integración al centro de control"
       ],

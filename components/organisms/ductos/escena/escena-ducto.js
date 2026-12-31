@@ -5,9 +5,10 @@
  * mismo lugar regresa a cuando apenas empezaba y aparece quién lo nota.
  * Solo dibuja mientras algo cambia.
  *
- * montarDucto(cuadro, { reducido, base }): la escena llena el cuadro y `base` es
+ * montarDucto(cuadro, { reducido, base, alPerder }): la escena llena el cuadro y `base` es
  * la caja de 8:5 donde cae la vista. Devuelve { muestra(evento, modo),
- * proyecta(x, y, z), limpia() }. Los letreros van en HTML encima.
+ * proyecta(x, y, z), limpia() } y llama a `alPerder` si el navegador le quita el
+ * WebGL. Los letreros van en HTML encima.
  */
 import { AdditiveBlending, CanvasTexture, CircleGeometry, Color, DirectionalLight, Group, HemisphereLight, Mesh, MeshBasicMaterial, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, RepeatWrapping, Scene, SphereGeometry, SpotLight, Sprite, SpriteMaterial, sRGBEncoding, TorusGeometry, Vector3, Vector4, WebGLRenderer } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -40,7 +41,7 @@ const sale = (u) => 1 - Math.pow(1 - u, 3);
 const entre = (a, b, x) => Math.min(1, Math.max(0, (x - a) / (b - a)));
 const mezcla = (a, b, u) => a + (b - a) * u;
 
-export function montarDucto(cuadro, { reducido = false, base = cuadro, nitidez, anchoFijo } = {}) {
+export function montarDucto(cuadro, { reducido = false, base = cuadro, nitidez, anchoFijo, alPerder = () => {} } = {}) {
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: !!anchoFijo });
   renderer.outputEncoding = sRGBEncoding;
   renderer.shadowMap.enabled = true;
@@ -335,6 +336,8 @@ export function montarDucto(cuadro, { reducido = false, base = cuadro, nitidez, 
     pinta(performance.now());
   };
   const mira = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(mide);
+  const pierde = () => alPerder();
+  lienzo.addEventListener("webglcontextlost", pierde);
   cuadro.appendChild(lienzo);
   mira?.observe(cuadro);
   if (base !== cuadro) mira?.observe(base);
@@ -366,6 +369,8 @@ export function montarDucto(cuadro, { reducido = false, base = cuadro, nitidez, 
     },
     limpia() {
       vivo = false;
+      /* soltar la escena también quita el contexto: eso no es perderla */
+      lienzo.removeEventListener("webglcontextlost", pierde);
       cancelAnimationFrame(pedido);
       mira?.disconnect();
       escena.traverse((o) => {

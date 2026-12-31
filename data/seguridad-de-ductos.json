@@ -23,7 +23,7 @@
     "Seguridad de ductos"
   ],
   "ahora": {
-    "fuerte": "¿Está pasando ahora?",
+    "fuerte": "¿Hay una fuga o golpearon el ducto?",
     "texto": "No te acerques, no enciendas nada, no arranques motores ni muevas válvulas. Aléjate a pie y, ya lejos, llama al 911 y al número del poste marcador."
   },
   "etapas": {
@@ -77,7 +77,7 @@
     },
     {
       "question": "¿Cómo funciona el centinela?",
-      "answer": "Se fija en el poste marcador y siente las vibraciones del suelo. Cuando reconoce una vibración como la de una máquina excavando, toma fotos y manda el aviso con su ubicación, si hay señal. Excavar a mano se nota menos. Trabaja con panel solar y batería, y se prueba en tu tramo antes de darlo por bueno."
+      "answer": "Se fija en el poste marcador y siente las vibraciones del suelo. Cuando reconoce una vibración como la de una máquina excavando, toma fotos y manda el aviso con su ubicación, si hay señal. No reconoce toda excavación. Trabaja con panel solar y batería, y se prueba en tu tramo antes de darlo por bueno."
     },
     {
       "question": "¿Para qué sirve la fibra óptica, DAS y DTS?",
@@ -97,8 +97,9 @@
     }
   ],
   "cta": {
-    "titulo": "¿Qué parte te preocupa?",
-    "texto": "Dinos qué lleva tu ducto y qué te preocupa: la estación, un cruce, el derecho de vía o las válvulas. No mandes aquí el trazo exacto.",
+    "titulo": "Cotiza para tu ducto",
+    "tituloConNota": "Cotiza tu plan",
+    "texto": "Dinos qué lleva tu ducto y qué quieres revisar: la estación, un cruce, el derecho de vía o las válvulas. No mandes aquí el trazo exacto.",
     "conNota": "Tu plan ya va escrito; puedes cambiarlo. Dinos en qué zona está. No mandes aquí el trazo exacto.",
     "datos": [
       "Registro REPSE vigente"

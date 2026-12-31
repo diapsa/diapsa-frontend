@@ -43,7 +43,7 @@ export default function Agregar({ parte, equipo, claro = false, className = "" }
           </span>
           <a
             ref={ver}
-            href="#plan"
+            href="#mi-plan"
             className={`inline-flex min-h-11 items-center whitespace-nowrap underline decoration-secondary decoration-2 underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-2 ${claro ? "hover:text-secondary focus-visible:outline-white" : "hover:decoration-4 focus-visible:outline-primary"}`}
           >
             {T.ver}
