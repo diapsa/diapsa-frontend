@@ -16,7 +16,7 @@ export default function PaginaStart() {
     .sort((a, b) => guias.indexOf(a.slug) - guias.indexOf(b.slug));
   return (
     <main>
-      <JsonLd data={createServiceSchema({ ...servicio, description: seoDescription, image: datos.apertura.foto.src })} />
+      <JsonLd data={createServiceSchema({ ...servicio, description: seoDescription, image: datos.imagen })} />
       <JsonLd
         data={createBreadcrumbSchema([
           { name: migas[0], url: "/" },

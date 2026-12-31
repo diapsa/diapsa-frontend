@@ -11,17 +11,17 @@ export default function Respuesta({ caso, momento, alVer, alCotizar, molde }: { 
   const lugar = MESES.findIndex((m) => m.id === momento);
   const mes = MESES[lugar];
   const sigue = MESES[lugar + 1];
-  const boton = `mt-4 inline-flex min-h-13 cursor-pointer items-center justify-center gap-3 self-start rounded-xs px-7 text-lg font-bold leading-tight transition-colors lg:mt-auto ${FOCO}`;
+  const boton = `inline-flex min-h-12 cursor-pointer items-center justify-center gap-3 self-start rounded-xs px-7 text-lg font-bold leading-tight transition-colors lg:min-h-13 ${FOCO}`;
   return (
-    <div className={`col-start-1 row-start-1 flex min-w-0 flex-col ${molde ? "invisible max-lg:hidden" : ""}`} aria-hidden={molde || undefined}>
-      <div key={mes?.id ?? caso.id} className={`${molde ? "" : css.entra} flex flex-1 flex-col`}>
+    <div className={`col-start-1 row-start-1 flex min-w-0 flex-col ${molde ? "invisible" : ""}`} aria-hidden={molde || undefined}>
+      <div key={mes?.id ?? caso.id} className={`${molde ? "" : css.entra} flex flex-col pb-3 lg:flex-1 lg:pb-0 ${mes ? "flex-1" : ""}`}>
         {mes && <p className="mb-1.5 text-lg font-bold leading-tight lg:mb-2.5 lg:text-xl lg:leading-tight">{`${mes.mes}, ${mes.etapa.toLowerCase()}`}</p>}
         <p className="text-balance text-[2rem] font-extrabold leading-[1.02] tracking-[-.03em] lg:text-[2.25rem] xl:text-[2.875rem] xl:leading-none">{NBSP(mes?.titulo ?? caso.grande)}</p>
         {mes?.letras ? (
-          <ul className="mt-3 grid gap-2 lg:mt-4 lg:gap-2.5">
+          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 lg:mt-4 lg:grid lg:gap-2.5">
             {mes.letras.map(([letra, dice]) => (
-              <li key={letra} className="grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-3 text-pretty text-lg leading-snug">
-                <strong className={`${css.letra} h-8 w-8 text-lg`} data-letra={letra}>
+              <li key={letra} className="grid grid-cols-[1.75rem_minmax(0,1fr)] items-start gap-2 text-pretty first:max-lg:basis-full lg:grid-cols-[2rem_minmax(0,1fr)] lg:gap-3 text-base leading-snug lg:text-lg lg:leading-snug">
+                <strong className={`${css.letra} h-7 w-7 text-base lg:h-8 lg:w-8 lg:text-lg`} data-letra={letra}>
                   {letra}
                   <span className="sr-only">: </span>
                 </strong>
@@ -30,14 +30,14 @@ export default function Respuesta({ caso, momento, alVer, alCotizar, molde }: { 
             ))}
           </ul>
         ) : (
-          <p className="mt-3 text-pretty text-lg leading-snug lg:mt-5 lg:text-xl lg:leading-snug xl:text-[1.375rem] xl:leading-snug">{NBSP(mes?.texto ?? caso.texto)}</p>
+          <p className="mt-2 text-pretty text-lg leading-snug lg:mt-5 lg:text-xl lg:leading-snug xl:text-[1.375rem] xl:leading-snug">{NBSP(mes?.texto ?? caso.texto)}</p>
         )}
-        <dl className={`mt-3.5 border-l-4 pl-3.5 lg:mb-6 lg:mt-6 lg:pl-4 ${mes ? "border-secondary" : "border-primary/30"}`}>
+        <dl className={`mt-3 border-l-4 pl-3.5 lg:mb-6 lg:mt-6 lg:pl-4 ${mes ? "border-secondary" : "border-primary/30"}`}>
           <dt className="text-base font-extrabold leading-tight lg:text-lg lg:leading-tight">{mes ? e.tuCaso : e.sobra}</dt>
           <dd className="mt-0.5 text-pretty text-lg leading-snug lg:text-xl lg:leading-snug">{NBSP(mes ? caso.meses[mes.id] : caso.sobra)}</dd>
         </dl>
         {!mes && caso.enlace && (
-          <a href={caso.enlace.href} tabIndex={molde ? -1 : undefined} className={`mt-1 inline-flex min-h-11 items-center self-start text-lg font-bold underline decoration-secondary decoration-2 underline-offset-4 hover:text-secondary-dark lg:-mt-3 lg:mb-3 ${FOCO}`}>
+          <a href={caso.enlace.href} tabIndex={molde ? -1 : undefined} className={`-mb-1.5 inline-flex min-h-11 items-center self-start text-lg font-bold underline decoration-secondary decoration-2 underline-offset-4 hover:text-secondary-dark lg:-mt-3 lg:mb-3 ${FOCO}`}>
             {caso.enlace.texto}
           </a>
         )}

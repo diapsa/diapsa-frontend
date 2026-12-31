@@ -2,17 +2,20 @@ import datos from "@/data/diapsa-start.json";
 import Cierre from "../sensores/Cierre";
 import DespejaEsquina from "../sensores/DespejaEsquina";
 import Anio from "./Anio";
-import Apertura from "./Apertura";
+import Apertura from "./apertura/Apertura";
 import CasoReal from "./CasoReal";
-import Queda from "./Queda";
+import Formacion from "./formacion/Formacion";
+import Mesa from "./programa/Mesa";
+import Relevo from "./programa/Relevo";
+import { MesaSinJs, RelevoSinJs } from "./programa/SinJs";
 import SinJs from "./SinJs";
 
 /**
  * CuerpoStart
- * DIAPSA START contado desde el equipo que se compró y nadie usa: quien lee
- * dice dónde se quedó, ve por dónde empieza y recorre su año sobre una planta
- * que se va llenando; luego, lo que se queda en ella y un caso real. Los
- * ejemplos son ilustrativos.
+ * DIAPSA START contado desde el equipo que se compró y nadie usa: por dónde
+ * empieza cada planta, quién hace qué a lo largo del año, cómo aprende la
+ * gente, las hojas que se quedan sobre la mesa y un caso real. Todo pasa en
+ * una misma planta de ejemplo y sus números cuadran entre apartados.
  */
 export default function CuerpoStart() {
   return (
@@ -25,7 +28,13 @@ export default function CuerpoStart() {
       <Anio>
         <SinJs />
       </Anio>
-      <Queda />
+      <Relevo>
+        <RelevoSinJs />
+      </Relevo>
+      <Formacion />
+      <Mesa>
+        <MesaSinJs />
+      </Mesa>
       <CasoReal />
       <div data-despeja>
         <Cierre cierre={datos.cierre} faq={datos.faq} />

@@ -1,0 +1,27 @@
+{
+  "migas": [["Inicio", "/"], ["Servicios", "/servicios"]],
+  "titulo": "DIAPSA",
+  "resalte": "START",
+  "que": "Mantenimiento predictivo con tu gente",
+  "pregunta": ["Compraste la cámara.", "¿Quién la está usando?"],
+  "hoy": {
+    "cuando": "Hoy",
+    "donde": "Guardada",
+    "respuesta": "Nadie.",
+    "apoyo": "Sigue en su maleta.",
+    "lector": "La planta apagada. Junto a la bomba hay una maleta de equipo de medición, cerrada."
+  },
+  "luego": {
+    "cuando": "En un año",
+    "donde": "En la ruta",
+    "respuesta": "Tu gente.",
+    "apoyo": "Le enseñamos a medir, vemos qué va primero y salimos juntos a la ruta.",
+    "lector": "La planta a color. Una persona mide la bomba con una cámara térmica y otra, de DIAPSA, revisa la lectura. La maleta está abierta."
+  },
+  "etiquetas": ["DIAPSA revisa", "Tu gente mide"],
+  "boton": { "texto": "START", "lector": "START. Ver la planta en un año" },
+  "cotizar": "Cotizar",
+  "whatsapp": "WhatsApp",
+  "whatsappMessage": "Hola, quiero información de DIAPSA START para mi planta.",
+  "rotulo": "Ejemplo ilustrativo"
+}

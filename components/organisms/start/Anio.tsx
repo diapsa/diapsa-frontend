@@ -16,30 +16,35 @@ const lee = ({ nombre, grande, texto, sobra, meses }: Caso, momento: Momento) =>
   return m ? llena(a.anuncio.mes, { mes: m.mes, etapa: m.etapa, titulo: m.titulo, texto: m.texto, detalle: meses[m.id] }) : llena(a.anuncio.caso, { nombre, grande, texto, sobra });
 };
 
+const elCaso = (id: CasoId) => CASOS.find((c) => c.id === id)!;
+
 /** Quien lee dice dónde se quedó, la página le contesta por dónde empieza y le enseña su año sobre la misma planta. */
 export default function Anio({ children }: { children: ReactNode }) {
-  /* abre contestando el caso de la apertura; al formulario solo llega lo que se toca */
+  /* abre contestando el primer caso; al formulario solo llega lo que se toca */
   const id = useElegido() ?? CASOS[0].id;
   const [momento, setMomento] = useState<Momento>("0");
   const [anuncio, setAnuncio] = useState("");
   const pieza = useRef<HTMLDivElement>(null);
-  const caso = CASOS.find((c) => c.id === id)!;
+  const casos = useRef<HTMLDivElement>(null);
+  const caso = elCaso(id);
 
-  /* en celular, si la respuesta no cupo, la planta sube hasta la cabecera para verlas juntas */
-  const acomoda = () =>
+  /* si la respuesta no cupo, sube lo que se tocó, los casos o la planta con sus meses, para verlos juntos */
+  const acomoda = (tocado: HTMLElement | null) =>
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
         const caja = pieza.current;
         const boton = caja?.querySelector("[data-sigue]");
-        if (!caja || !boton || matchMedia("(min-width: 64rem)").matches) return;
-        if (boton.getBoundingClientRect().bottom <= innerHeight && caja.getBoundingClientRect().top >= 0) return;
-        caja.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        if (!caja || !boton || !tocado) return;
+        const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+        if (matchMedia("(min-width: 64rem)").matches) return caja.scrollIntoView({ block: "nearest", behavior });
+        if (boton.getBoundingClientRect().bottom <= innerHeight && tocado.getBoundingClientRect().top >= 64) return;
+        tocado.scrollIntoView({ block: "start", behavior });
       }),
     );
-  const ve = (nuevo: Momento, c = caso) => {
+  const ve = (nuevo: Momento, c = caso, tocado = pieza.current) => {
     setMomento(nuevo);
     setAnuncio(lee(c, nuevo));
-    acomoda();
+    acomoda(tocado);
   };
   /* el último paso cambia el botón por un enlace: el foco pasa a él */
   const sigue = (nuevo: Momento) => {
@@ -48,7 +53,7 @@ export default function Anio({ children }: { children: ReactNode }) {
   };
   const toca = (nuevo: CasoId) => {
     elige(nuevo);
-    ve("0", CASOS.find((c) => c.id === nuevo)!);
+    ve("0", elCaso(nuevo), casos.current);
   };
 
   return (
@@ -59,7 +64,7 @@ export default function Anio({ children }: { children: ReactNode }) {
           <p className="st-js mt-1.5 text-lg leading-snug lg:mt-0 lg:pb-1.5 lg:text-xl lg:leading-tight">{a.texto}</p>
         </div>
         <div className="st-js">
-          <div role="group" aria-label={a.grupoCasos} className="mt-3 grid grid-cols-2 gap-1.5 lg:mt-4 lg:grid-cols-5 lg:gap-2.5">
+          <div ref={casos} role="group" aria-label={a.grupoCasos} className="mt-3 grid scroll-mt-18 grid-cols-2 gap-1.5 lg:mt-4 lg:grid-cols-5 lg:gap-2.5">
             {CASOS.map((c) => (
               <button
                 key={c.id}
@@ -75,12 +80,12 @@ export default function Anio({ children }: { children: ReactNode }) {
           <div ref={pieza} data-despeja className="mt-2 scroll-mt-16 border-primary max-lg:-mx-5 max-lg:border-y-2 lg:mt-2.5 lg:grid lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:border-2">
             <div className="flex flex-col border-primary lg:border-r-2">
               <Lienzo caso={caso} momento={momento} />
-              <Barra momento={momento} alTocar={ve} />
+              <Barra momento={momento} alTocar={(m) => ve(m)} />
             </div>
-            <div className="grid px-5 py-4 lg:px-8 lg:py-6">
+            <div className="grid px-5 py-3 lg:px-8 lg:py-6">
               {/* aparta el lugar de las más largas: así nada brinca al tocar */}
-              <Respuesta caso={CASOS[3]} momento="0" molde />
-              <Respuesta caso={CASOS[2]} momento="3" molde />
+              <Respuesta caso={elCaso("sefue")} momento="0" molde />
+              <Respuesta caso={elCaso("reporte")} momento="3" molde />
               <Respuesta caso={caso} momento={momento} alVer={sigue} alCotizar={() => elige(id)} />
             </div>
           </div>
