@@ -1,28 +1,18 @@
 import type { Metadata } from "next";
-import type { Servicio } from "@/types/servicio";
-import datos from "@/data/servicios/diapsa-start.json";
-import PaginaServicio from "@/components/organisms/PaginaServicio";
+import datos from "@/data/diapsa-start.json";
+import PaginaStart from "@/components/organisms/start/PaginaStart";
 
-/**
- * DIAPSA START (rehecho el 2026-09-30).
- * Antes eran dos secciones con tarjetas de etapas sobre fondo oscuro. Ahora
- * se arma desde su JSON con las secciones de las páginas de servicio
- * (PaginaServicio): beneficios con fotos reales, videos de las cuatro
- * etapas, el tablero mensual de muestra, el caso de éxito y preguntas
- * frecuentes. Conserva su ruta.
- */
-
-const service = datos as unknown as Servicio;
 const OG_IMAGE = "/images/og-images/og-image-diapsa-start.jpg";
 const RUTA = "/servicios/diapsa-start";
-const titulo = service.seoTitle ?? service.header.title;
-const descripcion = service.seoDescription ?? service.header.subtitle;
+const { seoTitle: titulo, seoDescription: descripcion } = datos;
 
 export const metadata: Metadata = {
-    title: titulo,
+    // Absoluto: el título ya trae la marca y la plantilla la repetiría.
+    title: { absolute: titulo },
     description: descripcion,
     keywords: [
         "DIAPSA START",
+        "implementar mantenimiento predictivo",
         "implementación de mantenimiento predictivo",
         "programa de mantenimiento predictivo",
         "capacitación en mantenimiento predictivo",
@@ -33,7 +23,7 @@ export const metadata: Metadata = {
         canonical: RUTA,
     },
     openGraph: {
-        title: `${titulo} | Grupo DIAPSA`,
+        title: titulo,
         description: descripcion,
         url: RUTA,
         type: "website",
@@ -52,12 +42,12 @@ export const metadata: Metadata = {
     twitter: {
         card: "summary_large_image",
         site: "@grupodiapsa",
-        title: `${titulo} | Grupo DIAPSA`,
+        title: titulo,
         description: descripcion,
         images: [OG_IMAGE],
     },
 };
 
 export default function DiapsaStart() {
-    return <PaginaServicio service={service} href={RUTA} />;
+    return <PaginaStart />;
 }
