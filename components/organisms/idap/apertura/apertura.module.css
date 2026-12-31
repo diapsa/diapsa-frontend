@@ -1,0 +1,139 @@
+/* La apertura de IDAP. Nada se mueve solo: la cámara, las barras y la ficha
+   responden al toque y se quedan quietas. */
+/* la franja marino de arriba es para que se lea la dirección del encabezado */
+.apertura { background: linear-gradient(var(--primary) 2.75rem, #eef4f8 2.75rem, #dfe9f0 46%); }
+.pregunta { font-size: 2.375rem; line-height: 1.04; letter-spacing: -0.04em; }
+.raya { background: linear-gradient(var(--secondary), var(--secondary)) 0 97% / 100% 0.11em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* ---------- la planta ---------- */
+.pieza { position: relative; margin-top: 1rem; scroll-margin-top: 5rem; }
+.ventana { scroll-margin-bottom: 0.5rem; }
+.pista { display: flex; align-items: center; gap: 0.5rem; font-size: 1.125rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
+.pista svg { width: 2rem; height: 1.25rem; color: var(--color-secondary-dark); transform: scaleY(-1) rotate(8deg); }
+.lugar { position: relative; margin: 1rem -1.25rem 0; }
+.camara { position: relative; aspect-ratio: 585 / 435; cursor: pointer; transform-origin: 0 0; transition: transform 0.6s cubic-bezier(0.3, 0, 0.2, 1); }
+.camara { --acerca: 1.05; --qx: var(--cx); --qy: var(--cy); }
+/* el origen se escribe como traslado: así el paso de un equipo a otro es seguido */
+.cerca { transform: translate(calc(var(--qx) * (1 - var(--acerca))), calc(var(--qy) * (1 - var(--acerca)))) scale(var(--acerca)); }
+.foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.otra { display: none; }
+
+.pin {
+  position: absolute; left: var(--mx); top: var(--my); z-index: 2; display: flex; align-items: center; justify-content: center; gap: 0.4375rem;
+  width: 2.75rem; height: 2.75rem; margin: -3.375rem 0 0 -1.375rem; border: 2px solid var(--primary); border-radius: 3px;
+  background: #fff; color: var(--primary); font-size: 1rem; font-weight: 700; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color 0.2s, color 0.2s;
+}
+.pin::after { content: ""; position: absolute; left: calc(50% - 1.25px); top: 100%; width: 2.5px; height: 0.75rem; background: var(--primary); }
+.pin:hover { background: #fff3dc; }
+.pin[aria-pressed="true"] { z-index: 3; background: var(--primary); color: #fff; }
+.pin:focus-visible { outline: 3px solid var(--color-secondary-dark); outline-offset: 2px; }
+
+/* ---------- la ventana de IDAP ---------- */
+.ventana { position: relative; z-index: 4; background: #fff; box-shadow: 0 26px 50px -22px rgba(0, 30, 48, 0.6), 0 0 0 1px rgba(0, 46, 70, 0.16); }
+.barra { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.5rem 0.75rem; background: #0d1a38; color: #fff; font-size: 1rem; font-weight: 600; line-height: 1; }
+.cuenta { display: grid; grid-template-columns: 1fr 1fr; gap: 0.375rem 1rem; padding: 0.5rem 0.75rem; border-bottom: 1px solid rgba(0, 46, 70, 0.2); font-size: 1rem; font-weight: 600; line-height: 1; }
+.cuenta li { display: flex; align-items: center; gap: 0.375rem; }
+.cuenta b { min-width: 1.05em; font-size: 1.1875rem; font-weight: 800; letter-spacing: -0.03em; text-align: center; }
+.nombre { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.625rem 0.75rem 0; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; }
+.sello { flex: none; letter-spacing: 0; padding: 0.4375rem 0.5625rem; }
+.mide { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.3125rem 0.75rem 0; font-size: 1rem; font-weight: 600; line-height: 1.2; }
+.barras { --alto: 4.25rem; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; padding: 0.125rem 0.75rem 0.5rem; }
+/* en el orden de lectura va primero el mes; a la vista, el número va arriba */
+.barras li { display: flex; flex-direction: column-reverse; align-items: center; height: calc(var(--alto) + 3.25rem); }
+.barras b { font-size: 1.0625rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+.barras li:last-child b { font-size: 1.375rem; line-height: 1.15; }
+.mes { padding-top: 0.3125rem; font-size: 1rem; font-weight: 600; line-height: 1; }
+.columna { display: flex; justify-content: center; width: 100%; height: calc(var(--alto) * var(--h)); min-height: 1.75rem; padding-top: 0.1875rem; border-radius: 2px 2px 0 0; transition: height 0.45s cubic-bezier(0.3, 0, 0.2, 1), background-color 0.3s; }
+.alarma { background: #c81e2b; }
+.precaucion { background: #ffd60a; }
+.observacion { background: #f7a823; }
+.bueno { background: #15803d; }
+/* sobre su propio color, el signo se recorta con un filo blanco */
+.columna svg { width: 1.375rem; height: 1.375rem; overflow: visible; }
+.columna svg path:first-child { stroke: #fff; stroke-width: 2; }
+.precaucion svg path:first-child, .observacion svg path:first-child { stroke: #1c1600; }
+.sigue { padding: 0.625rem 0.75rem 0.6875rem; background: var(--primary); color: #fff; font-size: 1.125rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.18; }
+.sigue p:first-child { margin-bottom: 0.1875rem; color: var(--secondary); font-size: 1rem; font-weight: 600; letter-spacing: 0; line-height: 1.1; }
+.rotulo { margin-top: 0.625rem; font-size: 0.875rem; line-height: 1.25; }
+
+.entra { animation: entra 0.28s ease-out backwards; }
+@keyframes entra { from { opacity: 0; transform: translateY(5px); } }
+
+@media (max-width: 39.99rem) and (max-height: 47.5rem) {
+  .barras { --alto: 3.25rem; }
+}
+@media (max-width: 23.5rem) {
+  .cuenta { grid-template-columns: auto auto; justify-content: space-between; column-gap: 0.25rem; font-size: 0.875rem; }
+  .cuenta li { gap: 0.25rem; }
+  .cuenta b { min-width: 0; }
+  /* el rótulo más largo ocupa dos renglones: los demás apartan el mismo lugar */
+  .mide { min-height: 2.7125rem; }
+}
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .foto { -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent 99%); mask-image: linear-gradient(90deg, #000 86%, transparent 99%); }
+  .cuenta { grid-template-columns: repeat(4, auto); justify-content: space-between; }
+  .lugar { width: 36rem; margin: 1rem auto 0; }
+  .barras { --alto: 6.5rem; }
+}
+
+/* ---------- computadora: la planta se mete debajo de la ventana ---------- */
+@media (min-width: 64rem) {
+  .pregunta { font-size: 2.875rem; line-height: 1; }
+  .pieza { --ancho: 41rem; --sangra: -2.375rem; display: grid; grid-template-columns: minmax(0, 1fr) 29.5rem; margin-top: 1.5rem; }
+  .lugar { position: absolute; left: var(--sangra); bottom: -1rem; width: var(--ancho); margin: 0; }
+  .camara { --acerca: 1.045; --qx: var(--ox); --qy: var(--oy); aspect-ratio: 1720 / 960; }
+  .foto { opacity: 0; transition: opacity 0.2s linear 0.3s; }
+  .otra { display: block; }
+  .si { z-index: 1; opacity: 1; transition: opacity 0.35s linear; }
+  .pin { left: var(--x); top: var(--y); width: auto; margin: 0; padding: 0 0.625rem 0 0.4375rem; transform: translate(-50%, calc(-100% - 1.125rem)); }
+  .pin::after { height: 1.125rem; }
+  .ventana { grid-column: 2; }
+  .barra { padding: 0.625rem 1rem; }
+  .cuenta { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0; padding: 0.625rem 0.875rem; font-size: 0.875rem; }
+  .cuenta li { gap: 0.25rem; }
+  .cuenta b { font-size: 1.125rem; min-width: 0; }
+  .nombre { padding: 0.75rem 1rem 0; font-size: 1.4375rem; }
+  .mide { padding: 0.375rem 1rem 0; }
+  .barras { --alto: 7.5rem; gap: 0.625rem; padding: 0 1rem 0.5rem; }
+  .barras li { height: calc(var(--alto) + 3.875rem); }
+  .barras b { font-size: 1.1875rem; }
+  .barras li:last-child b { font-size: 1.75rem; line-height: 1.1; }
+  .sigue { padding: 0.75rem 1rem 0.875rem; font-size: 1.1875rem; }
+  .pista, .rotulo { position: absolute; z-index: 3; right: 30.75rem; }
+  .pista { left: 0; right: auto; top: 0; font-size: 1.25rem; }
+  .rotulo { bottom: 0; width: 9rem; margin: 0; text-align: right; }
+}
+@media (min-width: 80rem) {
+  .pregunta { font-size: 3.75rem; }
+  .pieza { --ancho: 51.5rem; --sangra: -3rem; grid-template-columns: minmax(0, 1fr) 36.25rem; }
+  .cuenta { padding: 0.625rem 1.125rem; font-size: 0.9375rem; }
+  .cuenta li { gap: 0.3125rem; }
+  .cuenta b { font-size: 1.375rem; }
+  .nombre { padding: 0.75rem 1.125rem 0; font-size: 1.6875rem; }
+  .sello { padding: 0.5rem 0.75rem; font-size: 1.1875rem; }
+  .mide { padding: 0.375rem 1.125rem 0; }
+  .barras { gap: 0.75rem; padding: 0 1.125rem 0.5rem; }
+  .barras li:last-child b { font-size: 1.875rem; }
+  .sigue { padding: 0.75rem 1.125rem 0.875rem; font-size: 1.3125rem; }
+  .rotulo { right: 37.5rem; }
+  .pista { inset: auto 37.5rem 2.625rem auto; flex-direction: row-reverse; align-items: flex-end; }
+  .pista svg { width: 3rem; height: 1.875rem; margin-bottom: 0.625rem; transform: none; }
+}
+/* donde la planta es más angosta, los dos letreros de atrás se abren para no tocarse */
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  .pin { font-size: 0.9375rem; padding: 0 0.5rem 0 0.375rem; }
+  .camara { --acerca: 1.03; }
+  .pin[data-equipo="tablero"] { left: 19%; }
+  .pin[data-equipo="bomba-a"] { left: 37%; margin-top: -0.5rem; }
+  .pin[data-equipo="bomba-a"]::after { height: 1.625rem; }
+}
+/* con pantalla de sobra, la pieza crece */
+@media (min-width: 96rem) and (min-height: 54rem) {
+  .pieza { --ancho: 59rem; --sangra: -9.25rem; margin-top: 1.75rem; }
+  .barras { --alto: 11.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .camara, .foto, .si, .columna, .pin { transition: none; }
+  .entra { animation: none; }
+}

@@ -1,26 +1,4 @@
-/* IDAP. Lo que se mueve responde a un toque y se queda quieto; solo la planta
-   del inicio se repite, y por eso lleva su botón de pausa. */
-
-/* ---------- la planta del inicio ---------- */
-/* de la escena se quedan la planta y sus puntos; sus letreros no */
-.planta :global(.ih-tag), .planta :global(.ih-counter), .planta :global(.ih-card), .planta :global(.ih-panel), .planta :global(.ih-svg) { display: none; }
-/* el nombre y el estado de la bomba, pegados a su punto: en la imagen fija y en la escena */
-.letrero, .planta :global(.ih-pulse)::before {
-  position: absolute; transform: translate(-36%, -100%); padding: 0.3rem 0.5rem; border-radius: 2px; background: #c81e2b; color: #fff;
-  font-size: 0.9375rem; font-weight: 700; line-height: 1; white-space: nowrap;
-}
-.letrero { left: 25.3%; top: calc(29.86% - 20px); }
-.planta :global(.ih-pulse)::before { content: var(--letrero); left: 0; top: -20px; }
-.letrero::after, .planta :global(.ih-pulse)::after { content: ""; position: absolute; width: 2px; height: 14px; background: #ff6b75; }
-.letrero::after { left: calc(36% - 1px); top: 100%; }
-.planta :global(.ih-pulse)::after { left: -1px; top: -20px; }
-.fija { position: absolute; inset: 0; }
-/* la imagen es un recorte de la escena: aquí cae exactamente donde la escena la dibuja */
-@media (min-width: 64rem) {
-  .fija { inset: auto; left: 13.75%; top: 22.32%; width: 84.1%; aspect-ratio: 1211 / 810; }
-  .fija { z-index: 1; transition: opacity 0.4s linear; }
-  .sefue { opacity: 0; transition-delay: 0.6s; }
-}
+/* IDAP. Lo que se mueve responde a un toque y se queda quieto. */
 
 /* ---------- las cuatro preguntas ---------- */
 .ventana { box-shadow: 0 18px 40px -18px rgba(0, 10, 20, 0.75); }
@@ -30,24 +8,15 @@
 .cuerpo { min-height: 21.8rem; }
 @media (max-width: 22.4rem) { .cuerpo { min-height: 23.1rem; } }
 @media (min-width: 40rem) { .cuerpo { min-height: 23.6rem; } }
-/* donde la gráfica es más alta que las otras tres pantallas */
-@media (min-width: 58rem) and (max-width: 68.74rem) { .cuerpo { min-height: 26.1rem; } }
-
-/* las letras de las bombas y el rodamiento que se vigila */
-.letra {
-  position: absolute; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.5rem 0.25rem 0.3rem;
-  background: #fff; color: var(--primary); box-shadow: 0 0 0 1.5px rgba(0, 46, 70, 0.35); font-size: 1.125rem; font-weight: 800; line-height: 1;
-}
-.anillo { position: absolute; left: 46.2%; top: 60.8%; width: 19%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 4px solid #c81e2b; border-radius: 50%; box-shadow: 0 0 0 2.5px #fff, inset 0 0 0 2.5px #fff; animation: aparece 0.3s ease-out backwards; }
 
 /* 1. el renglón de la bomba se ilumina */
 .peor { background: #fbe0e2; box-shadow: inset 6px 0 0 #c81e2b; animation: ilumina 0.5s ease-out 0.15s backwards; }
 @keyframes ilumina { from { background: #fff; } }
-/* 2. la línea va de junio a octubre y deja la nota en septiembre */
-.linea { stroke-dasharray: 1; animation: traza 0.9s ease-in-out backwards; }
-@keyframes traza { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-.punto { animation: aparece 0.2s ease-out var(--cuando, 0s) backwards; }
-.nota { animation: aparece 0.3s ease-out 0.95s backwards; }
+/* 2. los días que pasaron se llenan uno por uno */
+.dias { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 3px; }
+.dias span { height: 0.875rem; background: #e9a03a; animation: aparece 0.15s linear calc(var(--dia) * 28ms) backwards; }
+.dias span:last-child { background: #c81e2b; }
+@media (min-width: 40rem) { .dias { grid-template-columns: repeat(28, minmax(0, 1fr)); gap: 4px; } .dias span { height: 1.75rem; } }
 /* 3. la segunda barra baja a lo que se midió después */
 .baja { transform-origin: 0 50%; animation: baja 0.7s cubic-bezier(0.3, 0, 0.2, 1) 0.25s backwards; }
 @keyframes baja { from { transform: scaleX(var(--desde)); background: #c81e2b; } }
@@ -57,5 +26,5 @@
 @keyframes mejora { from { opacity: 0; transform: scale(0.3); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .cuerpo, .entra, .anillo, .peor, .linea, .punto, .nota, .baja, .hecho, .mejora { animation: none; }
+  .cuerpo, .entra, .peor, .dias span, .baja, .hecho, .mejora { animation: none; }
 }

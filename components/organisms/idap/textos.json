@@ -1,10 +1,10 @@
 {
   "seoTitle": "IDAP: software de mantenimiento predictivo",
-  "seoDescription": "Qué equipo atender primero, desde cuándo viene mal y si ya quedó. IDAP reúne las inspecciones de tu planta en una pantalla. Pide una demo.",
+  "seoDescription": "Historial por equipo, rutas de medición, indicadores de confiabilidad e informes en un solo lugar. IDAP te dice qué atender primero. Pide una demo.",
   "og": {
     "title": "IDAP: software de mantenimiento predictivo | Grupo DIAPSA",
     "twitterTitle": "IDAP: software de mantenimiento predictivo",
-    "description": "Qué equipo atender primero, desde cuándo viene mal y si ya quedó. IDAP reúne las inspecciones de tu planta en una pantalla. Pide una demo.",
+    "description": "Historial por equipo, rutas de medición, indicadores de confiabilidad e informes en un solo lugar. IDAP te dice qué atender primero. Pide una demo.",
     "alt": "IDAP, software de mantenimiento predictivo de Grupo DIAPSA"
   },
   "apertura": {
@@ -12,41 +12,13 @@
       "Inicio",
       "Servicios",
       "IDAP"
-    ],
-    "h1": "IDAP",
-    "h1b": "Software de mantenimiento predictivo",
-    "frase": "El informe se lee una vez y se pierde. El lunes, nadie sabe qué equipo va primero.",
-    "apoyo": "IDAP reúne las inspecciones de tu planta y te lo contesta en una pantalla.",
-    "botones": {
-      "cotizar": {
-        "texto": "Cotizar",
-        "href": "#contacto"
-      },
-      "whatsapp": {
-        "texto": "WhatsApp",
-        "mensaje": "Hola, quiero información de IDAP para mi planta."
-      }
-    },
-    "pie": "Cada punto es un equipo. Cuando la bomba B se repara, su punto pasa a verde.",
-    "letrero": "Bomba B: Alarma",
-    "rotulo": "Dibujo ilustrativo",
-    "movimiento": {
-      "pausar": "Pausar",
-      "seguir": "Reanudar",
-      "aria": "Movimiento del dibujo de la planta"
-    },
-    "imagen": {
-      "src": "/images/servicios/idap/planta-bomba-en-alarma.webp",
-      "ancho": 1211,
-      "alto": 810,
-      "alt": "Dibujo de una planta vista desde arriba. Cada equipo lleva un punto con el color de su estado. Casi todos están en verde. La bomba de alimentación B está en rojo, en Alarma."
-    }
+    ]
   },
   "preguntas": {
     "id": "preguntas",
     "titulo": "Las cuatro preguntas",
     "resalte": "del lunes",
-    "texto": "Toca una. Todas son sobre la misma bomba.",
+    "texto": "Toca una. Es la misma planta de arriba.",
     "rotulo": "Pantalla recreada. Ejemplo ilustrativo",
     "aria_grupo": "Preguntas del lunes",
     "aria_pantalla": "Pantalla de IDAP recreada con datos de ejemplo",
@@ -63,11 +35,40 @@
     "sin_javascript": "Estas son las cuatro preguntas y lo que se contesta en IDAP.",
     "opciones": [
       {
-        "id": "primero",
-        "pregunta": "¿Qué atiendo primero?",
+        "id": "desde",
+        "pregunta": "¿Alguien había avisado?",
         "fecha": "Lunes 5 de octubre",
-        "grande": "La bomba de alimentación B.",
-        "texto": "Es la única en Alarma y es crítica para tu proceso. Recomendación: pasar la carga a la bomba A, que está en Bueno, y cambiar el rodamiento.",
+        "grande": "Sí, hace cuatro semanas.",
+        "texto": "El informe de septiembre ya pedía el cambio. En el correo se perdió. Aquí sigue junto a la bomba.",
+        "pantalla": {
+          "titulo": "Bomba de alimentación B",
+          "unidad": "mm/s",
+          "aviso": [
+            "7 de septiembre",
+            5.1,
+            "precaucion"
+          ],
+          "recomendacion_rotulo": "Se recomendó",
+          "recomendacion": "Programar el cambio de rodamiento",
+          "dias": 28,
+          "hoy": [
+            "28 días después",
+            7.6,
+            "alarma"
+          ],
+          "hallazgo_rotulo": "Condición del hallazgo",
+          "hallazgo": "Permanece"
+        },
+        "lector": "Sí, hace cuatro semanas. El 7 de septiembre la bomba estaba en Precaución, con 5.1 milímetros por segundo, y se recomendó programar el cambio de rodamiento. 28 días después está en Alarma, con 7.6, y el hallazgo permanece.",
+        "mensaje": "Quiero una demostración de IDAP. Lo que más me interesa: ver qué se recomendó en cada equipo y qué sigue pendiente.",
+        "whatsapp": "Hola, quiero ver IDAP. Me interesa saber qué se recomendó en cada equipo y qué sigue pendiente."
+      },
+      {
+        "id": "primero",
+        "pregunta": "¿Y los demás?",
+        "fecha": "Lunes 5 de octubre",
+        "grande": "Tres más esperan turno.",
+        "texto": "Sigue el tablero principal, que es crítico. Luego el ventilador de torre 2 y el motor de banda 4.",
         "pantalla": {
           "titulo": "Equipos por atender",
           "columnas": [
@@ -99,62 +100,9 @@
           ],
           "resto": "Y 36 más: 6 en Observación y 30 en Bueno"
         },
-        "lector": "La bomba de alimentación B. Está en Alarma y su criticidad es alta. Se recomienda pasar la carga a la bomba A y cambiar el rodamiento.",
+        "lector": "Tres equipos más esperan turno. Primero el tablero principal, que es crítico. Luego el ventilador de torre 2 y el motor de banda 4. Los tres están en Precaución.",
         "mensaje": "Quiero una demostración de IDAP. Lo que más me interesa: saber qué equipo atender primero.",
         "whatsapp": "Hola, quiero ver IDAP. Me interesa saber qué equipo atender primero en mi planta."
-      },
-      {
-        "id": "desde",
-        "pregunta": "¿Desde cuándo viene mal?",
-        "fecha": "Lunes 5 de octubre",
-        "grande": "Desde agosto.",
-        "texto": "Y el informe de septiembre ya pedía programar el cambio. En el correo se perdió. Aquí sigue junto a la bomba.",
-        "pantalla": {
-          "titulo": "Bomba de alimentación B",
-          "subtitulo": "Vibración, mm/s",
-          "puntos": [
-            [
-              "Jun",
-              2.4,
-              "bueno"
-            ],
-            [
-              "Jul",
-              2.5,
-              "bueno"
-            ],
-            [
-              "Ago",
-              3.4,
-              "observacion"
-            ],
-            [
-              "Sep",
-              5.1,
-              "precaucion"
-            ],
-            [
-              "Oct",
-              7.6,
-              "alarma"
-            ]
-          ],
-          "limites": [
-            [
-              4.5,
-              "Precaución"
-            ],
-            [
-              7.1,
-              "Alarma"
-            ]
-          ],
-          "nota_sep": "Programar cambio de rodamiento",
-          "nota_limites": "Límites de este ejemplo"
-        },
-        "lector": "Desde agosto. La vibración de la bomba fue de 2.4 en junio, 2.5 en julio, 3.4 en agosto, 5.1 en septiembre y 7.6 milímetros por segundo en octubre. En septiembre ya se recomendaba programar el cambio.",
-        "mensaje": "Quiero una demostración de IDAP. Lo que más me interesa: ver el historial de cada equipo y desde cuándo viene mal.",
-        "whatsapp": "Hola, quiero ver IDAP. Me interesa el historial de cada equipo de mi planta."
       },
       {
         "id": "quedo",
@@ -251,21 +199,6 @@
     },
     "logotipos": "Plantas que ya miden con nosotros"
   },
-  "informe": {
-    "id": "informe-idap",
-    "titulo": "Primero ve",
-    "resalte": "un informe",
-    "texto": "El equipo, su estado y qué encontró cada técnica. Te mandamos uno de ejemplo.",
-    "imagen": {
-      "src": "/images/servicios/idap/informe-ejemplo.webp",
-      "ancho": 1213,
-      "alto": 560,
-      "alt": "Página de un informe integral de DIAPSA. Muestra un ventilador en estado Precaución y el resultado de termografía, vibraciones y ultrasonido."
-    },
-    "pie": "Página de un informe integral, con los datos del cliente ocultos.",
-    "recurso": "informe-idap-ejemplo",
-    "interes": "IDAP"
-  },
   "cierre": {
     "titulo": "Antes de",
     "resalte": "la demo",
@@ -277,8 +210,20 @@
       "answer": "Es el software de mantenimiento predictivo de DIAPSA. Guarda cada inspección de tus equipos: el estado, lo que se encontró, lo que se recomienda y lo que pasó después de reparar."
     },
     {
+      "question": "¿Quién arma las rutas?",
+      "answer": "Nosotros. Partimos de qué tan crítico es cada equipo: los críticos cada mes, los demás cada dos o tres. La frecuencia se puede cambiar. En el historial de cada equipo ves su calendario."
+    },
+    {
+      "question": "¿De dónde salen los indicadores de confiabilidad?",
+      "answer": "De las horas de trabajo, las fallas y las reparaciones que se registran por componente en cada periodo. Los puede anotar tu gente. IDAP calcula el tiempo entre fallas (MTBF), el tiempo para reparar (MTTR), la disponibilidad y qué parte del mantenimiento fue por falla."
+    },
+    {
       "question": "¿Mi gente puede entrar?",
       "answer": "Sí. Cada persona entra con su usuario y ve solo las plantas de tu empresa. Si tu gente también mide, se le puede dar permiso para registrar sus inspecciones. En ese caso, el estado lo pone quien hace la inspección."
+    },
+    {
+      "question": "¿Cuánto cuesta?",
+      "answer": "Depende de cuántos equipos tienes y de qué técnicas necesita cada uno. Cuéntanos eso y te preparamos una propuesta."
     },
     {
       "question": "¿Qué hace la inteligencia artificial?",
@@ -287,17 +232,12 @@
     {
       "question": "¿Puedo sacar mi información?",
       "answer": "Las inspecciones se descargan en PDF y las condiciones de tus equipos se pueden entregar en Excel. Si necesitas llevarla a otro sistema, dinos cuál usas y lo revisamos."
-    },
-    {
-      "question": "¿Cuánto cuesta?",
-      "answer": "Depende de cuántos equipos tienes y de qué técnicas necesita cada uno. Cuéntanos eso y te preparamos una propuesta."
     }
   ],
   "formulario": {
     "titulo": "Pide una demo",
-    "texto": "Te enseñamos IDAP y vemos juntos si le sirve a tu planta.",
-    "texto_con_pregunta": "Ya anotamos la pregunta que elegiste. Cámbiala si quieres.",
-    "datos_titulo": "Para cotizar, dinos",
+    "texto": "Te enseñamos IDAP y vemos juntos si le sirve a tu planta. Para cotizar, dinos:",
+    "texto_con_pregunta": "Ya anotamos la pregunta que elegiste. Puedes cambiarla. Para cotizar, dinos:",
     "datos": [
       "Cuántos equipos tienes, aunque sea aproximado",
       "Qué técnicas ya usas",
