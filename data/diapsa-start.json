@@ -1,0 +1,299 @@
+{
+  "seoTitle": "Implementar mantenimiento predictivo: DIAPSA START",
+  "seoDescription": "Programa de mantenimiento predictivo en tu planta: tu gente aprende a medir, sabes qué equipo va primero y cada hallazgo tiene fecha.",
+  "imagen": "/images/diapsa-start/formacion/juntos.webp",
+  "migas": [
+    "Inicio",
+    "Servicios",
+    "DIAPSA START"
+  ],
+  "anio": {
+    "titulo": "¿Dónde",
+    "resalte": "te quedaste?",
+    "texto": "Toca tu caso y te decimos por dónde se empieza.",
+    "grupoCasos": "Tu caso",
+    "grupoMeses": "El año, mes por mes",
+    "rotulo": "Ejemplo ilustrativo. Los meses cambian con el tamaño de tu planta.",
+    "etiquetas": {
+      "sobra": "No hace falta",
+      "tuCaso": "En tu caso",
+      "ver": "Ver el",
+      "cotizar": "Cotizar mi caso"
+    },
+    "casos": [
+      {
+        "id": "reporte",
+        "nombre": "Todo queda en el reporte",
+        "grande": "Empiezas por decidir, no por medir más.",
+        "texto": "Revisamos qué equipos importan, qué rutas sirven y quién atiende cada hallazgo.",
+        "sobra": "Empezar de cero. Lo que sirve se queda.",
+        "meses": {
+          "1": "Repasa lo que le falta mientras revisamos tus rutas.",
+          "3": "Quizá sobran rutas en los C y faltan en los A.",
+          "6": "Cada hallazgo sale con responsable y fecha.",
+          "12": "Se ve qué hallazgos se cerraron y cuáles siguen abiertos."
+        },
+        "lector": "La planta apagada. Una persona mide la bomba y en el escritorio se junta una pila de reportes.",
+        "mensaje": "Ya medimos, pero los hallazgos se quedan en el reporte. Queremos ordenar el programa.",
+        "whatsapp": "Hola, me interesa DIAPSA START. Ya medimos, pero los hallazgos se quedan en el reporte."
+      },
+      {
+        "id": "guardado",
+        "nombre": "El equipo está guardado",
+        "grande": "Empiezas por sacarlo de la maleta.",
+        "texto": "Vemos si sigue sirviendo y qué puede medir en tu planta.",
+        "sobra": "Comprar otro, si el tuyo sirve.",
+        "meses": {
+          "1": "Practica con el equipo que ya compraste.",
+          "3": "Sabes en qué máquinas usarlo primero.",
+          "6": "Tu equipo sale en cada ruta.",
+          "12": "Se ve qué encontró tu equipo."
+        },
+        "lector": "La planta apagada. En el escritorio, una maleta de equipo de medición cerrada y con polvo.",
+        "mensaje": "Ya compramos equipo de medición y está guardado. Queremos ponerlo a trabajar.",
+        "whatsapp": "Hola, me interesa DIAPSA START. Ya compramos equipo de medición, pero está guardado."
+      },
+      {
+        "id": "sefue",
+        "nombre": "Se fue quien sabía",
+        "grande": "Empiezas por formar a más de una persona.",
+        "texto": "Y el método queda escrito: puntos, rutas e historial.",
+        "sobra": "Rehacer las rutas que sigan sirviendo.",
+        "enlace": {
+          "texto": "Así estaba esta planta",
+          "href": "#caso"
+        },
+        "meses": {
+          "1": "Aprende más de una persona por técnica.",
+          "3": "La lista queda escrita, no en la memoria de alguien.",
+          "6": "Quien llega encuentra el punto marcado.",
+          "12": "Si alguien se va, el historial se queda."
+        },
+        "lector": "La planta apagada. Frente al escritorio la silla está vacía y encima quedaron un casco y una libreta.",
+        "mensaje": "Se fue la persona que sabía medir. Queremos que el programa no dependa de una sola.",
+        "whatsapp": "Hola, me interesa DIAPSA START. Se fue la persona que sabía medir en mi planta."
+      },
+      {
+        "id": "nada",
+        "nombre": "No tenemos nada",
+        "grande": "Empiezas por tu gente.",
+        "texto": "Aprende con nuestros equipos de medición, junto a tus máquinas.",
+        "sobra": "Comprar equipo para empezar.",
+        "meses": {
+          "1": "Practica con equipo nuestro.",
+          "3": "Sabes en qué máquinas vale la pena medir.",
+          "6": "Miden tu gente y la nuestra.",
+          "12": "Ya sabes qué equipo te conviene comprar."
+        },
+        "lector": "La planta apagada. En la bomba de proceso cuelga un letrero de fuera de servicio y en el escritorio solo hay una llave de herramienta.",
+        "mensaje": "No tenemos mantenimiento predictivo. Queremos empezar con nuestra gente.",
+        "whatsapp": "Hola, me interesa DIAPSA START. En mi planta no tenemos mantenimiento predictivo y queremos empezar."
+      },
+      {
+        "id": "nueva",
+        "nombre": "La planta es nueva",
+        "grande": "Empiezas antes de arrancar.",
+        "texto": "La lista se arma con planos y manuales. La primera medición espera a que cada equipo trabaje normal.",
+        "sobra": "Buscar datos perdidos: hoy los tienes a la mano.",
+        "meses": {
+          "1": "Conoce cada equipo mientras armamos la lista.",
+          "3": "Cada A se mide en cuanto trabaje normal.",
+          "6": "Cada lectura se compara con la de equipo nuevo.",
+          "12": "Tienes historial desde la primera medición."
+        },
+        "lector": "La planta recién instalada, limpia y sin marcas. En el escritorio hay planos y manuales.",
+        "mensaje": "La planta es nueva. Queremos arrancar con el mantenimiento predictivo.",
+        "whatsapp": "Hola, me interesa DIAPSA START. Mi planta es nueva y queremos arrancar con el predictivo."
+      }
+    ],
+    "hoy": "Hoy",
+    "meses": [
+      {
+        "id": "1",
+        "mes": "Mes 1",
+        "etapa": "Formación",
+        "titulo": "Tu gente aprende junto a la máquina.",
+        "texto": "Vibraciones, termografía y ultrasonido, en aula y en planta.",
+        "lector": "Tres personas con casco alrededor de la bomba de proceso. Una enseña y otra sostiene el equipo de medición. La maleta del escritorio está abierta."
+      },
+      {
+        "id": "3",
+        "mes": "Mes 3",
+        "etapa": "Diagnóstico",
+        "titulo": "Cada equipo tiene su letra.",
+        "texto": "A: si falla, detiene la planta o pone a alguien en riesgo. Se mide primero. B: baja la producción. C: casi no afecta.",
+        "lector": "La planta con una letra sobre cada equipo: A en la bomba de proceso y en el tablero principal, B en el ventilador y C en la bomba de lavado. Los A ya tienen marcado su punto de medición. Una persona toma nota frente al ventilador.",
+        "letras": [
+          [
+            "A",
+            "Si falla, detiene la planta o pone a alguien en riesgo. Se mide primero."
+          ],
+          [
+            "B",
+            "Baja la producción."
+          ],
+          [
+            "C",
+            "Casi no afecta."
+          ]
+        ]
+      },
+      {
+        "id": "6",
+        "mes": "Mes 6",
+        "etapa": "Mediciones",
+        "titulo": "Tu gente ya sale a la ruta.",
+        "texto": "Siempre en los mismos puntos marcados, para comparar con la vez anterior.",
+        "lector": "Una línea en el piso une la bomba de proceso, el tablero y el ventilador, con los puntos uno, dos y tres. Una persona mide en la bomba. La bomba de lavado, letra C, queda fuera de la ruta."
+      },
+      {
+        "id": "12",
+        "mes": "Mes 12",
+        "etapa": "Información",
+        "titulo": "El tablero dice si funciona.",
+        "texto": "Se lleva desde el primer mes: rutas a tiempo, hallazgos cerrados y trabajo planeado.",
+        "lector": "La planta completa y a color, con sus letras y su ruta. En el escritorio, una persona revisa el tablero del programa en la pantalla."
+      }
+    ],
+    "letras": [
+      {
+        "equipo": "Bomba de proceso",
+        "letra": "A"
+      },
+      {
+        "equipo": "Tablero principal",
+        "letra": "A"
+      },
+      {
+        "equipo": "Ventilador",
+        "letra": "B"
+      },
+      {
+        "equipo": "Bomba de lavado",
+        "letra": "C"
+      }
+    ],
+    "soloDiagnostico": {
+      "texto": "¿Solo quieres saber qué equipo va primero? Esa etapa se pide sola.",
+      "enlace": "Diagnóstico Situacional",
+      "href": "/servicios/diagnostico-situacional"
+    },
+    "anuncio": {
+      "caso": "{nombre}. {grande} {texto} No hace falta: {sobra}",
+      "mes": "{mes}, {etapa}. {titulo} {texto} En tu caso: {detalle}"
+    },
+    "sinJs": {
+      "casos": "Por dónde se empieza en cada caso",
+      "meses": "El año, mes por mes"
+    },
+    "fuera": "Fuera de servicio"
+  },
+  "caso": {
+    "antetitulo": "Caso real, planta de agua residual",
+    "titulo": "De inspecciones sueltas",
+    "resalte": "a un programa",
+    "antes": {
+      "nombre": "Antes",
+      "puntos": [
+        "La gente rotaba mucho.",
+        "No había una misma forma de medir.",
+        "No se sabía cómo estaba cada equipo."
+      ]
+    },
+    "despues": {
+      "nombre": "Con START",
+      "puntos": [
+        "Formación en tres técnicas.",
+        "Equipos en orden, con análisis económico.",
+        "Mediciones con historial."
+      ]
+    },
+    "enlace": "Ver el caso",
+    "href": "/casos-exito/diapsa-start-en-planta-de-tratamiento-de-agua-residual",
+    "foto": {
+      "src": "/images/diapsa-start/medicion-en-clarificador.webp",
+      "alt": "Una persona con casco y arnés mide desde la plataforma de un clarificador, en una planta de tratamiento de agua."
+    },
+    "clientes": "Plantas que ya miden con nosotros"
+  },
+  "cierre": {
+    "titulo": "Antes de",
+    "resalte": "cotizar",
+    "preguntas": "Lo que más nos preguntan."
+  },
+  "faq": [
+    {
+      "question": "¿Qué es DIAPSA START?",
+      "answer": "Es un programa de mantenimiento predictivo que se implementa en tu planta en cuatro etapas: formación del personal, diagnóstico situacional, mediciones de monitoreo de condición y gestión de la información."
+    },
+    {
+      "question": "¿Qué tengo que poner yo?",
+      "answer": "Tu gente, tus máquinas para practicar y lo que tengas de tus equipos: lista, manuales, historial de fallas y mantenimiento actual. Si falta algo, lo levantamos en campo."
+    },
+    {
+      "question": "¿Necesito comprar equipos de medición?",
+      "answer": "No para empezar. Si ya tienes uno, se practica con él. Si no, se puede arrancar con los nuestros. Cuando tu personal ya sabe usarlos, te ayudamos a decidir cuáles conviene comprar."
+    },
+    {
+      "question": "¿Cuánto dura?",
+      "answer": "Suele tomar alrededor de un año. Las primeras mediciones de los equipos críticos suelen empezar en el tercer mes. Depende del tamaño de tu planta."
+    },
+    {
+      "question": "¿Cuánto cuesta?",
+      "answer": "Depende de cuántos equipos tienes, qué técnicas necesitas y cuánta formación requiere tu personal. Con eso te hacemos una propuesta sin compromiso."
+    },
+    {
+      "question": "¿Hay que parar la planta para medir?",
+      "answer": "La ruta se mide con las máquinas trabajando normal. Corregir un hallazgo sí puede pedir un paro, y la fecha la pones tú."
+    },
+    {
+      "question": "¿Y si no tengo historial de fallas?",
+      "answer": "Se empieza igual. Cada equipo se califica con la experiencia de tu gente y se ajusta conforme hay datos."
+    },
+    {
+      "question": "¿Qué va a saber hacer mi gente?",
+      "answer": "Medir en ruta con vibraciones, termografía y ultrasonido, y reconocer cuándo una lectura se sale de lo normal. Se pueden sumar análisis de aceite y otras técnicas. El programa no certifica: si quieres una certificación formal, como la ISO 18436-2, te orientamos con los cursos.",
+      "enlace": {
+        "texto": "Ver los cursos",
+        "href": "/cursos"
+      }
+    },
+    {
+      "question": "¿Qué pasa al terminar?",
+      "answer": "Se quedan tu gente formada, la lista de equipos por criticidad, las rutas con puntos marcados y el historial. Puedes seguir con tu gente, con nosotros o combinar."
+    },
+    {
+      "question": "¿Cómo sé si funciona y cómo lo explico a dirección?",
+      "answer": "Con una hoja cada mes: rutas a tiempo, hallazgos cerrados y trabajo planeado, contra su meta. Cada trimestre se suman los paros no programados y el tiempo medio entre fallas de los equipos críticos. El análisis económico del diagnóstico te ayuda a defender el presupuesto."
+    },
+    {
+      "question": "¿Y si ya tengo un programa predictivo?",
+      "answer": "Se ordena. Revisamos la criticidad, las rutas y los indicadores, y completamos lo que falta sin empezar de cero."
+    },
+    {
+      "question": "¿En qué se distingue del Diagnóstico Situacional?",
+      "answer": "El Diagnóstico Situacional es la segunda etapa y también se pide solo: te deja la lista de equipos por criticidad, la medición base y el plan. DIAPSA START además forma a tu gente, arranca las rutas y lleva los indicadores.",
+      "enlace": {
+        "texto": "Ver el Diagnóstico Situacional",
+        "href": "/servicios/diagnostico-situacional"
+      }
+    }
+  ],
+  "cta": {
+    "title": "¿Por dónde empieza tu planta?",
+    "text": "Dinos cuántos equipos tienes, qué mides hoy y cuánta gente hay en mantenimiento.",
+    "whatsappMessage": "Hola, quiero información de DIAPSA START para mi planta.",
+    "datos": [
+      "Registro REPSE vigente"
+    ]
+  },
+  "guias": [
+    "como-hacer-un-programa-de-mantenimiento-predictivo",
+    "kpi-de-mantenimiento-predictivo-cuales-medir",
+    "tipos-de-mantenimiento-industrial"
+  ],
+  "servicio": {
+    "name": "DIAPSA START",
+    "serviceType": "Implementación de mantenimiento predictivo"
+  }
+}

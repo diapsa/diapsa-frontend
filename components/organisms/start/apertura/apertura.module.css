@@ -1,0 +1,143 @@
+/* La apertura de DIAPSA START. La planta se prende una sola vez, con el botón o
+   sola, y se queda quieta. */
+/* la franja marino de arriba es para que se lea la dirección del encabezado */
+.apertura { --gris: #5d7888; position: relative; isolation: isolate; width: 100%; overflow: hidden; background: linear-gradient(var(--primary) 2.75rem, #edf3f6 2.75rem); color: var(--primary); }
+.caja { width: 100%; max-width: 80rem; margin: 0 auto; padding: 0 1.25rem; }
+
+/* ---------- la pregunta y su respuesta ---------- */
+.texto { padding-top: 7.375rem; }
+.titulo { margin-top: 0.5rem; font-size: clamp(2.375rem, 11.3vw, 2.75rem); font-weight: 800; letter-spacing: -0.035em; line-height: 0.98; }
+.raya { text-decoration: underline; text-decoration-color: var(--secondary); text-decoration-thickness: 0.1em; text-underline-offset: 0.14em; text-decoration-skip-ink: none; }
+.que { display: block; margin-top: 0.625rem; font-size: clamp(1rem, 4.6vw, 1.125rem); font-weight: 700; text-wrap: balance; letter-spacing: -0.01em; line-height: 1.2; }
+.pregunta { margin-top: 0.8125rem; font-size: 1.4375rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.12; }
+/* las dos respuestas ocupan el mismo lugar: al cambiar, nada brinca */
+.respuesta { display: grid; margin-top: 0.25rem; font-size: 1rem; line-height: 1.35; }
+.respuesta > p { grid-area: 1 / 1; max-width: 23em; text-wrap: pretty; transition: opacity 0.3s, visibility 0.3s; }
+.respuesta strong { display: block; margin-bottom: 0.3125rem; font-size: 3.75rem; font-weight: 800; letter-spacing: -0.055em; line-height: 0.95; }
+.no strong { color: var(--gris); }
+.si { opacity: 0; visibility: hidden; }
+.apertura[data-prendida] .si { opacity: 1; visibility: visible; }
+.apertura[data-prendida] .no { opacity: 0; visibility: hidden; }
+.cuando { display: none; font-weight: 700; }
+
+/* ---------- la planta ---------- */
+.escena { --x: 29%; --y: 42%; --r: 24rem; position: relative; z-index: -1; aspect-ratio: 390 / 246; margin-top: 0.75rem; overflow: hidden; background: #ccd7de; }
+.foto { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+/* el color entra en círculo desde la cámara */
+.luego { clip-path: circle(0 at var(--x) var(--y)); transition: clip-path 0.7s cubic-bezier(0.4, 0, 0.6, 1); }
+.apertura[data-prendida] .luego { clip-path: circle(var(--r) at var(--x) var(--y)); transition-duration: 1.4s; transition-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
+.velo, .etiqueta { display: none; }
+
+/* ---------- la placa y el botón ---------- */
+.pie { padding-bottom: 1rem; }
+.placa { position: relative; display: grid; grid-template: 100% / 1fr 6.5rem 1fr; height: 4.75rem; margin-top: -1.25rem; border: 2px solid var(--primary); border-radius: 6px; background: #fff; }
+.lado { display: grid; grid-row: 1; cursor: pointer; align-content: center; border-bottom: 5px solid transparent; padding: 5px 0.25rem 0; font-size: 1rem; font-weight: 700; line-height: 1.2; text-align: center; transition: border-color 0.2s, background-color 0.2s; }
+.lado:hover { background: #fff0d3; }
+.lado:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.lado span { font-size: 0.875rem; font-weight: 500; }
+.lado[aria-pressed="true"] { border-color: var(--secondary); }
+.lado1 { grid-column: 1; }
+.lado2 { grid-column: 3; }
+.boton {
+  position: relative; grid-area: 1 / 2; align-self: center; justify-self: center; width: 7.25rem; height: 7.25rem; border-radius: 50%; cursor: pointer;
+  background: radial-gradient(circle at 50% 38%, #f4f7f9, #93a7b3 72%); box-shadow: 0 5px 12px rgba(0, 46, 70, 0.38);
+}
+.boton::before { content: ""; position: absolute; inset: 0.8125rem; border-radius: 50%; background: #7a4b00; }
+.boton span {
+  position: absolute; inset: 0.8125rem; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 42% 30%, #ffc65c, var(--secondary) 58%, #e58c00);
+  box-shadow: 0 6px 0 #9a5f00; font-size: 1.25rem; font-weight: 800; letter-spacing: 0.01em; transform: translateY(-6px); transition: transform 0.16s, box-shadow 0.16s;
+}
+.boton:hover span { box-shadow: 0 5px 0 #9a5f00; transform: translateY(-5px); }
+.apertura[data-prendida] .boton span, .boton:active span { box-shadow: 0 1px 0 #9a5f00; transform: translateY(-1px); }
+.boton:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.ligas { display: flex; gap: 0.75rem; margin-top: 1.375rem; }
+.rotulo { margin-top: 0.75rem; font-size: 0.875rem; line-height: 1.25; }
+@media (max-width: 23.5rem) {
+  .placa { grid-template-columns: 1fr 6rem 1fr; }
+  .boton { width: 6.5rem; height: 6.5rem; }
+  .boton span { font-size: 1.125rem; }
+  .ligas > a { padding-inline: 0.5rem; }
+}
+
+/* ---------- pantallas medianas: texto en dos columnas y la planta a todo el ancho ---------- */
+@media (min-width: 48rem) {
+  .caja { padding-inline: 1.5rem; }
+  .texto { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; align-items: start; padding-top: 8.25rem; }
+  .migas { grid-column: 1 / -1; margin-bottom: 0.75rem; }
+  .titulo { margin-top: 0; font-size: clamp(3rem, 6.4vw, 4rem); }
+  .pregunta { margin-top: 0; font-size: 1.6875rem; }
+  .respuesta { font-size: 1.125rem; }
+  .respuesta strong { font-size: 4.25rem; }
+  .escena { --x: calc(50% - 112px); --y: 41%; --r: 56rem; aspect-ratio: auto; height: 26.25rem; margin-top: 1.25rem; }
+  .foto { left: 50%; width: 80rem; transform: translateX(-50%); }
+  .luego { --x: calc(50% - 112px); }
+  .placa { width: 26.25rem; height: 5.5rem; margin-top: -2.75rem; }
+  .pie { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 1.5rem; padding-bottom: 1.25rem; }
+  .ligas { width: max-content; margin-top: 1.25rem; }
+  .etiqueta {
+    position: absolute; top: 2.625rem; display: block; border: 2px solid var(--primary); background: #fff; padding: 0.4375rem 0.6875rem; font-size: 1rem; font-weight: 700; line-height: 1.2; white-space: nowrap;
+    opacity: 0; transform: translateY(6px); transition: opacity 0.2s, transform 0.2s;
+  }
+  .etiqueta::after { content: ""; position: absolute; top: 100%; border: 8px solid transparent; border-top-color: var(--primary); border-bottom: 0; }
+  .apertura[data-prendida] .etiqueta { opacity: 1; transform: none; transition: opacity 0.3s 0.9s, transform 0.3s 0.9s; }
+  .revisa { right: calc(50% + 282px - 34px); background: var(--secondary); }
+  .revisa::after { right: 26px; }
+  .gente { left: calc(50% - 183px - 20px); background: #9fd3ee; }
+  .gente::after { left: 12px; }
+}
+@media (min-width: 64rem) {
+  .texto { padding-top: 9.25rem; }
+  .que { font-size: 1.25rem; }
+}
+/* pantallas bajas y anchas: el botón sube bajo el título y se ve sin bajar */
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  .placa { position: absolute; left: 1.5rem; top: 18.5rem; margin: 0; }
+}
+
+/* ---------- computadora: la planta detrás del texto, sin estirarse ---------- */
+@media (min-width: 80rem) {
+  .apertura { height: 48rem; background: linear-gradient(var(--primary) 2.75rem, #edf3f6 2.75rem); }
+  .texto { display: block; padding-top: 9.1875rem; }
+  .migas { margin: 0; }
+  .titulo { margin-top: 0.75rem; font-size: 3.75rem; }
+  .que { margin-top: 0.75rem; font-size: 1.125rem; }
+  .pregunta { margin-top: 1.125rem; font-size: 1.8125rem; }
+  .respuesta { margin-top: 0.5rem; }
+  .respuesta strong { margin-bottom: 0.5rem; font-size: 5.25rem; }
+  .escena { --x: calc(50% + 100px); --y: 45.5%; --r: 64rem; position: absolute; inset: 8.1875rem 0 0; height: auto; margin: 0; }
+  .foto { width: 106.25rem; }
+  .luego { --x: calc(50% + 100px); }
+  .velo { position: absolute; inset: 0; display: block; background: linear-gradient(90deg, #edf3f6 calc(50% - 340px), rgba(237, 243, 246, 0.86) calc(50% - 282px), rgba(237, 243, 246, 0.42) calc(50% - 208px), rgba(237, 243, 246, 0) calc(50% - 130px)); }
+  .pie { display: block; }
+  .placa { margin-top: 1.625rem; }
+  .ligas { margin-top: 2.125rem; }
+  .etiqueta { top: 8.375rem; }
+  .revisa { right: calc(50% + 153px - 34px); }
+  .gente { left: calc(50% - 17px - 20px); }
+  .rotulo { position: absolute; right: calc(50% - 616px + 6.5rem); bottom: 0.875rem; margin: 0; }
+}
+@media (min-width: 106.25rem) {
+  .apertura { height: 55.6875rem; }
+  .texto { padding-top: 10.375rem; }
+  .titulo { font-size: 4.5rem; }
+  .que { font-size: 1.25rem; }
+  .pregunta { margin-top: 1.625rem; font-size: 2.25rem; }
+  .respuesta { margin-top: 0.75rem; font-size: 1.25rem; }
+  .respuesta strong { margin-bottom: 0.625rem; font-size: 6.75rem; }
+  .placa { width: 28rem; margin-top: 2rem; }
+  .lado { font-size: 1.125rem; }
+  .lado span { font-size: 1rem; }
+  .ligas { margin-top: 2.5rem; }
+  .escena { --x: calc(50% + 230px); --y: 45.5%; --r: 100rem; }
+  .foto { width: max(100%, 160rem); }
+  .luego { --x: calc(50% + 230px); }
+  .velo { background: linear-gradient(90deg, #edf3f6 calc(50% - 400px), rgba(237, 243, 246, 0.86) calc(50% - 320px), rgba(237, 243, 246, 0.42) calc(50% - 220px), rgba(237, 243, 246, 0) calc(50% - 100px)); }
+  .etiqueta { top: 10.625rem; font-size: 1.125rem; }
+  .revisa { right: calc(50% + 92px - 64px); }
+  .revisa::after { right: 56px; }
+  .gente { left: calc(50% + 74px - 20px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .respuesta > p, .luego, .etiqueta, .lado, .boton span { transition: none !important; }
+}

@@ -1,0 +1,58 @@
+{
+  "titulo": "Se aprende",
+  "resalte": "junto a la máquina",
+  "texto": "Toca una foto.",
+  "grupoLector": "Cómo aprende tu gente, foto por foto",
+  "lector": "Foto {n} de {total}: {titulo}",
+  "anterior": "Foto anterior",
+  "siguiente": "Foto siguiente",
+  "grupos": [
+    { "nombre": "En el aula", "fotos": ["pantalla", "banco"] },
+    { "nombre": "Junto a la máquina", "fotos": ["maleta", "sensor", "camara", "oido", "juntos"] },
+    { "nombre": "En la mesa", "fotos": ["mesa"] }
+  ],
+  "abre": "juntos",
+  "fotos": {
+    "pantalla": {
+      "titulo": "¿Dónde va el sensor?",
+      "texto": "Primero en pantalla, con casos reales.",
+      "alt": "Una mano señala en la proyección los puntos de medición de un motor y su bomba."
+    },
+    "banco": {
+      "titulo": "¿Suena bien o suena mal?",
+      "texto": "Tu gente aprende a distinguirlo con ultrasonido.",
+      "alt": "Unas manos acercan un equipo de ultrasonido a un motor pequeño sobre la mesa."
+    },
+    "maleta": {
+      "titulo": "¿Con qué equipo practican?",
+      "texto": "Con el tuyo, si ya lo tienes, o con el nuestro.",
+      "alt": "Una mano saca el medidor de vibraciones de su maleta, junto al motor de una bomba."
+    },
+    "sensor": {
+      "titulo": "Siempre en el mismo punto.",
+      "texto": "Así cada lectura se compara con la anterior.",
+      "alt": "Un analizador de vibraciones conectado a un sensor puesto en un motor azul."
+    },
+    "camara": {
+      "titulo": "¿Está caliente o es un reflejo?",
+      "texto": "El metal brillante engaña a la cámara térmica. Tu gente aprende a notarlo.",
+      "alt": "Dos personas con casco, de espaldas, revisan la pantalla de una cámara térmica."
+    },
+    "oido": {
+      "titulo": "Se escucha lo que el oído no oye.",
+      "texto": "Fugas de aire, descargas eléctricas y falta de lubricación.",
+      "alt": "Un analista de DIAPSA, de espaldas, revisa la pantalla de su equipo de ultrasonido en una planta."
+    },
+    "juntos": {
+      "titulo": "¿Qué ves aquí?",
+      "texto": "Primero contesta tu gente. El instructor está a un lado.",
+      "alt": "Un instructor con chaleco de DIAPSA y un técnico, de espaldas, frente a una bomba."
+    },
+    "mesa": {
+      "titulo": "¿Y esto a quién le toca?",
+      "texto": "Cada hallazgo sale con responsable y fecha.",
+      "alt": "Un analista de DIAPSA, de espaldas, revisa resultados con otras personas alrededor de una mesa."
+    }
+  },
+  "cursos": { "texto": "¿Solo quieres formar a tu gente? También se pide solo.", "enlace": "Ver los cursos", "href": "/cursos" }
+}
