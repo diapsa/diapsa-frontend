@@ -1,0 +1,49 @@
+{
+  "id": "informe-idap",
+  "titulo": "Hojea",
+  "resalte": "un informe",
+  "rotulo": "Informe recreado. Ejemplo ilustrativo",
+  "aria_hojas": "Hojas del informe",
+  "franja": "Informe integral",
+  "cuenta": "Hoja {n} de 4",
+  "decides": "Con esta hoja decides",
+  "formulario": "Te mandamos uno de ejemplo",
+  "recurso": "informe-idap-ejemplo",
+  "interes": "IDAP",
+  "hojas": [
+    { "id": "equipo", "pestana": "El equipo", "decide": "Si se atiende ya o se programa.", "apoyo": "Esta es para ya: está en Alarma y es crítica.", "sigue": "Siguiente: qué se midió" },
+    { "id": "medido", "pestana": "Qué se midió", "decide": "Qué pieza pides.", "apoyo": "Vibración, calor y sonido señalan el mismo rodamiento.", "sigue": "Siguiente: qué tiene" },
+    { "id": "tiene", "pestana": "Qué tiene", "decide": "Si vale la pena esperar.", "apoyo": "No. Cada mes crece más que el anterior.", "sigue": "Siguiente: qué hacer" },
+    { "id": "hacer", "pestana": "Qué hacer", "decide": "A quién se lo encargas.", "apoyo": "Tres pasos, en orden, para tu gente o tu contratista.", "sigue": "Volver al principio" }
+  ],
+  "equipo": {
+    "nombre": "Bomba de alimentación B",
+    "imagen": { "src": "/images/servicios/idap/informe-bomba-b.webp", "alt": "Dibujo de cerca de la bomba B: el cople, el rodamiento y la bomba sobre la misma base." },
+    "datos": [["Ubicación", "Cuarto de bombas"], ["Criticidad", "Alta"], ["Inspección", "5 de octubre"]],
+    "tecnicas": [["Vibraciones", "alarma"], ["Termografía", "precaucion"], ["Ultrasonido", "alarma"]],
+    "estado": ["Estado actual", "alarma"],
+    "dictamen": [["Nivel de riesgo", "Alto"], ["Prioridad de reparación", "Inmediata"]]
+  },
+  "medido": {
+    "titulo": "Las tres técnicas señalan la misma pieza",
+    "unidad": "mm/s",
+    "puntos": [["Motor, lado libre", "2.1"], ["Motor, lado cople", "2.6"], ["Bomba, lado cople", "7.6"], ["Bomba, lado impulsor", "3.2"]],
+    "evidencia": [["vibracion", "Vibraciones", "7.6 mm/s", "alarma"], ["termica", "Termografía", "78 °C", "precaucion"], ["ultrasonido", "Ultrasonido", "52 dB", "alarma"]]
+  },
+  "tiene": {
+    "titulo": "Daño en el rodamiento",
+    "detalle": ["Detalle de la falla", "Es el de la bomba, del lado del cople."],
+    "estado": ["Estado de la falla", "alarma"],
+    "evolucion": "Evolución",
+    "escalones": ["Primera detección", "Se mantiene", "Incrementando", "Incremento acelerado"],
+    "aqui": "Aquí está"
+  },
+  "hacer": {
+    "titulo": "Recomendaciones",
+    "pasos": [
+      ["Pasa la carga a la bomba A.", "Está en Bueno, con 2.2 mm/s."],
+      ["Cambia el rodamiento.", "El de la bomba, del lado del cople."],
+      ["Vuelve a medir con la misma carga.", "Así sabes que quedó."]
+    ]
+  }
+}

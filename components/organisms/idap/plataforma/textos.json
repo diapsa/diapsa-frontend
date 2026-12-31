@@ -1,0 +1,182 @@
+{
+  "plataforma": {
+    "id": "por-dentro",
+    "titulo": "Nada se",
+    "resalte": "te pierde.",
+    "texto": "Lo que se midió, lo que se encontró, lo que se hizo y lo que falta.",
+    "rotulo": "Pantalla recreada. Ejemplo ilustrativo",
+    "aria_capitulos": "Apartados de IDAP",
+    "boton": { "texto": "Quiero verlo con mis equipos", "href": "#contacto" },
+    "capitulos": [
+      { "id": "historial", "nombre": "Historial", "dato": "7 inspecciones" },
+      { "id": "rutas", "nombre": "Rutas", "dato": "28 de 30 en agosto" },
+      { "id": "salud", "nombre": "Salud de planta", "dato": "10 hallazgos" },
+      { "id": "comparar", "nombre": "Comparar", "dato": "Bomba A y bomba B" }
+    ],
+    "historial": {
+      "barra": "Lunes 2 de noviembre",
+      "titulo": "Bomba de alimentación B",
+      "grande": "La gente cambia. La historia se queda.",
+      "texto": "Toca una fecha. Ves qué se encontró, qué se hizo y qué sigue.",
+      "aria_componente": "Componente",
+      "aria_fechas": "Fechas del historial",
+      "componentes": { "bomba": "Bomba", "motor": "Motor" },
+      "renglones": [["Vibración", "mm/s"], ["Temperatura", "°C"], ["Ultrasonido", "dB"]],
+      "rotulos": ["Se encontró", "Se hizo", "Qué sigue"],
+      "reparacion": "Reparación",
+      "inspeccion": "Inspección",
+      "motor_detalle": ["El motor está en Bueno.", "Se midió junto con la bomba.", "Seguir en el programa."],
+      "fechas": [
+        { "fecha": "1 jun", "detalle": ["Nada fuera de lo normal.", "Medición del programa.", "Medir en julio."] },
+        { "fecha": "6 jul", "detalle": ["Nada fuera de lo normal.", "Medición del programa.", "Medir en agosto."] },
+        { "fecha": "3 ago", "detalle": ["Una señal que no sigue el giro.", "Medición del programa.", "Volver a medir en un mes."] },
+        { "fecha": "18 ago", "detalle": ["Fuga en el sello mecánico.", "Se cambió el sello. Correctivo, 6 horas.", "Medir en septiembre."] },
+        { "fecha": "7 sep", "detalle": ["El sello quedó bien. La señal sigue y creció.", "Medición del programa.", "Programar el cambio de rodamiento."] },
+        { "fecha": "5 oct", "detalle": ["Daño en el rodamiento.", "Medición del programa.", "Pasar la carga a la bomba A y cambiarlo."] },
+        { "fecha": "8 oct", "detalle": ["Rodamiento dañado.", "Se cambió, con la carga en la bomba A. Preventivo.", "Volver a medir con la misma carga."] },
+        { "fecha": "12 oct", "detalle": ["El daño ya no está: de 7.6 a 2.2 mm/s.", "Se volvió a medir.", "Regresar al programa."] },
+        { "fecha": "2 nov", "detalle": ["Nada fuera de lo normal.", "Medición del programa.", "Medir en diciembre."] }
+      ]
+    },
+    "rutas": {
+      "aria_vista": "Qué quieres ver",
+      "vistas": { "toca": "Lo que toca", "pendiente": "Lo pendiente" },
+      "toca": {
+        "barra": "Programa 2026",
+        "titulo": "Qué se mide cada mes",
+        "aria_meses": "Mes del programa",
+        "cuenta": "{a} de {b}",
+        "faltan": "Faltan {n}",
+        "mas": "y {n} más",
+        "pie": "Críticos, cada mes. Media, cada dos. Baja, cada tres. Y se puede cambiar.",
+        "leyenda": ["Medido", "Sin medir", "Además del programa", "Por medir"],
+        "meses": [
+          { "mes": "Jun", "grande": "Tocaban 40. Se midieron 40.", "texto": "Así arranca el programa: toda la planta." },
+          { "mes": "Jul", "grande": "Tocaban 10. Se midieron 10.", "texto": "Los 8 críticos y 2 que se vigilan cada mes." },
+          { "mes": "Ago", "grande": "Tocaban 30. Faltaron 2.", "texto": "El reductor de banda 1 y el mezclador 1. Aquí se ve, no se olvida." },
+          { "mes": "Sep", "grande": "Tocaban 20. Se midieron 22.", "texto": "Los 20 del mes y los 2 que faltaron en agosto." },
+          { "mes": "Oct", "grande": "Tocaban 30. Se midieron 30.", "texto": "Y la bomba B, otra vez, después de repararla." },
+          { "mes": "Nov", "grande": "Tocaban 10. Se midieron 15.", "texto": "Los 10 del mes y 5 con hallazgo abierto." },
+          { "mes": "Dic", "grande": "Tocan 40.", "texto": "Desde hoy sabes cuánto viene." }
+        ]
+      },
+      "pendiente": {
+        "barra": "Orden del 6 de octubre",
+        "titulo": "Seguimiento de hallazgos",
+        "grande": "De 10 pendientes, 3 ya quedaron.",
+        "texto": "Los otros 7 permanecen en la lista. La orden la preparamos nosotros y te la mandamos en PDF.",
+        "encabezados": ["Entró con", "Quedó"],
+        "permanece": "Permanece",
+        "resuelto": "Quedó en Bueno",
+        "lector": "De 10 pendientes, 3 quedaron en Bueno: bomba de alimentación B, motor de banda 4 y bomba de torre 1. Siete permanecen."
+      }
+    },
+    "salud": {
+      "barra": "Lunes 5 de octubre",
+      "titulo": "Qué falla se repite y dónde",
+      "aria_fallas": "Fallas encontradas",
+      "zonas": "Con hallazgo, por zona",
+      "cuenta": "{a} de {b}",
+      "fallas": [
+        { "falla": "Falta de lubricación", "grande": "3 de 10 hallazgos son de lubricación.", "texto": "Tres zonas, la misma falla. Revisa la rutina de engrase." },
+        { "falla": "Desbalance", "grande": "Los 2 están en la torre.", "texto": "Ventiladores 1 y 2. Se balancean en la misma visita." },
+        { "falla": "Conexión caliente", "grande": "2 tableros con conexión caliente.", "texto": "Primero el principal, que es crítico. Luego el de línea 2." },
+        { "falla": "Rodamiento dañado", "grande": "Uno, y está en Alarma.", "texto": "La bomba B. Este no espera." },
+        { "falla": "Desgaste de engranes", "grande": "Uno, en Observación.", "texto": "El reductor de banda 2. Se sigue midiendo." },
+        { "falla": "Desalineación", "grande": "Uno, en Observación.", "texto": "La bomba de torre 1. Falta alinearla." }
+      ]
+    },
+    "comparar": {
+      "titulo": "Bomba A contra bomba B",
+      "unidad": "Vibración, mm/s",
+      "aria_fecha": "Fecha",
+      "bombas": ["Bomba A", "Bomba B"],
+      "puntos": ["Motor, lado libre", "Motor, lado cople", "Bomba, lado cople", "Bomba, lado impulsor"],
+      "limites": ["Precaución", "Alarma"],
+      "pie": "Comparas hasta seis equipos del mismo tipo.",
+      "fechas": [
+        { "fecha": "5 de octubre", "barra": "Lunes 5 de octubre", "grande": "Son gemelas. Una vibra más del triple.", "texto": "7.6 contra 2.2, y en un solo punto. Ahí está el daño." },
+        { "fecha": "2 de noviembre", "barra": "Lunes 2 de noviembre", "grande": "Otra vez vibran parejo.", "texto": "2.2 contra 2.1 en el mismo punto." }
+      ]
+    },
+    "tambien": {
+      "titulo": "También guarda",
+      "renglones": [
+        ["Aceite", "Cada muestra contra su límite, y cómo va cambiando."],
+        ["Fugas de aire", "Cuánto cuesta cada una al año, estimado."],
+        ["Etiqueta QR", "La escaneas en la máquina y abre su ficha."],
+        ["Asistente", "Le preguntas por un equipo. Contesta con el historial y su fecha."]
+      ]
+    },
+    "sin_js": {
+      "fecha": "Fecha",
+      "faltaron": "Sin medir: {n}",
+      "ademas": "Además del programa: {n}"
+    }
+  },
+  "confiabilidad": {
+    "id": "confiabilidad",
+    "titulo": "¿Tu mantenimiento",
+    "resalte": "va mejor?",
+    "texto": "Indicadores de confiabilidad de la bomba B, seis trimestres.",
+    "rotulo": "Con los registros de IDAP. Ejemplo ilustrativo",
+    "aria_opciones": "Indicadores de confiabilidad",
+    "extremos": ["Abr a jun 2025", "Jul a sep 2026"],
+    "a": "a",
+    "pie": "Se registran las horas y las fallas de cada componente. IDAP hace la cuenta y guarda cada periodo.",
+    "boton": { "texto": "Quiero ver los de mi planta", "href": "#contacto" },
+    "nota": "Un trimestre solo dice poco. Por eso van los seis.",
+    "trimestres": ["Abr a jun 2025", "Jul a sep 2025", "Oct a dic 2025", "Ene a mar 2026", "Abr a jun 2026", "Jul a sep 2026"],
+    "parada": "{n} h parada",
+    "horas": "{n} h",
+    "opciones": [
+      {
+        "id": "fallas",
+        "boton": "Entre fallas",
+        "sigla": "MTBF",
+        "numeros": ["22", "91"],
+        "unidad": "días entre una falla y otra",
+        "comentario": "De cuatro fallas en un trimestre a una.",
+        "que_es": "MTBF: las horas que trabaja entre una falla y otra.",
+        "cuenta": "Antes, 2,134 horas entre 4 fallas: 533.5 horas, 22 días. Después, 2,178 entre 1: 91 días.",
+        "leyenda": ["Cada marca, una falla"]
+      },
+      {
+        "id": "reparar",
+        "boton": "Para reparar",
+        "sigla": "MTTR",
+        "numeros": ["10", "6"],
+        "unidad": "horas por reparación",
+        "comentario": "Menos fallas y más cortas.",
+        "que_es": "MTTR: las horas que toma cada reparación.",
+        "cuenta": "Antes, 40 horas entre 4 reparaciones: 10. Después, 6 entre 1: 6.",
+        "leyenda": ["Cada bloque, una reparación"]
+      },
+      {
+        "id": "disponible",
+        "boton": "Lista para trabajar",
+        "sigla": "Disponibilidad",
+        "numeros": ["98.2", "99.7"],
+        "unidad": "% del tiempo",
+        "comentario": "Parece poco. Son 34 horas menos parada por fallas.",
+        "que_es": "Disponibilidad: el tiempo que estuvo lista para trabajar. Descuenta solo las fallas.",
+        "cuenta": "Antes, 533.5 entre 543.5. Después, 2,178 entre 2,184.",
+        "leyenda": []
+      },
+      {
+        "id": "urgente",
+        "boton": "Urgente o programado",
+        "sigla": "IMC e IMP",
+        "numeros": ["80", "20"],
+        "unidad": "% de las horas, por falla",
+        "comentario": "De apagar fuegos a trabajar con fecha.",
+        "que_es": "IMC e IMP: qué parte de las horas de mantenimiento fue por falla y qué parte estaba programada.",
+        "cuenta": "Antes, 40 de 50 horas por falla. Después, 6 de 30.",
+        "leyenda": ["Por falla", "Programado"]
+      }
+    ],
+    "sin_js": {
+      "columnas": ["Trimestre", "Horas entre fallas", "Horas por reparación", "Disponible", "Por falla", "Programado"]
+    }
+  }
+}

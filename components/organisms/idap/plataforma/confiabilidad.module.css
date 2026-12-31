@@ -1,0 +1,71 @@
+/* Los indicadores: dos números gigantes y seis trimestres que no se mueven; solo
+   cambian sus marcas. */
+
+.opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.opcion { position: relative; min-height: 3rem; padding: 0.35rem 0; text-align: left; font-size: 1.0625rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; color: #44687e; cursor: pointer; border-bottom: 2px solid #c3d2dc; transition: color 0.15s; }
+.sigla { display: block; margin-top: 0.2rem; font-size: 0.9375rem; font-weight: 600; line-height: 1; letter-spacing: 0; }
+.opcion:hover { color: var(--primary); }
+.opcion::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 6px; background: var(--secondary); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.25s ease-out; }
+.opcion[aria-pressed="true"] { color: var(--primary); }
+.opcion[aria-pressed="true"]::after { transform: scaleX(1); }
+.opcion:focus-visible { outline: 3px solid #b45f00; outline-offset: 2px; }
+
+.numeros { display: flex; align-items: flex-end; gap: 0.9rem; font-size: 3.75rem; font-weight: 800; line-height: 0.95; letter-spacing: -0.055em; white-space: nowrap; }
+.flecha { width: 2.4rem; height: 1.6rem; margin-bottom: 0.75rem; flex: none; color: #b45f00; }
+.largos { font-size: 3.25rem; line-height: 1.096; }
+@media (max-width: 22.4rem) { .numeros { font-size: 3rem; gap: 0.5rem; } .largos { font-size: 2.6rem; } }
+
+.trimestre { display: grid; grid-template-columns: minmax(0, 1fr) 6.2rem; align-items: center; column-gap: 0.75rem; }
+.cuando { grid-column: 1 / -1; font-size: 0.9375rem; line-height: 1.25rem; font-weight: 600; }
+.marcas { height: 1.375rem; min-width: 0; animation: llega 0.35s ease-out calc(var(--turno) * 45ms) backwards; }
+@keyframes llega { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.marcas:last-child { grid-column: 1 / -1; }
+.valor { text-align: right; font-size: 1.125rem; font-weight: 800; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+.trimestre + .trimestre { margin-top: 0.2rem; }
+
+/* entre fallas: lo que trabajó de corrido, cortado por cada falla */
+.riel { position: relative; height: 100%; }
+.riel::before { content: ""; position: absolute; inset: 0.3rem 0; background: #bcd3e0; }
+.cruz { position: absolute; top: 50%; width: 1.375rem; height: 1.375rem; transform: translate(-50%, -50%); }
+.bloque { display: flex; align-items: center; justify-content: center; height: 100%; flex: none; background: #c81e2b; color: #fff; font-size: 1rem; font-weight: 800; line-height: 1; box-shadow: inset -3px 0 #fff; white-space: nowrap; }
+.lista { display: flex; align-items: center; justify-content: flex-end; height: 100%; padding-right: 0.6rem; background: #bcd3e0; font-size: 1rem; font-weight: 700; line-height: 1; white-space: nowrap; }
+.falla, .programado { display: flex; align-items: center; height: 100%; font-size: 1.0625rem; font-weight: 800; line-height: 1; white-space: nowrap; }
+.falla { background: repeating-linear-gradient(135deg, #f0a9ae 0 7px, #f9d5d8 7px 14px); }
+.falla > span { margin-left: 0.4rem; padding: 0.12rem 0.35rem; background: #fff; }
+.programado { justify-content: flex-end; padding-right: 0.6rem; background: #0f5f9c; color: #fff; }
+
+/* en la pantalla más angosta, "6 h" cabe completo en su bloque */
+@media (max-width: 22.4rem) { .bloque { padding-right: 3px; font-size: 0.875rem; word-spacing: -0.12em; } }
+
+@media (min-width: 64rem) {
+  .opciones { display: flex; gap: 2.75rem; border-bottom: 2px solid #c3d2dc; }
+  .opcion { min-height: 4rem; padding-bottom: 0.9rem; font-size: 1.5rem; border-bottom: 0; }
+  .sigla { margin-top: 0.3rem; font-size: 1.0625rem; }
+  .numeros { font-size: 6.25rem; gap: 1rem; }
+  .largos { font-size: 4.125rem; line-height: 1.439; gap: 0.7rem; }
+  .flecha { width: 3.75rem; height: 2.5rem; margin-bottom: 1.4rem; }
+  .largos .flecha { width: 2.25rem; }
+  .trimestre { grid-template-columns: 8.5rem minmax(0, 1fr) 6.5rem; height: 3.125rem; column-gap: 1rem; border-top: 1px solid rgba(0, 46, 70, 0.18); }
+  .trimestre + .trimestre { margin-top: 0; }
+  .trimestre:last-child { border-bottom: 1px solid rgba(0, 46, 70, 0.18); }
+  .cuando { grid-column: 1; font-size: 1.0625rem; }
+  .marcas { height: 2.125rem; }
+  .marcas:last-child { grid-column: 2 / -1; }
+  .riel::before { inset: 0.55rem 0; }
+  .cruz { width: 2rem; height: 2rem; }
+  .valor { font-size: 1.375rem; }
+  .bloque, .lista, .falla, .programado { font-size: 1.125rem; }
+}
+
+@media (min-width: 80rem) {
+  .opcion { font-size: 1.75rem; }
+  .numeros { font-size: 7.75rem; gap: 1.25rem; }
+  .largos { font-size: 5.125rem; line-height: 1.436; gap: 0.9rem; }
+  .flecha { margin-bottom: 1.9rem; }
+  .largos .flecha { width: 2.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marcas { animation: none; }
+  .opcion, .opcion::after { transition: none; }
+}
