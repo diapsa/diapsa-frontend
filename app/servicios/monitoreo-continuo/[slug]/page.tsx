@@ -14,8 +14,7 @@ const serviceSlugs = [
     "diagnostico-remoto",
 ];
 
-// Solo las páginas de la lista: seguridad de ductos tiene su JSON en
-// data/servicios pero vive en /servicios/seguridad-de-ductos (2026-10-02).
+// Solo las páginas de la lista: data/servicios tiene más archivos que páginas aquí.
 export const dynamicParams = false;
 
 // Generar parámetros estáticos para pre-renderizado

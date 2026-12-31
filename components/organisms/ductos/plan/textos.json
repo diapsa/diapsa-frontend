@@ -1,0 +1,39 @@
+{
+  "titulo": "Arma",
+  "resalte": "tu plan",
+  "texto": "No tienes que cubrir todo.",
+  "fluido": { "pregunta": "¿Qué lleva tu ducto?", "opciones": [["natural", "Gas natural"], ["otro", "Otro gas"], ["liquido", "Líquido"]] },
+  "pregunta": "¿Qué te preocupa?",
+  "partes": [
+    { "id": "estacion", "nombre": "Estación", "detalle": "compresión o bombeo", "grande": "Se mide sin pararla.", "texto": "Vibración, ultrasonido y termografía. Te decimos qué equipo va primero.", "etapa": "hoy" },
+    { "id": "cruce", "nombre": "Cruce", "detalle": "con camino u obra", "grande": "Un centinela en el poste.", "texto": "Va en un poste que ya existe, sin excavar. Primero se prueba en un punto.", "etapa": "prueba" },
+    { "id": "via", "nombre": "Derecho de vía", "detalle": "entran vehículos", "grande": "Centinelas en los accesos.", "texto": "Trabajan con sol y batería. Primero se ve si llega la señal. Si ya tienes fibra tendida, se revisa si sirve.", "etapa": "prueba" },
+    { "id": "valvulas", "nombre": "Válvulas", "detalle": "bridas y conexiones", "grande": "Se busca la fuga.", "texto": "El equipo depende de lo que llevas.", "etapa": "hoy" },
+    { "id": "largo", "nombre": "Tramo largo", "detalle": "entre estaciones", "grande": "Fibra, si ya la tienes.", "texto": "Se revisa si la tuya sirve. Si no hay, se empieza por los cruces.", "etapa": "prueba" }
+  ],
+  "valvulas": {
+    "natural": ["Se busca la fuga.", "Con láser TDLAS o cámara OGI. Después, si conviene, se prueba un monitor acústico fijo."],
+    "otro": ["Se busca la fuga.", "Con ultrasonido o cámara OGI, según tu gas."],
+    "liquido": ["Se escuchan las válvulas.", "Con ultrasonido, para saber cuál no cierra bien. El monitor acústico fijo es para gas."]
+  },
+  "bombeo": "En bombeo: motor, bomba y tablero.",
+  "preocupa": "Te preocupa {equipo}.",
+  "equipos": { "ventilador": "el ventilador del enfriador", "aceite": "la bomba de lubricación", "aire": "el compresor de aire", "tablero": "el tablero eléctrico" },
+  "pestana": "Tu plan",
+  "empieza": "Empieza aquí",
+  "primero": "Primero esta",
+  "quitar": "Quitar {parte}",
+  "vacia": ["Aquí se escribe tu plan", "Toca una parte y te decimos con qué se empieza."],
+  "quien": [
+    ["Lo pone DIAPSA", "El plan, la medición o los equipos, su instalación y su ajuste."],
+    ["Lo pones tú", "El acceso, los permisos, a quién se avisa y tu protocolo."]
+  ],
+  "cotizar": "Cotizar este plan",
+  "whatsapp": "Mandarlo por WhatsApp",
+  "mensaje": "Hola. {nota}",
+  "sinPlan": "Cotizar sin armarlo",
+  "sinJs": "Cotizar",
+  "nota": "No mandes el trazo exacto. Se comparte después, por el medio que tú elijas.",
+  "rotulo": "Ejemplo ilustrativo",
+  "anuncio": { "agrega": "Agregaste {parte}. Tu plan lleva {n}. Empieza por {primera}.", "quita": "Quitaste {parte}.", "primero": "Tu plan empieza por {primera}." }
+}

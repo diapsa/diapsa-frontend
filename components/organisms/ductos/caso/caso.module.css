@@ -1,0 +1,12 @@
+/* Los 90 equipos. Se voltean solo los que cambiaron de una visita a la otra. */
+.equipos { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 0.25rem; perspective: 60rem; }
+.ficha { position: relative; aspect-ratio: 1; transition: opacity 0.25s; }
+.ficha[data-aparte] { opacity: 0.22; }
+.ficha svg { display: block; width: 100%; height: 100%; }
+.voltea { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1) calc(var(--turno) * 15ms); }
+.voltea svg { position: absolute; inset: 0; backface-visibility: hidden; }
+.voltea svg + svg, .voltea[data-ya] { transform: rotateY(180deg); }
+.entra { animation: entra 0.3s ease-out backwards; }
+@keyframes entra { from { opacity: 0; transform: translateY(6px); } }
+@media (min-width: 48rem) { .equipos { gap: 0.5rem; } }
+@media (prefers-reduced-motion: reduce) { .ficha, .voltea { transition: none; } .entra { animation: none; } }

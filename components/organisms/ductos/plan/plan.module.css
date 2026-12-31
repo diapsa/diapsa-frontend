@@ -1,0 +1,135 @@
+/* El plan. Lo que se mueve responde a un toque y se queda quieto. */
+
+/* ---------- acomodo ---------- */
+.pieza { display: grid; gap: 1rem; margin-top: 1rem; scroll-margin-top: 4.5rem; grid-template-columns: minmax(0, 1fr); }
+.pieza > * { min-width: 0; }
+.lleva { order: -1; }
+@media (min-width: 64rem) {
+  .pieza { grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr); grid-template-rows: auto auto auto 1fr; grid-template-areas: "dibujo dibujo" "lleva hoja" "preocupa hoja" "quien hoja"; column-gap: 2rem; row-gap: 1.25rem; }
+  .dibujo { grid-area: dibujo; }
+  .lleva { grid-area: lleva; }
+  .preocupa { grid-area: preocupa; }
+  .hoja { grid-area: hoja; }
+  .quien { grid-area: quien; }
+}
+.pregunta { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; }
+.pieza button { cursor: pointer; }
+.pieza button:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+/* ---------- el dibujo ---------- */
+.tira { position: relative; overflow: auto hidden; border-block: 2px solid var(--primary); background: #ccd7de; scrollbar-width: none; margin-inline: -1.25rem; }
+.tira::-webkit-scrollbar { display: none; }
+.largo { position: relative; width: 44.75rem; aspect-ratio: 5.5; }
+@media (min-width: 40rem) { .tira { margin-inline: 0; border-inline: 2px solid var(--primary); } }
+@media (min-width: 48rem) { .tira { overflow: hidden; } .largo { width: 100%; } }
+/* en celular solo cabían tres letreros y los botones de abajo dicen lo mismo */
+@media (width < 48rem) { .dibujo, .quien > p { display: none; } }
+.velo { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.35s; }
+.velo[data-si] { opacity: 0.8; }
+.velo mask rect[data-va], .velo mask rect:not(:first-child) { fill: #000; opacity: 0; transition: opacity 0.35s; }
+.velo mask rect[data-va] { opacity: 1; }
+.fibra { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; opacity: 0; transition: opacity 0.35s; }
+.fibra[data-va] { opacity: 1; }
+.fibra path { stroke: var(--primary); stroke-width: 6; vector-effect: non-scaling-stroke; }
+.fibra path + path { stroke: var(--secondary); stroke-width: 3; stroke-dasharray: 14 4; }
+.zona { position: absolute; inset-block: 0; cursor: pointer; }
+.zona[data-parte="largo"] { top: 62%; }
+.letrero { position: absolute; top: 0.4rem; left: 50%; display: flex; align-items: center; gap: 0.35rem; transform: translateX(-50%); border: 2px solid var(--primary); background: #fff; padding: 0.15rem 0.45rem 0.15rem 0.2rem; color: var(--primary); font-size: 0.875rem; font-weight: 700; line-height: 1; white-space: nowrap; transition: background-color 0.15s; }
+.zona[data-parte="largo"] .letrero { top: auto; bottom: 0.25rem; }
+/* la estación llega casi al borde: su letrero va abajo, entre los dos tubos que suben */
+.largo .zona[data-parte="estacion"] .letrero { top: 65%; }
+.zona:hover .letrero { background: #fff0d3; }
+.zona[data-va] .letrero { background: var(--primary); color: #fff; }
+@media (min-width: 64rem) { .letrero { top: 0.4rem; gap: 0.5rem; padding: 0.25rem 0.65rem 0.25rem 0.3rem; font-size: 1.0625rem; } }
+
+/* el lugar que ocupa en el plan; el signo más, si todavía no está */
+.signo { display: grid; flex: none; place-items: center; width: 1.375rem; height: 1.375rem; border: 2px solid var(--primary); border-radius: 50%; background: #fff; color: var(--primary); font-size: 0.875rem; font-weight: 800; line-height: 1; }
+.signo svg { width: 0.75rem; fill: none; stroke: currentColor; stroke-width: 3.5; stroke-linecap: round; }
+/* el naranja es solo para por dónde se empieza */
+.signo[data-va] { background: var(--primary); color: #fff; }
+.letrero .signo[data-va], .partes .signo[data-va] { border-color: #fff; background: #fff; color: var(--primary); }
+.signo.signo[data-va="1"] { border-color: var(--secondary); background: var(--secondary); color: var(--primary); }
+
+/* ---------- lo que se contesta ---------- */
+.fluidos, .partes { display: grid; gap: 0.5rem; margin-top: 0.5rem; }
+.fluidos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.partes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fluidos button, .partes button { border: 2px solid var(--primary); border-radius: 0.125rem; background: #fff; color: var(--primary); transition: background-color 0.15s; }
+.fluidos button { min-height: 3.25rem; padding: 0.25rem; font-size: 1rem; font-weight: 700; line-height: 1.1; }
+.partes button { display: flex; min-height: 4rem; align-items: center; gap: 0.5rem; padding: 0.4rem 0.5rem; text-align: left; font-size: 1rem; line-height: 1.15; letter-spacing: -0.015em; }
+.partes button:last-child { grid-column: 1 / -1; min-height: 3.25rem; }
+.partes strong { display: block; font-weight: 800; }
+.partes button:last-child strong { display: inline; }
+.fluidos button:hover, .partes button:hover { background: #fff0d3; }
+.fluidos button[aria-pressed="true"], .partes button[aria-pressed="true"] { background: var(--primary); color: #fff; }
+@media (min-width: 40rem) { .partes button { gap: 0.75rem; padding-inline: 0.8rem; letter-spacing: 0; } .partes .signo { width: 1.75rem; height: 1.75rem; font-size: 1.0625rem; } .partes .signo svg { width: 0.9rem; } .partes strong { font-size: 1.125rem; } }
+@media (64rem <= width < 80rem) { .partes button { gap: 0.5rem; padding-inline: 0.55rem; } .partes strong { font-size: 1.0625rem; letter-spacing: -0.02em; } }
+
+/* ---------- la hoja ---------- */
+.hoja { position: relative; display: flex; flex-direction: column; margin-top: 0.5rem; scroll-margin-top: 5rem; }
+.pestanas { display: flex; align-items: flex-end; gap: 0.25rem; }
+.pestanas h3 { background: var(--primary); padding: 0.6rem 1.1rem 0.5rem; color: #fff; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.pestanas p { border: 2px solid var(--primary); border-bottom: 0; background: #fff; padding: 0.4rem 0.8rem 0.35rem; font-size: 1rem; font-weight: 700; line-height: 1.1; }
+.papel { display: flex; flex: 1; flex-direction: column; border: 2px solid var(--primary); border-top-width: 6px; background: #fff; box-shadow: 0 0.7rem 1.5rem rgb(0 46 70 / 0.16); }
+.papel:focus { outline: none; }
+.papel:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.vacia { display: flex; flex: 1; flex-direction: column; padding: 1.1rem 1rem 1.1rem; }
+.vacia ol { display: none; }
+@media (min-width: 64rem) { .vacia ol { display: grid; flex: 1; margin-top: 0.5rem; } }
+.vacia li { display: flex; align-items: flex-end; gap: 0.75rem; min-height: 2.5rem; }
+.vacia li::after { content: ""; flex: 1; border-bottom: 2px dashed #8fa9b9; }
+.vacia .signo { border-color: #8fa9b9; color: #55748a; }
+.renglones { flex: 1; }
+.renglon { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "banda banda" "signo parte" "grande grande" "texto texto" "etapa etapa" "primero primero"; align-items: center; column-gap: 0.6rem; padding: 0.7rem 1rem 0.85rem; }
+.renglon + .renglon { border-top: 1px solid #a9bfcc; }
+.renglon[data-primero] { box-shadow: inset 6px 0 0 var(--secondary); padding-top: 0; }
+.banda { grid-area: banda; justify-self: start; margin: 0 0 0.6rem -1rem; background: var(--secondary); padding: 0.4rem 0.9rem 0.4rem 1rem; font-size: 1rem; font-weight: 800; line-height: 1.1; }
+.renglon .signo { grid-area: signo; width: 1.75rem; height: 1.75rem; font-size: 1rem; }
+.parte { grid-area: parte; padding-right: 2.5rem; font-size: 1.0625rem; font-weight: 700; line-height: 1.2; }
+.grande { grid-area: grande; margin-top: 0.45rem; font-size: 1.375rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; text-wrap: balance; }
+.renglon[data-primero] .grande { font-size: 1.75rem; }
+.texto { grid-area: texto; margin-top: 0.25rem; font-size: 1.0625rem; line-height: 1.35; text-wrap: pretty; }
+.etapa { grid-area: etapa; display: flex; margin-top: 0.5rem; }
+.etapa > p { font-size: 0.9375rem; letter-spacing: -0.02em; }
+.primero { grid-area: primero; justify-self: start; min-height: 2.75rem; font-size: 1rem; font-weight: 700; line-height: 1.1; text-decoration: underline; text-decoration-color: var(--secondary); text-decoration-thickness: 2px; text-underline-offset: 4px; white-space: nowrap; }
+@media (min-width: 22.5rem) { .renglon[data-etapa="hoy"] .primero { grid-area: etapa; justify-self: end; margin-top: 0.5rem; } }
+.primero:hover { text-decoration-thickness: 4px; }
+.quitar { position: absolute; top: 0.15rem; right: 0.35rem; display: grid; width: 2.75rem; height: 2.75rem; place-items: center; }
+.quitar svg { width: 1rem; fill: none; stroke: currentColor; stroke-width: 2.75; stroke-linecap: round; }
+.renglon[data-primero] .quitar { top: 1.75rem; }
+.quitar:hover { background: #fff0d3; }
+.salida { border-top: 2px solid var(--primary); padding: 1rem; }
+@media (min-width: 40rem) {
+  .vacia { padding: 1.5rem 1.5rem 1rem; }
+  .renglon { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "banda banda banda" "signo parte etapa" ". grande primero" ". texto texto"; column-gap: 0.9rem; padding: 0.7rem 1.5rem 0.95rem; }
+  .banda { margin: 0 0 0.35rem -1.5rem; padding-left: 1.5rem; }
+  .parte { padding-right: 0; }
+  .etapa { margin: 0 1.75rem 0 0; }
+  .etapa > p { font-size: 1rem; letter-spacing: 0; }
+  .grande { grid-column: 2 / -1; margin-top: 0.25rem; padding-right: 7rem; }
+  .primero, .renglon[data-etapa="hoy"] .primero { grid-area: primero; justify-self: end; margin-block: -0.5rem; }
+  .texto { margin-top: 0.2rem; }
+  .quitar { top: 0.3rem; right: 0.5rem; }
+  .renglon[data-primero] .quitar { top: 1.9rem; }
+  .salida { padding: 1rem 1.5rem; }
+}
+@media (64rem <= width < 80rem) { .parte { white-space: nowrap; } .etapa > p { padding-inline: 0.5rem; font-size: 0.9375rem; letter-spacing: -0.02em; } }
+/* la hoja se monta sobre el dibujo; caben tres partes sin que crezca */
+/* al llegar desde "Ver mi plan" se ve también el dibujo */
+@media (min-width: 64rem) { .hoja { margin-top: -3.4rem; scroll-margin-top: 24rem; } .renglones, .vacia { min-height: 25.5rem; } }
+
+/* ---------- quién pone qué ---------- */
+.quien dl { display: grid; gap: 0.9rem; }
+.quien dl > div { border-top: 4px solid var(--secondary); padding-top: 0.5rem; font-size: 1.125rem; line-height: 1.35; text-wrap: pretty; }
+.quien dl > div + div { border-color: var(--primary); }
+.quien > p { margin-top: 1rem; font-size: 0.875rem; line-height: 1.35; }
+.quien dt { font-weight: 800; }
+@media (min-width: 22.5rem) { .quien dl { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 40rem) { .quien dl { gap: 1.25rem; } }
+
+.entra { animation: entra 0.25s ease-out backwards; }
+@keyframes entra { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  .entra { animation: none; }
+  .velo, .velo mask rect, .fibra, .letrero, .fluidos button, .partes button { transition: none; }
+}

@@ -1,0 +1,33 @@
+{
+  "antetitulo": "Caso real. Dos estaciones de compresión de gas natural",
+  "titulo": "Seis meses",
+  "resalte": "después",
+  "modo": "Visita",
+  "grupo": "Qué pasó con los 90",
+  "visitas": [
+    { "id": "primera", "boton": "Primera visita", "cuenta": [46, 44, 0], "grande": "44 salieron con aviso.", "texto": "De 90 equipos, 44 estaban en precaución. Los 44 tenían su recomendación por escrito." },
+    { "id": "segunda", "boton": "Seis meses después", "cuenta": [38, 48, 4], "grande": "Cuatro llegaron a alarma.", "texto": "Los cuatro ya tenían aviso desde la primera visita." }
+  ],
+  "estados": ["Sin pendiente", "Precaución", "Alarma"],
+  "grupos": [
+    { "id": "alarma", "n": 4, "dice": "llegaron a alarma", "grande": "En uno, la vibración había bajado.", "texto": "Y aun así estaba peor. Lo delataron el calor y el sonido. Por eso no se mide con una sola técnica." },
+    { "id": "sigue", "n": 35, "dice": "siguen en precaución", "grande": "Cambiaron el rodamiento. La banda siguió muy tensa.", "texto": "Pasó en dos ventiladores. El reporte anterior ya pedía revisar la banda." },
+    { "id": "nueva", "n": 13, "dice": "pasaron a precaución", "grande": "Se vio porque hubo segunda visita.", "texto": "Seis meses antes estaban sin pendiente." },
+    { "id": "baja", "n": 5, "dice": "salieron de precaución", "grande": "Tres quedaron limpios.", "texto": "Los otros dos quedaron en observación: hay que volver a medirlos." },
+    { "id": "bien", "n": 33, "dice": "siguen sin pendiente", "grande": "Aquí no hay nada que cambiar.", "texto": "Se vuelven a medir y ya." }
+  ],
+  "lector": { "visita": "{boton}: {a} sin pendiente, {b} en precaución y {c} en alarma. {grande} {texto}", "grupo": "{n} {dice}. {grande} {texto}" },
+  "tabla": "Los mismos 90 equipos en las dos visitas",
+  "barras": {
+    "titulo": "¿Dónde se juntaron los avisos?",
+    "grande": "En los ventiladores que enfrían el gas.",
+    "de": "{n} de {total}",
+    "filas": [
+      ["Esos ventiladores", 35, 40],
+      ["Otros equipos que giran", 20, 56],
+      ["Tableros y puntos eléctricos", 4, 25]
+    ]
+  },
+  "nota": "En la segunda visita se midieron 121 equipos y tableros: 62 sin pendiente, 52 en precaución y 7 en alarma. Tres de esos siete no se habían medido antes. “Sin pendiente” incluye los que solo quedaron en observación.",
+  "enlace": { "texto": "Así se guarda el historial en IDAP", "href": "/servicios/idap" }
+}
