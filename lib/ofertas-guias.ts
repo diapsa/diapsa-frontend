@@ -198,9 +198,9 @@ const POR_SERVICIO: Record<string, OfertaGuia> = {
     interes: "Diagnóstico Remoto 24/7",
   },
   "/servicios/seguridad-de-ductos": {
-    etiqueta: "Vigilancia 24 horas",
+    etiqueta: "Seguridad de ductos",
     titulo: "¿Sabrías hoy si alguien tocó tu ducto?",
-    texto: "Te proponemos cómo vigilar el derecho de vía con sensores que avisan de fugas, excavaciones y tomas clandestinas.",
+    texto: "Medimos tu estación, buscamos fugas y probamos en tu tramo equipos que avisan de excavaciones y de lo que cambia en el derecho de vía.",
     whatsapp: "Hola, leí una guía de ductos. Quiero una propuesta de vigilancia para mi ducto.",
     interes: "Seguridad de Ductos",
   },

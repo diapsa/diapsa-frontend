@@ -1,7 +1,7 @@
 {
   "slug": "sistemas-de-deteccion-de-fugas-en-ductos-tipos-y-cual-conviene",
   "titulo": "Sistemas de detección de fugas en ductos: tipos y cuál conviene",
-  "extracto": "Una fuga en un ducto puede detectarse por lo que cambia en el flujo, por el sonido que hace, por la vibración o por la temperatura que deja. Cómo funciona cada sistema, qué tamaño de fuga alcanza a ver y cómo se combinan.",
+  "extracto": "Una fuga en un ducto puede detectarse por lo que cambia en el flujo, por el sonido que hace, por la vibración o por la temperatura que deja. Cómo funciona cada sistema, qué fuga ve cada uno y cómo se combinan.",
   "portada": "/images/blog/deteccion-fugas-ductos.webp",
   "fecha": "2026-10-02T18:00:00.200000Z",
   "seo": {
@@ -9,33 +9,33 @@
     "descripcion": "Balance de masa, ondas de presión, monitoreo acústico, fibra óptica DAS y DTS e inspección con cámaras: ventajas de cada sistema y cómo se combinan."
   },
   "bloques": [
-    ["p", "Una fuga en un ducto no siempre es una ruptura espectacular. Muchas empiezan pequeñas, en una válvula, una brida o un punto debilitado, y crecen con el tiempo. Detectarlas pronto evita pérdidas de producto, riesgos para la gente y daños ambientales, y hay varias formas de hacerlo."],
+    ["p", "Una fuga en un ducto no siempre es una ruptura espectacular. Muchas empiezan pequeñas, en una válvula, una brida o un punto debilitado, y crecen con el tiempo. Detectarlas pronto ayuda a reducir pérdidas de producto, riesgos para la gente y daños ambientales, y hay varias formas de hacerlo."],
     ["p", "Cada sistema mira la fuga desde un ángulo distinto, y por eso los operadores suelen combinar más de uno."],
 
     ["h2", "Por lo que cambia en el flujo"],
     ["h3", "Balance de masa o de volumen"],
-    ["p", "Compara lo que entra con lo que sale del ducto, corrigiendo por presión y temperatura. Si sale menos de lo que entra, algo se está perdiendo. Es la base de muchos sistemas computacionales de monitoreo y cubre todo el ducto, pero tarda más en ver las fugas pequeñas y no siempre dice dónde están."],
+    ["p", "Compara lo que entra con lo que sale del ducto, corrigiendo por presión y temperatura. Si sale menos de lo que entra, algo se está perdiendo. Es la base de muchos sistemas computacionales de monitoreo y cubre todo el ducto, pero tarda más en ver las fugas pequeñas y no siempre dice dónde están. En gas es más difícil, porque el ducto guarda más o menos gas según la presión."],
     ["h3", "Ondas de presión"],
-    ["p", "Una fuga repentina genera una caída de presión que viaja por el ducto en ambas direcciones. Con sensores en distintos puntos, el tiempo de llegada de esa onda permite ubicar la fuga. Funciona bien con fugas que aparecen de golpe."],
+    ["p", "Una fuga repentina genera una caída de presión que viaja por el ducto en ambas direcciones. Con sensores en distintos puntos, el tiempo de llegada de esa onda permite ubicar la fuga. Sirve sobre todo en ductos de líquidos y con fugas que aparecen de golpe. En gas la onda se apaga pronto, y los cambios normales de presión pueden dar falsas alarmas."],
 
     ["h2", "Por el sonido de la fuga"],
-    ["p", "El gas que escapa a presión por un orificio produce un sonido característico, sobre todo en ultrasonido. Un monitor acústico fijo junto a un pozo, un cabezal o una estación de válvulas lo escucha todo el día y reconoce esa huella con inteligencia artificial. Es muy sensible en las instalaciones donde se concentra el riesgo de fuga."],
+    ["p", "El gas que escapa a presión por un orificio produce un sonido característico, sobre todo en ultrasonido. Un monitor acústico fijo junto a un pozo, un cabezal o una estación de válvulas lo escucha todo el día. Oye gas a presión cerca del equipo. No sirve para líquidos, y el ruido de otras máquinas puede estorbar: por eso se prueba en el sitio."],
 
     ["h2", "Por la vibración y la temperatura a lo largo del trazo"],
     ["h3", "Fibra óptica DAS"],
-    ["p", "Una fibra tendida junto al ducto funciona como un micrófono continuo de decenas de kilómetros. Además de excavaciones e intrusiones, puede detectar el ruido de una fuga y decir en qué punto del trazo está."],
+    ["p", "Una fibra tendida junto al ducto funciona como un sensor continuo de vibración. Se usa sobre todo para excavaciones y vehículos. A veces también capta una fuga, por lo general si es grande y la fibra está cerca del tubo."],
     ["h3", "Fibra óptica DTS"],
-    ["p", "Mide la temperatura a lo largo de la fibra. Una fuga puede cambiar la temperatura del suelo alrededor del ducto, por ejemplo por el enfriamiento del gas que se expande, y la DTS ubica ese cambio."],
+    ["p", "Mide la temperatura a lo largo de la fibra. Una fuga puede cambiar la temperatura del suelo alrededor del ducto, por ejemplo por el enfriamiento del gas que se expande, y la DTS ubica ese cambio. También cambia con la lluvia, el riego o el clima, así que se confirma en campo."],
 
     ["h2", "Por inspección en campo"],
-    ["p", "Las cámaras acústicas y las cámaras ópticas de gas permiten ver la fuga en una inspección: muestran de dónde sale el sonido o la nube de gas. No vigilan todo el día, pero confirman y ubican con precisión lo que los sistemas en línea detectan, y revisan a detalle estaciones e instalaciones."],
+    ["p", "Las cámaras acústicas y las cámaras ópticas de gas permiten ver la fuga en una inspección: muestran de dónde sale el sonido o la nube de gas. No vigilan todo el día, pero ayudan a ubicar la fuga en válvulas, bridas y equipos a la vista. Si el ducto está enterrado, el gas puede salir lejos del punto de la fuga, y el operador lo confirma con otros métodos."],
 
     ["h2", "Cómo elegir"],
     ["lista", [
-      "Para todo el ducto y fugas grandes: balance de masa y ondas de presión, desde el sistema de control.",
+      "Para todo el ducto y fugas grandes: balance de masa y, en líquidos, ondas de presión, desde el sistema de control.",
       "Para pozos, cabezales y estaciones de válvulas: monitoreo acústico fijo.",
       "Para tramos largos con fibra tendida o por tender: DAS y DTS.",
-      "Para confirmar y ubicar con precisión: inspección con cámaras acústicas u ópticas.",
+      "Para confirmar y ubicar en lo que está a la vista: inspección con cámaras acústicas u ópticas.",
       "Para prevenir el daño que causa muchas fugas: vigilancia del derecho de vía contra excavaciones."
     ]],
 
@@ -43,10 +43,12 @@
     ["h3", "¿Cuál es el mejor sistema de detección de fugas?"],
     ["p", "No hay uno solo. Cada sistema ve un tamaño y un tipo de fuga distintos, y la combinación depende del producto, de la longitud del ducto, de sus instalaciones y de los tramos de riesgo."],
     ["h3", "¿Un sistema acústico detecta fugas lejos del equipo?"],
-    ["p", "Un monitor acústico fijo está pensado para su entorno cercano, como un pozo o una estación. Para tramos largos se usa la fibra óptica, que escucha a lo largo de todo el trazo."],
+    ["p", "Un monitor acústico fijo está pensado para su entorno cercano, como un pozo o una estación. Para tramos largos se usa la fibra óptica, que siente a lo largo de la fibra."],
     ["h3", "¿La detección de fugas sustituye la inspección en campo?"],
-    ["p", "No. Los sistemas en línea avisan y ubican; la inspección en campo confirma, mide y revisa a detalle. Se complementan."],
+    ["p", "No. Los sistemas en línea avisan y dan una ubicación; la inspección en campo confirma, ubica y revisa a detalle. Se complementan."],
+    ["h3", "¿Qué hago si sospecho una fuga?"],
+    ["p", "No te acerques, no enciendas nada, no arranques motores ni muevas válvulas. Aléjate a pie y, ya lejos, llama al 911 y al número del poste marcador."],
 
-    ["nota", "Instalamos [monitoreo acústico de fugas y fibra óptica para ductos](/servicios/seguridad-de-ductos), y confirmamos cada hallazgo con [detección de fugas de gas](/servicios/deteccion-gas) en campo."]
+    ["nota", "En [seguridad de ductos](/servicios/seguridad-de-ductos) se instala monitoreo acústico o fibra, según tu tramo. Con la zona liberada, ayudamos a ubicar la fuga con [cámara](/servicios/deteccion-gas)."]
   ]
 }

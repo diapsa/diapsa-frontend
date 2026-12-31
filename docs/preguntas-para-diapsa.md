@@ -19,8 +19,6 @@ Lista reunida el 2026-10-04 con todo lo que el sitio afirma y conviene validar c
 
 ## Seguridad de ductos
 
-10. ¿Cuál es el alcance real de detección del centinela PS-20A? La ficha de Hertzinno dice 0 a 100 metros en un lado y hasta 500 en la tabla; la página no da cifra.
-11. ¿El servicio incluye instalación y monitoreo por especialistas de DIAPSA, como dice la página, o solo la venta del equipo?
 12. ¿Qué ancho de derecho de vía se maneja como referencia? La nota se dejó sin cifra.
 
 ## Sensores y monitoreo en línea

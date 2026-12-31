@@ -1,0 +1,106 @@
+{
+  "titulo": "Llegó el aviso.",
+  "resalte": "¿Y ahora?",
+  "texto": "Una semana de ejemplo. Toca un día.",
+  "grupo": "La semana en tu ducto",
+  "rotulos": { "que": "Qué", "donde": "Dónde", "noSabe": "Lo que no sabe", "pasos": "Quién hace qué" },
+  "espera": "Aquí decides tú. Toca una respuesta.",
+  "decidido": "Decidido",
+  "falta": "Falta decidir",
+  "duenos": { "tu": "Tú", "diapsa": "DIAPSA", "equipo": "Equipo", "ambos": "Tú y DIAPSA" },
+  "jueves": { "nombre": "Jueves", "detalle": "vuelve la patrulla" },
+  "dias": [
+    {
+      "id": "ventilador",
+      "nombre": "Lunes",
+      "detalle": "Estación",
+      "etapa": "hoy",
+      "parte": "estacion",
+      "hora": "Medición en ruta",
+      "que": "Ventilador 2, en alarma. Rodamiento del motor dañado y banda demasiado tensa.",
+      "donde": "Estación, enfriador",
+      "noSabe": "Qué día va a parar.",
+      "pregunta": "¿Cuándo lo paras?",
+      "opciones": [
+        { "dice": "Hoy", "grande": "Ya sabes qué pedir.", "texto": "El rodamiento y la revisión de la banda, en la misma parada." },
+        { "dice": "En el próximo paro", "grande": "Se puede, si tienes respaldo.", "texto": "Mientras, se vuelve a medir. Si empeora, se adelanta." }
+      ],
+      "pasos": [
+        { "de": "diapsa", "dice": "Te decimos cuál es y qué tiene." },
+        { "de": "tu", "dice": "Decides cuándo." },
+        { "de": "tu", "dice": "Tu gente cambia el rodamiento y corrige la banda." },
+        { "de": "diapsa", "dice": "Volvemos a medir." }
+      ],
+      "foto": {
+        "src": "/images/servicios/vibraciones-mecanicas/carrusel/trabajo-en-ventilador.webp",
+        "lugar": "40% 45%",
+        "alt": "Un analista de DIAPSA de pie y tres técnicos trabajando junto a la base de un ventilador industrial y su motor.",
+        "pie": "Trabajo en un ventilador industrial"
+      },
+      "enlace": { "texto": "Ver análisis de vibraciones", "href": "/servicios/monitoreo-condicion/vibraciones-mecanicas" }
+    },
+    {
+      "id": "excava",
+      "nombre": "Martes",
+      "detalle": "Cruce",
+      "etapa": "prueba",
+      "parte": "cruce",
+      "hora": "11:40 a.m.",
+      "que": "Posible excavación. 2 fotos.",
+      "donde": "Cruce con camino, poste 2",
+      "noSabe": "Si tenía permiso.",
+      "pregunta": "¿Tenía permiso?",
+      "opciones": [
+        { "dice": "Sí, tenía", "grande": "La obra espera a tu gente.", "texto": "Nadie excava hasta que ubiquen y marquen el ducto. Luego sigue, con alguien tuyo ahí." },
+        { "dice": "No tenía", "grande": "Se pide parar.", "texto": "Tu centro de control manda a tu gente, según tu protocolo." }
+      ],
+      "pasos": [
+        { "de": "equipo", "dice": "Manda el punto y las fotos." },
+        { "de": "tu", "dice": "Ves si tenía permiso." },
+        { "de": "tu", "dice": "Tu gente va y habla con quien excava." },
+        { "de": "tu", "dice": "Si la máquina tocó el tubo, se revisa, aunque no se vea fuga." }
+      ],
+      "foto": {
+        "src": "/images/servicios/seguridad-de-ductos/aviso-cruce.webp",
+        "lugar": "50% 50%",
+        "alt": "Dibujo visto desde lo alto del poste: una excavadora empieza un hoyo junto al camino.",
+        "pie": "Dibujo de lo que vería la cámara del poste",
+        "sello": "Poste 2, 11:40 a.m."
+      }
+    },
+    {
+      "id": "fuga",
+      "nombre": "Miércoles",
+      "detalle": "Válvulas",
+      "etapa": "prueba",
+      "parte": "valvulas",
+      "hora": "4:30 a.m.",
+      "que": "Posible fuga: suena a gas que escapa a presión.",
+      "donde": "Estación de válvulas",
+      "noSabe": "De qué tamaño es.",
+      "pregunta": "¿Cambió la presión?",
+      "opciones": [
+        { "dice": "Sí", "grande": "No esperes confirmación.", "texto": "Avisa a emergencias y sigue tu plan. Nada espera a que lleguemos." },
+        { "dice": "No", "grande": "No la descartes.", "texto": "Una fuga chica puede no mover la presión. Sigue tu plan y compara con tus otros detectores, sin acercarte." }
+      ],
+      "pasos": [
+        { "de": "equipo", "dice": "Dice en qué estación y qué oyó." },
+        { "de": "tu", "dice": "Tu protocolo va primero. Solo tu gente cierra válvulas." },
+        { "de": "diapsa", "dice": "Con la zona liberada, ayudamos a ubicarla. Con cámara OGI o, si es metano, con láser TDLAS." },
+        { "de": "ambos", "dice": "La reparas tú. Volvemos a medir." }
+      ],
+      "foto": {
+        "src": "/images/servicios/seguridad-de-ductos/busqueda-de-fugas.webp",
+        "lugar": "40% 32%",
+        "alt": "Analista de DIAPSA, de espaldas, con casco rojo, busca fugas con una cámara en mano en una planta industrial.",
+        "pie": "Búsqueda de fugas. En el círculo, la pantalla del equipo en otra toma",
+        "lupa": { "src": "/images/servicios/seguridad-de-ductos/real/codo-en-pantalla.webp", "alt": "Pantalla del equipo: un punto rojo marca un lugar sobre un codo de tubería amarilla." }
+      },
+      "enlace": { "texto": "Ver detección de gas", "href": "/servicios/deteccion-gas" }
+    }
+  ],
+  "cierre": "El aviso te dice qué puede estar pasando y dónde. Confirmar, decidir y cerrar una válvula te toca a ti.",
+  "regla": "Antes de instalar acordamos por escrito qué avisos te despiertan, cuáles esperan a la mañana y cuáles no se mandan.",
+  "rotulo": "Avisos recreados. Ejemplo ilustrativo",
+  "anuncio": "{nombre}. {que} Dónde: {donde}. Lo que no sabe: {noSabe}"
+}
