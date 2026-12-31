@@ -5,15 +5,18 @@ import Apertura from "./Apertura";
 import { TEXTOS } from "./datos";
 import Informe from "./Informe";
 import Llenado from "./Llenado";
+import Confiabilidad from "./plataforma/Confiabilidad";
+import Plataforma from "./plataforma/Plataforma";
+import { ConfiabilidadSinJs, PlataformaSinJs } from "./plataforma/SinJs";
 import Preguntas from "./Preguntas";
 import SinJs from "./SinJs";
 
 /**
  * CuerpoIdap
- * IDAP contado desde el informe que se lee una vez y se pierde: quien lee toca
- * una de las cuatro preguntas del lunes y la pantalla se la contesta con la
- * misma bomba de principio a fin; luego ve quién la llena y pide un informe de
- * ejemplo. Los datos de la pantalla son ilustrativos.
+ * Una sola planta de 40 equipos, de principio a fin: cuál va primero, qué pasó
+ * con la bomba B, todo lo que queda guardado de ella y de los demás, y si el
+ * mantenimiento va mejor. Después ve quién llena IDAP y hojea un informe. Los
+ * datos de las pantallas son ilustrativos.
  */
 export default function CuerpoIdap() {
   return (
@@ -26,6 +29,12 @@ export default function CuerpoIdap() {
       <Preguntas>
         <SinJs />
       </Preguntas>
+      <Plataforma>
+        <PlataformaSinJs />
+      </Plataforma>
+      <Confiabilidad>
+        <ConfiabilidadSinJs />
+      </Confiabilidad>
       <Llenado />
       <Informe />
       <div data-despeja className="[&_h2>span]:inline-block">

@@ -1,0 +1,78 @@
+{
+  "h1": "IDAP",
+  "h1b": "Software de mantenimiento predictivo",
+  "pregunta": "40 equipos.",
+  "resalte": "¿Cuál va primero?",
+  "apoyo": "IDAP te dice cómo está cada uno, desde cuándo y qué sigue.",
+  "botones": {
+    "cotizar": { "texto": "Cotizar", "href": "#contacto" },
+    "whatsapp": { "texto": "WhatsApp", "mensaje": "Hola, quiero información de IDAP para mi planta." }
+  },
+  "pista": "Toca un equipo",
+  "rotulo": "Pantalla recreada. Ejemplo ilustrativo",
+  "ventana": "Pantalla de IDAP recreada con datos de ejemplo",
+  "grupo": "Equipos de la planta",
+  "fecha": "Lunes 5 de octubre",
+  "cuenta": [["alarma", 1], ["precaucion", 3], ["observacion", 6], ["bueno", 30]],
+  "meses": ["Jun", "Jul", "Ago", "Sep", "Oct"],
+  "criticidad": "Criticidad",
+  "sigue": "Qué sigue",
+  "lector": "{nombre}, {estado}. {mide}: {valor}. {sigue}",
+  "equipos": [
+    {
+      "id": "bomba-b",
+      "letrero": "Bomba B",
+      "nombre": "Bomba de alimentación B",
+      "criticidad": "alta",
+      "mide": "Vibración, mm/s",
+      "decimales": 1,
+      "tope": 7.6,
+      "lecturas": [[2.4, "bueno"], [2.5, "bueno"], [3.4, "observacion"], [5.1, "precaucion"], [7.6, "alarma"]],
+      "sigue": "Pasar la carga a la bomba A y cambiar el rodamiento."
+    },
+    {
+      "id": "bomba-a",
+      "letrero": "Bomba A",
+      "nombre": "Bomba de alimentación A",
+      "criticidad": "alta",
+      "mide": "Vibración, mm/s",
+      "decimales": 1,
+      "tope": 7.6,
+      "lecturas": [[2.1, "bueno"], [2.2, "bueno"], [2.1, "bueno"], [2.3, "bueno"], [2.2, "bueno"]],
+      "sigue": "Nada por reparar. Puede tomar la carga de la bomba B."
+    },
+    {
+      "id": "tablero",
+      "letrero": "Tablero principal",
+      "nombre": "Tablero principal",
+      "criticidad": "alta",
+      "mide": "Conexión más caliente, °C",
+      "decimales": 0,
+      "tope": 66,
+      "lecturas": [[41, "bueno"], [43, "bueno"], [48, "bueno"], [57, "observacion"], [66, "precaucion"]],
+      "sigue": "Reapretar la conexión y repetir la foto térmica."
+    },
+    {
+      "id": "ventilador",
+      "letrero": "Ventilador",
+      "nombre": "Ventilador de torre 2",
+      "criticidad": "media",
+      "mide": "Vibración, mm/s",
+      "decimales": 1,
+      "tope": 7.6,
+      "lecturas": [[3, "bueno"], [3.1, "bueno"], [3.9, "observacion"], [4.3, "observacion"], [5.2, "precaucion"]],
+      "sigue": "Balancear las aspas y volver a medir."
+    },
+    {
+      "id": "banda",
+      "letrero": "Banda 4",
+      "nombre": "Motor de banda 4",
+      "criticidad": "baja",
+      "mide": "Ultrasonido, dB",
+      "decimales": 0,
+      "tope": 36,
+      "lecturas": [[22, "bueno"], [23, "bueno"], [25, "bueno"], [31, "observacion"], [36, "precaucion"]],
+      "sigue": "Lubricar el rodamiento y volver a escucharlo."
+    }
+  ]
+}
