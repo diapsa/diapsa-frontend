@@ -1,0 +1,442 @@
+{
+  "relevo": {
+    "titulo": "El relevo:",
+    "resalte": "quién hace qué",
+    "texto": "Toca una tarea.",
+    "mes": "Mes",
+    "tramo": "Meses {a} a {b}",
+    "par": "Meses {a} y {b}",
+    "pones": "Tú pones",
+    "quien": {
+      "diapsa": "DIAPSA",
+      "juntos": "Juntos",
+      "gente": "Tu gente"
+    },
+    "rotulo": "Ejemplo ilustrativo. Los meses cambian con tu planta.",
+    "abre": "medir",
+    "tareas": [
+      {
+        "id": "aprender",
+        "nombre": "Aprender a medir",
+        "grande": "Aprende más de una persona.",
+        "tramos": [
+          {
+            "quien": "diapsa",
+            "de": 1,
+            "a": 2,
+            "texto": "Enseñamos en aula y junto a tus máquinas."
+          },
+          {
+            "quien": "juntos",
+            "de": 3,
+            "a": 8,
+            "texto": "Dudas y correcciones, ya en la ruta."
+          }
+        ],
+        "pones": "Tu gente y las máquinas donde va a practicar."
+      },
+      {
+        "id": "elegir",
+        "nombre": "Elegir qué va primero",
+        "grande": "Tú conoces tu planta. Nosotros ponemos el orden.",
+        "tramos": [
+          {
+            "quien": "juntos",
+            "de": 2,
+            "a": 3,
+            "texto": "Producción, mantenimiento y seguridad califican cada equipo con nosotros."
+          }
+        ],
+        "pones": "Tu lista de equipos, manuales e historial. Lo que falte se levanta en campo."
+      },
+      {
+        "id": "medir",
+        "nombre": "Medir la ruta",
+        "grande": "Medir es lo primero que pasa a tus manos.",
+        "tramos": [
+          {
+            "quien": "diapsa",
+            "de": 3,
+            "a": 5,
+            "texto": "Medimos y tu gente va con nosotros."
+          },
+          {
+            "quien": "juntos",
+            "de": 6,
+            "a": 8,
+            "texto": "Mide tu gente. Nosotros a un lado."
+          },
+          {
+            "quien": "gente",
+            "de": 9,
+            "a": 12,
+            "texto": "Sale a la ruta. Revisamos sus lecturas."
+          }
+        ],
+        "pones": "Tus máquinas trabajando normal."
+      },
+      {
+        "id": "leer",
+        "nombre": "Leer la medición",
+        "grande": "Leer toma más tiempo que medir.",
+        "tramos": [
+          {
+            "quien": "diapsa",
+            "de": 3,
+            "a": 6,
+            "texto": "Decimos qué tiene el equipo y por qué."
+          },
+          {
+            "quien": "juntos",
+            "de": 7,
+            "a": 12,
+            "texto": "Tu gente da su lectura. La comparamos con la nuestra."
+          }
+        ],
+        "pones": "Lo que tu gente sabe de cada máquina."
+      },
+      {
+        "id": "arreglo",
+        "nombre": "Programar el arreglo",
+        "grande": "Un hallazgo sin fecha se queda en el reporte.",
+        "tramos": [
+          {
+            "quien": "gente",
+            "de": 3,
+            "a": 12,
+            "texto": "Pone responsable y fecha. Te decimos qué tan urgente es y al final se vuelve a medir."
+          }
+        ],
+        "pones": "La fecha del paro, si hace falta parar."
+      },
+      {
+        "id": "indicadores",
+        "nombre": "Llevar los indicadores",
+        "grande": "Primero se ve cómo estás. Luego se pone la meta.",
+        "tramos": [
+          {
+            "quien": "diapsa",
+            "de": 1,
+            "a": 6,
+            "texto": "Armamos la hoja del mes y te la explicamos."
+          },
+          {
+            "quien": "juntos",
+            "de": 7,
+            "a": 12,
+            "texto": "La llenamos y la revisamos contigo."
+          }
+        ],
+        "pones": "Las horas de mantenimiento y los paros del mes."
+      }
+    ]
+  },
+  "mesa": {
+    "titulo": "Lo que se queda",
+    "resalte": "sobre tu mesa",
+    "texto": "Toca una hoja y ábrela.",
+    "grupo": "Las hojas del programa, por etapa",
+    "etapa": "Etapa",
+    "abrir": "Abrir",
+    "abre": "lista",
+    "rotulo": "Ejemplo ilustrativo: una planta de 148 equipos.",
+    "idap": {
+      "texto": "Tus equipos y su historial, en",
+      "enlace": "IDAP",
+      "href": "/servicios/idap"
+    },
+    "cotizar": "Quiero esto en mi planta",
+    "hojas": [
+      {
+        "id": "practica",
+        "etapa": "Formación",
+        "titulo": "Quién ya sabe medir",
+        "detalle": "8 técnicos, mes 6",
+        "niveles": {
+          "1": "Aula",
+          "2": "Práctica",
+          "3": "En ruta"
+        },
+        "columna": "Tu gente",
+        "persona": "Técnico",
+        "tecnicas": [
+          {
+            "id": "vibraciones",
+            "nombre": "Vibraciones",
+            "nota": "Si uno falta, quedan dos.",
+            "texto": "Tres ya miden vibraciones en la ruta."
+          },
+          {
+            "id": "termografia",
+            "nombre": "Termografía",
+            "nota": "Aquí hay de dónde escoger.",
+            "texto": "Tres en la ruta y cuatro en práctica."
+          },
+          {
+            "id": "ultrasonido",
+            "nombre": "Ultrasonido",
+            "nota": "Aquí falta gente.",
+            "texto": "Solo dos en la ruta. El siguiente se forma en esta técnica."
+          }
+        ],
+        "filas": [
+          [
+            3,
+            2,
+            1
+          ],
+          [
+            2,
+            3,
+            2
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            3,
+            3,
+            1
+          ],
+          [
+            1,
+            3,
+            2
+          ],
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "lista",
+        "etapa": "Diagnóstico",
+        "titulo": "Qué equipo va primero",
+        "detalle": "4 de 148 equipos",
+        "columnas": [
+          "Letra",
+          "Equipo",
+          "Qué se le mide",
+          "Cada"
+        ],
+        "filas": [
+          {
+            "letra": "A",
+            "equipo": "Bomba de proceso",
+            "mide": "Vibraciones, termografía y ultrasonido",
+            "cada": "Mes",
+            "nota": "Es A: si falla, se detiene la línea.",
+            "texto": "Qué tan seguido falla, 4 de 5. Qué pasa si falla, 5 de 5. Se multiplican: 20."
+          },
+          {
+            "letra": "A",
+            "equipo": "Tablero principal",
+            "mide": "Termografía",
+            "cada": "Mes",
+            "nota": "Es A: si falla, se va la luz.",
+            "texto": "Qué tan seguido falla, 3 de 5. Qué pasa si falla, 5 de 5. Se multiplican: 15."
+          },
+          {
+            "letra": "B",
+            "equipo": "Ventilador",
+            "mide": "Vibraciones",
+            "cada": "2 meses",
+            "nota": "Es B: baja la producción.",
+            "texto": "Qué tan seguido falla, 3 de 5. Qué pasa si falla, 4 de 5. Se multiplican: 12."
+          },
+          {
+            "letra": "C",
+            "equipo": "Bomba de lavado",
+            "mide": "Inspección",
+            "cada": "6 meses",
+            "nota": "Es C: no entra a la ruta.",
+            "texto": "Qué tan seguido falla, 2 de 5. Qué pasa si falla, 2 de 5. Se multiplican: 4."
+          }
+        ],
+        "pie": [
+          "A la ruta entran 59: los A y los B.",
+          "Primera medición: 44 bien, 11 en precaución y 4 en alarma."
+        ],
+        "junto": "Va con el análisis económico y el plan de doce meses.",
+        "cuentas": [
+          [
+            [
+              "A",
+              18
+            ],
+            [
+              "B",
+              41
+            ],
+            [
+              "C",
+              89
+            ]
+          ],
+          [
+            [
+              "bien",
+              44
+            ],
+            [
+              "precaucion",
+              11
+            ],
+            [
+              "alarma",
+              4
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "ruta",
+        "etapa": "Mediciones",
+        "titulo": "Hoja de ruta",
+        "detalle": "Ruta 1, mes 6",
+        "miden": "Miden los técnicos 1, 2 y 4",
+        "mes": "Mes",
+        "paradas": [
+          {
+            "equipo": "Bomba de proceso",
+            "punto": "Motor, lado del cople",
+            "tecnica": "Vibraciones, termografía y ultrasonido",
+            "grafica": "Vibraciones",
+            "unidad": "mm/s",
+            "lecturas": [
+              [
+                3,
+                2.4
+              ],
+              [
+                4,
+                2.5
+              ],
+              [
+                5,
+                2.9
+              ],
+              [
+                6,
+                4.9
+              ]
+            ],
+            "limite": 4.5,
+            "limiteTexto": "Precaución desde 4.5",
+            "estado": "Precaución",
+            "nota": "Ya tiene dueño y fecha.",
+            "texto": "Rodamiento dañado. Mecánicos, este sábado. Después se vuelve a medir."
+          },
+          {
+            "equipo": "Tablero principal",
+            "punto": "Desde la marca del piso",
+            "tecnica": "Termografía",
+            "grafica": "Temperatura",
+            "unidad": "°C sobre las otras fases",
+            "lecturas": [
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                6,
+                1
+              ]
+            ],
+            "estado": "Bien",
+            "nota": "Sigue igual.",
+            "texto": "Se anota y se vuelve el próximo mes."
+          },
+          {
+            "equipo": "Ventilador",
+            "punto": "Motor, lado de la polea",
+            "tecnica": "Vibraciones",
+            "grafica": "Vibraciones",
+            "unidad": "mm/s",
+            "lecturas": [
+              [
+                4,
+                2.1
+              ],
+              [
+                6,
+                null
+              ]
+            ],
+            "limite": 4.5,
+            "limiteTexto": "Precaución desde 4.5",
+            "estado": "Pendiente",
+            "nota": "Estaba parado.",
+            "texto": "Se mide trabajando normal. Queda para el jueves."
+          }
+        ]
+      },
+      {
+        "id": "tablero",
+        "etapa": "Información",
+        "titulo": "Tablero del mes",
+        "detalle": "Mes 6",
+        "meta": "Meta",
+        "abre": 1,
+        "indicadores": [
+          {
+            "nombre": "Rutas a tiempo",
+            "valor": 97,
+            "meta": 95,
+            "estado": "En meta",
+            "total": 38,
+            "hechos": 37,
+            "cuenta": "37 de 38 equipos medidos. Falta el ventilador.",
+            "nota": "La ruta sí se hace.",
+            "texto": "Si no se hace, lo demás no importa."
+          },
+          {
+            "nombre": "Hallazgos cerrados",
+            "valor": 85,
+            "meta": 90,
+            "estado": "Falta",
+            "total": 20,
+            "hechos": 17,
+            "cuenta": "17 de 20 desde la primera medición. Quedan 3.",
+            "nota": "Se pregunta por esos tres.",
+            "texto": "Uno es la bomba de proceso: mecánicos, este sábado."
+          },
+          {
+            "nombre": "Trabajo planeado",
+            "valor": 64,
+            "meta": 70,
+            "estado": "Falta",
+            "total": 50,
+            "hechos": 32,
+            "cuenta": "320 de 500 horas. Cada cuadro, 10 horas.",
+            "nota": "180 horas fueron de urgencia.",
+            "texto": "De ahí sale qué cambiar el próximo mes."
+          }
+        ],
+        "pie": "Cada trimestre: paros no programados y tiempo entre fallas de los A."
+      }
+    ]
+  }
+}
