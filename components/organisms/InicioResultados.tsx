@@ -80,7 +80,7 @@ export default function InicioResultados({ casos }: { casos: SuccessCase[] }) {
                         src={foto}
                         alt=""
                         fill
-                        sizes="(min-width: 768px) 30vw, 100vw"
+                        sizes="(min-width: 768px) 30vw, 88vw"
                         className={`object-cover transition-transform duration-700 group-hover:scale-105 ${propia?.posicion ?? ""}`}
                       />
                       <span className="absolute inset-0 bg-primary/85 md:bg-transparent md:bg-gradient-to-r md:from-primary md:via-primary/75 md:to-primary/25" />

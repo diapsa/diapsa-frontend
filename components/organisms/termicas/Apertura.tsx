@@ -68,7 +68,7 @@ export default function Apertura({ service, apertura, riel }: { service: Servici
 
       {/* La foto: en celular va debajo del texto; en lo demás, al fondo a la derecha */}
       <div className="relative h-44 sm:absolute sm:inset-y-0 sm:left-auto sm:right-0 sm:h-auto sm:w-[68%]">
-        <Image src={apertura.foto.src} alt={apertura.foto.alt} fill priority sizes="(min-width: 64rem) 72vw, (min-width: 40rem) 137vw, 100vw" className="object-cover object-[50%_72%] sm:object-[0%_36%]" />
+        <Image src={apertura.foto.src} alt={apertura.foto.alt} fill priority fetchPriority="high" sizes="(min-width: 64rem) 72vw, (min-width: 40rem) 137vw, 100vw" className="object-cover object-[50%_72%] sm:object-[0%_36%]" />
         <div className="absolute inset-0 bg-gradient-to-b from-primary via-primary/0 via-30% to-transparent sm:bg-gradient-to-r sm:via-primary/45 sm:via-24% sm:to-transparent sm:to-55%" aria-hidden="true" />
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-primary to-transparent sm:h-52 sm:via-primary/75 sm:via-45%" aria-hidden="true" />
       </div>

@@ -144,10 +144,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   <span className="font-black">Incluye curso de termografía gratis.</span> Al comprar la {product.model} te capacitamos para que la uses bien desde el primer día.
                 </p>
                 <div className="flex shrink-0 gap-2">
-                  <Link href="#contacto" className="rounded-full bg-primary px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-white hover:text-primary">
+                  <Link prefetch={false} href="#contacto" className="rounded-full bg-primary px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-white hover:text-primary">
                     Cotizar
                   </Link>
-                  <Link href="/cursos" className="rounded-full border border-primary/30 px-5 py-2 text-sm font-bold text-primary transition-colors hover:bg-white">
+                  <Link prefetch={false} href="/cursos" className="rounded-full border border-primary/30 px-5 py-2 text-sm font-bold text-primary transition-colors hover:bg-white">
                     Ver cursos
                   </Link>
                 </div>
@@ -164,7 +164,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                       const actual = v.slug === product.slug;
                       return (
                         <li key={v.slug}>
-                          <Link
+                          <Link prefetch={false}
                             href={`/productos/${product.category.slug}/${v.slug}`}
                             aria-current={actual ? 'page' : undefined}
                             className={`block h-full rounded-sm px-4 py-3 text-xs ring-1 transition-colors ${
@@ -193,7 +193,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <section className="bg-white py-12">
           <div className="container mx-auto px-4">
             <div className="grid gap-6 lg:grid-cols-3">
-              <Link
+              <Link prefetch={false}
                 href={`/productos?categoria=${product.category.slug}`}
                 className="rounded-lg border border-gray-200 bg-gray-50 p-6 transition-colors hover:border-secondary"
               >
@@ -201,7 +201,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 <h2 className="mt-2 text-xl font-bold text-primary">{product.category.name}</h2>
                 <p className="mt-2 text-sm text-gray-700">Ver más equipos de esta familia de productos.</p>
               </Link>
-              <Link
+              <Link prefetch={false}
                 href="/servicios/monitoreo-condicion"
                 className="rounded-lg border border-gray-200 bg-gray-50 p-6 transition-colors hover:border-secondary"
               >
@@ -209,7 +209,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 <h2 className="mt-2 text-xl font-bold text-primary">Monitoreo de condición</h2>
                 <p className="mt-2 text-sm text-gray-700">Integra este equipo a una estrategia de confiabilidad industrial.</p>
               </Link>
-              <Link
+              <Link prefetch={false}
                 href="/servicios/diagnostico-situacional"
                 className="rounded-lg border border-gray-200 bg-gray-50 p-6 transition-colors hover:border-secondary"
               >

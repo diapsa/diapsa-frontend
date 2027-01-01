@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { SITE_CONFIG } from "@/lib/constants";
-import { fechaGrupo, proximosGrupos } from "@/lib/cursos";
+import { fechaGrupo, porVenir, type Grupo } from "@/lib/cursos-fechas";
 
 /**
  * AvisoCurso
@@ -13,20 +13,21 @@ import { fechaGrupo, proximosGrupos } from "@/lib/cursos";
  * Sustituye al aviso de las clínicas. La fecha sale del grupo en
  * data/cursos-extra.json, así que la ficha deja de mostrarse sola en cuanto
  * el curso empieza. Una vez cerrada no vuelve a salir en ese navegador.
+ * La portada le pasa los grupos de ese curso; aquí se vuelven a filtrar por
+ * fecha, porque la página puede venir del caché.
  */
 
-const SLUG = "termografia-infrarroja-curso-de-certificacion";
 const TITULO = "Termografía Infrarroja, Categoría I";
 // Alto aproximado de la ficha: sale cuando ya cabe completa debajo del hero.
 const ALTO_FICHA = 320;
 
-export default function AvisoCurso() {
+export default function AvisoCurso({ slug, grupos }: { slug: string; grupos: Grupo[] }) {
     const [abierto, setAbierto] = useState(false);
     const [cerrado, setCerrado] = useState(false);
-    const grupo = proximosGrupos(SLUG)[0];
+    const grupo = porVenir(grupos)[0];
     // La clave lleva la fecha del grupo: quien cerró el aviso de un grupo
     // anterior vuelve a ver el del siguiente.
-    const CLAVE = `aviso-curso-${SLUG}-${grupo?.inicio ?? ""}`;
+    const CLAVE = `aviso-curso-${slug}-${grupo?.inicio ?? ""}`;
 
     useEffect(() => {
         if (!grupo || Date.now() >= new Date(`${grupo.inicio}T00:00:00`).getTime()) return;
@@ -111,7 +112,7 @@ export default function AvisoCurso() {
                 </p>
                 <div className="mt-3 flex gap-2">
                     <Link
-                        href={`/cursos/${SLUG}`}
+                        href={`/cursos/${slug}`}
                         prefetch={false}
                         onClick={cerrar}
                         className="inline-flex flex-1 items-center justify-center rounded-xs bg-primary px-3 py-2 text-sm font-bold text-white transition-colors duration-300 hover:bg-secondary hover:text-primary"

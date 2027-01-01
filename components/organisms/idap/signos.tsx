@@ -1,4 +1,4 @@
-import { ESTADOS, type Estado } from "./datos";
+import { ESTADOS, type Estado } from "./estados";
 
 /** Cada estado tiene su figura además de su color: octágono, triángulo, rombo y círculo. */
 const FIGURA: Record<Estado, { forma: string; dentro: string; fondo: string; trazo: string }> = {

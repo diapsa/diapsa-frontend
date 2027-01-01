@@ -48,7 +48,7 @@ export default function Apertura({ service, apertura: a }: { service: Servicio; 
         </div>
         <div data-despeja className="max-lg:-mx-5 max-lg:mt-4 sm:max-lg:mx-auto sm:max-lg:max-w-[40rem] xl:-mr-6">
           <div className="relative aspect-[16/10] lg:aspect-[4/3]">
-            <Image src={`${CARPETA}/alarma-0240-celular.webp`} alt={a.lector} fill priority sizes="(min-width: 64rem) 1px, 100vw" className="object-cover lg:hidden" />
+            <Image src={`${CARPETA}/alarma-0240-celular.webp`} alt={a.lector} fill priority fetchPriority="high" sizes="(min-width: 64rem) 1px, 100vw" className="object-cover lg:hidden" />
             <Image src={`${CARPETA}/alarma-0240.webp`} alt={a.lector} fill priority sizes="(min-width: 80rem) 42rem, (min-width: 64rem) 29rem, 1px" className="object-cover max-lg:hidden" />
           </div>
         </div>

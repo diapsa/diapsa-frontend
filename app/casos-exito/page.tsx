@@ -79,7 +79,7 @@ function SuccessCaseCard({ successCase }: { successCase: SuccessCase }) {
                 <p className="text-[11px] font-bold uppercase tracking-widest text-secondary-dark">{detail.service}</p>
                 <h2 className="mt-2 text-xl font-extrabold leading-snug text-primary">
                     {/* El enlace cubre toda la tarjeta */}
-                    <Link href={href} className="after:absolute after:inset-0">
+                    <Link prefetch={false} href={href} className="after:absolute after:inset-0">
                         {successCase.title}
                     </Link>
                 </h2>
@@ -234,6 +234,7 @@ export default async function CasosExitoPage({ searchParams }: CasosExitoPagePro
                         predictivo, monitoreo de condición y confiabilidad industrial.
                     </p>
                     <Link
+                        prefetch={false}
                         href="/contacto?motivo=servicios"
                         className="inline-flex items-center gap-2 bg-secondary text-primary font-bold px-8 py-3 rounded-xs hover:bg-white hover:text-primary transition-all duration-300 shadow-md"
                     >

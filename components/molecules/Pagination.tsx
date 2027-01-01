@@ -77,6 +77,7 @@ export default function Pagination({
       <nav className="flex items-center gap-1" aria-label="Paginacion">
         {currentPage > 1 ? (
           <Link
+            prefetch={false}
             href={getPageHref(basePath, currentPage - 1)}
             className="inline-flex rounded-lg px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100"
             aria-label="Pagina anterior"
@@ -112,6 +113,7 @@ export default function Pagination({
           return (
             <Link
               key={pageNumber}
+              prefetch={false}
               href={getPageHref(basePath, pageNumber)}
               aria-label={`Pagina ${pageNumber}`}
               aria-current={isActive ? "page" : undefined}
@@ -128,6 +130,7 @@ export default function Pagination({
 
         {currentPage < totalPages ? (
           <Link
+            prefetch={false}
             href={getPageHref(basePath, currentPage + 1)}
             className="inline-flex rounded-lg px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100"
             aria-label="Pagina siguiente"

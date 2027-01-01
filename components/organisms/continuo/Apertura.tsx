@@ -52,7 +52,7 @@ export default function Apertura({ service, apertura: a }: { service: Servicio; 
         </div>
         <div data-despeja className="max-lg:-mx-5 max-lg:mt-4 sm:max-lg:mx-auto sm:max-lg:max-w-[40rem]">
           <div className="relative aspect-[16/10] lg:aspect-[4/3]">
-            <Image src={`${CARPETA}/dias-sin-ruta-celular.webp`} alt={a.alt} fill priority sizes="(min-width: 64rem) 1px, 100vw" className="object-cover lg:hidden" />
+            <Image src={`${CARPETA}/dias-sin-ruta-celular.webp`} alt={a.alt} fill priority fetchPriority="high" sizes="(min-width: 64rem) 1px, 100vw" className="object-cover lg:hidden" />
             <Image src={`${CARPETA}/dias-sin-ruta.webp`} alt={a.alt} fill priority sizes="(min-width: 80rem) 40rem, (min-width: 64rem) 29rem, 1px" className="object-cover max-lg:hidden" />
             <p className={`${rotulo} bottom-[1%] left-5 bg-secondary text-primary lg:bottom-[5%] lg:left-[5%]`}>{a.dia}</p>
             <p className={`${rotulo} bottom-[1%] right-5 border-2 border-white/80 bg-primary text-white lg:bottom-auto lg:right-0 lg:top-[62%]`}>{a.otros}</p>

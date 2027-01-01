@@ -31,6 +31,7 @@ export default function CursosTeaser() {
                         </p>
                     </div>
                     <Link
+                        prefetch={false}
                         href="/cursos"
                         className="self-start lg:self-auto inline-flex items-center gap-2 bg-primary text-white font-bold px-6 py-2.5 rounded-xs hover:bg-secondary hover:text-primary transition-all duration-300 shadow-md whitespace-nowrap"
                     >

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { observarTrasGesto } from "@/lib/observar-tras-gesto";
 import comun from "../ductos.module.css";
 import { LETREROS, cartel, type Vista } from "./medidas";
 import type { DatosEvento, Evento, Modo } from "./tipos";
@@ -74,9 +75,12 @@ export default function Lienzo({ evento: e, modo, viaja, toco, className = "" }:
       },
       { rootMargin: "200px" },
     );
-    mira.observe(cuadro);
+    const vigila = () => mira.observe(cuadro);
+    /* en pantalla chica ya tocaron para llegar aquí; en las demás, sin competir con la apertura */
+    const soltar = esAncha() ? observarTrasGesto(vigila) : vigila();
     return () => {
       fuera = true;
+      soltar?.();
       mira.disconnect();
       clearTimeout(espera);
       escena.current?.limpia();

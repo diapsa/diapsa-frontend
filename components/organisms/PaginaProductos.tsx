@@ -84,7 +84,7 @@ export default function PaginaProductos({
       <section className="w-full bg-primary pb-10 pt-28 text-white lg:pb-12 lg:pt-36">
         <div className="mx-auto max-w-7xl px-6">
           <nav className="text-xs text-white/60" aria-label="Ruta">
-            <Link href="/" className="hover:text-secondary">
+            <Link prefetch={false} href="/" className="hover:text-secondary">
               Inicio
             </Link>
             <span className="mx-2">/</span>
@@ -158,6 +158,7 @@ export default function PaginaProductos({
                     {r.texto}
                   </p>
                   <Link
+                    prefetch={false}
                     href={r.href}
                     // La tarjeta entera se ve "clicable" (sombra y foto que crece): el
                     // enlace la cubre completa para que el clic en la foto no se pierda.
@@ -185,6 +186,7 @@ export default function PaginaProductos({
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link
+              prefetch={false}
               href="/contacto?motivo=equipos"
               className="inline-flex items-center gap-2 rounded-xs bg-secondary px-7 py-3 font-bold text-primary transition-colors hover:bg-white"
             >

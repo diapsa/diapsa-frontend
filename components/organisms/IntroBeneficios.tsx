@@ -91,7 +91,7 @@ export default function IntroBeneficios({ intro, servicio }: { intro: ServiceInt
                   </>
                 );
                 return m.enlace ? (
-                  <Link key={m.titulo} href={m.enlace} className={`block rounded-xl border-2 border-dashed border-primary/15 p-4 transition-colors hover:border-secondary${ancho}`}>
+                  <Link key={m.titulo} prefetch={false} href={m.enlace} className={`block rounded-xl border-2 border-dashed border-primary/15 p-4 transition-colors hover:border-secondary${ancho}`}>
                     {contenido}
                   </Link>
                 ) : (
@@ -150,7 +150,7 @@ export default function IntroBeneficios({ intro, servicio }: { intro: ServiceInt
               </li>
             ))}
           </ul>
-          <Link href={intro.idap.enlace} className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-white transition-transform hover:scale-105">
+          <Link prefetch={false} href={intro.idap.enlace} className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-white transition-transform hover:scale-105">
             Conoce IDAP <span aria-hidden="true">→</span>
           </Link>
         </div>
@@ -158,7 +158,7 @@ export default function IntroBeneficios({ intro, servicio }: { intro: ServiceInt
           <VideoBucle
             className="block aspect-[16/10] w-full rounded-lg object-cover"
             src={`${intro.idap.video}.mp4`}
-            poster={`${intro.idap.video}.jpg`}
+            poster={`${intro.idap.video}.webp`}
             descripcion={intro.idap.descripcionVideo}
           />
         </div>

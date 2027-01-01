@@ -59,7 +59,7 @@ export function GallerySection() {
 
                     {/* Grid */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-                        {displayedImages.map((image, index) => (
+                        {displayedImages.map((image) => (
                             <div
                                 key={image.src}
                                 onClick={() => setOpenImage(image.src)}
@@ -69,7 +69,6 @@ export function GallerySection() {
                                     src={image.src}
                                     alt={image.alt}
                                     fill
-                                    priority={index < 3} // 🔥 primeras visibles
                                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                                     className="object-cover transition-transform duration-500 group-hover:scale-110"
                                 />

@@ -104,7 +104,7 @@ export default function CatalogoFiltros({ tarjetas, tecnicas, tipos, textoTipo }
           </div>
         </div>
         <div className="hidden border-t border-gray-200 pt-6 lg:block">
-          <Link href="#contacto" className="text-sm font-bold uppercase tracking-wider text-secondary hover:text-primary">
+          <Link prefetch={false} href="#contacto" className="text-sm font-bold uppercase tracking-wider text-secondary hover:text-primary">
             Cursos para tu empresa →
           </Link>
           <p className="mt-1 text-xs leading-snug text-tertiary">Cualquier curso se imparte en tu planta, con tus equipos.</p>
@@ -128,6 +128,7 @@ export default function CatalogoFiltros({ tarjetas, tecnicas, tipos, textoTipo }
               <li key={t.slug}>
                 <article className="group flex h-full flex-col overflow-hidden rounded-sm bg-white shadow-sm ring-1 ring-black/5 transition-shadow hover:shadow-xl">
                   <Link
+                    prefetch={false}
                     href={t.href}
                     className="relative block h-44 overflow-hidden bg-primary"
                     style={t.diplomado ? { background: FONDO_DIPLOMADO } : undefined}
@@ -154,7 +155,7 @@ export default function CatalogoFiltros({ tarjetas, tecnicas, tipos, textoTipo }
                   <div className="flex flex-1 flex-col p-5">
                     <p className="text-xs font-bold uppercase tracking-widest text-secondary">{t.tipo}</p>
                     <h3 className="mt-2 line-clamp-2 text-lg font-extrabold leading-snug text-primary">
-                      <Link href={t.href} className="hover:text-secondary">
+                      <Link prefetch={false} href={t.href} className="hover:text-secondary">
                         {t.titulo}
                       </Link>
                     </h3>
@@ -165,6 +166,7 @@ export default function CatalogoFiltros({ tarjetas, tecnicas, tipos, textoTipo }
                         {t.fecha ?? "Próximo grupo por anunciar · también en tu planta"}
                       </span>
                       <Link
+                        prefetch={false}
                         href={t.href}
                         className="shrink-0 rounded-full border border-secondary px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-secondary transition-colors hover:bg-secondary hover:text-primary"
                       >

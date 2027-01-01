@@ -25,6 +25,7 @@ export default function BackgroundImage({
         fill
         className={`object-${objectFit}`}
         priority={priority}
+        fetchPriority={priority ? "high" : undefined}
       />
       {overlayOpacity > 0 && (
         <div
