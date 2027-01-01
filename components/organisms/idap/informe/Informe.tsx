@@ -2,7 +2,7 @@
 
 import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import Image from "next/image";
-import { leadMagnet } from "@/lib/lead-magnets";
+import type { LeadMagnet } from "@/lib/lead-magnets";
 import Titulo from "../../balanceo/Titulo";
 import { NBSP } from "../../ultrasonido/textos";
 import DescargaRecurso from "../../DescargaRecurso";
@@ -23,12 +23,11 @@ const Nota = ({ n }: { n: number }) => (
 );
 
 /** Un informe sobre la mesa: se pasa la hoja y la nota de al lado dice qué se decide con ella. */
-export default function Informe() {
+export default function Informe({ recurso }: { recurso: LeadMagnet }) {
   const [{ activa, previa, movio }, setHoja] = useState<{ activa: number; previa: number | null; movio: boolean }>({ activa: 0, previa: null, movio: false });
   const pestanas = useRef<(HTMLButtonElement | null)[]>([]);
   const libro = useRef<HTMLDivElement>(null);
   const nota = useRef<HTMLDivElement>(null);
-  const recurso = leadMagnet(T.recurso);
 
   const abre = (n: number) => {
     if (n === activa) return;
@@ -59,7 +58,6 @@ export default function Informe() {
     return i === previa ? css.debajo : css.guardada;
   };
 
-  if (!recurso) return null;
   return (
     <section id={T.id} aria-labelledby="id-informe" className="w-full scroll-mt-16 overflow-x-clip bg-[#dfe9f0] py-9 text-primary lg:py-12">
       <noscript>

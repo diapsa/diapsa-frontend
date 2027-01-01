@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import datos from "@/data/diapsa-start.json";
+import { observarTrasGesto } from "@/lib/observar-tras-gesto";
 import { LETRERO, LUGARES, MESES, cartel, type Caso, type CasoId, type Momento } from "./medidas";
 import css from "./start.module.css";
 
@@ -12,7 +13,8 @@ type Escena = { muestra: (q: Que) => void; limpia: () => void };
 /**
  * La planta. Debajo siempre hay una imagen fija de cada estado: es lo que se ve
  * sin WebGL o con ahorro de datos, y solo se descarga la que está puesta. La
- * escena 3D entra encima cuando el apartado se acerca.
+ * escena 3D entra encima cuando el apartado se acerca; en celular espera
+ * además a que la persona baje o toque (observarTrasGesto).
  */
 export default function Lienzo({ caso, momento }: { caso: Caso; momento: Momento }) {
   const caja = useRef<HTMLDivElement>(null);
@@ -47,9 +49,10 @@ export default function Lienzo({ caso, momento }: { caso: Caso; momento: Momento
       },
       { rootMargin: "200px" },
     );
-    mira.observe(cuadro);
+    const soltar = observarTrasGesto(() => mira.observe(cuadro), cuadro);
     return () => {
       fuera = true;
+      soltar();
       mira.disconnect();
       escena.current?.limpia();
       escena.current = null;

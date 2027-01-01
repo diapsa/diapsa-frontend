@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { observarTrasGesto } from "@/lib/observar-tras-gesto";
 import type { EquipoContinuo, ServiceContinuo } from "@/types/servicio";
 import { NBSP } from "../ultrasonido/textos";
 import { ESPERA, LETREROS, ZONAS, cartel, type Letrero as Lugar, type VistaPlanta } from "./medidas";
@@ -33,7 +34,8 @@ function Letrero({ en: { x, y, va, corre }, bien, dice, valor }: { en: Lugar; bi
 /**
  * La planta. Debajo siempre hay una imagen fija de cada vista: es lo que se ve
  * sin JavaScript, sin WebGL o con ahorro de datos. La escena 3D entra encima
- * cuando el apartado se acerca, y la mandan los mismos botones.
+ * cuando el apartado se acerca, y la mandan los mismos botones. En celular
+ * espera además a que la persona baje o toque (observarTrasGesto).
  */
 export default function Lienzo({ planta: p, elegido, senalado, alTocar, alVolver, alSenalar }: { planta: ServiceContinuo["planta"]; elegido?: EquipoContinuo; senalado?: EquipoContinuo; alTocar: (id: EquipoContinuo) => void; alVolver: (conFoco: boolean) => void; alSenalar: (id?: EquipoContinuo) => void }) {
   const caja = useRef<HTMLDivElement>(null);
@@ -71,9 +73,10 @@ export default function Lienzo({ planta: p, elegido, senalado, alTocar, alVolver
       },
       { rootMargin: "200px" },
     );
-    mira.observe(cuadro);
+    const soltar = observarTrasGesto(() => mira.observe(cuadro), cuadro);
     return () => {
       fuera = true;
+      soltar();
       mira.disconnect();
       escena.current?.limpia();
       escena.current = null;

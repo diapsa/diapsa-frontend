@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { observarTrasGesto } from "@/lib/observar-tras-gesto";
 import type { AlarmaNoche, AlarmaRemoto, ServiceRemoto } from "@/types/servicio";
 import { FASES, LUGARES, cartel, type VistaGuardia } from "./medidas";
 import { Sello, Signo } from "./signos";
@@ -14,7 +15,8 @@ type Escena = { muestra: (q: Que) => void; senala: (id?: AlarmaRemoto) => void; 
 /**
  * La planta de noche. Debajo siempre hay una imagen fija de cada vista: es lo
  * que se ve sin JavaScript, sin WebGL o con ahorro de datos. La escena 3D entra
- * encima cuando el apartado se acerca, y la mandan los mismos botones.
+ * encima cuando el apartado se acerca, y la mandan los mismos botones. En
+ * celular espera además a que la persona baje o toque (observarTrasGesto).
  */
 export default function Lienzo({ guardia: g, actual, hechas, abierta, fin, alTocar }: { guardia: ServiceRemoto["guardia"]; actual: AlarmaNoche; hechas: Partial<Record<AlarmaRemoto, unknown>>; abierta: boolean; fin: boolean; alTocar: (id: AlarmaRemoto) => void }) {
   const caja = useRef<HTMLDivElement>(null);
@@ -50,9 +52,10 @@ export default function Lienzo({ guardia: g, actual, hechas, abierta, fin, alToc
       },
       { rootMargin: "200px" },
     );
-    mira.observe(cuadro);
+    const soltar = observarTrasGesto(() => mira.observe(cuadro), cuadro);
     return () => {
       fuera = true;
+      soltar();
       mira.disconnect();
       escena.current?.limpia();
       escena.current = null;

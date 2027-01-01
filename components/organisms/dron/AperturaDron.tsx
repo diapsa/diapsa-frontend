@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import FotoApertura from "@/components/atoms/FotoApertura";
 import ClipDron from "./ClipDron";
 import { SITE_CONFIG } from "@/lib/constants";
 import type { Servicio, ServiceDron } from "@/types/servicio";
@@ -15,11 +15,10 @@ export default function AperturaDron({ service, apertura }: { service: Servicio;
   const { header, breadcrumbs, cta, certificacion } = service;
   return (
     <header className="relative w-full overflow-hidden bg-primary text-white">
-      <Image
+      <FotoApertura
         src={apertura.foto.src}
+        celular="/images/servicios/termografia-con-drones/campo/equipo-alto-celular.webp"
         alt={apertura.foto.alt}
-        fill
-        priority
         sizes="(min-width: 64rem) 100vw, 150vw"
         className="object-cover object-[33%_50%] lg:object-[50%_35%]"
       />

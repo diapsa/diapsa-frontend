@@ -106,7 +106,7 @@ export default async function TemarioPage({ params }: Props) {
       <style>{`@page { size: A4; margin: 10mm 0; } @page :first { margin-top: 0; } @media print { body * { visibility: hidden; } .hoja-temario, .hoja-temario * { visibility: visible; } .hoja-temario { position: absolute; left: 0; top: 0; width: 100%; -webkit-print-color-adjust: exact; print-color-adjust: exact; } .hoja-temario .no-partir { break-inside: avoid; } }`}</style>
 
       <div className="mx-auto mb-5 flex max-w-4xl flex-wrap items-center justify-between gap-3 print:hidden">
-        <Link href={`/cursos/${curso.slug}`} className="text-sm font-bold text-primary underline-offset-4 hover:underline">
+        <Link prefetch={false} href={`/cursos/${curso.slug}`} className="text-sm font-bold text-primary underline-offset-4 hover:underline">
           Volver a la ficha del curso
         </Link>
         <BotonImprimir />

@@ -2,6 +2,7 @@ import type { ServiceBalanceo, Servicio } from "@/types/servicio";
 import Apertura from "./Apertura";
 import Causas from "./Causas";
 import Correccion from "./Correccion";
+import Pregunta from "./Pregunta";
 import Prueba from "./Prueba";
 import SitioTaller from "./SitioTaller";
 import Titulo from "./Titulo";
@@ -15,18 +16,6 @@ import Titulo from "./Titulo";
  */
 /** Las que se ven de entrada; las demás se abren con un clic y siguen en el HTML. */
 const A_LA_VISTA = 6;
-
-export const Pregunta = ({ question, answer }: { question: string; answer: string }) => (
-  <details className="group/p">
-    <summary className="flex min-h-13 cursor-pointer list-none items-center justify-between gap-4 py-2.5 text-lg font-bold leading-snug text-primary focus-visible:outline-3 focus-visible:outline-secondary [&::-webkit-details-marker]:hidden">
-      {question}
-      <span aria-hidden="true" className="shrink-0 text-2xl font-extrabold leading-none text-secondary-dark transition-transform duration-200 group-open/p:rotate-45">
-        +
-      </span>
-    </summary>
-    <p className="pb-5 text-base leading-relaxed text-gray-700 lg:text-lg">{answer}</p>
-  </details>
-);
 
 export default function CuerpoBalanceo({ service, balanceo }: { service: Servicio; balanceo: ServiceBalanceo }) {
   return (

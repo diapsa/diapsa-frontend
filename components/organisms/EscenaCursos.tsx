@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { observarTrasGesto } from "@/lib/observar-tras-gesto";
 
 /**
  * EscenaCursos
@@ -9,8 +10,8 @@ import Image from "next/image";
  * cursos. La lógica vive en lib/escena-cursos.js (diseño en
  * docs/designs/cursos-escena.html); Three.js se carga por import dinámico
  * cerca de la pantalla y todo se limpia al desmontar. En teléfono la escena
- * puede crecer hacia abajo, así que el cuadro deja de ser 4:3 una vez
- * montada.
+ * lleva su título y sus etiquetas debajo del dibujo (171 px más que el 4:3):
+ * la foto ya ocupa ese alto, para que la página no brinque al montarla.
  */
 
 type Props = {
@@ -62,13 +63,17 @@ export default function EscenaCursos({ foto, pie }: Props) {
     }, { rootMargin: "400px" });
 
     root.dataset.escena = "esperando";
-    observador.observe(root);
-    window.addEventListener("scroll", comprobar, { passive: true });
-    window.addEventListener("resize", comprobar);
-    comprobar();
+    // Hasta entonces se ve la foto
+    const soltar = observarTrasGesto(() => {
+      observador.observe(root);
+      window.addEventListener("scroll", comprobar, { passive: true });
+      window.addEventListener("resize", comprobar);
+      comprobar();
+    }, root);
 
     return () => {
       cancelado = true;
+      soltar();
       observador.disconnect();
       window.removeEventListener("scroll", comprobar);
       window.removeEventListener("resize", comprobar);
@@ -78,7 +83,7 @@ export default function EscenaCursos({ foto, pie }: Props) {
 
   return (
     <figure>
-      <div className="relative">
+      <div className="@container relative">
         {/* Foto real mientras carga la escena, y si no hay WebGL */}
         {!montada && (
           <div className="absolute inset-0 z-10 overflow-hidden rounded-md">
@@ -87,8 +92,8 @@ export default function EscenaCursos({ foto, pie }: Props) {
         )}
         <div
           ref={cuadro}
-          className="esccur overflow-hidden rounded-md shadow-xl ring-1 ring-black/10"
-          style={{ width: "100%", aspectRatio: montada ? undefined : "4 / 3", background: "linear-gradient(180deg, #fbfcfd 0%, #eef1f4 100%)" }}
+          className={`esccur overflow-hidden rounded-md shadow-xl ring-1 ring-black/10 ${montada ? "" : "h-[75cqw] @max-[520px]:h-[calc(75cqw+171px)] motion-reduce:@max-[382px]:h-[calc(75cqw+213px)]"}`}
+          style={{ width: "100%", background: "linear-gradient(180deg, #fbfcfd 0%, #eef1f4 100%)" }}
           role="img"
           aria-label="Participantes de un curso de DIAPSA aprenden en el aula con casos reales, miden un motor en planta con vibraciones, termografía y ultrasonido, encuentran la falla del rodamiento y obtienen su certificación por categoría."
         />

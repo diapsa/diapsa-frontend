@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import IconoMenu from "@/components/atoms/IconoMenu";
+import FotosDespues from "@/components/atoms/FotosDespues";
+import { FOTOS_DESPUES } from "@/lib/fotos-despues";
 import { FONDO_IDAP, ORO_IDAP, PIE_IDAP, RUTA_IDAP } from "@/lib/idap-estilo";
 import { AZUL_CLARO_DIPLOMADO, FONDO_DIPLOMADO, PIE_DIPLOMADO, RUTA_DIPLOMADO } from "@/lib/diplomado-estilo";
 
@@ -130,7 +132,7 @@ export default function CarruselBloque({ etiqueta, titulo, texto, apartados, hre
       {/* Panel: el bloque, sus apartados y el resumen del elegido */}
       <div className="relative flex flex-col overflow-hidden rounded-sm bg-primary p-6 text-white shadow-xl sm:p-7">
         {/* De fondo una foto de campo propia del bloque, velada en azul marino */}
-        <Image src={fondo} alt="" fill sizes="(min-width: 1024px) 22rem, 100vw" className="object-cover" />
+        <Image src={fondo} alt="" fill quality={60} sizes="(min-width: 1024px) 22rem, 88vw" className="object-cover" />
         <div className="absolute inset-0 bg-primary/75" />
         <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-secondary/15 blur-3xl" />
         <div className="relative">
@@ -234,7 +236,7 @@ export default function CarruselBloque({ etiqueta, titulo, texto, apartados, hre
         <ul
           ref={pista}
           onScroll={alDesplazar}
-          className="flex flex-1 snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className={`flex flex-1 snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${FOTOS_DESPUES}`}
         >
           {apartado?.tarjetas.map((t) => {
             const idap = t.href === RUTA_IDAP;
@@ -315,6 +317,7 @@ export default function CarruselBloque({ etiqueta, titulo, texto, apartados, hre
             );
           })}
         </ul>
+        <FotosDespues />
       </div>
     </div>
   );

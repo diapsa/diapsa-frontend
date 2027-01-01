@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import FotoApertura from "@/components/atoms/FotoApertura";
 import { SITE_CONFIG } from "@/lib/constants";
 import type { ServiceBalanceo, Servicio } from "@/types/servicio";
 import css from "./balanceo.module.css";
@@ -16,7 +16,7 @@ export default function Apertura({ service, apertura }: { service: Servicio; ape
   const { breadcrumbs, cta, certificacion } = service;
   return (
     <header className="relative w-full overflow-hidden bg-primary text-white">
-      <Image src={apertura.foto.src} alt={apertura.foto.alt} fill priority sizes="(min-width: 64rem) 100vw, 170vw" className="object-cover object-[78%_50%] lg:object-[50%_30%]" />
+      <FotoApertura src={apertura.foto.src} celular="/images/servicios/alineacion-balanceo/apertura-celular.webp" alt={apertura.foto.alt} sizes="(min-width: 64rem) 100vw, 170vw" className="object-cover object-[78%_50%] lg:object-[50%_30%]" />
       <div className="absolute inset-0 bg-gradient-to-b from-primary via-primary/85 via-45% to-primary/5 to-80% lg:bg-gradient-to-r lg:from-primary lg:via-primary/75 lg:via-32% lg:to-transparent lg:to-62%" aria-hidden="true" />
       <div className="absolute inset-x-0 top-0 hidden h-36 bg-gradient-to-b from-primary to-transparent lg:block" aria-hidden="true" />
 

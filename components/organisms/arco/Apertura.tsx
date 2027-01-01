@@ -82,6 +82,7 @@ export default function Apertura({ service, apertura }: { service: Servicio; ape
             width={750}
             height={694}
             priority
+            fetchPriority="high"
             sizes="(min-width: 80rem) 560px, (min-width: 64rem) 432px, 100vw"
             className="h-[22rem] w-full object-cover object-[50%_40%] sm:max-lg:h-[32rem] lg:h-[27.5rem] lg:object-[50%_72%]"
           />

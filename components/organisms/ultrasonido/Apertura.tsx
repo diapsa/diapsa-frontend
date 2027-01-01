@@ -57,7 +57,7 @@ export default function Apertura({ service, apertura, notas }: { service: Servic
           )}
         </div>
         <div data-despeja className="relative max-lg:-mx-5 max-lg:mt-6 sm:max-lg:-mx-6">
-          <Image src={apertura.foto.src} alt={apertura.foto.alt} width={1120} height={660} priority sizes="(min-width: 80rem) 560px, (min-width: 64rem) 432px, 100vw" className="h-[14.375rem] w-full object-cover object-[50%_25%] sm:max-lg:h-[26rem] lg:h-[20.625rem]" />
+          <Image src={apertura.foto.src} alt={apertura.foto.alt} width={1120} height={660} priority fetchPriority="high" sizes="(min-width: 80rem) 560px, (min-width: 64rem) 432px, 100vw" className="h-[14.375rem] w-full object-cover object-[50%_25%] sm:max-lg:h-[26rem] lg:h-[20.625rem]" />
           <QuitaElRuido ruido={apertura.ruido} notas={notas} />
         </div>
       </div>

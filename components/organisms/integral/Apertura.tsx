@@ -56,7 +56,7 @@ export default function Apertura({ service, integral }: { service: Servicio; int
           )}
         </div>
         <div data-despeja className="relative max-lg:-mx-5 max-lg:mt-6 sm:max-lg:-mx-6">
-          <Image src={apertura.foto.src} alt={apertura.foto.alt} width={1600} height={1200} priority sizes="(min-width: 80rem) 560px, (min-width: 64rem) 432px, 100vw" className="h-[14.375rem] w-full object-cover object-[40%_35%] sm:max-lg:h-[26rem] lg:h-[23.5rem] lg:object-[50%_30%]" />
+          <Image src={apertura.foto.src} alt={apertura.foto.alt} width={1600} height={1200} priority fetchPriority="high" sizes="(min-width: 80rem) 560px, (min-width: 64rem) 432px, 100vw" className="h-[14.375rem] w-full object-cover object-[40%_35%] sm:max-lg:h-[26rem] lg:h-[23.5rem] lg:object-[50%_30%]" />
           <Papeles m={juego.maquinas[0]} papeles={apertura.papeles} juego={{ estados: juego.estados, tecnicas: juego.tecnicas }} />
         </div>
       </div>

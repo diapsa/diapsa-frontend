@@ -48,6 +48,30 @@ const nextConfig: NextConfig = {
     ],
     // Desactivar optimización en desarrollo para permitir IPs privadas
     unoptimized: process.env.NEXT_IMAGE_UNOPTIMIZED === 'true',
+    // Los anchos de siempre más 1320: sin él, un celular grande (430 px a 3x)
+    // salta de 1200 a 1920 y baja una cuarta parte de más por foto.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1320, 1920, 2048, 3840],
+    // 60 solo para fondos velados; el 75 es el de todas las demás.
+    qualities: [60, 75],
+  },
+
+  /**
+   * Los archivos de public salen sin caché si no se dice otra cosa. Con esto
+   * el navegador y la red de distribución los guardan cuatro horas. Una foto
+   * que se reemplaza debe llevar nombre nuevo. No usar s-maxage: lo hereda el
+   * optimizador de imágenes y deja de servir la copia mientras la renueva.
+   * Tampoco Cloudflare-CDN-Cache-Control: Next quita Cache-Control cuando el
+   * archivo no existe, pero ese otro lo deja, y el 404 se guardaría cuatro horas.
+   */
+  async headers() {
+    return [
+      {
+        source: '/:carpeta(images|videos|files|fichas)/:ruta*',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=14400' },
+        ],
+      },
+    ];
   },
 
   /**
@@ -153,6 +177,44 @@ const nextConfig: NextConfig = {
       {
         source: '/servicios/monitoreo-condicion/estudios-electricos/',
         destination: '/servicios/monitoreo-condicion/calidad-de-energia',
+        statusCode: 301,
+      },
+
+      // --- Servicios que también respondían bajo monitoreo-condicion ---
+      // Cada uno tiene su propia ruta; estas eran copias de la misma página.
+      {
+        source: '/servicios/monitoreo-condicion/camaras-termicas',
+        destination: '/servicios/monitoreo-continuo/camaras-termicas',
+        statusCode: 301,
+      },
+      {
+        source: '/servicios/monitoreo-condicion/dga-en-linea',
+        destination: '/servicios/monitoreo-continuo/dga-en-linea',
+        statusCode: 301,
+      },
+      {
+        source: '/servicios/monitoreo-condicion/diagnostico-remoto',
+        destination: '/servicios/monitoreo-continuo/diagnostico-remoto',
+        statusCode: 301,
+      },
+      {
+        source: '/servicios/monitoreo-condicion/sensores-acusticos',
+        destination: '/servicios/monitoreo-continuo/sensores-acusticos',
+        statusCode: 301,
+      },
+      {
+        source: '/servicios/monitoreo-condicion/sensores-vibracion',
+        destination: '/servicios/monitoreo-continuo/sensores-vibracion',
+        statusCode: 301,
+      },
+      {
+        source: '/servicios/monitoreo-condicion/diagnostico-situacional',
+        destination: '/servicios/diagnostico-situacional',
+        statusCode: 301,
+      },
+      {
+        source: '/servicios/monitoreo-condicion/monitoreo-continuo',
+        destination: '/servicios/monitoreo-continuo',
         statusCode: 301,
       },
 

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import type { Servicio } from "@/types/servicio";
 import datos from "@/data/servicios/monitoreo-continuo.json";
+import CuerpoContinuo from "@/components/organisms/continuo/CuerpoContinuo";
+import Formulario from "@/components/organisms/continuo/Formulario";
 import PaginaServicio from "@/components/organisms/PaginaServicio";
 
 /**
@@ -11,7 +13,7 @@ import PaginaServicio from "@/components/organisms/PaginaServicio";
  * cuando algo avisa, fotos de campo y preguntas. Conserva su ruta.
  */
 
-const service = datos as unknown as Servicio;
+const service = datos as unknown as Servicio & Required<Pick<Servicio, "cta" | "continuo">>;
 const OG_IMAGE = "/images/og-images/og-image-monitoreo-continuo-planta.jpg";
 const RUTA = "/servicios/monitoreo-continuo";
 const titulo = service.seoTitle ?? service.header.title;
@@ -58,5 +60,14 @@ export const metadata: Metadata = {
 };
 
 export default function ContinuosMonitoringPage() {
-    return <PaginaServicio service={service} href={RUTA} />;
+    // Al navegador viaja solo lo que usa el formulario, no todo el JSON.
+    const { formulario, notas } = service.continuo;
+    return (
+        <PaginaServicio
+            service={service}
+            href={RUTA}
+            cuerpo={<CuerpoContinuo service={service} continuo={service.continuo} />}
+            formulario={<Formulario cta={service.cta} continuo={{ formulario, notas }} />}
+        />
+    );
 }

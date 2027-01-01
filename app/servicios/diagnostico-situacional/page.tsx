@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import type { Servicio } from "@/types/servicio";
 import datos from "@/data/servicios/diagnostico-situacional.json";
+import CuerpoGeneral from "@/components/organisms/CuerpoGeneral";
 import PaginaServicio from "@/components/organisms/PaginaServicio";
 
 /**
  * Diagnóstico situacional (rehecho el 2026-09-30).
  * Antes era una página propia con fotos de banco de imágenes, secciones
- * oscuras y cifras sin sustento. Ahora se arma desde su JSON con las mismas
- * secciones que las páginas de técnicas (PaginaServicio): beneficios con
+ * oscuras y cifras sin sustento. Ahora se arma desde su JSON con las
+ * secciones de CuerpoGeneral dentro de PaginaServicio: beneficios con
  * fotos reales, videos del proceso y de los tres entregables (matriz de
  * criticidad, hoja de ruta y análisis económico), la ficha de muestra y
  * preguntas frecuentes. Conserva su ruta para no perder lo ya indexado.
@@ -59,5 +60,5 @@ export const metadata: Metadata = {
 };
 
 export default function DiagnosticoSituacionalPage() {
-    return <PaginaServicio service={service} href={RUTA} />;
+    return <PaginaServicio service={service} href={RUTA} cuerpo={<CuerpoGeneral service={service} />} />;
 }

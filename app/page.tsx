@@ -17,10 +17,14 @@ import { getProducts } from "@/lib/api/products";
 import { getCourses } from "@/lib/api/courses";
 import { productosLocalesPortada } from "@/lib/productos-locales";
 import { leadMagnetsDe } from "@/lib/lead-magnets";
+import { proximosGrupos } from "@/lib/cursos";
 import { FICHAS_INDUSTRIA } from "@/lib/fichas-industria";
 
 // Se regenera cada hora: productos, casos y blog vienen del CMS.
 export const revalidate = 3600;
+
+// El curso de la ficha de esquina.
+const CURSO_AVISO = "termografia-infrarroja-curso-de-certificacion";
 
 const OG_IMAGE = "/images/og-images/og-image.jpg";
 
@@ -128,7 +132,7 @@ export default async function Home() {
       <Hero hrefMedicion={enlaceContacto("servicios", "Análisis de Vibraciones Mecánicas")} logos={<ClientesTira />} />
       {/* Ficha de esquina con el próximo curso abierto. Sale cuando el
           visitante ya bajó del hero, para no tapar sus pestañas. */}
-      <AvisoCurso />
+      <AvisoCurso slug={CURSO_AVISO} grupos={proximosGrupos(CURSO_AVISO)} />
 
       {/* La prueba, pegada al hero (2026-12-21): las cifras de los casos
           destacados. Es la única franja de resultados de la portada. */}

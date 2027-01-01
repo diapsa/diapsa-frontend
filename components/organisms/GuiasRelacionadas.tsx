@@ -36,6 +36,7 @@ export default function GuiasRelacionadas({ articulos: todas, mas }: { articulos
             <h2 className="mt-2 text-2xl font-extrabold leading-snug text-primary lg:text-3xl">{a.titulo}</h2>
             <p className="mt-3 text-justify text-base leading-relaxed text-tertiary lg:text-lg">{a.resumen}</p>
             <Link
+              prefetch={false}
               href={`/blog/${a.slug}`}
               className="mt-5 inline-flex items-center gap-2 rounded-xs border-2 border-primary px-6 py-2.5 font-bold text-primary transition-all duration-300 hover:bg-primary hover:text-white"
             >
@@ -58,6 +59,7 @@ export default function GuiasRelacionadas({ articulos: todas, mas }: { articulos
           {articulos.map((a) => (
             <li key={a.slug} className="w-[78vw] max-w-[20rem] shrink-0 snap-start md:w-auto md:max-w-none">
               <Link
+                prefetch={false}
                 href={`/blog/${a.slug}`}
                 className="group flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-sm ring-1 ring-primary/10 transition-shadow hover:shadow-lg"
               >
@@ -89,7 +91,7 @@ export default function GuiasRelacionadas({ articulos: todas, mas }: { articulos
             <ul className="mt-2 grid border-t border-primary/20 md:grid-cols-2 md:gap-x-10">
               {demas.map((a) => (
                 <li key={a.slug} className="border-b border-primary/20">
-                  <Link href={`/blog/${a.slug}`} className="flex min-h-12 items-center justify-between gap-4 py-2 text-base font-bold leading-snug text-primary transition-colors hover:text-secondary-dark focus-visible:outline-3 focus-visible:outline-primary lg:text-lg">
+                  <Link prefetch={false} href={`/blog/${a.slug}`} className="flex min-h-12 items-center justify-between gap-4 py-2 text-base font-bold leading-snug text-primary transition-colors hover:text-secondary-dark focus-visible:outline-3 focus-visible:outline-primary lg:text-lg">
                     {a.titulo} <span className="shrink-0"><Flecha /></span>
                   </Link>
                 </li>
