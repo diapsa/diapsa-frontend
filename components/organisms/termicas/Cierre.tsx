@@ -1,5 +1,5 @@
 import type { FaqItem, ServiceCamaras, ServiceRiel } from "@/types/servicio";
-import { Pregunta } from "../balanceo/CuerpoBalanceo";
+import Pregunta from "../balanceo/Pregunta";
 import Titulo from "../balanceo/Titulo";
 
 /** Las que se ven de entrada; las demás se abren con un clic y siguen en el HTML. */

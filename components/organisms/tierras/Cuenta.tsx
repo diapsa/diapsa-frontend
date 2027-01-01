@@ -1,6 +1,6 @@
 import { SITE_CONFIG } from "@/lib/constants";
 import type { ClavePuntoTierra, FaqItem, ServiceTierras } from "@/types/servicio";
-import { Pregunta } from "../balanceo/CuerpoBalanceo";
+import Pregunta from "../balanceo/Pregunta";
 import Titulo from "../balanceo/Titulo";
 import Dudas from "../termicas/Dudas";
 import CuentaPuntos from "./CuentaPuntos";

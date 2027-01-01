@@ -269,7 +269,7 @@ export default function ServiciosProductosPage() {
 
           {/* Servicio destacado */}
           <div className="mb-8">
-            <Link href={featured.href} className="group block">
+            <Link prefetch={false} href={featured.href} className="group block">
               <article className="relative bg-primary rounded-sm overflow-hidden border border-white/5 hover:border-secondary/40 transition-all duration-300 shadow-sm hover:shadow-xl">
                 <div className="grid grid-cols-1 lg:grid-cols-2">
                   {/* Imagen */}
@@ -331,7 +331,7 @@ export default function ServiciosProductosPage() {
 
           {/* Servicio secundario destacado — Diagnóstico Situacional */}
           <div className="mb-8">
-            <Link href={secondary.href} className="group block">
+            <Link prefetch={false} href={secondary.href} className="group block">
               <article className="relative bg-white rounded-sm overflow-hidden border border-gray-100 hover:border-secondary/40 transition-all duration-300 shadow-sm hover:shadow-xl">
                 <div className="grid grid-cols-1 lg:grid-cols-2">
                   {/* Contenido — izquierda */}
@@ -388,7 +388,7 @@ export default function ServiciosProductosPage() {
           {/* Grid de servicios restantes */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {rest.map((service) => (
-              <Link key={service.href} href={service.href} className="group block h-full">
+              <Link key={service.href} prefetch={false} href={service.href} className="group block h-full">
                 <article className="h-full flex flex-col bg-white rounded-sm border border-gray-100 hover:border-secondary/30 shadow-sm hover:shadow-xl overflow-hidden transition-all duration-300">
                   {/* Imagen */}
                   <div className="relative w-full h-48 overflow-hidden">
@@ -470,6 +470,7 @@ export default function ServiciosProductosPage() {
             nuestro equipo técnico te recomendará el punto de entrada ideal en nuestro ecosistema.
           </p>
           <Link
+            prefetch={false}
             href="/contacto?motivo=servicios"
             className="inline-flex items-center gap-2 bg-secondary text-primary font-bold px-10 py-4 rounded-xs hover:bg-white hover:text-primary transition-all duration-300 shadow-md text-lg"
           >
