@@ -222,6 +222,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                                 {servicioRelacionado.resumen}
                             </p>
                             <Link
+                                prefetch={false}
                                 href={servicioRelacionado.href}
                                 className="mt-5 inline-flex items-center gap-2 rounded-xs bg-primary px-6 py-3 font-bold text-white transition-all duration-300 hover:bg-secondary hover:text-primary"
                             >
@@ -235,6 +236,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
 
                     <div className="mt-8 border-t border-gray-100 pt-6">
                         <Link
+                            prefetch={false}
                             href="/blog"
                             className="inline-flex items-center gap-2 text-sm font-bold text-primary transition-colors hover:text-secondary"
                         >

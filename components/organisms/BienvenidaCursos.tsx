@@ -185,7 +185,7 @@ export default function BienvenidaCursos({ anuncio }: Props) {
               <input type="checkbox" checked={acepta} onChange={(e) => setAcepta(e.target.checked)} className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-[#fc9f01]" />
               <span>
                 Acepto el{" "}
-                <Link href="/aviso-privacidad" className="underline">
+                <Link prefetch={false} href="/aviso-privacidad" className="underline">
                   aviso de privacidad
                 </Link>
                 .
@@ -211,7 +211,7 @@ export default function BienvenidaCursos({ anuncio }: Props) {
               >
                 Recibir fechas
               </button>
-              <Link
+              <Link prefetch={false}
                 href={anuncio.href}
                 onClick={cerrar}
                 className="inline-flex flex-1 items-center justify-center rounded-xs border-2 border-primary px-3 py-1.5 text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-white"

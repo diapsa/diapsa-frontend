@@ -226,7 +226,7 @@ export default function CursoDetalle({ curso, relacionados }: Props) {
             {medio && (
               <Bloque etiqueta="Así se ve en campo" titulo={medio.titulo}>
                 <div className="overflow-hidden rounded-xl bg-gray-50 p-2 ring-1 ring-black/5">
-                  <VideoBucle className="block aspect-[16/10] w-full rounded-lg object-cover" src={`${medio.video}.mp4`} poster={`${medio.video}.jpg`} descripcion={medio.descripcion} />
+                  <VideoBucle className="block aspect-[16/10] w-full rounded-lg object-cover" src={`${medio.video}.mp4`} poster={`${medio.video}.webp`} descripcion={medio.descripcion} />
                 </div>
                 <p className="mt-4 text-justify text-base leading-relaxed text-tertiary">{medio.texto}</p>
               </Bloque>
@@ -341,7 +341,7 @@ export default function CursoDetalle({ curso, relacionados }: Props) {
               {relacionados.map((r) => {
                 const rx = extraDe(r.slug);
                 return (
-                  <Link key={r.slug} href={`/cursos/${r.slug}`} className="group rounded-sm border-t-4 border-secondary bg-white p-5 shadow-lg transition-transform hover:-translate-y-1">
+                  <Link key={r.slug} prefetch={false} href={`/cursos/${r.slug}`} className="group rounded-sm border-t-4 border-secondary bg-white p-5 shadow-lg transition-transform hover:-translate-y-1">
                     {rx && <p className="text-[11px] font-bold uppercase tracking-widest text-secondary">{FORMATOS[rx.formato].nombre}</p>}
                     <p className="mt-1 font-extrabold leading-snug text-primary">{r.name}</p>
                     <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-tertiary">{r.description}</p>

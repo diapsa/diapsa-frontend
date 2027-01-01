@@ -1,6 +1,6 @@
 import servicios from "@/data/servicios.json";
 import menuCursos from "@/data/menu-cursos.json";
-import clinicas from "@/data/clinicas-tecnicas.json";
+import clinicas from "@/data/clinicas-titulos.json";
 import { SERVICIO_POR_RUTA } from "@/lib/servicio-por-ruta";
 
 /**
@@ -48,9 +48,11 @@ export const OPCIONES_CURSOS: GrupoOpciones[] = (menuCursos as { titulo: string;
   titulo: c.titulo,
   opciones: c.items.map((i) => (c.titulo.startsWith("Confiabilidad") ? i.label : `${tecnicaCorta(c.titulo)} · ${i.label}`)),
 })).concat({
-  // La otra línea de cursos: clínicas técnicas en línea (data/clinicas-tecnicas.json)
+  // La otra línea de cursos: clínicas técnicas en línea. Solo los títulos de
+  // data/clinicas-tecnicas.json, para no mandar todo el archivo al navegador;
+  // scripts/test-clinicas-titulos.js revisa que coincidan.
   titulo: "Clínicas técnicas",
-  opciones: clinicas.clinicas.map((m) => `Clínica · ${m.titulo}`),
+  opciones: clinicas.map((titulo) => `Clínica · ${titulo}`),
 });
 
 export const OPCIONES_POR_MOTIVO: Record<Motivo, GrupoOpciones[]> = {

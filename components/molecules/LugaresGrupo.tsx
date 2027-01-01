@@ -1,4 +1,4 @@
-import { lugaresDe, type Grupo } from "@/lib/cursos";
+import { lugaresDe, type Grupo } from "@/lib/cursos-fechas";
 
 /**
  * LugaresGrupo

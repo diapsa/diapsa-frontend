@@ -271,6 +271,7 @@ export default function Planta({ equipos, migas, whatsapp }: Props) {
             alt="Maqueta de una planta con motor y bomba, compresor, reductor, ventilador, línea de vapor, tableros, subestación, techo solar y registro de tierras"
             fill
             priority
+            fetchPriority="high"
             sizes="(min-width: 1024px) 65vw, 100vw"
             className={`object-contain transition-[opacity,scale,translate] duration-700 [--cx:50%] motion-reduce:transition-none lg:[--cx:31%] ${montada ? "opacity-0" : "opacity-100"}`}
             style={{

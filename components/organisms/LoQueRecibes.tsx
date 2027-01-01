@@ -220,13 +220,13 @@ export default function LoQueRecibes({ informe = "/contacto?motivo=servicios" }:
               );
             })}
             <li className="mt-3 flex flex-wrap gap-3 pl-3 sm:pl-4">
-              <Link
+              <Link prefetch={false}
                 href={informe}
                 className="inline-flex items-center gap-2 rounded-xs bg-secondary px-6 py-3 font-bold text-primary shadow-md transition-colors hover:bg-white"
               >
                 Quiero ver un informe de ejemplo <Flecha />
               </Link>
-              <Link
+              <Link prefetch={false}
                 href={RUTA_IDAP}
                 className="inline-flex items-center gap-2 rounded-xs border px-6 py-3 font-bold transition-colors hover:bg-white/10"
                 style={{ borderColor: ORO_IDAP, color: ORO_IDAP }}

@@ -6,6 +6,7 @@ import Footer from "@/components/organisms/Footer";
 import PieSegunRuta from "@/components/organisms/PieSegunRuta";
 import WhatsAppButton from "@/components/atoms/WhatsAppButton";
 import ClarityAnalytics from "@/components/atoms/ClarityAnalytics";
+import AdelantaEnlaces from "@/components/atoms/AdelantaEnlaces";
 import ClicsWhatsApp from "@/components/atoms/ClicsWhatsApp";
 import JsonLd, {
   organizationSchema,
@@ -22,6 +23,9 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  // La usan pocas páginas y ellas la piden solas: precargarla en todas le
+  // quita lugar a la imagen principal.
+  preload: false,
 });
 
 export const viewport: Viewport = {
@@ -106,16 +110,13 @@ export const metadata: Metadata = {
     canonical: SITE_CONFIG.baseUrl,
   },
   manifest: "/manifest.json",
+  // app/favicon.ico lo agrega Next. Estos salen del logotipo original.
   icons: {
     icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/icon.ico" },
-      { url: "/icon.ico", sizes: "192x192", type: "image/x-icon" },
+      { url: "/icon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
     ],
-    apple: [
-      { url: "/icon.ico", sizes: "152x152", type: "image/x-icon" },
-    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   category: "Industrial Services",
 
@@ -144,6 +145,7 @@ export default function RootLayout({
         </PieSegunRuta>
         <WhatsAppButton etiqueta="WhatsApp" />
         <ClarityAnalytics />
+        <AdelantaEnlaces />
         <ClicsWhatsApp />
       </body>
     </html>

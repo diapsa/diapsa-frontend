@@ -243,7 +243,7 @@ export default function ContactPage() {
                         ))}
                     </ul>
                     <p className="mt-10 text-center">
-                        <Link href="/casos-exito" className="inline-flex items-center gap-1.5 text-sm font-bold text-primary underline decoration-secondary decoration-2 underline-offset-4 hover:text-secondary-dark">
+                        <Link prefetch={false} href="/casos-exito" className="inline-flex items-center gap-1.5 text-sm font-bold text-primary underline decoration-secondary decoration-2 underline-offset-4 hover:text-secondary-dark">
                             Ver casos de éxito
                         </Link>
                     </p>

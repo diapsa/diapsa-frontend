@@ -41,7 +41,7 @@ export default function Par({ cual, alt, sizes, recorte = "inset(0 0 0 0)", prel
   const caja: CSSProperties = { left, top, width, height, clipPath: recorte };
   return (
     <div className="relative w-full overflow-hidden" style={{ aspectRatio: `${ancho} / ${alto}` }}>
-      <Image src={CARPETA + foto} alt={alt} fill sizes={sizes} preload={preload} className="object-cover" />
+      <Image src={CARPETA + foto} alt={alt} fill sizes={sizes} preload={preload} fetchPriority={preload ? "high" : undefined} className="object-cover" />
       <div className="absolute" style={caja}>
         <Image src={CARPETA + termica} alt="" fill sizes={sizes} preload={preload} className="object-fill" />
       </div>

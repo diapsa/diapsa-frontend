@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import FotosDespues from "@/components/atoms/FotosDespues";
+import { FOTOS_DESPUES } from "@/lib/fotos-despues";
 import ClipDron from "./ClipDron";
 import type { ServiceDron } from "@/types/servicio";
 
@@ -21,7 +23,7 @@ export default function PasosVuelo({ vuelo }: { vuelo: ServiceDron["vuelo"] }) {
         <h2 id="dron-vuelo" className="px-5 text-[2.2rem] font-extrabold uppercase leading-[.98] tracking-[-.025em] text-primary sm:px-6 lg:text-[clamp(2.5rem,3.6vw,3.5rem)]">
           {vuelo.titulo} <span className="text-secondary">{vuelo.resalte}</span>
         </h2>
-        <ol className="mt-6 flex snap-x snap-mandatory scroll-px-5 gap-2 overflow-x-auto px-5 pb-2 sm:scroll-px-6 lg:scroll-px-0 sm:px-6 lg:mt-8 lg:overflow-visible lg:pb-0">
+        <ol className={`mt-6 flex snap-x snap-mandatory scroll-px-5 gap-2 overflow-x-auto px-5 pb-2 sm:scroll-px-6 lg:scroll-px-0 sm:px-6 lg:mt-8 lg:overflow-visible lg:pb-0 ${FOTOS_DESPUES}`}>
           {vuelo.pasos.map((p, i) => (
             <li key={p.nombre} className={`w-[74vw] max-w-[20rem] shrink-0 snap-start lg:w-0 lg:max-w-none lg:shrink lg:basis-0 ${ANCHOS[i]}`}>
               <div className="relative h-[21rem] overflow-hidden bg-primary lg:h-[24rem]">
@@ -42,6 +44,7 @@ export default function PasosVuelo({ vuelo }: { vuelo: ServiceDron["vuelo"] }) {
             </li>
           ))}
         </ol>
+        <FotosDespues />
         <p className="mt-6 px-5 text-base leading-snug text-primary sm:px-6 lg:mt-8 lg:text-lg">
           {vuelo.aPie.texto}{" "}
           <Link href={vuelo.aPie.href} prefetch={false} className="font-bold underline decoration-secondary decoration-2 underline-offset-4 hover:text-secondary-dark">

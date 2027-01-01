@@ -85,7 +85,7 @@ export default function PaginaIndustria({ industria }: { industria: Industria })
       {/* Encabezado claro: texto a la izquierda, foto desvanecida a la derecha y las cuatro áreas abajo. */}
       <section className="relative overflow-hidden bg-white pt-32 lg:pt-36">
         <div className="absolute inset-y-0 right-0 hidden w-[62%] lg:block">
-          <Image src={hero.foto.src} alt={hero.foto.alt} fill priority sizes="62vw" className="object-cover" />
+          <Image src={hero.foto.src} alt={hero.foto.alt} fill priority sizes="(min-width: 120.0625rem) 100rem, (min-width: 96rem) 75rem, (min-width: 80rem) 60rem, (min-width: 64rem) 50rem, 1px" className="object-cover" />
           {/* Velo solo en la franja donde el texto pisa la foto; el resto de la foto queda limpia */}
           <div className="absolute inset-0 bg-gradient-to-r from-white from-15% via-white/60 via-30% to-transparent to-55%" />
         </div>
@@ -94,7 +94,7 @@ export default function PaginaIndustria({ industria }: { industria: Industria })
             {industria.breadcrumbs.map((b, i) => (
               <span key={b.link}>
                 {i > 0 && <span className="mx-2">/</span>}
-                {i < industria.breadcrumbs.length - 1 ? <Link href={b.link} className="hover:text-primary">{b.label}</Link> : <span className="text-primary">{b.label}</span>}
+                {i < industria.breadcrumbs.length - 1 ? <Link prefetch={false} href={b.link} className="hover:text-primary">{b.label}</Link> : <span className="text-primary">{b.label}</span>}
               </span>
             ))}
           </nav>
@@ -204,7 +204,7 @@ export default function PaginaIndustria({ industria }: { industria: Industria })
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {a.servicios.map((s) => (
                     <li key={s.href}>
-                      <Link href={s.href} className="inline-flex items-center gap-1.5 rounded-sm border border-gray-200 bg-white px-3 py-2 text-sm font-bold text-primary transition-colors hover:border-primary">
+                      <Link prefetch={false} href={s.href} className="inline-flex items-center gap-1.5 rounded-sm border border-gray-200 bg-white px-3 py-2 text-sm font-bold text-primary transition-colors hover:border-primary">
                         {s.nombre} <Flecha />
                       </Link>
                     </li>
@@ -240,7 +240,7 @@ export default function PaginaIndustria({ industria }: { industria: Industria })
                 <span className="flex items-start gap-3 px-6 pb-5 pt-2 md:py-5">
                   <IconoMenu icono={iconoDe(f.servicio)} className="mt-0.5 h-6 w-6 shrink-0 text-primary" />
                   <span>
-                  <Link href={f.href} className="font-bold text-primary hover:underline">{f.servicio}</Link>
+                  <Link prefetch={false} href={f.href} className="font-bold text-primary hover:underline">{f.servicio}</Link>
                   <span className="mt-1 block text-sm text-tertiary">{f.detalle}</span>
                   </span>
                 </span>
@@ -267,7 +267,7 @@ export default function PaginaIndustria({ industria }: { industria: Industria })
           </div>
           <div className="overflow-hidden rounded-sm border border-gray-200 bg-white">
             {arquitectura.items.map((a, i) => (
-              <Link key={a.titulo} href={a.href} className="group grid grid-cols-[2.5rem_1fr_auto] items-start gap-x-4 gap-y-1 border-t border-gray-200 px-6 py-5 transition-colors first:border-t-0 hover:bg-gray-50">
+              <Link key={a.titulo} prefetch={false} href={a.href} className="group grid grid-cols-[2.5rem_1fr_auto] items-start gap-x-4 gap-y-1 border-t border-gray-200 px-6 py-5 transition-colors first:border-t-0 hover:bg-gray-50">
                 <span className="text-sm font-bold text-secondary-dark">{n(i)}</span>
                 <h3 className="text-lg font-extrabold text-primary">{a.titulo}</h3>
                 <p className="col-start-2 row-start-2 text-justify text-base leading-relaxed text-tertiary">{a.texto}</p>
@@ -287,7 +287,7 @@ export default function PaginaIndustria({ industria }: { industria: Industria })
               <Etiqueta clara>{caso.etiqueta}</Etiqueta>
               <h2 className="mt-4 text-3xl font-extrabold leading-tight lg:text-4xl">{caso.titulo}</h2>
               <p className="mt-4 text-justify text-lg leading-relaxed text-white/75">{caso.resumen}</p>
-              <Link href={caso.href} className="mt-6 inline-flex items-center gap-2 font-bold text-secondary hover:text-white">
+              <Link prefetch={false} href={caso.href} className="mt-6 inline-flex items-center gap-2 font-bold text-secondary hover:text-white">
                 Leer el caso completo <Flecha />
               </Link>
             </div>

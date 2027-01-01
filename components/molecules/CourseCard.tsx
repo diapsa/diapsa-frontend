@@ -37,7 +37,7 @@ function formatCourseDate(date: string | Date, withYear = false) {
 
 function CertificateLayout({ course }: { course: Course }) {
     return (
-        <Link
+        <Link prefetch={false}
             href={`/cursos/${course.slug}`}
             className="flex flex-col h-full bg-white border border-gray-200 rounded-sm hover:shadow-xl hover:border-secondary/30 transition-all duration-300 overflow-hidden group"
         >
@@ -98,7 +98,7 @@ function CertificateLayout({ course }: { course: Course }) {
 
 function StrategicLayout({ course }: { course: Course }) {
     return (
-        <Link
+        <Link prefetch={false}
             href={`/cursos/${course.slug}`}
             className="flex flex-col h-full bg-white border border-gray-200 rounded-sm hover:border-tertiary hover:shadow-md transition-all duration-300 overflow-hidden group"
         >
@@ -162,7 +162,7 @@ function StrategicLayout({ course }: { course: Course }) {
 
 function WorkshopLayout({ course }: { course: Course }) {
     return (
-        <Link
+        <Link prefetch={false}
             href={`/cursos/${course.slug}`}
             className="flex flex-col h-full bg-white border border-gray-200 rounded-sm hover:border-secondary hover:shadow-lg transition-all duration-300 overflow-hidden group"
         >

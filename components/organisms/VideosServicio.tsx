@@ -44,7 +44,7 @@ export default function VideosServicio({ grupo, paso }: Props) {
                     <VideoBucle
                       className="block aspect-[16/10] w-full rounded-xl object-cover"
                       src={`${b.video}.mp4`}
-                      poster={`${b.video}.jpg`}
+                      poster={`${b.video}.webp`}
                       descripcion={b.descripcion}
                     />
                   </div>

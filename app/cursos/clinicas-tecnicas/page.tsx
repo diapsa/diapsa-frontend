@@ -111,7 +111,7 @@ export default function ClinicasPage() {
             <VideoBucle
               className="block aspect-[16/10] w-full rounded-lg object-cover"
               src="/videos/clinicas/clinica-proceso.mp4"
-              poster="/videos/clinicas/clinica-proceso.jpg"
+              poster="/videos/clinicas/clinica-proceso.webp"
               descripcion="Los cuatro pasos de una clínica técnica: eliges el tema, apartas tu lugar por WhatsApp, mandas tu caso y el especialista lo resuelve en vivo con el grupo"
             />
           </div>

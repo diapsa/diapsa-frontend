@@ -69,7 +69,7 @@ export default function DiplomadoPage() {
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
           <div>
             <nav aria-label="Migas" className="mb-6 text-[11px] text-white/45">
-              <Link href="/" className="hover:text-white">Inicio</Link> / <Link href="/cursos" className="hover:text-white">Cursos</Link> / <span className="text-white/70">Diplomado</span>
+              <Link prefetch={false} href="/" className="hover:text-white">Inicio</Link> / <Link prefetch={false} href="/cursos" className="hover:text-white">Cursos</Link> / <span className="text-white/70">Diplomado</span>
             </nav>
             <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-widest text-white ring-1 ring-white/20">
               <span className="h-2 w-2 rounded-full" style={{ background: AZUL_CLARO_DIPLOMADO }} />
@@ -145,7 +145,7 @@ export default function DiplomadoPage() {
               <VideoBucle
                 className="block aspect-[16/10] w-full rounded-lg object-cover"
                 src="/videos/diplomado/dip-ciclo.mp4"
-                poster="/videos/diplomado/dip-ciclo.jpg"
+                poster="/videos/diplomado/dip-ciclo.webp"
                 descripcion="Animación de la vida de un activo, con su tasa de falla del arranque al retiro, y las cinco fases del diplomado sobre ella, con sus horas y sus temas."
               />
             </div>
@@ -180,7 +180,7 @@ export default function DiplomadoPage() {
                         <VideoBucle
                           className="block aspect-[16/10] w-full rounded-lg object-cover"
                           src={`/videos/diplomado/dip-fase${f.n}.mp4`}
-                          poster={`/videos/diplomado/dip-fase${f.n}.jpg`}
+                          poster={`/videos/diplomado/dip-fase${f.n}.webp`}
                           descripcion={`Animación de la fase ${f.n} del diplomado, ${f.titulo}: lo que se aprende y dónde se aplica.`}
                         />
                       </div>

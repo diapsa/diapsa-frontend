@@ -14,6 +14,7 @@ import Bandera from "../atoms/Bandera";
 type Lado = "izq" | "der" | "arriba" | "abajo";
 const LADO: Record<string, Lado> = { "México": "izq", Cuba: "arriba", "República Dominicana": "der", Venezuela: "der", "España": "arriba", Italia: "der", Ecuador: "izq", Argentina: "der", "Panamá": "abajo" };
 const AZUL = "#04358f";
+const TIERRA = (mapa.puntos as unknown as [number, number][]).map(([x, y]) => `M${x} ${y}h.01`).join("");
 
 export default function MapaDiplomado({ paises }: { paises: string[] }) {
   const coords = mapa.paises as unknown as Record<string, [number, number]>;
@@ -21,10 +22,8 @@ export default function MapaDiplomado({ paises }: { paises: string[] }) {
   return (
     <figure className="relative overflow-hidden rounded-sm bg-[#eef3ff] ring-1 ring-black/5">
       <svg viewBox={`0 0 ${mapa.ancho} ${mapa.alto}`} className="block h-auto w-full" role="img" aria-label={`Mapa con los países de los especialistas del diplomado: ${marcados.join(", ")}`}>
-        {/* Tierra */}
-        {(mapa.puntos as unknown as [number, number][]).map(([x, y], i) => (
-          <circle key={i} cx={x} cy={y} r={mapa.radio} fill="rgba(4,53,143,0.18)" />
-        ))}
+        {/* Tierra: un solo trazo, donde cada punto es un tramo mínimo con punta redonda */}
+        <path d={TIERRA} fill="none" stroke="rgba(4,53,143,0.18)" strokeWidth={mapa.radio * 2} strokeLinecap="round" />
         {/* Países del claustro */}
         {marcados.map((p) => {
           const [x, y] = coords[p];

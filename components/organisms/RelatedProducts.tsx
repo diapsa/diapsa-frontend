@@ -40,7 +40,7 @@ const RelatedProducts: React.FC<RelatedProductsProps> = ({
         {/* Products Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-16 max-w-7xl mx-auto">
           {items.map((product, index) => (
-            <Link
+            <Link prefetch={false}
               key={index}
               href={product.link}
               className="group block"

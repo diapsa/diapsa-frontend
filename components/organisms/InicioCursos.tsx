@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import FotosDespues from "@/components/atoms/FotosDespues";
+import { FOTOS_DESPUES } from "@/lib/fotos-despues";
 import { useContactForm } from "@/lib/hooks/useContactForm";
 import { sanitizeContactFormData } from "@/lib/utils/sanitizeFormData";
 import { SITE_CONFIG } from "@/lib/constants";
@@ -182,7 +184,7 @@ export default function InicioCursos({ cursos, nombres = {}, fondo = "/images/cu
         <ul
           ref={pista}
           onScroll={alDesplazar}
-          className="flex flex-1 snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className={`flex flex-1 snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${FOTOS_DESPUES}`}
         >
           {cursos.map((c) => {
             const sel = c.slug === elegido;
@@ -238,11 +240,12 @@ export default function InicioCursos({ cursos, nombres = {}, fondo = "/images/cu
             );
           })}
         </ul>
+        <FotosDespues />
       </div>
 
       {/* El formulario corto: nombre y correo */}
       <div className="relative flex flex-col overflow-hidden rounded-sm bg-primary p-6 text-white shadow-xl">
-        <Image src={fondo} alt="" fill sizes="(min-width: 1024px) 22rem, 100vw" className="object-cover" />
+        <Image src={fondo} alt="" fill quality={60} sizes="(min-width: 1024px) 22rem, 88vw" className="object-cover" />
         <div className="absolute inset-0 bg-primary/85" />
         <div className="relative flex flex-1 flex-col">
           {listo ? (
@@ -291,7 +294,7 @@ export default function InicioCursos({ cursos, nombres = {}, fondo = "/images/cu
                 <input type="checkbox" checked={acepta} onChange={(e) => setAcepta(e.target.checked)} className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-[#fc9f01]" />
                 <span>
                   Acepto el{" "}
-                  <Link href="/aviso-privacidad" className="underline" target="_blank">
+                  <Link prefetch={false} href="/aviso-privacidad" className="underline" target="_blank">
                     aviso de privacidad
                   </Link>
                   .

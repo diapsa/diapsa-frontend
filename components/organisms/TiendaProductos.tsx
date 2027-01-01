@@ -297,7 +297,7 @@ export default function TiendaProductos({ productos, marcas }: Props) {
         <p className="mt-2 text-justify text-sm leading-relaxed text-white/75">
           Dinos qué equipos quieres revisar y te recomendamos el modelo que tu planta necesita, sin pagar de más.
         </p>
-        <Link href="/contacto?motivo=equipos" className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-secondary hover:text-white">
+        <Link prefetch={false} href="/contacto?motivo=equipos" className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-secondary hover:text-white">
           Pedir asesoría <Flecha />
         </Link>
       </div>
@@ -360,7 +360,7 @@ export default function TiendaProductos({ productos, marcas }: Props) {
               </div>
               <div className="flex h-36 items-end justify-center gap-2 sm:h-44">
                 {(fotosHik ?? fotosBanner.map((p) => ({ src: getStorageUrl(p.main_image)!, href: `/productos/${p.category?.slug}/${p.slug}`, nombre: p.name }))).map((f, i) => (
-                  <Link key={f.src} href={f.href} aria-label={`Ver ${f.nombre}`} className={`relative h-full flex-1 transition-transform hover:-translate-y-1 ${i > 1 ? "hidden sm:block" : ""}`}>
+                  <Link key={f.src} prefetch={false} href={f.href} aria-label={`Ver ${f.nombre}`} className={`relative h-full flex-1 transition-transform hover:-translate-y-1 ${i > 1 ? "hidden sm:block" : ""}`}>
                     <Image src={f.src} alt="" fill sizes="160px" className="object-contain drop-shadow-2xl" />
                   </Link>
                 ))}
@@ -507,7 +507,7 @@ export default function TiendaProductos({ productos, marcas }: Props) {
               const valores = spec ? [...new Set(g.map((v) => v.featured_specs?.[0]?.value).filter(Boolean))] : [];
               return (
                 <li key={clave(p)} className="group flex h-full flex-col overflow-hidden rounded-sm bg-white ring-1 ring-black/5 transition-shadow hover:shadow-xl">
-                  <Link href={ruta} className="relative block h-44 bg-white sm:h-52">
+                  <Link prefetch={false} href={ruta} className="relative block h-44 bg-white sm:h-52">
                     {foto && (
                       <Image
                         src={foto}
@@ -535,7 +535,7 @@ export default function TiendaProductos({ productos, marcas }: Props) {
                       {g.length > 1 ? "Cámara termográfica de mano" : p.name}
                       {p.serie && p.familia_nombre !== p.serie ? `, ${p.serie}` : ""}
                     </p>
-                    <Link href={ruta} className="mt-1 font-extrabold leading-snug text-primary hover:text-secondary">
+                    <Link prefetch={false} href={ruta} className="mt-1 font-extrabold leading-snug text-primary hover:text-secondary">
                       {g.length > 1 ? p.familia_nombre : p.model}
                     </Link>
                     {g.length > 1 && (
@@ -543,6 +543,7 @@ export default function TiendaProductos({ productos, marcas }: Props) {
                         {g.map((v) => (
                           <li key={v.slug}>
                             <Link
+                              prefetch={false}
                               href={`/productos/${v.category?.slug}/${v.slug}`}
                               className="inline-block rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-bold text-primary transition-colors hover:bg-secondary"
                             >
@@ -574,7 +575,7 @@ export default function TiendaProductos({ productos, marcas }: Props) {
               const foto = getStorageUrl(p.main_image);
               return (
                 <li key={clave(p)} className="grid grid-cols-[110px_minmax(0,1fr)] gap-4 overflow-hidden rounded-sm bg-white p-4 ring-1 ring-black/5 sm:grid-cols-[170px_minmax(0,1fr)_auto] sm:items-center">
-                  <Link href={ruta} className="relative h-28 sm:h-36">
+                  <Link prefetch={false} href={ruta} className="relative h-28 sm:h-36">
                     {foto && <Image src={foto} alt={`${p.name} ${p.brand?.name} ${p.model}`} fill sizes="170px" className="object-contain" />}
                   </Link>
                   <div className="min-w-0">
@@ -582,7 +583,7 @@ export default function TiendaProductos({ productos, marcas }: Props) {
                       {p.brand?.name}
                       {p.serie ? ` · ${p.serie}` : ""}
                     </p>
-                    <Link href={ruta} className="mt-0.5 block text-lg font-extrabold text-primary hover:text-secondary">
+                    <Link prefetch={false} href={ruta} className="mt-0.5 block text-lg font-extrabold text-primary hover:text-secondary">
                       {g.length > 1 ? p.familia_nombre : p.model}
                     </Link>
                     <p className="text-sm text-tertiary">{g.length > 1 ? "Cámara termográfica de mano" : p.name}</p>
@@ -591,6 +592,7 @@ export default function TiendaProductos({ productos, marcas }: Props) {
                         {g.map((v) => (
                           <li key={v.slug}>
                             <Link
+                              prefetch={false}
                               href={`/productos/${v.category?.slug}/${v.slug}`}
                               className="inline-block rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-bold text-primary transition-colors hover:bg-secondary"
                             >
@@ -615,10 +617,11 @@ export default function TiendaProductos({ productos, marcas }: Props) {
                     )}
                   </div>
                   <div className="col-span-2 flex gap-2 sm:col-span-1 sm:flex-col">
-                    <Link href={ruta} className="flex-1 rounded-xs bg-primary px-5 py-2.5 text-center text-sm font-bold text-white transition-colors hover:bg-secondary hover:text-primary">
+                    <Link prefetch={false} href={ruta} className="flex-1 rounded-xs bg-primary px-5 py-2.5 text-center text-sm font-bold text-white transition-colors hover:bg-secondary hover:text-primary">
                       Ver ficha
                     </Link>
                     <Link
+                      prefetch={false}
                       href={`${ruta}#contacto`}
                       className="flex-1 rounded-xs border border-primary/20 px-5 py-2.5 text-center text-sm font-bold text-primary transition-colors hover:border-secondary hover:text-secondary"
                     >

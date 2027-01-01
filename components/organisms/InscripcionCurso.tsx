@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useContactForm } from "@/lib/hooks/useContactForm";
 import { sanitizeContactFormData } from "@/lib/utils/sanitizeFormData";
 import { SITE_CONFIG } from "@/lib/constants";
-import { fechaConNivel, fechaGrupo, type Grupo } from "@/lib/cursos";
+import { fechaConNivel, fechaGrupo, type Grupo } from "@/lib/cursos-fechas";
 import LugaresGrupo from "@/components/molecules/LugaresGrupo";
 import BarraCurso from "./BarraCurso";
 import type { ContactFormData } from "@/types/contact";
@@ -193,7 +193,7 @@ export default function InscripcionCurso({ slug, nombre, grupos }: Props) {
               Guardar la fecha en mi calendario
             </a>
           )}
-          <Link href={`/cursos/${slug}/temario`} target="_blank" className="inline-flex items-center justify-center rounded-xs border border-white/30 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-white hover:text-primary">
+          <Link prefetch={false} href={`/cursos/${slug}/temario`} target="_blank" className="inline-flex items-center justify-center rounded-xs border border-white/30 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-white hover:text-primary">
             Ver el temario completo
           </Link>
         </div>
@@ -265,7 +265,7 @@ export default function InscripcionCurso({ slug, nombre, grupos }: Props) {
         <input type="checkbox" checked={acepta} onChange={(e) => setAcepta(e.target.checked)} className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-[#fc9f01]" />
         <span>
           Acepto el{" "}
-          <Link href="/aviso-privacidad" className="underline" target="_blank">
+          <Link prefetch={false} href="/aviso-privacidad" className="underline" target="_blank">
             aviso de privacidad
           </Link>
           .

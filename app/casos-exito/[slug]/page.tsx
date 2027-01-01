@@ -106,6 +106,7 @@ function OtroCaso({ caso }: { caso: SuccessCase }) {
     const cifras = cifrasClave(caso, 2);
     return (
         <Link
+            prefetch={false}
             href={`/casos-exito/${caso.slug}`}
             className="group grid overflow-hidden rounded-sm bg-white shadow-sm ring-1 ring-black/5 transition-shadow hover:shadow-xl sm:grid-cols-[11rem_minmax(0,1fr)]"
         >
@@ -316,9 +317,9 @@ export default async function CasoExitoDetailPage({
                     <div>
                         <nav aria-label="Ruta de navegación">
                             <ol className="flex flex-wrap items-center gap-x-2 text-xs text-white/60">
-                                <li><Link href="/" className="hover:text-secondary">Inicio</Link></li>
+                                <li><Link prefetch={false} href="/" className="hover:text-secondary">Inicio</Link></li>
                                 <li aria-hidden="true">/</li>
-                                <li><Link href="/casos-exito" className="hover:text-secondary">Casos de éxito</Link></li>
+                                <li><Link prefetch={false} href="/casos-exito" className="hover:text-secondary">Casos de éxito</Link></li>
                             </ol>
                         </nav>
                         <p className="mt-5 flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-widest">
@@ -501,6 +502,7 @@ export default async function CasoExitoDetailPage({
                     )}
 
                     <Link
+                        prefetch={false}
                         href="/casos-exito"
                         className="inline-flex items-center gap-2 self-start text-sm font-bold text-primary transition-colors hover:text-secondary-dark"
                     >
@@ -532,6 +534,7 @@ export default async function CasoExitoDetailPage({
                             Cuéntanos qué equipos te preocupan y te decimos por dónde empezar.
                         </p>
                         <Link
+                            prefetch={false}
                             href="#contacto"
                             className="mt-5 flex items-center justify-center gap-2 rounded-xs bg-secondary px-5 py-3 text-sm font-bold text-primary transition-colors hover:bg-white"
                         >
@@ -557,6 +560,7 @@ export default async function CasoExitoDetailPage({
                                 Otros casos <span className="text-secondary">documentados</span>
                             </h2>
                             <Link
+                                prefetch={false}
                                 href="/casos-exito"
                                 className="inline-flex items-center gap-1.5 text-sm font-bold text-primary underline decoration-secondary decoration-2 underline-offset-4 hover:text-secondary-dark"
                             >

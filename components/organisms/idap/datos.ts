@@ -1,6 +1,8 @@
+import type { Estado } from "./estados";
 import textos from "./textos.json";
 
-export type Estado = "alarma" | "precaucion" | "observacion" | "bueno";
+export { ESTADOS, type Estado } from "./estados";
+
 export type PreguntaId = "primero" | "desde" | "quedo" | "gerencia";
 
 type Base = { id: PreguntaId; pregunta: string; fecha: string; grande: string; texto: string; lector: string; mensaje: string; whatsapp: string };
@@ -16,4 +18,3 @@ export type Pregunta = Base &
 /** Todo el texto de la página vive en textos.json; aquí solo se le ponen tipos. */
 export const TEXTOS = textos;
 export const PREGUNTAS = textos.preguntas.opciones as unknown as Pregunta[];
-export const ESTADOS = textos.preguntas.estados as Record<Estado, string>;

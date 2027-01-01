@@ -116,7 +116,7 @@ export default function GuiaPpciem() {
       <section className="w-full bg-[#00202f] pb-14 pt-36 text-white lg:pb-20 lg:pt-44">
         <div className="mx-auto max-w-3xl px-6">
           <nav aria-label="Migas" className="mb-6 font-mono text-[11px] text-white/45">
-            <Link href="/" className="hover:text-white">Inicio</Link> / <Link href="/servicios/deteccion-gas" className="hover:text-white">Detección de gas</Link> / <span className="text-white/70">Guía del PPCIEM</span>
+            <Link prefetch={false} href="/" className="hover:text-white">Inicio</Link> / <Link prefetch={false} href="/servicios/deteccion-gas" className="hover:text-white">Detección de gas</Link> / <span className="text-white/70">Guía del PPCIEM</span>
           </nav>
           <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-secondary">Guía · Emisiones de metano</p>
           <h1 className="mt-3 text-3xl font-extrabold leading-tight lg:text-5xl">{TITULO}</h1>
@@ -157,7 +157,7 @@ export default function GuiaPpciem() {
             <p className="mt-2 text-2xl font-extrabold leading-snug">Programa LDAR trimestral para tu PPCIEM</p>
             <p className="mt-2 text-justify text-base leading-relaxed text-white/75">Inventario, detección, plan de reparación, reinspección y el expediente de cada fuga para tu reporte anual ante la ASEA, que lleva además el dictamen de un Tercero Autorizado. Antes de empezar vemos contigo qué cámara acepta tu programa.</p>
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-              <Link href="/servicios/deteccion-gas" className="inline-flex items-center justify-center rounded-xs bg-secondary px-6 py-3 font-bold text-primary transition-colors hover:bg-white">
+              <Link prefetch={false} href="/servicios/deteccion-gas" className="inline-flex items-center justify-center rounded-xs bg-secondary px-6 py-3 font-bold text-primary transition-colors hover:bg-white">
                 Ver el servicio
               </Link>
               <a

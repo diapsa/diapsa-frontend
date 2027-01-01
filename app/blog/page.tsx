@@ -51,6 +51,7 @@ function BlogCard({ blog }: { blog: Blog }) {
     return (
         <article className="group flex h-full flex-col overflow-hidden rounded-sm border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:border-secondary/40 hover:shadow-xl">
             <Link
+                prefetch={false}
                 href={`/blog/${blog.slug}`}
                 className="relative h-56 w-full overflow-hidden bg-gray-100"
                 aria-label={`Leer articulo ${blog.title}`}
@@ -76,7 +77,7 @@ function BlogCard({ blog }: { blog: Blog }) {
                 )}
 
                 <h2 className="mb-3 text-xl font-bold leading-snug text-primary transition-colors duration-300 group-hover:text-secondary">
-                    <Link href={`/blog/${blog.slug}`}>{blog.title}</Link>
+                    <Link prefetch={false} href={`/blog/${blog.slug}`}>{blog.title}</Link>
                 </h2>
 
                 <p className="mb-6 line-clamp-3 text-sm leading-relaxed text-tertiary">
@@ -85,6 +86,7 @@ function BlogCard({ blog }: { blog: Blog }) {
 
                 <div className="mt-auto">
                     <Link
+                        prefetch={false}
                         href={`/blog/${blog.slug}`}
                         className="inline-flex items-center gap-2 rounded-xs bg-primary px-6 py-3 font-bold text-white shadow-md transition-all duration-300 hover:bg-secondary hover:text-primary"
                     >

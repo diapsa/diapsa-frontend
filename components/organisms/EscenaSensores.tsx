@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { observarTrasGesto } from "@/lib/observar-tras-gesto";
 import { webglPorSoftware } from "@/lib/webgl";
 
 /**
@@ -76,13 +77,17 @@ export default function EscenaSensores({ foto, pie }: Props) {
     }, { rootMargin: "400px" });
 
     root.dataset.escena = "esperando";
-    observador.observe(root);
-    window.addEventListener("scroll", comprobar, { passive: true });
-    window.addEventListener("resize", comprobar);
-    comprobar();
+    // Hasta entonces se ve la foto
+    const soltar = observarTrasGesto(() => {
+      observador.observe(root);
+      window.addEventListener("scroll", comprobar, { passive: true });
+      window.addEventListener("resize", comprobar);
+      comprobar();
+    }, root);
 
     return () => {
       cancelado = true;
+      soltar();
       observador.disconnect();
       window.removeEventListener("scroll", comprobar);
       window.removeEventListener("resize", comprobar);
